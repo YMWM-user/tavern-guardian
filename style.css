@@ -1,0 +1,9 @@
+/* Scope all native settings / wand UI to this extension. */
+#mvu-guard-native-settings{margin:6px 0;color:var(--SmartThemeBodyColor);max-width:100%;border:1px solid var(--SmartThemeBorderColor);border-radius:10px;padding:10px}
+#mvu-guard-native-settings summary{cursor:pointer;font-weight:600;line-height:1.6;padding:3px}
+#mvu-guard-native-settings .mg-native-desc{font-size:.88em;opacity:.9;margin:.45em 0;line-height:1.5}
+#mvu-guard-native-settings .mg-native-status{font-size:.87em;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+#mvu-guard-native-settings .mg-native-actions{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;align-items:center}
+#mvu-guard-native-settings button{min-height:44px}
+#mvu-guard-native-entry{display:flex;gap:.5em;align-items:center;width:100%;text-align:left;min-height:44px;cursor:pointer;font:inherit;color:inherit}
+#mvu-guard-native-entry:focus-visible,#mvu-guard-native-settings button:focus-visible{outline:2px solid #77d8bf;outline-offset:2px}

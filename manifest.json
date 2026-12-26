@@ -1,0 +1,17 @@
+{
+  "display_name": "酒馆守护 · 原生扩展实验版",
+  "loading_order": 150,
+  "requires": [],
+  "optional": [],
+  "minimum_client_version": "1.19.0",
+  "js": "index.js",
+  "css": "style.css",
+  "author": "酒馆守护助手项目",
+  "version": "0.2.2",
+  "hooks": {
+    "activate": "activate",
+    "disable": "deactivate",
+    "delete": "deactivate",
+    "clean": "deactivate"
+  }
+}
