@@ -1,4 +1,4 @@
-import {mountGuard} from './guard.mjs';
+import {mountGuard,GUARD_VERSION} from './guard.mjs';
 const KEY='mvu_guard_native_prototype_v1';
 const LEGACY_ID='537f8eb7-42d7-4bfb-82ea-2472e7230d73';
 const ROOT_ID='mvu-guard-host';
@@ -58,7 +58,7 @@ function settingsUI(){
  const old=document.getElementById(SETTING_ID);if(old&&old!==settingsNode)return;
  if(!settingsNode){
   const d=make('details');d.id=SETTING_ID;
-  const title=make('summary',null,'酒馆守护 · 原生扩展实验版');
+  const title=make('summary',null,'酒馆守护 · 原生 '+GUARD_VERSION);
   const desc=make('p','mg-native-desc','独立前端扩展，与旧版脚本二选一。不会自动修复、保存或请求模型。');
   const actions=make('div','mg-native-actions');
   const open=make('button','menu_button','打开守护');open.type='button';open.addEventListener('click',openPanel);
