@@ -1,5 +1,5 @@
 {
-  "display_name": "酒馆守护 · 原生扩展实验版",
+  "display_name": "酒馆守护 · 原生双端试用",
   "loading_order": 150,
   "requires": [],
   "optional": [],
@@ -7,7 +7,7 @@
   "js": "index.js",
   "css": "style.css",
   "author": "酒馆守护助手项目",
-  "version": "0.2.2",
+  "version": "0.2.5",
   "hooks": {
     "activate": "activate",
     "disable": "deactivate",

@@ -1,7 +1,8 @@
 import {reviewFindings} from './evidence.mjs';
 export function mountGuard({menu,allowed:hostAllowed}){
-const VERSION='0.2.2';
-const PANEL="<style>:host{all:initial;position:fixed;right:max(10px,env(safe-area-inset-right));top:clamp(8px,78vh,calc(100vh - 110px));top:clamp(8px,78dvh,calc(100dvh - 110px));z-index:9998;--ui:\"Noto Sans SC\",\"PingFang SC\",\"Microsoft YaHei UI\",\"Microsoft YaHei\",\"MiSans\",\"HarmonyOS Sans SC\",\"Noto Sans CJK SC\",system-ui,sans-serif;--book:\"Noto Serif SC\",\"Songti SC\",\"Source Han Serif SC\",\"Noto Serif CJK SC\",\"STSong\",serif;font:14px/1.55 var(--ui);color:#f2f6fa;--muted:#acb9c7;--mint:#86e8ca;--signal:var(--mint);--bg:#141c26;--line:#ffffff17;color-scheme:dark;letter-spacing:normal;-webkit-text-size-adjust:100%;font-variant-numeric:tabular-nums}\n:host([data-tone=\"warn\"]){--signal:#ffd08b}:host([data-tone=\"busy\"]),:host([data-tone=\"idle\"]){--signal:#acd4ff}\n:host([hidden]),[hidden]{display:none!important}*{box-sizing:border-box}\nbutton,input,textarea{font:inherit;color:inherit;cursor:pointer;margin:0;touch-action:manipulation}\nbutton{padding:0;border:0;background:none;transition:background-color .15s,color .15s}\nbutton:disabled{opacity:.55;cursor:default}button:focus-visible,textarea:focus-visible,input:not([type=text]):focus-visible{outline:2px solid var(--mint);outline-offset:2px}\nbutton:active:enabled{background-color:#ffffff12}\nsvg:not(.scape){display:block;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;width:21px;height:21px;flex-shrink:0;pointer-events:none}\n#open{display:flex;align-items:center;gap:8px;min-height:40px;border:1px solid #ffffff25;border-radius:28px;padding:8px 15px;font-weight:700;font-size:13px;background:#141c26f7;box-shadow:0 5px 18px #0004;letter-spacing:.05em;white-space:nowrap}\ni{border-radius:50%;width:8px;height:8px;background:var(--signal);box-shadow:0 0 9px var(--signal)}\n#sheet{width:min(378px,calc(100vw - 24px));max-height:min(86vh,666px);max-height:min(86dvh,666px);overflow:auto;overscroll-behavior:contain;position:fixed;right:max(12px,env(safe-area-inset-right));top:50vh;top:50dvh;transform:translateY(-50%);touch-action:pan-y;border:1px solid #ffffff25;background:var(--bg);border-radius:23px;box-shadow:0 14px 55px #0006,0 2px 8px #0003;padding:0 16px 16px;text-align:left;scrollbar-width:thin;scrollbar-color:#455264 transparent;overflow-wrap:anywhere}\n#grip,#open{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}\n#grip:active,#open:active{cursor:grabbing}\n#grip{position:sticky;top:0;z-index:1;background:var(--bg);display:flex;align-items:center;height:61px;gap:9px;padding:0 2px}\n#back:not([hidden])+#mark{display:none}\n#grip #mark{color:var(--mint);width:24px;height:24px}\nh2{font-size:18px;line-height:1.35;font-weight:650;margin:0}\n#dismiss,#back{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;color:var(--muted)}\n#dismiss{margin:0 -9px 0 auto}#back{margin:0 -6px 0 -11px}\n.sky{position:relative;isolation:isolate;overflow:hidden;border:1px solid #defbff1f;border-radius:16px;background:#163638}\n.scape{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-2}\n.headline strong{font-weight:650}\n.headline svg{color:var(--signal);width:23px;height:23px}\n.headline circle{fill:currentColor;stroke:none}\n.headline path{stroke:#133334;stroke-width:2.5}\n#attention,#idleTick,:host(:not([data-tone=\"ok\"])) #okTick{display:none}\n:host([data-tone=\"warn\"]) #attention,:host([data-tone=\"busy\"]) #idleTick,:host([data-tone=\"idle\"]) #idleTick{display:block}\n#explanation,#differences{font-size:13px;line-height:1.6;white-space:pre-line;padding:12px 13px;margin-top:10px;border-radius:12px;background:#ffffff08;color:#d3dee8}\n#differences,:host([data-tone=\"warn\"]) #explanation{background:#efac4512;color:#ffda9d}\n.switch{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;min-height:39px;margin:11px 4px 0}\n#toggleLabel,b{font-size:15px;font-weight:600;line-height:1.5}\ninput:not([type=text]){appearance:none;-webkit-appearance:none;flex-shrink:0;width:42px;height:24px;background:#475568;border-radius:20px;padding:3px;border:none}\ninput:not([type=text]):before{content:\"\";display:block;background:#f5fbff;width:18px;height:18px;border-radius:50%;transition:transform .16s}\ninput:not([type=text]):checked{background:var(--mint)}input:not([type=text]):checked:before{background:#143b36;transform:translateX(18px)}\np,.row small{font-size:13px;line-height:1.55;color:var(--muted);margin:0}\n#explain{margin:0 4px 17px;text-wrap:pretty}\n.menu,#statRows,.group{background:#1c2734;border:1px solid #ffffff0c;border-radius:15px;overflow:hidden}\n.row{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:13px 12px;position:relative;min-height:69px}\n.row+.row:before{content:'';height:1px;position:absolute;right:14px;top:0;left:58px;background:var(--line)}\n.icon{color:#86e8ca;background:#73d7bd13;border-radius:11px;width:36px;height:36px;display:grid;place-items:center;flex-shrink:0}\n#export .icon{color:#b6bcff;background:#aba4ff19}\n.row .arr{width:16px;height:16px;color:#91a2b6;margin-left:auto}\n.row small{display:block;font-size:12.5px;margin-top:2px}\n.minor,.primary{min-height:42px;border-radius:11px;display:flex;align-items:center;gap:7px;justify-content:center;width:100%;font-weight:600}\n.minor{border:1px solid #ffffff2b;color:var(--mint);margin-top:10px}\n.primary{background:var(--mint);color:#0b3330;margin-top:14px}\n#intro{margin:0 2px 14px}\n#privacy,#copied,.note{font-size:13px;margin:12px 2px 0;line-height:1.6;color:var(--muted);white-space:pre-line}\n#copied{color:var(--mint)}\n#results h3{margin:0 0 9px;font-size:16px;font-weight:600;color:var(--mint)}\n#results h3.warning{color:#ffcd87}\n#results .issue{color:#ffdaa1;white-space:pre-line;background:#ffbe630d;border-radius:12px;padding:11px 13px;font-size:13px;line-height:1.65;margin-top:10px}\n.pair{display:flex;align-items:baseline;justify-content:space-between;gap:15px;padding:11px 1px;margin:0 14px;color:#c9d4de;font-size:13px}\n.pair+.pair{border-top:1px solid var(--line)}\n.pair strong{font-weight:600;color:white;font-size:14px;text-align:right}\ntextarea{width:100%;font:12px/1.6 monospace;border:1px solid var(--line);overflow-wrap:anywhere;border-radius:8px;background:#101721;padding:10px;margin-top:10px;cursor:text}\n@media(hover:hover){button:hover:enabled{background-color:#ffffff08}#dismiss:hover,#back:hover{color:white}.primary:hover:enabled{background-color:#9cf5d9}#open:hover{background-color:#223144}}\n@media(max-width:370px){#sheet{padding:0 11px 11px}.row{gap:9px;padding:12px 9px}.row small{font-size:12px}.message{padding-left:13px}.headline{font-size:19px}.sky:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#132a3650,transparent);z-index:-1}}\n@media(max-height:530px){#sheet{max-height:91vh}#grip{height:50px}}\n@media(prefers-reduced-motion:reduce){input:not([type=text]):before,button{transition:none}}\n\n.tools2,.fixhead,.editor,.editval{display:flex;align-items:center;justify-content:space-between;gap:10px}\n.tools2 button,.editor button,.fixhead button{min-height:40px;padding:6px 12px;background:#253446;color:#cae1ef;border-radius:11px;font-size:13px;flex-shrink:0}\n.tools2 button{flex:1;margin-top:12px;font-weight:600}\n#desk h3{font-size:15px;margin:16px 0 4px}\n#desk button{cursor:pointer}#desk .guide{margin:4px 2px 12px;color:#c2d1db}\n#desk .primary,.editor,.aid{margin-top:14px}.aid{border-top:1px solid var(--line);padding-top:12px}\n.fixrow{padding:12px 14px;background:#1d2b3a;border-radius:15px;margin:10px 0}\n.fixhead{font-size:13px}.fixhead button{min-height:35px;padding:4px 10px;color:#f2c287}\n.fixhead label,.risk{display:flex;align-items:center;gap:9px;cursor:pointer}\n#desk input[type=checkbox]{appearance:auto;-webkit-appearance:checkbox;width:19px;height:19px;border-radius:5px;accent-color:var(--mint);padding:0}\n#desk input[type=checkbox]:before{display:none}#desk b{font-size:14px}\n#desk input[type=text],#desk select{appearance:auto;display:block;border:1px solid #ffffff28;background:#111b25;color:#eef6ff;border-radius:9px;padding:9px;font:inherit;width:100%;min-width:0;max-width:100%;min-height:40px;cursor:auto;user-select:text}\n#desk .editval{margin-top:9px;font-size:13px;color:#bdcdda}.editval input,.editval select{flex:1}\n#desk .tag{display:block;margin:14px 0;font-size:13px;color:#c4d9e3}#desk .tag input{margin-top:6px}\n#desk pre{white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-height:24vh;background:#0e1720;padding:12px;border-radius:12px;font:inherit;font-size:13px;line-height:1.65;color:#cedde5;user-select:text}\n#deskNotice,.risk{margin-top:10px;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.55;background:#4c3928;color:#ffd48c}\n.fixrow p{margin-top:4px}\n\n.vm-top,.vm-head,.vm-nav{display:flex;align-items:center;justify-content:space-between;gap:8px}\n.vm-top{margin:0 2px 12px;color:var(--mint)}\n.vm-top span,.vm-head small{font-size:12px;color:var(--muted);flex:none}\n.vm-note,#vmError{color:#ffd08b;font-size:13px;margin-bottom:10px}\n.vm-nav{gap:4px;margin:10px 0;padding:3px;border-radius:12px;background:#0e161f}\n.vm-nav button{flex:1;border-radius:9px;font-size:13px;min-height:36px;color:#aebed0}\n.vm-nav [aria-pressed=true]{color:var(--mint);background:#203f42;font-weight:650}\n#desk #vmSearch:focus,#desk #vmValue:focus{outline:1px solid var(--mint)}\n#desk #vmGroup{font-size:13px;background:#1b2836;border-color:transparent}\n.vm-section{margin-top:13px;background:#1b2734;border-radius:16px;overflow:hidden}\n.vm-head{padding:12px 14px;background:#223242;color:#cde0f1}\n.vm-item{display:grid;grid-template-columns:minmax(60px,1fr) minmax(0,1.5fr) auto;align-items:center;width:100%;min-height:47px;padding:10px 13px;gap:9px;text-align:left;font-size:13px;color:#bccbd8}\n.vm-item+.vm-item{border-top:1px solid var(--line)}\n.vm-item strong{color:#f0f6fc;text-align:right;font-weight:500;overflow-wrap:anywhere}\n.vm-item small{font-size:12px;color:#a2b2c4}\n.vm-item small:last-child{line-height:1.2}\n.vm-item[data-draft=true]{background:#203b3d}\n.vm-item[data-draft=true] :is(strong,small){color:var(--mint)}\n.vm-item:not([data-draft=true]) small:only-of-type{font-size:12px}\n.vm-bar{position:sticky;bottom:-16px;background:linear-gradient(transparent,var(--bg) 22%);padding:1px 0 15px}\n.vm-detail{border-radius:16px;background:#1d2b3a;padding:16px;user-select:text}\n.vm-detail strong{display:block;font-size:19px;color:var(--mint)}\n.vm-detail small{display:block;color:var(--muted);margin:12px 0 3px}\n.vm-detail div{white-space:pre-wrap;max-height:32vh;overflow:auto}\n#desk #vmValue{font-size:16px}\n\n#desk .tag-entry{display:flex;align-items:stretch;gap:6px;margin-top:6px}\n#desk .tag-entry input{flex:1;margin:0}\n.tag-toggle{width:44px;flex:none;background:#253446;border-radius:9px;color:var(--mint);font-size:18px}\n.tag-list{border:1px solid var(--line);border-radius:10px;padding:8px;margin-top:5px;max-height:25vh;overflow:auto;background:#182431}\n.tag-choice{display:flex;align-items:center;gap:10px;min-height:36px}\n.tag-choice input:disabled+span{opacity:.55}\n#desk .tag-choice input{margin:0}\n#desk details{margin:10px 0;color:#c4d9e3;font-size:13px}\n#desk details summary{cursor:pointer;min-height:36px;line-height:36px}\n.analysis-fields{max-height:20vh;overflow:auto;padding:6px;background:#111b25}\n\n\n/* Shared controls */\n:host{--bg:#111923;--surface:#192633;--surface-top:#223342;--line:#9ab6c51f;--muted:#b1bfcd;--mint:#8de9ce;--amber:#ffd092;color:#eef5f8}\n#sheet{width:min(394px,calc(100vw - 24px));border-color:#9cb1c737;border-radius:24px;box-shadow:0 12px 36px #0006;padding:0 16px 16px}\n#back,#dismiss{width:44px;height:44px;flex:none;border-radius:12px}\n#open{min-height:44px;border-color:#8de9ce42;background:#14222d;color:#dffbf3;box-shadow:0 4px 14px #0004}\n.tools2{gap:8px;align-items:stretch}\n.tools2 button{flex:1 1 0;min-height:44px;min-width:0;overflow-wrap:anywhere;margin-top:11px;border:1px solid #8de9ce38;border-radius:12px;background:#1c2d37;color:#d5f3ec}\n.control-card{margin-top:12px;border:1px solid var(--line);border-radius:14px;background:#182531;padding:8px 12px}\n.control-card .switch{margin:0;min-height:44px}\n.control-card #explain{margin:1px 0 5px}\n.control-card #toggleLabel{font-size:14px}\n.section-label{display:flex;align-items:center;gap:8px;color:#b3c4d1;font-size:12px;line-height:1.4;font-weight:650;letter-spacing:.05em;margin:14px 1px 7px}\n.section-label:after{content:\"\";height:1px;background:var(--line);flex:1}\n.menu,#statRows,.group{background:var(--surface);border:1px solid var(--line);border-radius:14px}\n.row{min-height:65px;padding:12px;gap:10px}\n.row small{color:#b1c2cf}\n.icon{border:1px solid #8de9ce26;border-radius:10px;background:#1f3940}\n#export .icon{border-color:#b6bcff29;background:#282f46}\n.minor,.primary{min-height:44px;padding:9px 12px;border-radius:11px;line-height:1.35;text-align:center}\n.minor{border-color:#8daec544;background:#192835;color:#c2e7de}\n.primary{background:#8de9ce;color:#0b302b;border:1px solid #a6f3de;font-weight:700}\n#confirmAI{background:#f3c58c;color:#3b2919;border-color:#ffd6a2}\n.risk+#applyFix{background:#f3c58c;color:#3b2919;border-color:#ffd6a2}\n#vmDrop{color:#ffd092;border-color:#c9955c62}\n#restoreIgnored{color:#eac78e;border-color:#be985e52}\n#desk .guide{color:#c7d5df;line-height:1.6;margin:3px 1px 11px}\n#desk .tag{display:block;margin:13px 0;font-size:13px;color:#d7e4ec}\n#desk .tag>label{font-weight:650}\n#desk input[type=text],#desk select{min-height:44px;border-color:#a4b9c93b;background:#101b25;border-radius:11px;padding:10px 11px;color:#f0f6fa}\n#desk input[type=text]{cursor:text}\n#desk input[type=text]::placeholder{color:#91a3b4;opacity:1}\n#desk .scope-state{display:flex;align-items:flex-start;gap:8px;margin:10px 0 12px;padding:10px;background:#172932;border:1px solid #8de9ce2c;border-radius:12px;line-height:1.5;color:#cfe2e6}\n.scope-pill{flex:none;display:inline-block;border-radius:99px;padding:4px 8px;line-height:1.2;font-weight:650;font-size:11.5px;white-space:nowrap}\n.scope-pill.auto{color:#a6f1dc;background:#203e40;border:1px solid #8de9ce42}\n.scope-pill.custom{color:#ffdda8;background:#453627;border:1px solid #d7a96c52}\n#scopeMode>span:last-child{min-width:0;overflow-wrap:anywhere}\n#scopeSources{border-left:2px solid #6ba99a;padding:5px 9px;margin:2px 0 12px;color:#c2d5de}\n#range{border-top:1px solid var(--line);padding-top:9px;margin:12px 0 6px;color:#d0e7e2;font-weight:600}\n#desk pre{background:#0d1821;border:1px solid #8fa9bd25;border-radius:11px;margin:6px 0 10px;padding:12px;line-height:1.65;color:#e0eaf0}\n#desk .tag-entry{gap:7px}\n.tag-toggle{width:44px;min-height:44px;background:#223641;border:1px solid #8de9ce37;border-radius:11px;color:#a3f0db}\n.tag-toggle[aria-expanded=true]{background:#25464a;border-color:#8de9ce7a}\n.tag-list{border-color:#8de9ce25;border-radius:12px;background:#1a2b36;padding:8px 10px}\n.tag-list>p{padding-bottom:6px;border-bottom:1px solid var(--line)}\n.tag-choice{min-height:44px;padding:3px 0;color:#d2e1e9}\n#desk input[type=checkbox]{width:21px;height:21px}\n#desk details{border:1px solid var(--line);border-radius:11px;padding:0 10px;background:#172530;color:#d4e3e8}\n#desk details summary{min-height:44px;line-height:1.45;padding:12px 2px;cursor:pointer}\n#desk details p{padding-bottom:6px}\n.fixrow{padding:11px 13px;border:1px solid #a8bfce25;border-radius:14px;background:#1a2936}\n.fixhead{min-height:44px;gap:9px}\n.fixhead label{min-width:0;min-height:44px;flex:1;overflow-wrap:anywhere}\n.fixhead b{overflow-wrap:anywhere}\n.fixhead button{min-width:44px;min-height:44px;background:#243341;border:1px solid #bca17b2b;color:#f5cb92}\n#desk .editval{min-height:44px;align-items:center}\n.fixrow p{color:#c4d3df}\n.aid{border:1px solid var(--line);background:#182731;border-radius:13px;padding:11px 12px}\n.aid p{color:#c2d2dd}\n.analysis-info,.analysis-risk{padding:12px;border:1px solid var(--line);border-radius:13px;background:#192a35;margin:5px 0 11px}\n.analysis-info .section-label,.analysis-risk .section-label{margin:0 0 8px}\n.analysis-info .guide{margin-bottom:9px}\n.analysis-info details{margin:6px 0 0;background:#121f2a}\n.analysis-risk{background:#322a23;border-color:#daa86549;color:#f7d6a8}\n.analysis-risk p,.analysis-risk .section-label{color:#f0d2aa}\n.analysis-risk .section-label:after{background:#daa86539}\n.analysis-fields{max-height:20vh;background:#121f2a;padding:7px 8px;border-top:1px solid var(--line)}\n#deskNotice,.risk{background:#362b22;border:1px solid #daa15d63;color:#ffdbac}\n.risk{min-height:44px}\n.vm-top{margin:4px 1px 11px;gap:8px;color:#d4f5eb}\n.vm-top b{min-width:0;overflow-wrap:anywhere}\n.vm-top span{padding:4px 8px;color:#b8d8d5;border-radius:99px;background:#213640;border:1px solid #8de9ce29}\n.vm-nav{border:1px solid var(--line);background:#131f29;gap:3px;padding:3px}\n.vm-nav button{min-height:44px;min-width:0;padding:3px;overflow-wrap:anywhere;font-size:12.5px}\n.vm-nav [aria-pressed=true]{color:#b5f8e4;background:#244448;border:1px solid #8de9ce56}\n#desk #vmGroup{background:#192c37;border-color:#a4b9c934}\n.vm-section{border:1px solid var(--line);border-radius:14px;background:#192733}\n.vm-head{padding:11px 13px;background:#223441;border-bottom:1px solid #9bbdcb1d;color:#d3e2eb}\n.vm-head b{min-width:0;overflow-wrap:anywhere}\n.vm-head small{color:#a9bdcb}\n.vm-item{min-height:47px;padding:10px 13px;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) auto}\n.vm-item>span{min-width:0;overflow-wrap:anywhere}\n.vm-item small:last-child{color:#a9c4d2}\n.vm-item[data-draft=true]{background:#203a3e}\n.vm-item[data-draft=true] small:last-child{padding:3px 5px;border-radius:99px;background:#2a5050;color:#b1f4e1}\n.vm-detail{border:1px solid #8de9ce2a;background:#1a2b36;border-radius:14px}\n.vm-bar{bottom:-16px;background:var(--bg);padding:4px 0 14px}\n:where(button,input,select,textarea,summary):focus-visible{outline:2px solid #a2f0da!important;outline-offset:2px}\nbutton,input:not([type=text]):before{transition:none}\n@media(hover:hover){\n .minor:hover:enabled,.tag-toggle:hover:enabled{background:#253d46;border-color:#8de9ce70}\n .primary:hover:enabled{background:#a6f1dc}\n #confirmAI:hover:enabled,.risk+#applyFix:hover:enabled{background:#ffdbaa}\n .row:hover:enabled,.vm-item:hover:enabled{background:#20323f}\n}\n@media(max-width:370px){\n #sheet{padding:0 11px 11px}\n #grip{height:59px;margin-bottom:7px}\n .row{padding:10px 9px}\n .tools2 button{padding:7px 7px;font-size:12px;line-height:1.3}\n .vm-nav{gap:2px}\n .vm-nav button{font-size:12px}\n #desk .scope-state{padding:9px;gap:6px}\n .scope-pill{padding:4px 6px;font-size:11px}\n .vm-item{gap:6px;padding:9px 10px}\n .vm-bar{bottom:-11px;padding-bottom:10px}\n}\n@media(max-height:530px){#grip{height:54px}}\n\n.control-card .float-setting{margin-top:5px;padding-top:4px;border-top:1px solid var(--line)}\n.control-card .float-setting span{font-size:14px;font-weight:650}\n#floatExplain{margin:1px 0 5px}\n#open[data-compact=true]{position:fixed!important;left:auto!important;right:0!important;top:clamp(8px,70vh,calc(100vh - 52px))!important;top:clamp(8px,70dvh,calc(100dvh - 52px))!important;bottom:auto!important;transform:none!important;box-sizing:border-box;width:44px;height:44px;min-height:44px;padding:3px 2px;gap:2px;flex-direction:column;justify-content:center;border-radius:12px 0 0 12px;font-size:10px;letter-spacing:0;cursor:pointer}\n#open[data-compact=true] i{width:6px;height:6px}\n\n#options{display:grid;place-items:center;margin-left:auto;min-width:44px;min-height:44px;color:#b1bfcd}\n#grip #options:not([hidden])+#dismiss{margin-left:-7px}\n#policy{padding:10px 14px;margin-top:10px}\n#policy label,.check-type{display:flex;min-height:48px;align-items:center;justify-content:space-between;gap:8px}\n#policy select,#minChars{font:inherit;max-width:58%;min-height:44px;border:1px solid #455562;color:#e4f4fa;background:#111e2a;border-radius:10px;padding:0 9px}\n#copyNote,#modeHint,.check-type+p{font-size:13px;color:var(--muted);margin:6px 0}\n:host([data-hard=true]) #quality{color:#ffbdb8;border-color:#d6898059;background:#392429}\n:host([data-hard=true]) #open i{background:#ff827a}\n#quality[data-quiet=true]{color:#bacbdb;background:#192835;border-color:#8daec544}\n#readerText,.evidence{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.8;user-select:text;cursor:text}\n.evidence{font-size:13px;color:#cbd7de}\n#desk .check-type input[type=checkbox]{width:20px;height:20px;accent-color:var(--mint)}\n#sheet .actionlink{min-height:44px;width:100%;color:var(--mint)}\n#open{min-height:44px}\n\n#desk #diag{color:#c3d6e2;font-size:13px;line-height:1.65;margin:0 1px 12px}\n#desk .readerChecks{padding:4px 14px 9px;margin-bottom:12px}\n.readerChecks .check-type+.check-type{border-top:1px solid var(--line)}\n#desk .readerChecks+p,#desk #resetTypes+p{margin:16px 1px 4px;color:var(--muted);font-size:13px}\n#modeHint:empty{display:none}\n\n/* A single horizon, followed by actions and a quieter navigation list. */\n:host{--shore:#112d3c;--bg:#0f1925;--line:#a9c9ed22;--signal:#8df2d2}\n:host([data-tone=idle]),:host([data-tone=busy]){--signal:#b6d5ff}\n:host([data-tone=warn]){--shore:#352930;--signal:#ffd08b}\n:host([data-hard=true]){--signal:#ffaaa1}\n#sheet{padding:0 16px 14px;border-color:#a1c4ed36;box-shadow:0 20px 56px #040c1b66,0 2px 4px #09111b44;line-break:strict}\n#grip{height:61px;gap:7px;margin:0 -1px 3px;border:none}\n#grip h2{min-width:0;font-size:17px;letter-spacing:.025em;font-weight:650}\n#grip #mark{width:23px;height:23px}\n#version{font-size:11.5px;color:#a4b6cb;line-height:1.4;margin-top:3px}\n#options,#dismiss,#back{border-radius:50%;color:#b2c3d8}\n#options svg,#dismiss svg{width:20px;height:20px}\n#grip #options:not([hidden])+#dismiss{margin-left:-10px}\n.sky{border-radius:17px;border:1px solid #c7f4ff28;background:linear-gradient(90deg,var(--shore) 28%,#172d49);box-shadow:inset 0 1px #d3eaff06}\n.scape{top:auto;bottom:0;left:auto;right:0;height:auto;width:100%;max-height:100%;mask-image:linear-gradient(transparent,#000 13%)}\n.message{min-height:clamp(112px,36vw,144px);padding:16px 0 16px 18px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;width:66%;text-shadow:0 1px 4px #06192966}\n#floor{font-size:12px;line-height:1.5;font-weight:500;letter-spacing:.035em;color:#c3d8e5}\n.headline{display:flex;align-items:center;gap:7px;font-size:clamp(18px,5.35vw,22px);line-height:1.36;letter-spacing:.01em;margin:6px 0}\n.headline strong{font-weight:670;text-wrap:balance}\n.headline svg{height:1em;width:1em}\n#context{font-size:13px;color:#d1e4ec;line-height:1.6;text-wrap:balance}\n#readTools{gap:10px;margin:13px 0 0}\n#readTools button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;margin:0;font-size:14px;font-weight:600;border-radius:13px}\n#readTools svg,#copyFull svg{width:18px;height:18px}\n#readBody{background:#8de9ce;color:#0b302b;border-color:transparent}\n#copyBody{background:#203044;color:#e1edf7;border-color:#a9cdf026}\n.routes{background:#182634;border-radius:15px;border:1px solid var(--line);margin-top:13px;overflow:hidden}\n.route{display:flex;align-items:center;gap:10px;width:100%;position:relative;min-height:50px;padding:7px 14px;color:#e0ebf5;cursor:pointer;font-weight:510;text-align:left;font-size:14px;list-style:none}\n.route::-webkit-details-marker{display:none}\n.route>svg{width:19px;height:19px;color:#a6c1d9}\n#manager svg{color:#8de9ce}\n.route small{min-width:0;max-width:41%;margin-left:auto;color:#b1c5da;font-size:12px;font-weight:425;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.route:after,#quality:after,#fix:after{content:\"\";flex:none;width:7px;height:7px;margin:0 2px 0 auto;border:solid currentColor;border-width:1.6px 1.6px 0 0;transform:rotate(45deg)}\n.route:after{color:#8ba4bd}\n.route small:empty{display:none}\n#tags:after,#more summary:after{margin-left:1px}\n.route:not([hidden])~#tags:before,.route:not([hidden])~#more summary:before{content:\"\";position:absolute;height:1px;top:0;left:42px;right:14px;background:var(--line)}\n#more summary:after{transform:rotate(135deg) translate(-1px,1px)}\n#more[open] summary:after{transform:rotate(-45deg) translate(-1px,1px)}\n#more[open]{padding:0 11px 12px;background:#141f2d}\n#more[open] summary{padding-inline:3px}\n#more[open] summary:before{left:-11px;right:-11px}\n#more .control-card{margin-top:0}\n#more .menu:has(>button:not([hidden])){margin-top:8px}\n#more .menu:not(:has(>button:not([hidden]))){display:none}\n#policy select,#minChars{padding:0 10px;font-size:14px}\n#policy label+label{margin-top:4px}\n#modeSummary{color:#a1e7d4}\n#quality,#fix{display:flex;align-items:center;min-height:50px;width:100%;margin-top:11px;padding:11px 16px;background:#ffd49b;color:#3b2815;font-weight:650;font-size:14px;border-radius:13px;line-height:1.45;text-align:left}\n#quality:not([data-quiet=true]):has(~#fix:not([hidden])){background:#362d26;color:#ffda9d}\n#home #differences:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 14px;background:#232a34;color:#c2cfdf}\n#differences span{min-width:0}\n#differences b{color:#e6eef8;margin-left:4px}\n#differences span:last-child b{color:#ffda9d}\n#copyNote{color:var(--mint);text-align:center}\n#desk .guide{line-height:1.75}\n#desk .evidence{color:#d1dfec;font-size:14px;line-height:1.8;margin-top:8px}\n#desk .fixrow{padding:14px}\n#desk .fixrow>b{font-weight:650;color:#ffda9d;font-size:16px}\n#desk .fixrow .tools2 button{margin-top:14px}\n#desk .fixrow [data-once]{color:var(--mint);background:#203c42}\n#desk .fixrow [data-mute]{color:#c2d2e1;background:#233342}\n#desk .check-type input[type=checkbox]{appearance:none;-webkit-appearance:none;background:#42596b;border-radius:20px;padding:3px;width:38px;height:22px}\n#desk .check-type input:before{display:block;width:16px;height:16px}\n#desk .check-type input:checked{background:var(--mint)}\n#desk .check-type input:checked:before{transform:translateX(16px)}\n#desk .check-type{font-weight:480}\n.readingBar{display:flex;align-items:center;gap:3px;margin:0 0 9px}\n.readingBar span{font-size:13px;color:#b7c8db;margin-right:auto}\n.readingBar button{height:44px;min-width:44px;color:#d4e6ef;font-weight:550;background:#1a2a39;border-radius:9px}\n#face{font-size:13px;min-width:50px}\n#readerText{font:450 17px/1.84 var(--book);letter-spacing:.025em;color:#eff3eb;background:#172736;border:1px solid var(--line);padding:16px 17px;border-radius:15px;max-height:min(49vh,390px);overflow:auto;scrollbar-width:thin;cursor:text}\n#readerText[data-face=sans]{font-family:var(--ui);font-weight:400;line-height:1.78}\n#desk #excerpt{font:450 15px/1.85 var(--book)}\n#desk #copyFull,#desk #copyRescue{min-height:48px}\n#desk #rescueText{white-space:pre-wrap;overflow-wrap:anywhere;max-height:min(44vh,390px);overflow:auto;margin:9px 0;padding:14px 15px;line-height:1.8;user-select:text;cursor:text;border:1px solid var(--line);border-radius:13px;background:#172736;color:#eff3eb;font-family:var(--book)}\n#desk #rescueStatus{font-size:13px;line-height:1.6;color:#a7e6d7;margin:10px 1px}\n#desk #rescueSummary{font-size:13px;line-height:1.6;color:var(--muted);margin:8px 1px}\n#desk .vm-item{font-size:14px}\n#sheet :is(button,summary):focus-visible{outline-offset:-3px}\n@media(hover:hover){.route:hover,.readingBar button:hover:enabled{background:#2c4154}#readBody:hover{background:#a6f1dc}#copyBody:hover{background:#2b3d52}}\n@media(max-width:365px){\n #sheet{padding:0 11px 11px}\n #grip{height:55px;gap:5px}\n .message{padding:12px 0 12px 12px;width:68%}\n .headline{font-size:18px;gap:5px}\n #context,#floor{font-size:12px}\n #readTools button,.route{font-size:13.5px}\n #readerText{padding:12px}\n .readingBar span{font-size:12px}\n}\n\n#minChars{width:100px;max-width:50%;font:16px var(--ui);font-variant-numeric:tabular-nums}\n#minChars:before{display:none}\n#fix:not([hidden])~#readTools #readBody,#quality:not([hidden],[data-quiet=true])~#readTools #readBody{background:#20363c;color:#a4ebd6;border-color:#8de9ce30}\n#desk #vmSearch,#desk input[type=text],#desk select{font-size:16px}</style><button type=\"button\" id=\"open\" aria-label=\"打开酒馆守护\" aria-expanded=\"false\"><i></i>守护</button>\n<section id=\"sheet\" hidden aria-label=\"酒馆守护\" lang=\"zh-CN\">\n  <header id=\"grip\" title=\"拖动移动，双击复位\">\n    <button id=\"back\" aria-label=\"返回首页\" hidden><svg viewBox=\"0 0 24 24\"><path d=\"m14.5 5-7 7 7 7\"/></svg></button>\n    <svg id=\"mark\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 2.2 21 6v5c0 5.4-4 9-9 11-5-2-9-5.6-9-11V6Z\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M12 5.8Q12.8 10.7 17 11q-4.2.6-5 5.4Q11.2 11.6 7 11q4.2-.4 5-5.2\"/></svg>\n    <h2 id=\"title\">酒馆守护</h2><small id=\"version\">原生 0.2.2</small>\n    <button id=\"options\" aria-label=\"守护设置\" title=\"守护设置\"><svg viewBox=\"0 0 24 24\"><path d=\"M3 7h4m4 0h10M3 17h10m4 0h4\"/><circle cx=\"9\" cy=\"7\" r=\"2.4\"/><circle cx=\"15\" cy=\"17\" r=\"2.4\"/></svg></button>\n    <button id=\"dismiss\" aria-label=\"收起\"><svg viewBox=\"0 0 24 24\"><path d=\"M6 6l12 12M6 18 18 6\"/></svg></button>\n  </header>\n  <div id=\"home\">\n    <div class=\"sky\" role=\"status\" aria-live=\"polite\">\n      <svg class=\"scape\" viewBox=\"0 0 360 144\" preserveAspectRatio=\"xMaxYMax meet\" aria-hidden=\"true\">\n <defs>\n  <linearGradient id=\"night\" x2=\"0\" y2=\"1\">\n   <stop stop-color=\"#172d49\"/><stop offset=\".47\" stop-color=\"#336383\"/><stop offset=\".78\" stop-color=\"#72b7ae\"/><stop offset=\"1\" stop-color=\"#152e42\"/>\n  </linearGradient>\n  <radialGradient id=\"halo\"><stop stop-color=\"#ffefd3\" stop-opacity=\".72\"/><stop offset=\"1\" stop-color=\"#8bd7dc\" stop-opacity=\"0\"/></radialGradient>\n  <linearGradient id=\"fade\"><stop stop-color=\"var(--shore)\"/><stop offset=\".41\" stop-color=\"var(--shore)\" stop-opacity=\".99\"/><stop offset=\".62\" stop-color=\"var(--shore)\" stop-opacity=\".60\"/><stop offset=\".81\" stop-color=\"var(--shore)\" stop-opacity=\"0\"/></linearGradient>\n  <linearGradient id=\"lake\" x2=\"0\" y2=\"1\"><stop stop-color=\"#519399\"/><stop offset=\"1\" stop-color=\"#11263a\"/></linearGradient>\n  <path id=\"pine\" d=\"M0 0l4 13-2-1 5 10-3-1 5 9-8-1v5h-2v-5l-8 1 5-9-3 1 5-10-2 2z\"/>\n  <path id=\"star\" d=\"M0-4l.8 3L4 0 .8.9 0 4-.8 1-4 0l3.2-.9z\"/>\n  <path id=\"window\" d=\"M0 0h2v4H0zm3 0h2v4H3zM0 5h2v4H0zm3 0h2v4H3z\"/>\n </defs>\n <path fill=\"url(#night)\" d=\"M0 0h360v144H0z\"/>\n <path fill=\"#71e0ca\" opacity=\".12\" d=\"M156 2h120q-10 19-38 22t-50 24q7-18 25-23T237 3zM244 48q6-14 37-21t45-28h42q-12 13-56 23t-68 26\"/>\n <circle cx=\"286\" cy=\"37\" r=\"65\" fill=\"url(#halo)\"/>\n <circle cx=\"286\" cy=\"37\" r=\"17.5\" fill=\"#fff6d9\"/>\n <g fill=\"#e0ffff\"><use href=\"#star\" x=\"236\" y=\"25\"/><use href=\"#star\" x=\"330\" y=\"17\"/><use href=\"#star\" x=\"188\" y=\"52\"/>\n <path d=\"M211 13h1v1h-1zm29 37h1v1h-1zm60-34h1v1h-1zm14 32h2v1h-2zm15-18h1v1h-1zm-63-17h1v1h-1zm-79 1h2v2h-2zm-19 18h1v1h-1zm47 9h2v1h-2zm39-3h1v1h-1zm91 14h1v1h-1zm-7-46h1v1h-1zm-107 4h1v1h-1z\"/>\n </g>\n <path fill=\"#e4fffe\" opacity=\".24\" d=\"M223 55l28-3 8 1 8-2 32 4zm70-12 28-4 16 3 22 1z\"/>\n <path fill=\"#41728a\" d=\"M140 78l63-27 14 13 10-2 33 17 20-11 7 4 36-18 37 20v36H140z\"/>\n <path fill=\"#2c546b\" d=\"M148 89l60-19 28 9 18-7 32 13 37-24 37 1v54H148z\"/>\n <path fill=\"#122f43\" d=\"M117 103q44-36 106-14l41 12 96-7v26H117z\"/>\n <path fill=\"url(#lake)\" d=\"M147 106h213v38H147z\"/>\n <g fill=\"#16384a\"><use href=\"#pine\" transform=\"translate(244 78) scale(.85)\"/><use href=\"#pine\" transform=\"translate(234 63) scale(1.4)\"/><use href=\"#pine\" x=\"259\" y=\"78\"/><use href=\"#pine\" transform=\"translate(338 59) scale(1.7)\"/></g>\n <path fill=\"#102437\" d=\"M260 106l18-5 82-5v13h-99z\"/>\n <path fill=\"#193044\" d=\"M280 102V85l13-18h26l11 18v18z\"/>\n <path fill=\"#523a36\" d=\"M280 102V85l13-18 12 17v18z\"/>\n <path fill=\"#0e1d30\" d=\"M275 87l17-23h27l15 22h-29l-13-17-12 18zm38-16V59h5v12z\"/>\n <path fill=\"none\" stroke=\"#89b5bc\" stroke-width=\"1.4\" d=\"M275 86l17-22h27l14 20\"/>\n <path fill=\"none\" stroke=\"#c6dfdb\" opacity=\".44\" stroke-linecap=\"round\" stroke-width=\"2\" d=\"M316 55q0-6-6-6t-5-4\"/>\n <circle cx=\"293\" cy=\"92\" r=\"32\" fill=\"url(#halo)\" opacity=\".36\"/>\n <g fill=\"#ffce80\"><use href=\"#window\" x=\"284\" y=\"89\"/><use href=\"#window\" x=\"297\" y=\"89\"/><use href=\"#window\" x=\"309\" y=\"89\"/><use href=\"#window\" x=\"320\" y=\"89\"/><path d=\"M291 79h4v5h-4zm0 12h4v11h-4z\"/></g>\n <path fill=\"#ffdc97\" opacity=\".74\" d=\"M278 109h28l-5 1h-23zm7 4h11l-2 1h-12zm8 3h8v1h-8zm-5 4h9v1h-9zm29-10h11v1h-11zm-9 4h12v1h-12zm-15 11h6v1h-6z\"/>\n <path fill=\"#88bec8\" opacity=\".7\" d=\"M197 112h48v1h-48zm55 5h22v1h-22zm-28 7h37v1h-37zm39 7h20v1h-20zm-7 7h12v1h-12z\"/>\n <g fill=\"#0b1c2b\"><use href=\"#pine\" transform=\"translate(350 29) scale(2.65)\"/><use href=\"#pine\" transform=\"translate(330 82) scale(1.4)\"/><use href=\"#pine\" transform=\"translate(220 81) scale(1.35)\"/><path d=\"M360 144h-90l33-12 36-15 21-25zm-232 0V98l88 17 29 14-33 5 29 10z\"/></g>\n <path fill=\"url(#fade)\" d=\"M0 0h360v144H0z\"/>\n</svg>\n      <div class=\"message\">\n        <div id=\"floor\">MVU</div>\n        <div class=\"headline\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"11\"/><path id=\"okTick\" d=\"m7 12 3.5 3.5 6.5-7\"/><path id=\"attention\" d=\"M12 6.7v6.2m0 4v.1\"/><path id=\"idleTick\" d=\"M12 6.5V12l4 2\"/></svg><strong id=\"outcome\">准备就绪</strong></div>\n        <div id=\"context\"></div>\n      </div>\n    </div>\n    <div id=\"explanation\" hidden></div>\n    <div id=\"story\" hidden></div><div id=\"differences\" hidden></div>\n    <div id=\"last\" hidden>准备就绪</div><div id=\"mode\" hidden></div>\n    <button class=\"minor\" id=\"nativeCheck\">核对当前</button>\n    <button class=\"minor\" id=\"quality\" hidden></button>\n    <button id=\"fix\" hidden>修正本轮</button>\n    <button id=\"restoreIgnored\" class=\"minor\" hidden>恢复提醒</button>\n    <button id=\"undo\" class=\"minor\" hidden disabled>撤销最近一次修正</button>\n    <div id=\"readTools\" class=\"tools2\" hidden><button id=\"readBody\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14\"/></svg>查看正文</button><button id=\"copyBody\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M10 8h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2ZM15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1\"/></svg>复制正文</button></div>\n    <p id=\"copyNote\" role=\"status\" hidden></p>\n    <div class=\"routes\">\n      <button class=\"route\" id=\"rescueBody\" hidden><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 5h18v12H9l-5 4v-4H3zM7 9h10m-10 4h6\"/></svg>回复救援<small>干净正文预览</small></button>\n      <button class=\"route\" id=\"manager\" hidden><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5\"/></svg>变量管理</button>\n      <button class=\"route\" id=\"tags\" hidden><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M8 4H5a1 1 0 0 0-1 1v3m12-4h3a1 1 0 0 1 1 1v3M4 16v3a1 1 0 0 0 1 1h3m8 0h3a1 1 0 0 0 1-1v-3M8 10h8m-8 4h5\"/></svg>正文范围<small id=\"tagSummary\"></small></button>\n      <details id=\"more\"><summary class=\"route\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm13 0v6m-3-3h6\"/></svg>更多工具与设置<small id=\"modeSummary\"></small></summary>\n    <div class=\"control-card\"><label class=\"switch\"><span id=\"toggleLabel\">自动守护</span><input id=\"enabled\" role=\"switch\" type=\"checkbox\"></label>\n    <p id=\"explain\"></p><label class=\"switch float-setting\"><span>显示浮动按钮</span><input id=\"floatVisible\" role=\"switch\" type=\"checkbox\" checked></label><p id=\"floatExplain\">关闭只影响浮钮，不停守护。</p></div>\n    <div id=\"policy\" class=\"group\">\n      <label>这张卡的模式<select id=\"cardMode\"></select></label>\n      <p id=\"modeHint\"></p>\n      <label>通用默认（本设备）<select id=\"globalMode\"></select></label>\n    </div>\n    <button class=\"minor\" id=\"diagnose\">本卡检查设置与诊断</button>\n    <div class=\"section-label\" id=\"localLabel\">MVU 工具</div>\n    <div class=\"menu\">\n        <button id=\"scan\" class=\"row\"><span class=\"icon\"><svg viewBox=\"0 0 24 24\"><path d=\"M3 10a9 9 0 1 1 1.2 7M3 4v6h6M12 7v5l3.5 2\"/></svg></span><span><b>检查历史回复</b><small>找出漏写变量或与剧情不符的楼层</small></span><svg class=\"arr\" viewBox=\"0 0 24 24\"><path d=\"m9 5 7 7-7 7\"/></svg></button>\n      <button id=\"export\" class=\"row\"><span class=\"icon\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 20h16M6 16v-5m6 5V4m6 12V8\"/></svg></span><span><b>查看匿名统计</b><small>排查问题时可复制，不含聊天内容</small></span><svg class=\"arr\" viewBox=\"0 0 24 24\"><path d=\"m9 5 7 7-7 7\"/></svg></button>\n      <button id=\"self\" class=\"row\" hidden><span class=\"icon\"><svg viewBox=\"0 0 24 24\"><path d=\"M9 3h6m-5 0v6L4 19q-1 2 2 2h12q3 0 2-2L14 9V3M8 14h8\"/></svg></span><span><b>一键自检</b><small>用模拟回复测试补救和撤销，不调用 AI</small></span><svg class=\"arr\" viewBox=\"0 0 24 24\"><path d=\"m9 5 7 7-7 7\"/></svg></button>\n    </div>\n      </details>\n    </div>\n  </div>\n  <div id=\"desk\" hidden><div id=\"deskContent\"></div><p id=\"deskNotice\" role=\"status\" hidden></p></div>\n  <div id=\"detail\" hidden>\n    <p id=\"intro\"></p>\n    <div id=\"results\" hidden></div>\n    <div id=\"statistics\" hidden>\n      <div id=\"statRows\"></div>\n      <p id=\"privacy\">只复制版本、模式和统计结果。不会自动上传，也不含角色名、剧情、变量值或密钥。</p>\n      <button id=\"copyReport\" class=\"primary\"><svg viewBox=\"0 0 24 24\"><rect x=\"8\" y=\"8\" width=\"12\" height=\"13\" rx=\"2\"/><path d=\"M15 5V4a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h1\"/></svg>复制匿名统计</button>\n      <p id=\"copied\" role=\"status\" hidden></p>\n      <textarea id=\"report\" readonly hidden rows=\"5\" aria-label=\"手动复制匿名统计\"></textarea>\n    </div>\n  </div>\n</section>";
+const VERSION='0.2.5';
+const PANEL="<style>:host{all:initial;position:fixed;right:max(10px,env(safe-area-inset-right));top:clamp(8px,78vh,calc(100vh - 110px));top:clamp(8px,78dvh,calc(100dvh - 110px));z-index:9998;--ui:\"Noto Sans SC\",\"PingFang SC\",\"Microsoft YaHei UI\",\"Microsoft YaHei\",\"MiSans\",\"HarmonyOS Sans SC\",\"Noto Sans CJK SC\",system-ui,sans-serif;--book:\"Noto Serif SC\",\"Songti SC\",\"Source Han Serif SC\",\"Noto Serif CJK SC\",\"STSong\",serif;font:14px/1.55 var(--ui);color:#f2f6fa;--muted:#acb9c7;--mint:#86e8ca;--signal:var(--mint);--bg:#141c26;--line:#ffffff17;color-scheme:dark;letter-spacing:normal;-webkit-text-size-adjust:100%;font-variant-numeric:tabular-nums}\n:host([data-tone=\"warn\"]){--signal:#ffd08b}:host([data-tone=\"busy\"]),:host([data-tone=\"idle\"]){--signal:#acd4ff}\n:host([hidden]),[hidden]{display:none!important}*{box-sizing:border-box}\nbutton,input,textarea{font:inherit;color:inherit;cursor:pointer;margin:0;touch-action:manipulation}\nbutton{padding:0;border:0;background:none;transition:background-color .15s,color .15s}\nbutton:disabled{opacity:.55;cursor:default}button:focus-visible,textarea:focus-visible,input:not([type=text]):focus-visible{outline:2px solid var(--mint);outline-offset:2px}\nbutton:active:enabled{background-color:#ffffff12}\nsvg:not(.scape){display:block;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;width:21px;height:21px;flex-shrink:0;pointer-events:none}\n#open{display:flex;align-items:center;gap:8px;min-height:40px;border:1px solid #ffffff25;border-radius:28px;padding:8px 15px;font-weight:700;font-size:13px;background:#141c26f7;box-shadow:0 5px 18px #0004;letter-spacing:.05em;white-space:nowrap}\ni{border-radius:50%;width:8px;height:8px;background:var(--signal);box-shadow:0 0 9px var(--signal)}\n#sheet{width:min(378px,calc(100vw - 24px));max-height:min(86vh,666px);max-height:min(86dvh,666px);overflow:auto;overscroll-behavior:contain;position:fixed;right:max(12px,env(safe-area-inset-right));top:50vh;top:50dvh;transform:translateY(-50%);touch-action:pan-y;border:1px solid #ffffff25;background:var(--bg);border-radius:23px;box-shadow:0 14px 55px #0006,0 2px 8px #0003;padding:0 16px 16px;text-align:left;scrollbar-width:thin;scrollbar-color:#455264 transparent;overflow-wrap:anywhere}\n#grip,#open{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}\n#grip:active,#open:active{cursor:grabbing}\n#grip{position:sticky;top:0;z-index:1;background:var(--bg);display:flex;align-items:center;height:61px;gap:9px;padding:0 2px}\n#back:not([hidden])+#mark{display:none}\n#grip #mark{color:var(--mint);width:24px;height:24px}\nh2{font-size:18px;line-height:1.35;font-weight:650;margin:0}\n#dismiss,#back{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;color:var(--muted)}\n#dismiss{margin:0 -9px 0 auto}#back{margin:0 -6px 0 -11px}\n.sky{position:relative;isolation:isolate;overflow:hidden;border:1px solid #defbff1f;border-radius:16px;background:#163638}\n.scape{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-2}\n.headline strong{font-weight:650}\n.headline svg{color:var(--signal);width:23px;height:23px}\n.headline circle{fill:currentColor;stroke:none}\n.headline path{stroke:#133334;stroke-width:2.5}\n#attention,#idleTick,:host(:not([data-tone=\"ok\"])) #okTick{display:none}\n:host([data-tone=\"warn\"]) #attention,:host([data-tone=\"busy\"]) #idleTick,:host([data-tone=\"idle\"]) #idleTick{display:block}\n#explanation,#differences{font-size:13px;line-height:1.6;white-space:pre-line;padding:12px 13px;margin-top:10px;border-radius:12px;background:#ffffff08;color:#d3dee8}\n#differences,:host([data-tone=\"warn\"]) #explanation{background:#efac4512;color:#ffda9d}\n.switch{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;min-height:39px;margin:11px 4px 0}\n#toggleLabel,b{font-size:15px;font-weight:600;line-height:1.5}\ninput:not([type=text]){appearance:none;-webkit-appearance:none;flex-shrink:0;width:42px;height:24px;background:#475568;border-radius:20px;padding:3px;border:none}\ninput:not([type=text]):before{content:\"\";display:block;background:#f5fbff;width:18px;height:18px;border-radius:50%;transition:transform .16s}\ninput:not([type=text]):checked{background:var(--mint)}input:not([type=text]):checked:before{background:#143b36;transform:translateX(18px)}\np,.row small{font-size:13px;line-height:1.55;color:var(--muted);margin:0}\n#explain{margin:0 4px 17px;text-wrap:pretty}\n.menu,#statRows,.group{background:#1c2734;border:1px solid #ffffff0c;border-radius:15px;overflow:hidden}\n.row{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:13px 12px;position:relative;min-height:69px}\n.row+.row:before{content:'';height:1px;position:absolute;right:14px;top:0;left:58px;background:var(--line)}\n.icon{color:#86e8ca;background:#73d7bd13;border-radius:11px;width:36px;height:36px;display:grid;place-items:center;flex-shrink:0}\n#export .icon{color:#b6bcff;background:#aba4ff19}\n.row .arr{width:16px;height:16px;color:#91a2b6;margin-left:auto}\n.row small{display:block;font-size:12.5px;margin-top:2px}\n.minor,.primary{min-height:42px;border-radius:11px;display:flex;align-items:center;gap:7px;justify-content:center;width:100%;font-weight:600}\n.minor{border:1px solid #ffffff2b;color:var(--mint);margin-top:10px}\n.primary{background:var(--mint);color:#0b3330;margin-top:14px}\n#intro{margin:0 2px 14px}\n#privacy,#copied,.note{font-size:13px;margin:12px 2px 0;line-height:1.6;color:var(--muted);white-space:pre-line}\n#copied{color:var(--mint)}\n#results h3{margin:0 0 9px;font-size:16px;font-weight:600;color:var(--mint)}\n#results h3.warning{color:#ffcd87}\n#results .issue{color:#ffdaa1;white-space:pre-line;background:#ffbe630d;border-radius:12px;padding:11px 13px;font-size:13px;line-height:1.65;margin-top:10px}\n.pair{display:flex;align-items:baseline;justify-content:space-between;gap:15px;padding:11px 1px;margin:0 14px;color:#c9d4de;font-size:13px}\n.pair+.pair{border-top:1px solid var(--line)}\n.pair strong{font-weight:600;color:white;font-size:14px;text-align:right}\ntextarea{width:100%;font:12px/1.6 monospace;border:1px solid var(--line);overflow-wrap:anywhere;border-radius:8px;background:#101721;padding:10px;margin-top:10px;cursor:text}\n@media(hover:hover){button:hover:enabled{background-color:#ffffff08}#dismiss:hover,#back:hover{color:white}.primary:hover:enabled{background-color:#9cf5d9}#open:hover{background-color:#223144}}\n@media(max-width:370px){#sheet{padding:0 11px 11px}.row{gap:9px;padding:12px 9px}.row small{font-size:12px}.message{padding-left:13px}.headline{font-size:19px}.sky:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#132a3650,transparent);z-index:-1}}\n@media(max-height:530px){#sheet{max-height:91vh}#grip{height:50px}}\n@media(prefers-reduced-motion:reduce){input:not([type=text]):before,button{transition:none}}\n\n.tools2,.fixhead,.editor,.editval{display:flex;align-items:center;justify-content:space-between;gap:10px}\n.tools2 button,.editor button,.fixhead button{min-height:40px;padding:6px 12px;background:#253446;color:#cae1ef;border-radius:11px;font-size:13px;flex-shrink:0}\n.tools2 button{flex:1;margin-top:12px;font-weight:600}\n#desk h3{font-size:15px;margin:16px 0 4px}\n#desk button{cursor:pointer}#desk .guide{margin:4px 2px 12px;color:#c2d1db}\n#desk .primary,.editor,.aid{margin-top:14px}.aid{border-top:1px solid var(--line);padding-top:12px}\n.fixrow{padding:12px 14px;background:#1d2b3a;border-radius:15px;margin:10px 0}\n.fixhead{font-size:13px}.fixhead button{min-height:35px;padding:4px 10px;color:#f2c287}\n.fixhead label,.risk{display:flex;align-items:center;gap:9px;cursor:pointer}\n#desk input[type=checkbox]{appearance:auto;-webkit-appearance:checkbox;width:19px;height:19px;border-radius:5px;accent-color:var(--mint);padding:0}\n#desk input[type=checkbox]:before{display:none}#desk b{font-size:14px}\n#desk input[type=text],#desk select{appearance:auto;display:block;border:1px solid #ffffff28;background:#111b25;color:#eef6ff;border-radius:9px;padding:9px;font:inherit;width:100%;min-width:0;max-width:100%;min-height:40px;cursor:auto;user-select:text}\n#desk .editval{margin-top:9px;font-size:13px;color:#bdcdda}.editval input,.editval select{flex:1}\n#desk .tag{display:block;margin:14px 0;font-size:13px;color:#c4d9e3}#desk .tag input{margin-top:6px}\n#desk pre{white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-height:24vh;background:#0e1720;padding:12px;border-radius:12px;font:inherit;font-size:13px;line-height:1.65;color:#cedde5;user-select:text}\n#deskNotice,.risk{margin-top:10px;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.55;background:#4c3928;color:#ffd48c}\n.fixrow p{margin-top:4px}\n\n.vm-top,.vm-head,.vm-nav{display:flex;align-items:center;justify-content:space-between;gap:8px}\n.vm-top{margin:0 2px 12px;color:var(--mint)}\n.vm-top span,.vm-head small{font-size:12px;color:var(--muted);flex:none}\n.vm-note,#vmError{color:#ffd08b;font-size:13px;margin-bottom:10px}\n.vm-nav{gap:4px;margin:10px 0;padding:3px;border-radius:12px;background:#0e161f}\n.vm-nav button{flex:1;border-radius:9px;font-size:13px;min-height:36px;color:#aebed0}\n.vm-nav [aria-pressed=true]{color:var(--mint);background:#203f42;font-weight:650}\n#desk #vmSearch:focus,#desk #vmValue:focus{outline:1px solid var(--mint)}\n#desk #vmGroup{font-size:13px;background:#1b2836;border-color:transparent}\n.vm-section{margin-top:13px;background:#1b2734;border-radius:16px;overflow:hidden}\n.vm-head{padding:12px 14px;background:#223242;color:#cde0f1}\n.vm-item{display:grid;grid-template-columns:minmax(60px,1fr) minmax(0,1.5fr) auto;align-items:center;width:100%;min-height:47px;padding:10px 13px;gap:9px;text-align:left;font-size:13px;color:#bccbd8}\n.vm-item+.vm-item{border-top:1px solid var(--line)}\n.vm-item strong{color:#f0f6fc;text-align:right;font-weight:500;overflow-wrap:anywhere}\n.vm-item small{font-size:12px;color:#a2b2c4}\n.vm-item small:last-child{line-height:1.2}\n.vm-item[data-draft=true]{background:#203b3d}\n.vm-item[data-draft=true] :is(strong,small){color:var(--mint)}\n.vm-item:not([data-draft=true]) small:only-of-type{font-size:12px}\n.vm-bar{position:sticky;bottom:-16px;background:linear-gradient(transparent,var(--bg) 22%);padding:1px 0 15px}\n.vm-detail{border-radius:16px;background:#1d2b3a;padding:16px;user-select:text}\n.vm-detail strong{display:block;font-size:19px;color:var(--mint)}\n.vm-detail small{display:block;color:var(--muted);margin:12px 0 3px}\n.vm-detail div{white-space:pre-wrap;max-height:32vh;overflow:auto}\n#desk #vmValue{font-size:16px}\n\n#desk .tag-entry{display:flex;align-items:stretch;gap:6px;margin-top:6px}\n#desk .tag-entry input{flex:1;margin:0}\n.tag-toggle{width:44px;flex:none;background:#253446;border-radius:9px;color:var(--mint);font-size:18px}\n.tag-list{border:1px solid var(--line);border-radius:10px;padding:8px;margin-top:5px;max-height:25vh;overflow:auto;background:#182431}\n.tag-choice{display:flex;align-items:center;gap:10px;min-height:36px}\n.tag-choice input:disabled+span{opacity:.55}\n#desk .tag-choice input{margin:0}\n#desk details{margin:10px 0;color:#c4d9e3;font-size:13px}\n#desk details summary{cursor:pointer;min-height:36px;line-height:36px}\n.analysis-fields{max-height:20vh;overflow:auto;padding:6px;background:#111b25}\n\n\n/* Shared controls */\n:host{--bg:#111923;--surface:#192633;--surface-top:#223342;--line:#9ab6c51f;--muted:#b1bfcd;--mint:#8de9ce;--amber:#ffd092;color:#eef5f8}\n#sheet{width:min(394px,calc(100vw - 24px));border-color:#9cb1c737;border-radius:24px;box-shadow:0 12px 36px #0006;padding:0 16px 16px}\n#back,#dismiss{width:44px;height:44px;flex:none;border-radius:12px}\n#open{min-height:44px;border-color:#8de9ce42;background:#14222d;color:#dffbf3;box-shadow:0 4px 14px #0004}\n.tools2{gap:8px;align-items:stretch}\n.tools2 button{flex:1 1 0;min-height:44px;min-width:0;overflow-wrap:anywhere;margin-top:11px;border:1px solid #8de9ce38;border-radius:12px;background:#1c2d37;color:#d5f3ec}\n.control-card{margin-top:12px;border:1px solid var(--line);border-radius:14px;background:#182531;padding:8px 12px}\n.control-card .switch{margin:0;min-height:44px}\n.control-card #explain{margin:1px 0 5px}\n.control-card #toggleLabel{font-size:14px}\n.section-label{display:flex;align-items:center;gap:8px;color:#b3c4d1;font-size:12px;line-height:1.4;font-weight:650;letter-spacing:.05em;margin:14px 1px 7px}\n.section-label:after{content:\"\";height:1px;background:var(--line);flex:1}\n.menu,#statRows,.group{background:var(--surface);border:1px solid var(--line);border-radius:14px}\n.row{min-height:65px;padding:12px;gap:10px}\n.row small{color:#b1c2cf}\n.icon{border:1px solid #8de9ce26;border-radius:10px;background:#1f3940}\n#export .icon{border-color:#b6bcff29;background:#282f46}\n.minor,.primary{min-height:44px;padding:9px 12px;border-radius:11px;line-height:1.35;text-align:center}\n.minor{border-color:#8daec544;background:#192835;color:#c2e7de}\n.primary{background:#8de9ce;color:#0b302b;border:1px solid #a6f3de;font-weight:700}\n#confirmAI{background:#f3c58c;color:#3b2919;border-color:#ffd6a2}\n.risk+#applyFix{background:#f3c58c;color:#3b2919;border-color:#ffd6a2}\n#vmDrop{color:#ffd092;border-color:#c9955c62}\n#restoreIgnored{color:#eac78e;border-color:#be985e52}\n#desk .guide{color:#c7d5df;line-height:1.6;margin:3px 1px 11px}\n#desk .tag{display:block;margin:13px 0;font-size:13px;color:#d7e4ec}\n#desk .tag>label{font-weight:650}\n#desk input[type=text],#desk select{min-height:44px;border-color:#a4b9c93b;background:#101b25;border-radius:11px;padding:10px 11px;color:#f0f6fa}\n#desk input[type=text]{cursor:text}\n#desk input[type=text]::placeholder{color:#91a3b4;opacity:1}\n#desk .scope-state{display:flex;align-items:flex-start;gap:8px;margin:10px 0 12px;padding:10px;background:#172932;border:1px solid #8de9ce2c;border-radius:12px;line-height:1.5;color:#cfe2e6}\n.scope-pill{flex:none;display:inline-block;border-radius:99px;padding:4px 8px;line-height:1.2;font-weight:650;font-size:11.5px;white-space:nowrap}\n.scope-pill.auto{color:#a6f1dc;background:#203e40;border:1px solid #8de9ce42}\n.scope-pill.custom{color:#ffdda8;background:#453627;border:1px solid #d7a96c52}\n#scopeMode>span:last-child{min-width:0;overflow-wrap:anywhere}\n#scopeSources{border-left:2px solid #6ba99a;padding:5px 9px;margin:2px 0 12px;color:#c2d5de}\n#range{border-top:1px solid var(--line);padding-top:9px;margin:12px 0 6px;color:#d0e7e2;font-weight:600}\n#desk pre{background:#0d1821;border:1px solid #8fa9bd25;border-radius:11px;margin:6px 0 10px;padding:12px;line-height:1.65;color:#e0eaf0}\n#desk .tag-entry{gap:7px}\n.tag-toggle{width:44px;min-height:44px;background:#223641;border:1px solid #8de9ce37;border-radius:11px;color:#a3f0db}\n.tag-toggle[aria-expanded=true]{background:#25464a;border-color:#8de9ce7a}\n.tag-list{border-color:#8de9ce25;border-radius:12px;background:#1a2b36;padding:8px 10px}\n.tag-list>p{padding-bottom:6px;border-bottom:1px solid var(--line)}\n.tag-choice{min-height:44px;padding:3px 0;color:#d2e1e9}\n#desk input[type=checkbox]{width:21px;height:21px}\n#desk details{border:1px solid var(--line);border-radius:11px;padding:0 10px;background:#172530;color:#d4e3e8}\n#desk details summary{min-height:44px;line-height:1.45;padding:12px 2px;cursor:pointer}\n#desk details p{padding-bottom:6px}\n.fixrow{padding:11px 13px;border:1px solid #a8bfce25;border-radius:14px;background:#1a2936}\n.fixhead{min-height:44px;gap:9px}\n.fixhead label{min-width:0;min-height:44px;flex:1;overflow-wrap:anywhere}\n.fixhead b{overflow-wrap:anywhere}\n.fixhead button{min-width:44px;min-height:44px;background:#243341;border:1px solid #bca17b2b;color:#f5cb92}\n#desk .editval{min-height:44px;align-items:center}\n.fixrow p{color:#c4d3df}\n.aid{border:1px solid var(--line);background:#182731;border-radius:13px;padding:11px 12px}\n.aid p{color:#c2d2dd}\n.analysis-info,.analysis-risk{padding:12px;border:1px solid var(--line);border-radius:13px;background:#192a35;margin:5px 0 11px}\n.analysis-info .section-label,.analysis-risk .section-label{margin:0 0 8px}\n.analysis-info .guide{margin-bottom:9px}\n.analysis-info details{margin:6px 0 0;background:#121f2a}\n.analysis-risk{background:#322a23;border-color:#daa86549;color:#f7d6a8}\n.analysis-risk p,.analysis-risk .section-label{color:#f0d2aa}\n.analysis-risk .section-label:after{background:#daa86539}\n.analysis-fields{max-height:20vh;background:#121f2a;padding:7px 8px;border-top:1px solid var(--line)}\n#deskNotice,.risk{background:#362b22;border:1px solid #daa15d63;color:#ffdbac}\n.risk{min-height:44px}\n.vm-top{margin:4px 1px 11px;gap:8px;color:#d4f5eb}\n.vm-top b{min-width:0;overflow-wrap:anywhere}\n.vm-top span{padding:4px 8px;color:#b8d8d5;border-radius:99px;background:#213640;border:1px solid #8de9ce29}\n.vm-nav{border:1px solid var(--line);background:#131f29;gap:3px;padding:3px}\n.vm-nav button{min-height:44px;min-width:0;padding:3px;overflow-wrap:anywhere;font-size:12.5px}\n.vm-nav [aria-pressed=true]{color:#b5f8e4;background:#244448;border:1px solid #8de9ce56}\n#desk #vmGroup{background:#192c37;border-color:#a4b9c934}\n.vm-section{border:1px solid var(--line);border-radius:14px;background:#192733}\n.vm-head{padding:11px 13px;background:#223441;border-bottom:1px solid #9bbdcb1d;color:#d3e2eb}\n.vm-head b{min-width:0;overflow-wrap:anywhere}\n.vm-head small{color:#a9bdcb}\n.vm-item{min-height:47px;padding:10px 13px;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) auto}\n.vm-item>span{min-width:0;overflow-wrap:anywhere}\n.vm-item small:last-child{color:#a9c4d2}\n.vm-item[data-draft=true]{background:#203a3e}\n.vm-item[data-draft=true] small:last-child{padding:3px 5px;border-radius:99px;background:#2a5050;color:#b1f4e1}\n.vm-detail{border:1px solid #8de9ce2a;background:#1a2b36;border-radius:14px}\n.vm-bar{bottom:-16px;background:var(--bg);padding:4px 0 14px}\n:where(button,input,select,textarea,summary):focus-visible{outline:2px solid #a2f0da!important;outline-offset:2px}\nbutton,input:not([type=text]):before{transition:none}\n@media(hover:hover){\n .minor:hover:enabled,.tag-toggle:hover:enabled{background:#253d46;border-color:#8de9ce70}\n .primary:hover:enabled{background:#a6f1dc}\n #confirmAI:hover:enabled,.risk+#applyFix:hover:enabled{background:#ffdbaa}\n .row:hover:enabled,.vm-item:hover:enabled{background:#20323f}\n}\n@media(max-width:370px){\n #sheet{padding:0 11px 11px}\n #grip{height:59px;margin-bottom:7px}\n .row{padding:10px 9px}\n .tools2 button{padding:7px 7px;font-size:12px;line-height:1.3}\n .vm-nav{gap:2px}\n .vm-nav button{font-size:12px}\n #desk .scope-state{padding:9px;gap:6px}\n .scope-pill{padding:4px 6px;font-size:11px}\n .vm-item{gap:6px;padding:9px 10px}\n .vm-bar{bottom:-11px;padding-bottom:10px}\n}\n@media(max-height:530px){#grip{height:54px}}\n\n.control-card .float-setting{margin-top:5px;padding-top:4px;border-top:1px solid var(--line)}\n.control-card .float-setting span{font-size:14px;font-weight:650}\n#floatExplain{margin:1px 0 5px}\n#open[data-compact=true]{position:fixed!important;left:auto!important;right:0!important;top:clamp(8px,70vh,calc(100vh - 52px))!important;top:clamp(8px,70dvh,calc(100dvh - 52px))!important;bottom:auto!important;transform:none!important;box-sizing:border-box;width:44px;height:44px;min-height:44px;padding:3px 2px;gap:2px;flex-direction:column;justify-content:center;border-radius:12px 0 0 12px;font-size:10px;letter-spacing:0;cursor:pointer}\n#open[data-compact=true] i{width:6px;height:6px}\n\n#options{display:grid;place-items:center;margin-left:auto;min-width:44px;min-height:44px;color:#b1bfcd}\n#grip #options:not([hidden])+#dismiss{margin-left:-7px}\n#policy{padding:10px 14px;margin-top:10px}\n#policy label,.check-type{display:flex;min-height:48px;align-items:center;justify-content:space-between;gap:8px}\n#policy select,#minChars{font:inherit;max-width:58%;min-height:44px;border:1px solid #455562;color:#e4f4fa;background:#111e2a;border-radius:10px;padding:0 9px}\n#copyNote,#modeHint,.check-type+p{font-size:13px;color:var(--muted);margin:6px 0}\n:host([data-hard=true]) #quality{color:#ffbdb8;border-color:#d6898059;background:#392429}\n:host([data-hard=true]) #open i{background:#ff827a}\n#quality[data-quiet=true]{color:#bacbdb;background:#192835;border-color:#8daec544}\n#readerText,.evidence{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.8;user-select:text;cursor:text}\n.evidence{font-size:13px;color:#cbd7de}\n#desk .check-type input[type=checkbox]{width:20px;height:20px;accent-color:var(--mint)}\n#sheet .actionlink{min-height:44px;width:100%;color:var(--mint)}\n#open{min-height:44px}\n\n#desk #diag{color:#c3d6e2;font-size:13px;line-height:1.65;margin:0 1px 12px}\n#desk .readerChecks{padding:4px 14px 9px;margin-bottom:12px}\n.readerChecks .check-type+.check-type{border-top:1px solid var(--line)}\n#desk .readerChecks+p,#desk #resetTypes+p{margin:16px 1px 4px;color:var(--muted);font-size:13px}\n#modeHint:empty{display:none}\n\n/* A single horizon, followed by actions and a quieter navigation list. */\n:host{--shore:#112d3c;--bg:#0f1925;--line:#a9c9ed22;--signal:#8df2d2}\n:host([data-tone=idle]),:host([data-tone=busy]){--signal:#b6d5ff}\n:host([data-tone=warn]){--shore:#352930;--signal:#ffd08b}\n:host([data-hard=true]){--signal:#ffaaa1}\n#sheet{padding:0 16px 14px;border-color:#a1c4ed36;box-shadow:0 20px 56px #040c1b66,0 2px 4px #09111b44;line-break:strict}\n#grip{height:61px;gap:7px;margin:0 -1px 3px;border:none}\n#grip h2{min-width:0;font-size:17px;letter-spacing:.025em;font-weight:650}\n#grip #mark{width:23px;height:23px}\n#version{font-size:11.5px;color:#a4b6cb;line-height:1.4;margin-top:3px}\n#options,#dismiss,#back{border-radius:50%;color:#b2c3d8}\n#options svg,#dismiss svg{width:20px;height:20px}\n#grip #options:not([hidden])+#dismiss{margin-left:-10px}\n.sky{border-radius:17px;border:1px solid #c7f4ff28;background:linear-gradient(90deg,var(--shore) 28%,#172d49);box-shadow:inset 0 1px #d3eaff06}\n.scape{top:auto;bottom:0;left:auto;right:0;height:auto;width:100%;max-height:100%;mask-image:linear-gradient(transparent,#000 13%)}\n.message{min-height:clamp(112px,36vw,144px);padding:16px 0 16px 18px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;width:66%;text-shadow:0 1px 4px #06192966}\n#floor{font-size:12px;line-height:1.5;font-weight:500;letter-spacing:.035em;color:#c3d8e5}\n.headline{display:flex;align-items:center;gap:7px;font-size:clamp(18px,5.35vw,22px);line-height:1.36;letter-spacing:.01em;margin:6px 0}\n.headline strong{font-weight:670;text-wrap:balance}\n.headline svg{height:1em;width:1em}\n#context{font-size:13px;color:#d1e4ec;line-height:1.6;text-wrap:balance}\n#readTools{gap:10px;margin:13px 0 0}\n#readTools button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;margin:0;font-size:14px;font-weight:600;border-radius:13px}\n#readTools svg,#copyFull svg{width:18px;height:18px}\n#readBody{background:#8de9ce;color:#0b302b;border-color:transparent}\n#copyBody{background:#203044;color:#e1edf7;border-color:#a9cdf026}\n.routes{background:#182634;border-radius:15px;border:1px solid var(--line);margin-top:13px;overflow:hidden}\n.route{display:flex;align-items:center;gap:10px;width:100%;position:relative;min-height:50px;padding:7px 14px;color:#e0ebf5;cursor:pointer;font-weight:510;text-align:left;font-size:14px;list-style:none}\n.route::-webkit-details-marker{display:none}\n.route>svg{width:19px;height:19px;color:#a6c1d9}\n#manager svg{color:#8de9ce}\n.route small{min-width:0;max-width:41%;margin-left:auto;color:#b1c5da;font-size:12px;font-weight:425;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.route:after,#quality:after,#fix:after{content:\"\";flex:none;width:7px;height:7px;margin:0 2px 0 auto;border:solid currentColor;border-width:1.6px 1.6px 0 0;transform:rotate(45deg)}\n.route:after{color:#8ba4bd}\n.route small:empty{display:none}\n#tags:after,#more summary:after{margin-left:1px}\n.route:not([hidden])~#tags:before,.route:not([hidden])~#more summary:before{content:\"\";position:absolute;height:1px;top:0;left:42px;right:14px;background:var(--line)}\n#more summary:after{transform:rotate(135deg) translate(-1px,1px)}\n#more[open] summary:after{transform:rotate(-45deg) translate(-1px,1px)}\n#more[open]{padding:0 11px 12px;background:#141f2d}\n#more[open] summary{padding-inline:3px}\n#more[open] summary:before{left:-11px;right:-11px}\n#more .control-card{margin-top:0}\n#more .menu:has(>button:not([hidden])){margin-top:8px}\n#more .menu:not(:has(>button:not([hidden]))){display:none}\n#policy select,#minChars{padding:0 10px;font-size:14px}\n#policy label+label{margin-top:4px}\n#modeSummary{color:#a1e7d4}\n#quality,#fix{display:flex;align-items:center;min-height:50px;width:100%;margin-top:11px;padding:11px 16px;background:#ffd49b;color:#3b2815;font-weight:650;font-size:14px;border-radius:13px;line-height:1.45;text-align:left}\n#quality:not([data-quiet=true]):has(~#fix:not([hidden])){background:#362d26;color:#ffda9d}\n#home #differences:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 14px;background:#232a34;color:#c2cfdf}\n#differences span{min-width:0}\n#differences b{color:#e6eef8;margin-left:4px}\n#differences span:last-child b{color:#ffda9d}\n#copyNote{color:var(--mint);text-align:center}\n#desk .guide{line-height:1.75}\n#desk .evidence{color:#d1dfec;font-size:14px;line-height:1.8;margin-top:8px}\n#desk .fixrow{padding:14px}\n#desk .fixrow>b{font-weight:650;color:#ffda9d;font-size:16px}\n#desk .fixrow .tools2 button{margin-top:14px}\n#desk .fixrow [data-once]{color:var(--mint);background:#203c42}\n#desk .fixrow [data-mute]{color:#c2d2e1;background:#233342}\n#desk .check-type input[type=checkbox]{appearance:none;-webkit-appearance:none;background:#42596b;border-radius:20px;padding:3px;width:38px;height:22px}\n#desk .check-type input:before{display:block;width:16px;height:16px}\n#desk .check-type input:checked{background:var(--mint)}\n#desk .check-type input:checked:before{transform:translateX(16px)}\n#desk .check-type{font-weight:480}\n.readingBar{display:flex;align-items:center;gap:3px;margin:0 0 9px}\n.readingBar span{font-size:13px;color:#b7c8db;margin-right:auto}\n.readingBar button{height:44px;min-width:44px;color:#d4e6ef;font-weight:550;background:#1a2a39;border-radius:9px}\n#face{font-size:13px;min-width:50px}\n#readerText{font:450 17px/1.84 var(--book);letter-spacing:.025em;color:#eff3eb;background:#172736;border:1px solid var(--line);padding:16px 17px;border-radius:15px;max-height:min(49vh,390px);overflow:auto;scrollbar-width:thin;cursor:text}\n#readerText[data-face=sans]{font-family:var(--ui);font-weight:400;line-height:1.78}\n#desk #excerpt{font:450 15px/1.85 var(--book)}\n#desk #copyFull,#desk #copyRescue{min-height:48px}\n#desk #rescueText{white-space:pre-wrap;overflow-wrap:anywhere;max-height:min(44vh,390px);overflow:auto;margin:9px 0;padding:14px 15px;line-height:1.8;user-select:text;cursor:text;border:1px solid var(--line);border-radius:13px;background:#172736;color:#eff3eb;font-family:var(--book)}\n#desk #rescueStatus{font-size:13px;line-height:1.6;color:#a7e6d7;margin:10px 1px}\n#desk #rescueSummary{font-size:13px;line-height:1.6;color:var(--muted);margin:8px 1px}\n#desk .vm-item{font-size:14px}\n#sheet :is(button,summary):focus-visible{outline-offset:-3px}\n@media(hover:hover){.route:hover,.readingBar button:hover:enabled{background:#2c4154}#readBody:hover{background:#a6f1dc}#copyBody:hover{background:#2b3d52}}\n@media(max-width:365px){\n #sheet{padding:0 11px 11px}\n #grip{height:55px;gap:5px}\n .message{padding:12px 0 12px 12px;width:68%}\n .headline{font-size:18px;gap:5px}\n #context,#floor{font-size:12px}\n #readTools button,.route{font-size:13.5px}\n #readerText{padding:12px}\n .readingBar span{font-size:12px}\n}\n\n#minChars{width:100px;max-width:50%;font:16px var(--ui);font-variant-numeric:tabular-nums}\n#minChars:before{display:none}\n#fix:not([hidden])~#readTools #readBody,#quality:not([hidden],[data-quiet=true])~#readTools #readBody{background:#20363c;color:#a4ebd6;border-color:#8de9ce30}\n#desk #vmSearch,#desk input[type=text],#desk select{font-size:16px}</style><button type=\"button\" id=\"open\" aria-label=\"打开酒馆守护\" aria-expanded=\"false\"><i></i>守护</button>\r\n<section id=\"sheet\" hidden aria-label=\"酒馆守护\" lang=\"zh-CN\">\r\n  <header id=\"grip\" title=\"拖动移动，双击复位\">\r\n    <button id=\"back\" aria-label=\"返回首页\" hidden><svg viewBox=\"0 0 24 24\"><path d=\"m14.5 5-7 7 7 7\"/></svg></button>\r\n    <svg id=\"mark\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 2.2 21 6v5c0 5.4-4 9-9 11-5-2-9-5.6-9-11V6Z\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M12 5.8Q12.8 10.7 17 11q-4.2.6-5 5.4Q11.2 11.6 7 11q4.2-.4 5-5.2\"/></svg>\r\n    <h2 id=\"title\">酒馆守护</h2><small id=\"version\">原生 0.2.2</small>\r\n    <button id=\"options\" aria-label=\"守护设置\" title=\"守护设置\"><svg viewBox=\"0 0 24 24\"><path d=\"M3 7h4m4 0h10M3 17h10m4 0h4\"/><circle cx=\"9\" cy=\"7\" r=\"2.4\"/><circle cx=\"15\" cy=\"17\" r=\"2.4\"/></svg></button>\r\n    <button id=\"dismiss\" aria-label=\"收起\"><svg viewBox=\"0 0 24 24\"><path d=\"M6 6l12 12M6 18 18 6\"/></svg></button>\r\n  </header>\r\n  <div id=\"home\">\r\n    <div class=\"sky\" role=\"status\" aria-live=\"polite\">\r\n      <svg class=\"scape\" viewBox=\"0 0 360 144\" preserveAspectRatio=\"xMaxYMax meet\" aria-hidden=\"true\">\n <defs>\n  <linearGradient id=\"night\" x2=\"0\" y2=\"1\">\n   <stop stop-color=\"#172d49\"/><stop offset=\".47\" stop-color=\"#336383\"/><stop offset=\".78\" stop-color=\"#72b7ae\"/><stop offset=\"1\" stop-color=\"#152e42\"/>\n  </linearGradient>\n  <radialGradient id=\"halo\"><stop stop-color=\"#ffefd3\" stop-opacity=\".72\"/><stop offset=\"1\" stop-color=\"#8bd7dc\" stop-opacity=\"0\"/></radialGradient>\n  <linearGradient id=\"fade\"><stop stop-color=\"var(--shore)\"/><stop offset=\".41\" stop-color=\"var(--shore)\" stop-opacity=\".99\"/><stop offset=\".62\" stop-color=\"var(--shore)\" stop-opacity=\".60\"/><stop offset=\".81\" stop-color=\"var(--shore)\" stop-opacity=\"0\"/></linearGradient>\n  <linearGradient id=\"lake\" x2=\"0\" y2=\"1\"><stop stop-color=\"#519399\"/><stop offset=\"1\" stop-color=\"#11263a\"/></linearGradient>\n  <path id=\"pine\" d=\"M0 0l4 13-2-1 5 10-3-1 5 9-8-1v5h-2v-5l-8 1 5-9-3 1 5-10-2 2z\"/>\n  <path id=\"star\" d=\"M0-4l.8 3L4 0 .8.9 0 4-.8 1-4 0l3.2-.9z\"/>\n  <path id=\"window\" d=\"M0 0h2v4H0zm3 0h2v4H3zM0 5h2v4H0zm3 0h2v4H3z\"/>\n </defs>\n <path fill=\"url(#night)\" d=\"M0 0h360v144H0z\"/>\n <path fill=\"#71e0ca\" opacity=\".12\" d=\"M156 2h120q-10 19-38 22t-50 24q7-18 25-23T237 3zM244 48q6-14 37-21t45-28h42q-12 13-56 23t-68 26\"/>\n <circle cx=\"286\" cy=\"37\" r=\"65\" fill=\"url(#halo)\"/>\n <circle cx=\"286\" cy=\"37\" r=\"17.5\" fill=\"#fff6d9\"/>\n <g fill=\"#e0ffff\"><use href=\"#star\" x=\"236\" y=\"25\"/><use href=\"#star\" x=\"330\" y=\"17\"/><use href=\"#star\" x=\"188\" y=\"52\"/>\n <path d=\"M211 13h1v1h-1zm29 37h1v1h-1zm60-34h1v1h-1zm14 32h2v1h-2zm15-18h1v1h-1zm-63-17h1v1h-1zm-79 1h2v2h-2zm-19 18h1v1h-1zm47 9h2v1h-2zm39-3h1v1h-1zm91 14h1v1h-1zm-7-46h1v1h-1zm-107 4h1v1h-1z\"/>\n </g>\n <path fill=\"#e4fffe\" opacity=\".24\" d=\"M223 55l28-3 8 1 8-2 32 4zm70-12 28-4 16 3 22 1z\"/>\n <path fill=\"#41728a\" d=\"M140 78l63-27 14 13 10-2 33 17 20-11 7 4 36-18 37 20v36H140z\"/>\n <path fill=\"#2c546b\" d=\"M148 89l60-19 28 9 18-7 32 13 37-24 37 1v54H148z\"/>\n <path fill=\"#122f43\" d=\"M117 103q44-36 106-14l41 12 96-7v26H117z\"/>\n <path fill=\"url(#lake)\" d=\"M147 106h213v38H147z\"/>\n <g fill=\"#16384a\"><use href=\"#pine\" transform=\"translate(244 78) scale(.85)\"/><use href=\"#pine\" transform=\"translate(234 63) scale(1.4)\"/><use href=\"#pine\" x=\"259\" y=\"78\"/><use href=\"#pine\" transform=\"translate(338 59) scale(1.7)\"/></g>\n <path fill=\"#102437\" d=\"M260 106l18-5 82-5v13h-99z\"/>\n <path fill=\"#193044\" d=\"M280 102V85l13-18h26l11 18v18z\"/>\n <path fill=\"#523a36\" d=\"M280 102V85l13-18 12 17v18z\"/>\n <path fill=\"#0e1d30\" d=\"M275 87l17-23h27l15 22h-29l-13-17-12 18zm38-16V59h5v12z\"/>\n <path fill=\"none\" stroke=\"#89b5bc\" stroke-width=\"1.4\" d=\"M275 86l17-22h27l14 20\"/>\n <path fill=\"none\" stroke=\"#c6dfdb\" opacity=\".44\" stroke-linecap=\"round\" stroke-width=\"2\" d=\"M316 55q0-6-6-6t-5-4\"/>\n <circle cx=\"293\" cy=\"92\" r=\"32\" fill=\"url(#halo)\" opacity=\".36\"/>\n <g fill=\"#ffce80\"><use href=\"#window\" x=\"284\" y=\"89\"/><use href=\"#window\" x=\"297\" y=\"89\"/><use href=\"#window\" x=\"309\" y=\"89\"/><use href=\"#window\" x=\"320\" y=\"89\"/><path d=\"M291 79h4v5h-4zm0 12h4v11h-4z\"/></g>\n <path fill=\"#ffdc97\" opacity=\".74\" d=\"M278 109h28l-5 1h-23zm7 4h11l-2 1h-12zm8 3h8v1h-8zm-5 4h9v1h-9zm29-10h11v1h-11zm-9 4h12v1h-12zm-15 11h6v1h-6z\"/>\n <path fill=\"#88bec8\" opacity=\".7\" d=\"M197 112h48v1h-48zm55 5h22v1h-22zm-28 7h37v1h-37zm39 7h20v1h-20zm-7 7h12v1h-12z\"/>\n <g fill=\"#0b1c2b\"><use href=\"#pine\" transform=\"translate(350 29) scale(2.65)\"/><use href=\"#pine\" transform=\"translate(330 82) scale(1.4)\"/><use href=\"#pine\" transform=\"translate(220 81) scale(1.35)\"/><path d=\"M360 144h-90l33-12 36-15 21-25zm-232 0V98l88 17 29 14-33 5 29 10z\"/></g>\n <path fill=\"url(#fade)\" d=\"M0 0h360v144H0z\"/>\n</svg>\r\n      <div class=\"message\">\r\n        <div id=\"floor\">MVU</div>\r\n        <div class=\"headline\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"11\"/><path id=\"okTick\" d=\"m7 12 3.5 3.5 6.5-7\"/><path id=\"attention\" d=\"M12 6.7v6.2m0 4v.1\"/><path id=\"idleTick\" d=\"M12 6.5V12l4 2\"/></svg><strong id=\"outcome\">准备就绪</strong></div>\r\n        <div id=\"context\"></div>\r\n      </div>\r\n    </div>\r\n    <div id=\"explanation\" hidden></div>\r\n    <div id=\"story\" hidden></div><div id=\"differences\" hidden></div>\r\n    <div id=\"last\" hidden>准备就绪</div><div id=\"mode\" hidden></div>\r\n    <button class=\"minor\" id=\"nativeCheck\">核对当前</button>\r\n    <button class=\"minor\" id=\"quality\" hidden></button>\r\n    <button id=\"fix\" hidden>修正本轮</button>\r\n    <button id=\"restoreIgnored\" class=\"minor\" hidden>恢复提醒</button>\r\n    <button id=\"undo\" class=\"minor\" hidden disabled>撤销最近一次修正</button>\r\n    <div id=\"readTools\" class=\"tools2\" hidden><button id=\"readBody\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14\"/></svg>查看正文</button><button id=\"copyBody\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M10 8h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2ZM15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1\"/></svg>复制正文</button></div>\r\n    <p id=\"copyNote\" role=\"status\" hidden></p>\r\n    <div class=\"routes\">\r\n      <button class=\"route\" id=\"rescueBody\" hidden><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 5h18v12H9l-5 4v-4H3zM7 9h10m-10 4h6\"/></svg>回复救援<small>干净正文预览</small></button>\r\n      <button class=\"route\" id=\"manager\" hidden><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5\"/></svg>变量管理</button>\r\n      <button class=\"route\" id=\"tags\" hidden><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M8 4H5a1 1 0 0 0-1 1v3m12-4h3a1 1 0 0 1 1 1v3M4 16v3a1 1 0 0 0 1 1h3m8 0h3a1 1 0 0 0 1-1v-3M8 10h8m-8 4h5\"/></svg>正文范围<small id=\"tagSummary\"></small></button>\r\n      <details id=\"more\"><summary class=\"route\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm13 0v6m-3-3h6\"/></svg>更多工具与设置<small id=\"modeSummary\"></small></summary>\r\n    <div class=\"control-card\"><label class=\"switch\"><span id=\"toggleLabel\">自动守护</span><input id=\"enabled\" role=\"switch\" type=\"checkbox\"></label>\r\n    <p id=\"explain\"></p><label class=\"switch float-setting\"><span>显示浮动按钮</span><input id=\"floatVisible\" role=\"switch\" type=\"checkbox\" checked></label><p id=\"floatExplain\">关闭只影响浮钮，不停守护。</p></div>\r\n    <div id=\"policy\" class=\"group\">\r\n      <label>这张卡的模式<select id=\"cardMode\"></select></label>\r\n      <p id=\"modeHint\"></p>\r\n      <label>通用默认（本设备）<select id=\"globalMode\"></select></label>\r\n    </div>\r\n    <button class=\"minor\" id=\"diagnose\">本卡检查设置与诊断</button><button class=\"minor\" id=\"ttProof\" hidden>TT 本机写入验证与试用</button>\r\n    <div class=\"section-label\" id=\"localLabel\">MVU 工具</div>\r\n    <div class=\"menu\">\r\n        <button id=\"scan\" class=\"row\"><span class=\"icon\"><svg viewBox=\"0 0 24 24\"><path d=\"M3 10a9 9 0 1 1 1.2 7M3 4v6h6M12 7v5l3.5 2\"/></svg></span><span><b>检查历史回复</b><small>找出漏写变量或与剧情不符的楼层</small></span><svg class=\"arr\" viewBox=\"0 0 24 24\"><path d=\"m9 5 7 7-7 7\"/></svg></button>\r\n      <button id=\"export\" class=\"row\"><span class=\"icon\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 20h16M6 16v-5m6 5V4m6 12V8\"/></svg></span><span><b>查看匿名统计</b><small>排查问题时可复制，不含聊天内容</small></span><svg class=\"arr\" viewBox=\"0 0 24 24\"><path d=\"m9 5 7 7-7 7\"/></svg></button>\r\n      <button id=\"self\" class=\"row\" hidden><span class=\"icon\"><svg viewBox=\"0 0 24 24\"><path d=\"M9 3h6m-5 0v6L4 19q-1 2 2 2h12q3 0 2-2L14 9V3M8 14h8\"/></svg></span><span><b>一键自检</b><small>用模拟回复测试补救和撤销，不调用 AI</small></span><svg class=\"arr\" viewBox=\"0 0 24 24\"><path d=\"m9 5 7 7-7 7\"/></svg></button>\r\n    </div>\r\n      </details>\r\n    </div>\r\n  </div>\r\n  <div id=\"desk\" hidden><div id=\"deskContent\"></div><p id=\"deskNotice\" role=\"status\" hidden></p></div>\r\n  <div id=\"detail\" hidden>\r\n    <p id=\"intro\"></p>\r\n    <div id=\"results\" hidden></div>\r\n    <div id=\"statistics\" hidden>\r\n      <div id=\"statRows\"></div>\r\n      <p id=\"privacy\">只复制版本、模式和统计结果。不会自动上传，也不含角色名、剧情、变量值或密钥。</p>\r\n      <button id=\"copyReport\" class=\"primary\"><svg viewBox=\"0 0 24 24\"><rect x=\"8\" y=\"8\" width=\"12\" height=\"13\" rx=\"2\"/><path d=\"M15 5V4a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h1\"/></svg>复制匿名统计</button>\r\n      <p id=\"copied\" role=\"status\" hidden></p>\r\n      <textarea id=\"report\" readonly hidden rows=\"5\" aria-label=\"手动复制匿名统计\"></textarea>\r\n    </div>\r\n  </div>\r\n</section>";
+const TT_WRITE_TRIAL=false;
 // bridge.js
 const SillyTavern=window.SillyTavern;
 const bus=SillyTavern.getContext().eventSource;
@@ -366,13 +367,57 @@ const mvu = () => window.parent.Mvu;
 // __TAURI_RUNNING__ and a frozen __TAURITAVERN_HOST__ identity. Keep legacy
 // markers too. Any positive/partial Tauri identity is read-only, regardless of
 // the reported ST compatibility version. Inspect only the current/parent host.
+// A positive marker alone still does not authorize any operation.
 function isTauriHost(root=typeof window==='object'?window:null){
   const marked=r=>!!r&&(r.__TAURI_RUNNING__===true||r.__TAURITAVERN_HOST__!=null||
     !!(r.__TAURITAVERN__||r.__TAURITAVERN_MAIN_READY__||r.__TAURI__||r.__TAURI_INTERNALS__));
   try{return marked(root)||!!(root?.parent&&root.parent!==root&&marked(root.parent));}
   catch{return true;}
 }
-
+// Only documented official TT identity is eligible for richer *local* checking.
+// Older/partial marks stay read-only without attempting the TH bridge.
+function ttIdentity(){
+  try{
+    const r=window.parent, h=r.__TAURITAVERN_HOST__;
+    return isTauriHost()&&r.__TAURI_RUNNING__===true&&r.__TAURITAVERN__?.abiVersion===2&&Object.isFrozen(h)&&
+      ((h.kind==='desktop'&&['windows','macos','linux'].includes(h.platform))||
+      (h.kind==='mobile'&&['ios','android'].includes(h.platform)))?h:null;
+  }catch{return null;}
+}
+let ttVersionCache;
+async function ttVersion(){
+  const h=ttIdentity(),host=window.parent.__TAURITAVERN__;
+  if(!h)return false;
+  if(ttVersionCache?.h===h&&ttVersionCache?.host===host)return ttVersionCache.result;
+  // Version route is a native same-origin compatibility contract, not
+  // TH's ST-compatible package version. One lightweight read per host.
+  const result=(async()=>{try{
+    const response=await fetch('/version',{cache:'no-store',credentials:'same-origin',redirect:'error'});
+    if(!response.ok)return false;
+    const data=await response.json();
+    return h===ttIdentity()&&host===window.parent.__TAURITAVERN__&&data?.tauriVersion==='2.5.1'&&data?.pkgVersion==='1.19.1'&&data?.agent==='SillyTavern:1.19.1:TauriTavern';
+  }catch{return false;}})();
+  ttVersionCache={h,host,result};
+  return result;
+}
+async function ttBridge(){
+  const h=ttIdentity(), th=window.TavernHelper;
+  if(!h||!th||typeof mvu()?.parseMessage!=='function'||typeof mvu()?.isDuringExtraAnalysis!=='function'||!['getTavernVersion','getTavernHelperVersion','getCharWorldbookNames','getWorldbook','getScriptTrees'].every(k=>typeof th[k]==='function'))return false;
+  try{
+    if(!await ttVersion())return false;
+    const [st,helper]=await Promise.all([th.getTavernVersion(),th.getTavernHelperVersion()]);
+    return h===ttIdentity()&&th===window.TavernHelper&&st==='1.19.1'&&helper==='4.13.2';
+  }catch{return false;}
+}
+// The laboratory-only transaction path is not a user-facing opt-in. Only
+// an audited/real-tested build may graduate beyond this switch.
+function ttWriteTrial(){
+  try{
+    if(!ttIdentity())return false;
+    if(typeof TT_WRITE_TRIAL!=='undefined'&&TT_WRITE_TRIAL===true)return isTest(ctx());
+    return typeof TTDevice!=='undefined'&&TTDevice.writeAllowed(ctx());
+  }catch{return false;}
+}
 const copy = obj => obj === undefined ? undefined : JSON.parse(JSON.stringify(obj));
 const wait = ms => new Promise(resolve => setTimeout(resolve,ms));
 const object = o => !!o && typeof o === 'object' && !Array.isArray(o);
@@ -383,7 +428,9 @@ const vars = m => m?.variables?.[swipe(m)] ?? {};
 function toolMessage(m){
   const nonempty=v=>Array.isArray(v)?v.length>0:v!==undefined&&v!==null&&v!==''&&v!==false&&v!==0;
   const extra=m?.extra;
-  return nonempty(extra?.tool_calls)||nonempty(extra?.tool_invocations);
+  // TT 2.5.1 ChatPayload §4 uses first-class top-level tool_calls and
+  // role=tool; ST compatibility records may still use extra.tool_calls.
+  return m?.role==='tool'||nonempty(m?.tool_call_id)||nonempty(m?.tool_calls)||nonempty(m?.tool_invocations)||nonempty(extra?.tool_calls)||nonempty(extra?.tool_invocations);
 }
 // Legacy unswiped messages may omit both swipes and swipe_id; resolved index 0
 // with at most one variable snapshot is retained. A missing candidate list
@@ -404,9 +451,31 @@ function candidateAligned(m) {
   return Array.isArray(m.swipes)&&swipe(m)<m.swipes.length&&typeof m.mes==='string'&&m.swipes[swipe(m)]===m.mes;
 }
 const hasData = v => object(v?.stat_data) && v?.schema!=null;
+// An official TT view of the selected last snapshot is useful even without
+// TH. This is deliberately a read-only local viewer, not a writable profile.
+function ttInspectVariables(c){
+  const m=c?.chat?.at(-1);
+  return !!(ttIdentity()&&m&&!m.is_user&&!m.is_system&&!toolMessage(m)&&candidateAligned(m)&&hasData(vars(m))&&
+    (c.groupId==null||c.groupId==='')&&c.characterId!=null&&c.getCurrentChatId()&&
+    (typeof turnWaiting!=='function'||!turnWaiting(c))&&(typeof apiFault!=='function'||!apiFault(m.mes)));
+}
 const chatKey = c => JSON.stringify([c.groupId,c.characters?.[c.characterId]?.avatar??c.characterId,c.getCurrentChatId()]);
 const currentCard = c => c.characters?.[c.characterId]?.data;
 const isTest = c => currentCard(c)?.extensions?.mvu_guard_fixture === 'v1' && c.name2 === FIXTURE;
+// A name/marker alone is not the dedicated proof fixture. Only the project's
+// reviewed synthetic self-test (or the isolated extended synthetic fixture)
+// fits these normalized rule signatures and sole pinned MVU script.
+const TT_FIXTURE_IMPORT="import 'https://testingcf.jsdelivr.net/gh/MagicalAstrogy/MagVarUpdate@61010dab47bc3a08a1b626320bf7fc8c9573eca4/artifact/bundle.js';";
+const TT_FIXTURE_BOOKS=new Set(['39308e43f199d9613f5bf5b74c5a5dde60865c97c062d5820ea957a4a44b489e','41ced2ade44769c59521bb724163aa52cb0b4e5626f150b1f4d6c86bd8efc567']);
+async function ttTrustedFixture(live,book,scripts){
+  if(!isTest(live)||!Array.isArray(book)||book.length<4||book.length>5||!Array.isArray(scripts)||scripts.length!==1)return false;
+  const cardScripts=currentCard(live)?.extensions?.tavern_helper?.scripts, enabled=live.extensionSettings?.tavern_helper?.script?.enabled;
+  const exact=s=>typeof s?.content==='string'&&s.content.trim()===TT_FIXTURE_IMPORT;
+  if(!Array.isArray(cardScripts)||cardScripts.length!==1||!exact(cardScripts[0])||!exact(scripts[0])||
+    enabled?.global!==false||!Array.isArray(enabled?.presets)||enabled.presets.length||!Array.isArray(enabled?.worldbooks)||enabled.worldbooks.length)return false;
+  const normalized=book.map(e=>[e.name,e.content,e.enabled===true,e.strategy?.type==='constant']).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b),'en'));
+  return TT_FIXTURE_BOOKS.has(await checksum(normalized));
+}
 function previous(c, end, limit=Infinity) {
   for(let i=end-1;i>=Math.max(0,end-limit);i--){
     const m=c.chat[i];
@@ -510,43 +579,58 @@ async function profile() {
     return id<0||candidateAligned(m)&&(id===0||candidateAligned(live.chat[id-1]));
   };
 
-  if(isTauriHost()){
-    // The compatible frontend need not expose Mvu.parseMessage or TH rule
-    // APIs to read already-present candidate snapshots. Never infer a writable
-    // profile or inspect truncated historical candidates on TT.
-    const id=c.chat.length-1,m=c.chat[id],prior=c.chat[id-1];
+  const tt=isTauriHost(),ttPlan=supported=>({ttPlan:true,ttWrite:ttWriteTrial(),ttAnalyze:supported===true});
+  const ttAudit=label=>({...skip(label),auditOnly:true});
+  if(tt){
+    // No TH invocation for ordinary cards or unknown/legacy host identities.
+    const id=c.chat.length-1,m=c.chat[id];
     const known=!!(candidateAligned(m)&&hasData(vars(m)))||!!adjacent(c,id)||!!previous(c,c.chat.length,12);
-    if(!aligned(c))return {...skip('TT 兼容测试 · 候选尚未确认 · 只读'),...(known?{auditOnly:true}:{})};
-    if(known)return {...skip('TT 兼容测试 · 变量只读核对'),auditOnly:true};
-    return {...skip('TT 兼容测试 · 正文检查'),plain:true};
+    if(!aligned(c))return {...skip('TT · 候选尚未确认 · 只读'),...(known?{auditOnly:true}:{})};
+    if(!known)return {...skip('TT · 正文检查'),plain:true};
+    if(!await ttBridge())return ttAudit('TT · 助手规则接口未确认 · 只读核对');
+    if(chatKey(ctx())!==key||!aligned(ctx()))return ttAudit('TT · 会话或候选已变化 · 只读');
+  }else{
+    if(!aligned(c))return skip('候选与正文尚未对齐 · 待稳定');
+    if (!mvu()?.parseMessage || !previous(c,c.chat.length,12)) return {...skip('普通卡 · 本地检查'),plain:true};
   }
-  if(!aligned(c))return skip('候选与正文尚未对齐 · 待稳定');
-  if (!mvu()?.parseMessage || !previous(c,c.chat.length,12)) return {...skip('普通卡 · 本地检查'),plain:true};
   try {
-    try{await nativeHost();}catch(error){
+    if(!tt)try{await nativeHost();}catch(error){
       return {...skip(error.label||'宿主能力未确认 · 只读'),auditOnly:true};
     }
     const name = getCharWorldbookNames('current')?.primary;
-    if (!name) return skip('未找到主世界书 · 只读');
+    if (!name) return tt?ttAudit('TT · 未找到主世界书 · 只读'):skip('未找到主世界书 · 只读');
     const book = await getWorldbook(name);
     const live=ctx();
     if (chatKey(live)!==key) return skip('会话已切换',true);
     if(!aligned(live))return skip('候选与正文尚未对齐 · 待稳定');
     const opt = settings(live,book);
-    if (opt.mode!=='随AI输出') return skip(opt.mode==='额外模型解析'?'额外模型解析 · 请切到随 AI 输出':'更新模式不明 · 只读');
-    if (mvu()?.isDuringExtraAnalysis?.()) return skip('MVU 已在解析 · 跳过');
+    if (opt.mode!=='随AI输出') return tt?ttAudit('TT · 更新模式非随 AI 输出或未确认 · 只读'):skip(opt.mode==='额外模型解析'?'额外模型解析 · 请切到随 AI 输出':'更新模式不明 · 只读');
+    if (mvu()?.isDuringExtraAnalysis?.()) return tt?ttAudit('TT · MVU 已在解析 · 只读'):skip('MVU 已在解析 · 跳过');
     const scripts = ['character','global','preset'].flatMap(type=>activeScripts(getScriptTrees({type})));
     const legacy=book.some(e=>e.enabled && e.strategy?.type==='constant' &&
       /<UpdateVariable>/i.test(e.content) && /_\s*\.\s*set\s*\(/.test(e.content));
     const rules = cardRules(book,legacy);
     const supported=live.mainApi==='openai' && typeof live.generateRawData==='function' && typeof live.extractMessageFromData==='function';
+    if(tt){
+      // Unlike ST, never promote unknown/dynamic/legacy-incomplete TT rules
+      // to planning based on a projection. Success means complete local facts,
+      // not proof of persistence or permission to invoke card code.
+      if(scriptRisk(scripts)||!rules||!ready(live))return ttAudit('TT · 规则或相邻快照未确认 · 只读');
+      if(!ttIdentity()||!candidateAligned(live.chat.at(-1)))return ttAudit('TT · 候选尚未确认 · 只读');
+      const ttFixtureVerified=await ttTrustedFixture(live,book,scripts);
+      const final=ctx();
+      const cap=ttPlan(supported&&final.mainApi==='openai'&&typeof final.generateRawData==='function'&&typeof final.extractMessageFromData==='function');
+      if(chatKey(final)!==key||!aligned(final)||!ready(final)||!ttIdentity())return ttAudit('TT · 会话或候选已变化 · 只读');
+      return {ok:true,key,rules,legacy,mirror:opt.mirror,mode:opt.mode,name,...cap,ttFixtureVerified,
+        label:cap.ttWrite?(isTest(live)?'TT · 本机自检验证':'TT · 本机受保护试用'):legacy?'TT · _.set 修正建议（不写入）':'TT · 标准 MVU 修正建议（不写入）'};
+    }
     if (scriptRisk(scripts) || legacy&&(!rules||!supported)) return {ok:false,key,monitor:true,legacy,mirror:opt.mirror,name,rules,json:!!rules&&!legacy,
       label:legacy?'原卡结算 · _.set 指令核对':'原卡结算 · 只读核对'};
     const audit=label=>({...skip(label),...(ready(live)?{auditOnly:true}:{})});
     if (!rules) return audit('未确认标准 JSONPatch 规则 · 只读');
     if(!supported) return audit('需支持静默请求的聊天补全接口 · 只读');
     return {ok:true,key,rules,legacy,mirror:opt.mirror,mode:opt.mode,label:legacy?'随 AI 输出 · _.set 手动修正':'随 AI 输出 · 标准 MVU',name};
-  } catch {return skip('无法核对世界书或脚本权限 · 只读');}
+  } catch {return tt?ttAudit('TT · 无法核对世界书或脚本权限 · 只读'):skip('无法核对世界书或脚本权限 · 只读');}
 }
 // runtime.js
 const FIELDS=['initialized_lorebooks','stat_data','schema','display_data','delta_data'];
@@ -663,7 +747,7 @@ function undoRecord(c) {
   if(!prediction.ok||!Core.equals(prediction.expected,a.fields.stat_data))return null;
   return rec;
 }
-async function undo(test=false) {
+async function undo(test=false,ttConsent=false) {
   const c=ctx(), rec=undoRecord(c);
   const message=rec&&c.chat[rec.after.id], key=chatKey(c),rev=epoch;
   const eligible=()=>rec&&!writing&&!Desk.busy&&!editing()&&writableTurn(ctx())&&!pending&&!generation&&(!testing||test)&&!flight&&!rootDoc.hidden&&Reader.mayWrite(ctx())
@@ -674,7 +758,7 @@ async function undo(test=false) {
     const p=await profile();
     check(eligible()&&p.key===key&&!p.auditOnly&&(p.ok||p.monitor),'当前角色卡或候选已变为只读，未撤销');
     epoch++;
-    const result=await applySnapshot(ctx(),rec.before,null,rec.after);
+    const result=await applySnapshot(ctx(),rec.before,null,rec.after,()=>ttConsent===true);
     if(!test&&writeStatus(ctx())===result){if(!isTest(c)) count('undo'); say(result.text,'idle');}
   }finally{undoBusy=false;}
 }
@@ -689,8 +773,13 @@ function repairPrompt(task) {
   ];
 }
 async function requestOnce(task) {
-  check(hostAllowed()&&Reader.mayWrite(ctx()) && (task.test || writableTurn(ctx())&&task.authorized===true),'请先确认 AI 请求');
-  check(task.test||(Array.isArray(task.manualPrompt)&&typeof task.authorize==='function'),'没有已确认的发送范围');
+  const tt=isTauriHost();
+  const explicit=()=>task.authorized===true&&Array.isArray(task.manualPrompt)&&typeof task.authorize==='function';
+  const ttAllowed=()=>tt&&isTauriHost()&&!task.test&&explicit()&&typeof task.onDispatch==='function'&&task.p?.ttAnalyze===true&&Desk.canAnalyze(ctx())&&writableTurn(ctx())&&
+    ctx().mainApi==='openai'&&typeof ctx().generateRawData==='function'&&typeof ctx().extractMessageFromData==='function';
+  check(hostAllowed()&&(tt?ttAllowed():Reader.mayWrite(ctx())&&(task.test||writableTurn(ctx())&&task.authorized===true)),'请先确认 AI 请求');
+  check(task.test||explicit(),'没有已确认的发送范围');
+  if(tt){locked(task);await nativeHost(true);check(ttAllowed()&&hostAllowed(),'TT 模型接口或当前回复已变化，不发请求');}
   const prompt=task.manualPrompt||repairPrompt(task), c=locked(task);
   check(!task.tried,'已发过一次补救请求');
   task.tried=true;
@@ -701,6 +790,7 @@ async function requestOnce(task) {
   let timer;
   const req=Promise.resolve().then(()=>{
     const current=locked(task);
+    if(tt)check(ttAllowed()&&hostAllowed(),'TT 本轮分析授权或模型接口已变化');
     task.onDispatch?.();
     if(!isTest(current)) count('requests');
     return current.generateRawData({prompt,api:current.mainApi});
@@ -845,11 +935,45 @@ function authorDefaults(c){
     note_depth:n.defaultDepth??4,note_role:n.defaultRole??0};
   return Object.fromEntries(Object.entries(values).filter(([k,v])=>k==='note_prompt'?typeof v==='string':typeof v==='number'&&Number.isFinite(v)));
 }
-function diskBaseline(rows,state,defaults){
+function diskBaseline(rows,state,defaults,tt=false){
   if(!storedRowsValid(rows))return null;
   const metadata=copy(state.metadata),diskMetadata=rows[0].chat_metadata;
   for(const [k,v] of Object.entries(defaults))if(!Object.hasOwn(diskMetadata,k)&&Object.hasOwn(metadata,k)&&Core.equals(metadata[k],v))delete metadata[k];
+  // TT official persistedChatMetadata removes this ephemeral context
+  // field from its save-copy; never discard it if disk actually contains it.
+  if(tt){if(Object.hasOwn(diskMetadata,'lastInContextMessageId'))return null;delete metadata.lastInContextMessageId;}
   const candidate={chat:state.chat,metadata};return storedMatches(rows,candidate)?candidate:null;
+}
+// TT cold sources refer to the original Rust-held source, not whichever
+// file happens to now occupy the same path. Hydrate only an isolated copy via
+// the official function, not the live history or values from the fresh disk.
+// An explicit transaction may do bounded extra reads; automatic checking never
+// calls this. Every restored row must then match the fresh full disk snapshot.
+async function ttHydratedOriginal(original,hydrate){
+  const marked=original.chat.flatMap((r,i)=>Object.hasOwn(r,'tt_swipe_cold')?[i]:[]);
+  if(!marked.length)return original;
+  check(marked.length<=128&&typeof hydrate==='function','TT 历史冷候选过多或接口不可确认，暂不修改');
+  const chat=copy(original.chat);let sourceId;
+  for(const i of marked){
+    const live=chat[i],r=live.tt_swipe_cold,sid=live.swipe_id;
+    check(i<chat.length-1&&object(r)&&Object.keys(r).sort().join(',')==='record,sourceId'&&Number.isSafeInteger(r.sourceId)&&r.sourceId>=0&&r.sourceId<=4294967295&&r.record===i+1&&
+      (sourceId===undefined||sourceId===r.sourceId)&&Array.isArray(live.swipes)&&live.swipes.length>1&&Array.isArray(live.swipe_info)&&live.swipe_info.length===live.swipes.length&&
+      Number.isInteger(sid)&&sid>=0&&sid<live.swipes.length&&live.swipes[sid]===live.mes&&
+      live.swipes.every((v,j)=>typeof v==='string'&&object(live.swipe_info[j])||j!==sid&&v===null&&live.swipe_info[j]===null),
+      'TT 历史冷候选结构或来源不确定，未修改');
+    sourceId=r.sourceId;
+    const expected=copy(live);delete expected.tt_swipe_cold;
+    await hydrate(live);
+    check(!Object.hasOwn(live,'tt_swipe_cold')&&live.swipes.length===expected.swipes.length&&live.swipe_info.length===expected.swipe_info.length&&
+      live.swipes.every((v,j)=>typeof v==='string'&&object(live.swipe_info[j])&&(expected.swipes[j]===null||v===expected.swipes[j]&&Core.equals(live.swipe_info[j],expected.swipe_info[j]))),
+      'TT 原冷候选没有完整回读');
+    const normalized=copy(live);
+    for(const k of ['swipes','swipe_info'])normalized[k]=expected[k];
+    check(Core.equals(normalized,expected),'TT 还原冷候选时其他字段改变，未修改');
+    boundedTree(live);
+  }
+  serialize(chat);
+  return {...original,chat};
 }
 // The persisted header is not wholly represented by getContext(). Preserve
 // every existing non-metadata header key rather than rebuilding it from an
@@ -860,12 +984,36 @@ function destination(c){
   check(Reader.single(c)&&file(ch?.avatar)&&file(ch?.chat)&&!ch.chat.toLowerCase().endsWith('.jsonl')&&ch.chat===c.getCurrentChatId()&&typeof ch.name==='string'&&ch.name.length>0,'无法确认单人聊天文件');
   return {ch_name:ch.name,file_name:ch.chat,avatar_url:ch.avatar};
 }
+// A TT full payload may preserve externally authored JSON tokens that JS
+// would round/coalesce or normalize. Only whitespace outside JSON strings
+// may disappear; reject rather than losing a duplicate key or a long number.
+function ttExactJson(input,data){
+  let compact='',quoted=false,escape=false;
+  for(const ch of input){
+    if(quoted){compact+=ch;if(escape)escape=false;else if(ch==='\\')escape=true;else if(ch==='"')quoted=false;}
+    else if(ch==='"'){quoted=true;compact+=ch;}
+    else if(!/[ \t\r\n]/.test(ch))compact+=ch;
+  }
+  return !quoted&&compact===JSON.stringify(data);
+}
+function ttRef(c,address){
+  check(ttIdentity()&&/^[^\\/]+\.png$/.test(address.avatar_url),'TT 角色文件身份未确认');
+  const api=window.parent.__TAURITAVERN__?.api?.chat, ref={kind:'character',characterId:address.avatar_url.slice(0,-4),fileName:address.file_name};
+  check(typeof api?.current?.ref==='function'&&typeof api?.open==='function'&&Core.equals(api.current.ref(),ref),'TT 当前聊天引用与保存地址不一致');
+  const id=c.chatMetadata?.integrity;
+  check(typeof id==='string'&&id.length>0&&id.length<=256,'TT 未确认已有聊天身份');
+  const handle=api.open(ref);
+  check(Core.equals(handle?.ref,ref)&&typeof handle.stableId==='function','TT 未确认目标聊天接口');
+  return {api,ref,id,handle};
+}
 async function readStored(c,address){
   const response=await fetch('/api/chats/get',{method:'POST',headers:c.getRequestHeaders(),credentials:'same-origin',
     body:JSON.stringify(address),cache:'no-store',redirect:'error',signal:AbortSignal.timeout(15000)});
   check(response.ok,'未能读取原聊天文件');
   const text=await response.text();check(typeof text==='string'&&text.length<=CHAT_LIMIT,'聊天存档过大，暂不修改');
-  const rows=boundedTree(JSON.parse(text));check(storedRowsValid(rows),'聊天文件格式未知');return rows;
+  const rows=boundedTree(JSON.parse(text));check(storedRowsValid(rows),'聊天文件格式未知');
+  if(isTauriHost()){check(text.length<=12*1024*1024&&ttExactJson(text,rows),'TT 原存档不是已验证可逆 JSON，暂不修改');}
+  return rows;
 }
 async function postStored(c,payload){
   // Exact same documented ST endpoint/body and force:false. Keep the entire
@@ -877,20 +1025,28 @@ async function postStored(c,payload){
     return {responded:true,ok:response.ok&&result?.ok===true,rejected:!response.ok||result?.ok===false};
   }catch{return {responded:false,ok:false,rejected:false};}
 }
-async function nativeSaveState(){
-  // ST 1.19.0 exports these in /script.js. Its saveChatConditional() waits
-  // before capturing the selected chat, so the pinned transport above is used.
-  // If the host has a normal save in progress, refuse rather than competing.
+async function nativeSaveState(proofRead=false){
+  // TT 2.5.1 has a shared first-party queue; its public saveChat() captures
+  // current chat at callback time, so never call it recursively or use it
+  // for a fixed-address extension transaction. This route is lab-only.
   const st=await import('/script.js');
-  check(typeof st.isChatSaving==='boolean'&&typeof st.cancelDebouncedChatSave==='function','无法确认宿主保存状态，仅支持只读');return st;
+  check(typeof st.isChatSaving==='boolean'&&typeof st.cancelDebouncedChatSave==='function','无法确认宿主保存状态，仅支持只读');
+  if(!isTauriHost())return st;
+  check((ttWriteTrial()||proofRead&&!!ttIdentity())&&typeof st.enqueueChatSave==='function','未确认 TT 统一保存队列');
+  const ext=await import('/scripts/extensions.js');
+  const cold=await import('/scripts/tauri/chat/cold-swipes.js');
+  check(typeof ext.cancelDebouncedMetadataSave==='function'&&typeof cold.hydrateMessageSwipes==='function','未确认 TT 保存与冷候选接口');
+  return {get isChatSaving(){return st.isChatSaving;},enqueueChatSave:st.enqueueChatSave,cancelDebouncedChatSave:st.cancelDebouncedChatSave,
+    cancelDebouncedMetadataSave:ext.cancelDebouncedMetadataSave,hydrateMessageSwipes:cold.hydrateMessageSwipes};
 }
-async function nativeHost(){
+async function nativeHost(proofRead=false){
   const th=window.TavernHelper;
-  check(hostAllowed()&&!isTauriHost()
+  const tt=isTauriHost();
+  check(hostAllowed()&&(!tt||ttWriteTrial()||proofRead&&!!ttIdentity())
     &&typeof ctx().saveChat==='function'&&typeof ctx().getRequestHeaders==='function'
     &&globalThis.crypto?.subtle&&typeof AbortSignal.timeout==='function'&&typeof navigator.locks?.request==='function','当前环境仅支持只读，请用本机桌面酒馆');
   const [st,helper]=await Promise.all([th?.getTavernVersion?.(),th?.getTavernHelperVersion?.()]);
-  check(st==='1.19.0'&&helper==='4.13.2','未验证的酒馆或助手版本，仅支持只读');
+  check(helper==='4.13.2'&&(tt?st==='1.19.1'&&(ttWriteTrial()||proofRead&&!!ttIdentity())&&await ttBridge():st==='1.19.0'),'未验证的酒馆或助手版本，仅支持只读');
 }
 function validForward(rec,before,after){
   if(!object(rec)||rec.version!==VERSION||!sameJSON(rec.before,before)||!sameJSON(rec.after,after)||!hasData(before.fields)||!hasData(after.fields))return false;
@@ -902,21 +1058,25 @@ function validForward(rec,before,after){
   const predicted=Core.validate(repair.ops,before.fields.stat_data);return predicted.ok&&Core.equals(predicted.expected,after.fields.stat_data);
 }
 async function applySnapshot(c,s,backup,before=backup?.before,authorize=()=>{}){
-  // Independent TT 2.5.1 has a different native persistence queue and cold-swipes contract.
-  // No durable mutation/rollback before a separately verified TT host transaction.
-  check(!isTauriHost(),'TauriTavern 仅支持只读，未写入或撤销');
+  // The experimental adapter remains compile-disabled in the distributed
+  // candidate; only an explicitly built isolation bundle reaches the TT queue.
+  const tt=isTauriHost();
+  const allowedHost=()=>tt?ttWriteTrial():!isTauriHost();
+  check(allowedHost(),'TauriTavern 当前为只读及本地草案，未写入或撤销');
   check(!writing&&before&&c.chat[s.id]&&s.id>0&&s.key===before.key&&s.id===before.id&&s.sid===before.sid&&!!s.mirror===!!before.mirror,'修正目标不一致');
   if(backup)check(validForward(backup,before,s),'修正记录或同步内容不一致');
   const message=c.chat[s.id],prev=c.chat[s.id-1],meta=c.chatMetadata,rev=epoch;
   const address=destination(c),helper=window.TavernHelper,api=mvu(),model=modelKey(c),scope=Scope.revision();
+  const target=tt?ttRef(c,address):null;
   const slot=meta[SLOT],original=storedState(c),defaults=authorDefaults(c),sid=s.sid;
+  if(tt)check(original.text.length<=8*1024*1024,'TT 隔离实验仅支持八兆以内聊天，暂不修改');
   const snapshotRef=message.variables,swipesRef=message.swipes,priorRef=prev.variables;
   const current=()=>{
-    try{const live=ctx();return !dead&&rev===epoch&&hostAllowed()&&!isTauriHost()&&!rootDoc.hidden&&!editing()&&writableTurn(live)&&Reader.mayWrite(live)
+    try{const live=ctx();return !dead&&rev===epoch&&hostAllowed()&&allowedHost()&&!rootDoc.hidden&&!editing()&&writableTurn(live)&&Reader.mayWrite(live)
       &&live.chatMetadata===meta&&live.chat[s.id]===message&&live.chat[s.id-1]===prev
       &&live.chat.length===s.id+1&&swipe(message)===sid&&candidateAligned(prev)&&candidateAligned(message)
       &&!message.is_user&&!message.is_system&&model===modelKey(live)&&helper===window.TavernHelper&&api===mvu()
-      &&!api?.isDuringExtraAnalysis?.()&&scope===Scope.revision()&&Core.equals(defaults,authorDefaults(live))&&chatKey(live)===s.key&&Core.equals(address,destination(live));}catch{return false;}
+      &&!api?.isDuringExtraAnalysis?.()&&scope===Scope.revision()&&Core.equals(defaults,authorDefaults(live))&&chatKey(live)===s.key&&Core.equals(address,destination(live))&&(!tt||(target.api===window.parent.__TAURITAVERN__?.api?.chat&&Core.equals(target.api.current.ref(),target.ref)&&live.chatMetadata.integrity===target.id));}catch{return false;}
   };
   const verifyBefore=()=>{
     check(message.variables===snapshotRef&&message.swipes===swipesRef&&prev.variables===priorRef);
@@ -934,60 +1094,105 @@ async function applySnapshot(c,s,backup,before=backup?.before,authorize=()=>{}){
     check(lock,'另一窗口正在保存，请稍后重新核对');
     await nativeHost();const saveState=await nativeSaveState();
     check(saveState.isChatSaving===false,'原生酒馆正在保存，请等待完成后再操作');verifyBefore();
+    if(tt){
+      check(allowedHost()&&typeof saveState.enqueueChatSave==='function'&&typeof saveState.cancelDebouncedMetadataSave==='function','未确认 TT 统一保存队列');
+      // Enqueue synchronously while the host was idle. Once inside, the
+      // documented busy flag must be true for our own task; subsequent
+      // cooperating native saves run only after this callback returns.
+      return await saveState.enqueueChatSave(()=>execute(saveState));
+    }
+    return await execute(saveState);
+  };
+  const execute=async saveState=>{
+    const queueState=()=>tt?saveState.isChatSaving===true:saveState.isChatSaving===false;
+    check(queueState(),'原生酒馆保存队列状态未确认');verifyBefore();
+    const originalDisk=tt?await ttHydratedOriginal(original,saveState.hydrateMessageSwipes):original;
+    // An unmarked null swipe is not an identified cold slot. Refuse any
+    // remaining incomplete history rather than serializing it as empty text.
+    if(tt)check(originalDisk.chat.every(r=>(!Array.isArray(r.swipes)||r.swipes.every(x=>typeof x==='string'))&&(!Array.isArray(r.swipe_info)||r.swipe_info.every(object))),
+      'TT 候选尚未完整加载，未修改');
     // New records intentionally hash every persisted field of the previous
     // floor. Old 0.2.0 partial-digest records are not silently reauthorized.
-    const prior=await checksum(original.chat[s.id-1]);let record=null;
+    const prior=await checksum(originalDisk.chat[s.id-1]);let record=null;
     if(backup){record=copy(backup);delete record.digest;record.prior=prior;record.digest=await checksum(record);}
     else{const {digest,...oldRecord}=slot;check(digest===await checksum(oldRecord)&&prior===slot.prior,'撤销记录或上一楼已变化');}
     const p=await profile();
-    check(!p.auditOnly&&(p.ok||p.monitor)&&!!p.mirror===!!s.mirror,'当前规则不再允许修改');
+    check(!p.auditOnly&&(p.ok||p.monitor)&&(!tt||p.ttWrite===true)&&!!p.mirror===!!s.mirror,'当前规则不再允许修改');
     if(backup?.manual===2)check(backup.rulesHash===await ruleHash(p),'卡片规则已变化');
     if(!backup&&slot.manual===2)check(slot.rulesHash===await ruleHash(p),'卡片规则已变化，不能撤销');
     const expectedRules=copy(ruleState(p));
-    verifyBefore();check(saveState.isChatSaving===false,'原生酒馆正在保存，请等待完成后再操作');
+    verifyBefore();check(queueState(),'原生酒馆保存队列状态未确认');
     // The only pre-read is deliberately the final awaited operation before
     // user authorization, synchronous identity checks, and dispatch.
-    const [disk,freshRules]=await Promise.all([readStored(c,address).catch(()=>null),profile().catch(()=>null)]);
+    const [disk,freshRules,stableId]=await Promise.all([readStored(c,address).catch(()=>null),profile().catch(()=>null),tt?target.handle.stableId().catch(()=>null):null]);
+    if(tt)check(stableId===target.id&&disk?.[0]?.chat_metadata?.integrity===target.id,'TT 存档聊天身份或地址已变化，未写入');
     check(disk,'无法预先读取聊天存档，未写入');
     check(freshRules&&sameJSON(ruleState(freshRules),expectedRules),'提交前卡片规则已变化，未写入');
-    const diskState=diskBaseline(disk,original,defaults);
+    const diskState=diskBaseline(disk,originalDisk,defaults,tt);
     check(diskState,'完整聊天与存档不一致，未写入。请先等待酒馆保存或重新打开聊天核对。');
-    authorize();verifyBefore();check(saveState.isChatSaving===false,'原生酒馆正在保存，请等待完成后再操作');
+    // When the device proof is being established, validate the complete
+    // disk digest, actual selected fixture, record and proof stage. The hash
+    // awaits WebCrypto; immediately re-read the immutable original state
+    // afterward so an intervening cooperative change cannot be overwritten.
+    const proofGated=tt&&typeof TT_WRITE_TRIAL!=='undefined'&&TT_WRITE_TRIAL!==true;
+    const establishing=proofGated&&TTDevice.isProofTransaction(ctx());
+    if(establishing){
+      check(await TTDevice.authorizeProof({target,p,disk,s,before,backup,oldRecord:slot,message}),'请先在当前专用自检卡完成对应本机证明步骤');
+      const last=await readStored(c,address).catch(()=>null);
+      check(last&&storedMatches(last,diskState,disk[0]),'本机证明核对期间完整存档变化，未提交');
+    }
+    const riskConfirmed=authorize()===true;verifyBefore();check(queueState(),'原生酒馆保存队列状态未确认');
+    if(proofGated&&!establishing)check(TTDevice.authorizeNormal({riskConfirmed,backup,oldRecord:slot}),'TT 未完成当前设备/会话试用确认或本次风险确认');
     const data=merge(message.variables[sid],s.fields),mirror=s.mirror?merge(meta.variables,s.mirror):meta.variables;
     // Build the new disk tree from the exact serialized original data; preserve
     // all fields and other candidates. Retain every server header key as read.
-    const next=copy({chat:original.chat,metadata:diskState.metadata}),m=next.chat[s.id],memoryMetadata=copy(original.metadata);
+    const next=copy({chat:originalDisk.chat,metadata:diskState.metadata}),m=next.chat[s.id],memoryMetadata=copy(original.metadata);
     m.mes=s.text;if(m.swipes)m.swipes[sid]=s.text;m.variables[sid]=copy(data);
+    const memoryChat=tt?copy(original.chat):next.chat;
+    if(tt){const row=memoryChat[s.id];row.mes=s.text;if(row.swipes)row.swipes[sid]=s.text;row.variables[sid]=copy(data);}
     for(const target of [next.metadata,memoryMetadata]){
       if(s.mirror)target.variables=copy(mirror);
       if(record)target[SLOT]=copy(record);else delete target[SLOT];
     }
     const header={...disk[0],chat_metadata:next.metadata},rows=[header,...next.chat];
-    const payload=serialize({...address,chat:rows,force:false});boundedTree(rows);
-    check(!saveState.isChatSaving&&beforeCurrent(),'提交前聊天或宿主保存状态已变化，未写入');
+    const payload=serialize({...address,chat:rows,force:false,...(tt?{commit_reason:'mutation'}:{})});boundedTree(rows);
+    check(queueState()&&beforeCurrent(),'提交前聊天或宿主保存状态已变化，未写入');
     // Only cancel after full disk equality: there is no unsaved local content
     // that this cancellation could discard. No await before the pinned POST.
     saveState.cancelDebouncedChatSave();
-    check(!saveState.isChatSaving&&beforeCurrent(),'提交前聊天或宿主保存状态已变化，未写入');
+    if(tt)saveState.cancelDebouncedMetadataSave();
+    check(queueState()&&beforeCurrent(),'提交前聊天或宿主保存状态已变化，未写入');
     const response=await postStored(c,payload);
     const readback=await readStored(c,address).catch(()=>null);
-    if(!readback||!storedMatches(readback,next,header)){
-      if(response.responded&&response.rejected&&readback&&storedMatches(readback,diskState,disk[0])&&beforeCurrent()){
+    // A second independent TT readback must match the entire expected
+    // state, not just our value. Neither read is a cross-process CAS.
+    const second=tt&&readback?await readStored(c,address).catch(()=>null):readback;
+    if(tt&&second&&await target.handle.stableId().catch(()=>null)!==target.id)uncertain('TT 聊天存档身份变化，未在本地应用。');
+    if(!readback||!storedMatches(readback,next,header)||!second||!storedMatches(second,next,header)){
+      if(response.responded&&response.rejected&&readback&&second&&storedMatches(readback,diskState,disk[0])&&storedMatches(second,diskState,disk[0])&&beforeCurrent()){
+        if(tt)uncertain('TT 宿主拒绝且两次回读仍为原值，未确认保存。');
         lastWrite={target:before,message,kind:'rolledback',text:'保存未生效，当前值未改'};check(false,lastWrite.text+'。请重新打开聊天核对。');
       }
       uncertain('保存结果不确定，未在本地应用修改。');
     }
     // Never modify local memory before storage was read back, nor after a
     // concurrent local edit, chat switch, setting change, or normal host save.
-    if(!beforeCurrent()||saveState.isChatSaving)uncertain('原聊天存档已回读，但当前聊天或宿主保存状态已变化；未修改本地候选。');
+    if(!beforeCurrent()||!queueState())uncertain('原聊天存档已回读，但当前聊天或宿主保存状态已变化；未修改本地候选。');
     try{
       message.mes=s.text;if(message.swipes)message.swipes[sid]=s.text;message.variables[sid]=data;
       if(s.mirror)meta.variables=mirror;if(record)meta[SLOT]=record;else delete meta[SLOT];
       const applied=storedState(c);
-      check(current()&&sameTarget(ctx(),s)&&Core.equals(applied.chat,next.chat)&&Core.equals(applied.metadata,memoryMetadata));
+      check(current()&&sameTarget(ctx(),s)&&Core.equals(applied.chat,memoryChat)&&Core.equals(applied.metadata,memoryMetadata));
     }catch{uncertain('原聊天存档已回读，但本地更新无法完整确认；请暂停编辑。');}
     const status=record?'修改已保存':'撤销已保存';
     lastWrite={target:s,message,kind:record?'applied':'undone',text:status+'，已回读核对。原楼显示如未更新，请重开聊天'+(!response.ok?'（宿主返回异常）':'')};
+    // Only an actually verified storage operation on the dedicated fixture
+    // may advance a device proof. Pure planning, normal-card writes, and any
+    // uncertain/failed operation cannot create an authorization.
+    if(tt&&isTest(ctx())&&typeof TTDevice!=='undefined'){
+      try{await TTDevice.recordVerified({before,s,record,oldRecord:slot,target,p,diskBefore:disk,readback,second,message});}
+      catch{/* Proof cannot advance on a failed proof write; storage result is still real. */}
+    }
     // No renderer, no forced write, no retry. Another device can still write
     // later: ST 1.19.0 does not expose a server-side revision/CAS for this API.
     return lastWrite;
@@ -998,7 +1203,7 @@ async function applySnapshot(c,s,backup,before=backup?.before,authorize=()=>{}){
     return await navigator.locks.request('mvu-native-write',{ifAvailable:true},run);
   }finally{writing=false;}
 }
-function ruleState(p){return [p.name,p.rules,p.legacy,p.monitor,p.mirror,p.mode,p.ok,p.auditOnly];}
+function ruleState(p){return [p.name,p.rules,p.legacy,p.monitor,p.mirror,p.mode,p.ok,p.auditOnly,...(p.ttPlan?[p.ttPlan,p.ttWrite,p.ttAnalyze]:[])];}
 function ruleHash(p){return checksum(ruleState(p));}
 // monitor.js
 // Inspect saved _.set calls as data only. Never execute model text or replay a
@@ -2513,6 +2718,289 @@ const Manual=(()=>{
  }
  return {person,people,bounds,inspect,fields,findings:(...args)=>reviewFindings(findings(...args)),plan,mirrorPart,ambiguousRoster,validate,verify,fmt,scene};
 })();
+// tt-proof-state.js
+// Device-local TT 2.5.1 permission proof. Pure state machine: the coordinator
+// must obtain verified full disk digests, authenticated host/fixture identity,
+// real load events, verified receipts, and explicit UI consent. This module
+// does not touch the host, chat, provider, or model and is not an auth sandbox.
+const TT_PROOF_KEY='mvuGuardNativeProof024.v1';
+function createTTProof({storage,key=TT_PROOF_KEY,documentNonce,makeNonce}={}){
+const SCHEMA=1, stages=['armed','saved','repairReopened','undone','ready','enabled'];
+const sha=x=>typeof x==='string'&&/^[0-9a-f]{64}$/.test(x);
+const nonce=x=>typeof x==='string'&&/^[0-9a-f]{32}$/.test(x);
+const isObj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const integer=x=>Number.isSafeInteger(x)&&x>=0;
+const pair=(p,k)=>k==='mobile'?['ios','android','ohos'].includes(p):k==='desktop'&&['windows','macos','linux'].includes(p);
+const token=x=>typeof x==='string'&&/^[A-Za-z0-9._-]{1,80}$/.test(x);
+const envSummary=e=>{
+  if(!isObj(e)||e.verifiedHost!==true||e.abiVersion!==2||e.ttVersion!=='2.5.1'||e.stVersion!=='1.19.1'||e.helperVersion!=='4.13.2'||!pair(e.platform,e.kind)||!token(e.ruleVersion))return null;
+  return {platform:e.platform,kind:e.kind,abiVersion:2,ttVersion:e.ttVersion,stVersion:e.stVersion,helperVersion:e.helperVersion,ruleVersion:e.ruleVersion};
+};
+const targetSummary=t=>isObj(t)&&t.fixtureValidated===true&&sha(t.chatHash)&&sha(t.ruleHash)&&integer(t.id)&&integer(t.sid)?{chatHash:t.chatHash,ruleHash:t.ruleHash,id:t.id,sid:t.sid}:null;
+const refOK=r=>r!==null&&typeof r==='object';
+function exactKeys(o,keys){return isObj(o)&&Object.keys(o).length===keys.length&&keys.every(k=>own(o,k));}
+const ENVKEYS=['platform','kind','abiVersion','ttVersion','stVersion','helperVersion','ruleVersion'];
+const TARGETKEYS=['chatHash','ruleHash','id','sid'];
+const baseKeys=['schema','stage','proofId','env','target','initial','armedNonce'];
+const repairKeys=['repaired','recordDigest','savedNonce'];
+const repairedOpenKeys=['repairOpenNonce'];
+const undoKeys=['undoneNonce'];
+const readyKeys=['readyNonce'];
+const enabledKeys=['acknowledged'];
+function keysFor(stage){
+  const i=stages.indexOf(stage);
+  return [...baseKeys,...(i>=1?repairKeys:[]),...(i>=2?repairedOpenKeys:[]),...(i>=3?undoKeys:[]),...(i>=4?readyKeys:[]),...(i>=5?enabledKeys:[])];
+}
+function validState(s){
+  if(!isObj(s)||s.schema!==SCHEMA||!stages.includes(s.stage)||!exactKeys(s,keysFor(s.stage))||!nonce(s.proofId)||!nonce(s.armedNonce)||!sha(s.initial))return false;
+  if(!exactKeys(s.env,ENVKEYS)||!eq(s.env,envSummary({...s.env,verifiedHost:true})))return false;
+  if(!exactKeys(s.target,TARGETKEYS)||!eq(s.target,targetSummary({...s.target,fixtureValidated:true})))return false;
+  const i=stages.indexOf(s.stage);
+  if(i>=1&&(!sha(s.repaired)||s.repaired===s.initial||!sha(s.recordDigest)||!nonce(s.savedNonce)||s.savedNonce!==s.armedNonce))return false;
+  if(i>=2&&!nonce(s.repairOpenNonce))return false;
+  if(i>=3&&(!nonce(s.undoneNonce)||s.undoneNonce!==s.repairOpenNonce))return false;
+  if(i>=4&&!nonce(s.readyNonce))return false;
+  if(i>=5&&s.acknowledged!==true)return false;
+  return true;
+}
+const defaultNonce=()=>{
+  const bytes=globalThis.crypto.getRandomValues(new Uint8Array(16));
+  return [...bytes].map(x=>x.toString(16).padStart(2,'0')).join('');
+};
+const doubleRead=(a,expected)=>Array.isArray(a)&&a.length===2&&a[0]===expected&&a[1]===expected;
+const safe=x=>isObj(x)&&x.runtimeSafe===true;
+  const random=typeof makeNonce==='function'?makeNonce:defaultNonce;
+  let instanceNonce=null,revoked=false,localRef=null,localProof=null,sessionProof=null;
+  try{const n=documentNonce===undefined?random():documentNonce;if(nonce(n))instanceNonce=n;}catch{}
+  const deny=reason=>({ok:false,reason});
+  function envelope(){
+    if(!instanceNonce||revoked||!storage||typeof storage.getItem!=='function'||typeof storage.setItem!=='function'||typeof storage.removeItem!=='function')return null;
+    try{
+      const raw=storage.getItem(key);
+      if(raw===null)return {raw:null,state:null};
+      if(typeof raw!=='string'||raw.length>2048)return null;
+      const state=JSON.parse(raw);
+      return validState(state)?{raw,state}:null;
+    }catch{return null;}
+  }
+  function read(env){
+    const b=envelope(),e=envSummary(env);
+    return b?.state&&e&&eq(b.state.env,e)?JSON.parse(JSON.stringify(b.state)):null;
+  }
+  function commit(b,state){
+    if(!b||!validState(state))return deny('invalid-proof');
+    try{
+      if(storage.getItem(key)!==b.raw)return deny('proof-changed');
+      const raw=JSON.stringify(state);storage.setItem(key,raw);
+      if(storage.getItem(key)!==raw){revoked=true;return deny('storage-not-confirmed');}
+      return {ok:true,stage:state.stage};
+    }catch{revoked=true;return deny('storage-unavailable');}
+  }
+  function current(x,stage,fixture=true){
+    const b=envelope(),e=envSummary(x?.env);
+    if(!safe(x)||!e||!b?.state||!eq(e,b.state.env)||b.state.stage!==stage)return null;
+    if(fixture&&!eq(targetSummary(x.target),b.state.target))return null;
+    return b;
+  }
+  function remember(s,ref){localProof=s.proofId;localRef=ref;}
+  function disable(){
+    revoked=true;localRef=null;localProof=null;sessionProof=null;
+    try{storage.removeItem(key);return storage.getItem(key)===null?{ok:true,stage:'disabled'}:deny('remove-not-confirmed');}
+    catch{return deny('remove-not-confirmed');}
+  }
+  function start(x){
+    // After explicit successful disable, a new proof may be started in this
+    // same UI session. Corrupt/unclear persisted state requires disable first.
+    if(revoked){
+      try{if(instanceNonce&&storage?.getItem(key)===null)revoked=false;}catch{}
+    }
+    const b=envelope(),e=envSummary(x?.env),t=targetSummary(x?.target);
+    if(!b||b.state||!e||!t||!safe(x)||x.operatorArmed!==true||!sha(x.initialDigest)||x.initialDigest!==x.diskDigest||!refOK(x.target.messageRef))return deny('arm-rejected');
+    let proofId;try{proofId=random();}catch{return deny('entropy-unavailable');}
+    if(!nonce(proofId)||proofId===instanceNonce)return deny('entropy-unavailable');
+    const s={schema:SCHEMA,stage:'armed',proofId,env:e,target:t,initial:x.initialDigest,armedNonce:instanceNonce};
+    const result=commit(b,s);if(result.ok)remember(s,x.target.messageRef);
+    return result;
+  }
+  function recordRepair(x){
+    const b=current(x,'armed'),s=b?.state;
+    if(!s||s.armedNonce!==instanceNonce||localProof!==s.proofId||localRef!==x.target.messageRef||x.verifiedCommit!==true||x.beforeDigest!==s.initial||!sha(x.afterDigest)||x.afterDigest===s.initial||!sha(x.recordDigest)||!doubleRead(x.readbackDigests,x.afterDigest))return deny('repair-proof-rejected');
+    const n={...s,stage:'saved',repaired:x.afterDigest,recordDigest:x.recordDigest,savedNonce:instanceNonce};
+    return commit(b,n);
+  }
+  function checkReopened(x){
+    const s0=read(x?.env);
+    if(!s0||!['saved','undone'].includes(s0.stage))return deny('reopen-not-ready');
+    const b=current(x,s0.stage),s=b?.state;
+    if(!s||x.reopenObserved!==true||x.selectedVerified!==true||!refOK(x.target.messageRef))return deny('reopen-rejected');
+    const isRepair=s.stage==='saved',priorNonce=isRepair?s.savedNonce:s.undoneNonce;
+    // A mere reread or repaint is NOT a reopen. In the same instance, the
+    // loaded message identity must actually be replaced after a real load event.
+    // Across real app reloads, the nonce is minted by the module, never from UI.
+    if(instanceNonce===priorNonce&&(localProof!==s.proofId||!refOK(localRef)||localRef===x.target.messageRef))return deny('missing-real-reopen');
+    if(x.diskDigest!==(isRepair?s.repaired:s.initial)||x.recordDigest!==(isRepair?s.recordDigest:null))return deny('reopen-digest-mismatch');
+    const n=isRepair?{...s,stage:'repairReopened',repairOpenNonce:instanceNonce}:{...s,stage:'ready',readyNonce:instanceNonce};
+    const result=commit(b,n);if(result.ok)remember(n,x.target.messageRef);
+    return result;
+  }
+  function recordUndo(x){
+    const b=current(x,'repairReopened'),s=b?.state;
+    if(!s||s.repairOpenNonce!==instanceNonce||localProof!==s.proofId||localRef!==x.target.messageRef||x.verifiedCommit!==true||x.beforeDigest!==s.repaired||x.afterDigest!==s.initial||x.recordDigest!==s.recordDigest||x.recordRemoved!==true||!doubleRead(x.readbackDigests,s.initial))return deny('undo-proof-rejected');
+    return commit(b,{...s,stage:'undone',undoneNonce:instanceNonce});
+  }
+  const validAck=ack=>exactKeys(ack,['explicit','singleDevice','noSyncOrOtherEditor','backedUp','riskAcknowledged'])&&Object.values(ack).every(v=>v===true);
+  function enable(x){
+    const b=current(x,'ready'),s=b?.state,ack=x?.ack;
+    if(!s||s.readyNonce!==instanceNonce||localProof!==s.proofId||localRef!==x.target.messageRef||x.diskDigest!==s.initial||x.recordDigest!==null||!validAck(ack))return deny('explicit-permission-rejected');
+    const r=commit(b,{...s,stage:'enabled',acknowledged:true});if(r.ok)sessionProof=s.proofId;return r;
+  }
+  function acknowledgeSession(x){
+    const s=read(x?.env);
+    if(!s||s.stage!=='enabled'||!safe(x)||!validAck(x.ack))return deny('session-permission-rejected');
+    sessionProof=s.proofId;return {ok:true,stage:'enabled'};
+  }
+  function sessionReady(env){const s=read(env);return !!s&&s.stage==='enabled'&&sessionProof===s.proofId;}
+  function revokeSession(){sessionProof=null;return {ok:true,stage:'session-locked'};}
+  function writeAllowed(x){
+    const s=read(x?.env);
+    if(!s||!safe(x)||x.manual!==true||!['repair','undo'].includes(x.operation))return false;
+    // Ordinary card rule hashes and all real transaction invariants are checked
+    // independently by the existing coordinator at every write/await boundary.
+    // This branch grants device permission only, never validates card contents.
+    if(s.stage==='enabled'&&s.acknowledged===true)return sessionReady(x.env)&&x.riskConfirmed===true;
+    if(!eq(targetSummary(x.target),s.target)||!refOK(x.target.messageRef)||localProof!==s.proofId||localRef!==x.target.messageRef)return false;
+    return s.stage==='armed'&&s.armedNonce===instanceNonce&&x.operation==='repair'&&x.beforeDigest===s.initial
+      ||s.stage==='repairReopened'&&s.repairOpenNonce===instanceNonce&&x.operation==='undo'&&x.beforeDigest===s.repaired&&x.recordDigest===s.recordDigest;
+  }
+  return Object.freeze({start,read,recordRepair,checkReopened,recordUndo,enable,disable,writeAllowed,acknowledgeSession,sessionReady,revokeSession});
+}
+// tt-proof-ui.js
+// Actual host-verified, device-local permission UI. No proof is obtained from
+// UI booleans alone: transaction receipts and an independent reopened disk
+// read are passed to the pure state machine after exact host/identity checks.
+const TTDevice=(()=>{
+  let machine=null,documentNonce=null,changes=0,lastChange=-1,proofRef=null,busy=false,actionEpoch=0;
+  const unavailable={writeAllowed:()=>false,isProofTransaction:()=>false,noteChatChanged:()=>{},show:()=>{},recordVerified:async()=>{},authorizeProof:async()=>false,authorizeNormal:()=>false};
+  if(!isTauriHost())return unavailable;
+  try{
+    const sym=Symbol.for('mvuGuardTTDocumentProofNonce');
+    if(!rootDoc[sym]){
+      const bytes=crypto.getRandomValues(new Uint8Array(16));
+      Object.defineProperty(rootDoc,sym,{value:[...bytes].map(n=>n.toString(16).padStart(2,'0')).join(''),configurable:false,writable:false,enumerable:false});
+    }
+    documentNonce=rootDoc[sym];machine=createTTProof({storage:window.parent.localStorage,documentNonce});
+  }catch{return unavailable;}
+  const env=()=>{const h=ttIdentity();return h?{verifiedHost:true,platform:h.platform,kind:h.kind,abiVersion:2,ttVersion:'2.5.1',stVersion:'1.19.1',helperVersion:'4.13.2',ruleVersion:VERSION+'-tt-device-r1'}:null;};
+  const state=()=>machine.read(env());
+  const fixture=(c=ctx())=>!!isTest(c);
+  const sessionOK=()=>machine.sessionReady(env());
+  const noteChatChanged=()=>{changes++;actionEpoch++;busy=false;};
+  function localFixtureGate(c){
+    const st=state(),m=c.chat.at(-1);
+    return !!(fixture(c)&&st&&['armed','repairReopened'].includes(st.stage)&&proofRef===m&&st.target.id===c.chat.length-1&&st.target.sid===swipe(m));
+  }
+  function writeAllowed(c=ctx()){return !!env()&&(sessionOK()||localFixtureGate(c));}
+  function isProofTransaction(c=ctx()){return !sessionOK()&&localFixtureGate(c);}
+  const ruleDigest=async p=>checksum([p.name,p.rules,p.legacy,p.monitor,p.mirror,p.mode,p.ok,p.auditOnly]); // permission never part of card rules
+  const fullDigest=async data=>{
+    const sorted=JSON.stringify(data,(_k,v)=>object(v)?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v);
+    check(typeof sorted==='string'&&sorted.length<=CHAT_LIMIT,'TT 自检存档过大');
+    const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(sorted));
+    return [...new Uint8Array(bytes)].map(n=>n.toString(16).padStart(2,'0')).join('');
+  };
+  async function targetData(target,profile,id,sid,message){
+    return {fixtureValidated:fixture(ctx())&&profile.ttFixtureVerified===true,chatHash:await checksum([target.ref,target.id]),ruleHash:await ruleDigest(profile),id,sid,messageRef:message};
+  }
+  // Independent explicit proof read, never a poll and no mutation or model.
+  async function evidence(){
+    const c=ctx(),id=c.chat.length-1,m=c.chat[id],sid=swipe(m),rev=epoch,key=chatKey(c),scope=Scope.revision(),counter=changes;
+    check(fixture(c)&&id>0&&Reader.single(c)&&writableTurn(c)&&!editing()&&!rootDoc.hidden&&!writing&&!undoBusy&&!Desk.busy&&candidateAligned(m)&&!!adjacent(c,id)&&hasData(vars(m)),'请在专用无害自检卡的稳定末楼验证');
+    await nativeHost(true);
+    const p=await profile();check(p.ok&&p.ttPlan&&!p.auditOnly&&p.ttFixtureVerified===true,'仅支持审核过的专用无害自检卡、固定规则和唯一审核脚本');
+    const address=destination(c),target=ttRef(c,address),original=storedState(c),ss=await nativeSaveState(true);
+    check(original.text.length<=8*1024*1024&&ss.isChatSaving===false,'当前宿主正在保存或聊天过大');
+    const hydrated=await ttHydratedOriginal(original,ss.hydrateMessageSwipes);
+    const rows=await readStored(c,address),stableId=await target.handle.stableId();
+    check(stableId===target.id&&rows[0]?.chat_metadata?.integrity===target.id&&diskBaseline(rows,hydrated,authorDefaults(ctx()),true),'宿主完整存档与当前自检聊天不一致');
+    const digest=await fullDigest(rows),t=await targetData(target,p,id,sid,m),rec=undoRecord(c);
+    const live=ctx();
+    check(!dead&&hostAllowed()&&page==='ttproof'&&!rootDoc.hidden&&rev===epoch&&key===chatKey(live)&&scope===Scope.revision()&&changes===counter&&m===live.chat.at(-1)&&storedState(live).text===original.text&&ss.isChatSaving===false&&!editing()&&writableTurn(live),'自检核对期间目标或保存状态已变化');
+    return {env:env(),runtimeSafe:true,target:t,diskDigest:digest,recordDigest:rec?.digest??null};
+  }
+  async function authorizeProof({target,p,disk,s,before,backup,oldRecord,message}){
+    if(!isProofTransaction(ctx())||p.ttFixtureVerified!==true)return false;
+    const t=await targetData(target,p,s.id,s.sid,message);
+    return machine.writeAllowed({env:env(),runtimeSafe:true,manual:backup?backup.manual===2:oldRecord?.manual===2,operation:backup?'repair':'undo',target:t,beforeDigest:await fullDigest(disk),recordDigest:oldRecord?.digest??null});
+  }
+  function authorizeNormal({riskConfirmed,backup,oldRecord}){
+    return machine.writeAllowed({env:env(),runtimeSafe:true,manual:backup?backup.manual===2:oldRecord?.manual===2,operation:backup?'repair':'undo',riskConfirmed:riskConfirmed===true});
+  }
+  async function recordVerified({before,s,record,oldRecord,target,p,diskBefore,readback,second,message}){
+    if(sessionOK()||!localFixtureGate(ctx()))return;
+    // Only reached with actual TT same-origin successful full double-read
+    // comparison and the exact memory application already verified.
+    const t=await targetData(target,p,s.id,s.sid,message);
+    const beforeDigest=await fullDigest(diskBefore),reads=await Promise.all([fullDigest(readback),fullDigest(second)]);
+    const common={env:env(),runtimeSafe:true,target:t,beforeDigest,afterDigest:reads[0],verifiedCommit:true,readbackDigests:reads};
+    const result=record?machine.recordRepair({...common,recordDigest:record.digest}):
+      machine.recordUndo({...common,recordDigest:oldRecord?.digest,recordRemoved:!ctx().chatMetadata[SLOT]});
+    if(result.ok){lastChange=changes;proofRef=message;}
+  }
+  const labels={armed:'已开启专用自检，请手动修正并保存一项变量。',saved:'已真实保存；请用酒馆重开同一个自检聊天，再回这里核对。',repairReopened:'第一次重开已核对，请返回首页，点击撤销最近一次修正。',undone:'撤销已真实保存；请再次重开同一个自检聊天并核对。',ready:'两次重开均与存档一致，本机验证完成，尚未开启正常试用。',enabled:'本机持久验证已通过。'};
+  function riskChecks(){
+    return '<div class="group">'+
+      '<label class="check-type">仅在本设备编辑此聊天<input type="checkbox" id="ttAckSingle"></label>'+
+      '<label class="check-type">已关闭同步接收/自动同步，无同步任务和其他编辑者<input type="checkbox" id="ttAckSync"></label>'+
+      '<label class="check-type">已有可恢复聊天备份<input type="checkbox" id="ttAckBackup"></label>'+
+      '<label class="check-type">理解TT没有跨来源内容冲突保护，仍自愿手动试用<input type="checkbox" id="ttAckRisk"></label></div>';
+  }
+  const ack=()=>({explicit:true,singleDevice:el('ttAckSingle')?.checked===true,noSyncOrOtherEditor:el('ttAckSync')?.checked===true,backedUp:el('ttAckBackup')?.checked===true,riskAcknowledged:el('ttAckRisk')?.checked===true});
+  function show(cancel=true){
+    if(!isTauriHost())return;
+    if(cancel){actionEpoch++;busy=false;}
+    go('ttproof');const st=state(),phase=st?.stage;
+    const valid=!!env(),enabled=!!sessionOK();
+    el('deskContent').innerHTML=
+      '<p class="guide">TT 写入为手动试用，默认只读。Windows TT 2.5.1 已做独立实机验证；手机需要本机自检。没有公开可靠接口能确认同步关闭，本助手不会声称已检测无同步。</p>'+
+      '<p id="ttProofState"></p>'+
+      (!valid?'<p>无法确认当前官方宿主身份，继续默认安全。</p>':
+       !phase?'<p>导入无害 MVU自检卡并开启独立测试聊天，不在日常卡进行。先确认专用卡已备份。</p><button class="primary" id="ttProofStart">开始本机自检证明</button>':
+       ['saved','undone'].includes(phase)?'<button class="primary" id="ttProofReopen">核对刚重开的同一个自检聊天</button>':
+       phase==='armed'||phase==='repairReopened'?'<button class="primary" id="ttProofHome">返回首页完成步骤</button>':
+       (phase==='ready'||phase==='enabled'&&!enabled)?riskChecks()+'<button class="primary" id="ttProofEnable">明确开启本次单设备试用</button>':
+       '<button class="minor" id="ttProofPause">暂停本会话的TT写入</button>')+
+      (valid?'<button class="minor" id="ttProofDisable">清除本机证明并关闭TT写入</button>':'')+
+      '<p class="guide">不会自动补请求、写入或重试。其他聊天仍逐次确认，无法核对的保持只读；跨设备编辑、同步开启或存在其他写入时请关闭本次试用。</p>';
+    el('ttProofState').textContent=labels[phase]?(labels[phase]+(phase==='enabled'?(enabled?' 本次会话允许逐次人工确认修正。':' 本次会话尚未确认风险。'):'')):'尚未建立本机写入证明';
+    const run=fn=>async()=>{if(busy||page!=='ttproof')return;busy=true;const token=++actionEpoch;
+      const valid=()=>check(token===actionEpoch&&page==='ttproof'&&!rootDoc.hidden&&!dead&&hostAllowed(),'本次确认已撤销或离开当前验证页');
+      try{valid();const result=await fn(valid);valid();check(result?.ok,'本次本机证据未满足要求，请按步骤重新打开同一自检聊天');busy=false;show(false);}
+      catch(e){if(token===actionEpoch&&page==='ttproof'){const n=el('deskNotice');n.hidden=false;n.textContent=e.label||'无法确认本机证明，仍保持安全模式。';}}
+      finally{if(token===actionEpoch){busy=false;if(page==='ttproof')refreshUI();}}};
+    if(el('ttProofStart'))el('ttProofStart').onclick=run(async valid=>{
+      const x=await evidence();valid();check(x.recordDigest===null&&!ctx().chatMetadata?.[SLOT],'先在专用自检聊天处理已有撤销记录，再开始新证明');
+      const result=machine.start({...x,initialDigest:x.diskDigest,operatorArmed:true});if(result.ok){proofRef=x.target.messageRef;lastChange=changes;}return result;
+    });
+    if(el('ttProofReopen'))el('ttProofReopen').onclick=run(async valid=>{
+      const old=state(),x=await evidence();valid();const prior=old.stage==='saved'?old.savedNonce:old.undoneNonce;
+      const reopened=documentNonce!==prior||changes>lastChange&&lastChange>=0;
+      const result=machine.checkReopened({...x,reopenObserved:reopened,selectedVerified:true});if(result.ok){proofRef=x.target.messageRef;lastChange=changes;}return result;
+    });
+    if(el('ttProofHome'))el('ttProofHome').onclick=()=>{go('home');updateMode().catch(()=>{});};
+    if(el('ttProofEnable'))el('ttProofEnable').onclick=run(async valid=>{
+      const agreement=ack();check(Object.values(agreement).every(Boolean),'请明确确认全部单设备、关闭同步、备份及风险条款');
+      if(state()?.stage==='ready'){const x=await evidence();valid();check(Object.values(ack()).every(Boolean),'启用确认已变化');return machine.enable({...x,ack:ack()});}
+      await nativeHost(true);valid();
+      check(page==='ttproof'&&Object.values(ack()).every(Boolean),'启用确认已变化');
+      return machine.acknowledgeSession({env:env(),runtimeSafe:true,ack:agreement});
+    });
+    if(el('ttProofPause'))el('ttProofPause').onclick=()=>{actionEpoch++;busy=false;machine.revokeSession();Desk.reset();show(false);refreshUI();};
+    if(el('ttProofDisable'))el('ttProofDisable').onclick=()=>{actionEpoch++;busy=false;const res=machine.disable();proofRef=null;lastChange=-1;Desk.reset();show(false);refreshUI();if(!res.ok){el('deskNotice').hidden=false;el('deskNotice').textContent='本次已锁定TT写入，但未能核实持久证明清除；请不要启用，重新打开后复核。';}};
+  }
+  return {writeAllowed,isProofTransaction,authorizeProof,authorizeNormal,noteChatChanged,recordVerified,show};
+})();
 // drag.js
 // Both pointer capture and the viewport live in the parent (ST or TT) document.
 function installDrag(){
@@ -2640,7 +3128,7 @@ function sameIdentity(r,c){
 }
 function showStory(){
   const c=ctx();
-  if((typeof isTauriHost==='function'&&isTauriHost())||auditing(c)||turnWaiting(c)||isToolTail(c)||apiFault(c.chat.at(-1)?.mes)){el('story').textContent='';return;}
+  if(auditing(c)||turnWaiting(c)||isToolTail(c)||apiFault(c.chat.at(-1)?.mes)){el('story').textContent='';return;}
   if(!Reader.awake(c)){el('story').textContent='';return;}
   resultIdentity=identity(c);
   const msg=Desk.describeStory();
@@ -2656,7 +3144,7 @@ function savePrefs(){
 const host=rootDoc.createElement('div');
 host.id='mvu-guard-host';host.dataset.mvuGuardNativePrototype=VERSION;
 const hostTT=()=>typeof isTauriHost==='function'&&isTauriHost();
-if(hostTT())host.dataset.mvuGuardTauriReadOnly='true';
+if(hostTT())host.dataset.mvuGuardTauriReadOnly=String(!ttWriteTrial());
 const shadow=host.attachShadow({mode:'open'});
 shadow.innerHTML=PANEL;
 const el=id=>shadow.getElementById(id);
@@ -2716,10 +3204,12 @@ function refreshUI(){
   el('enabled').checked=Reader.automatic(c)&&(native?watchCard:enabled);
   el('toggleLabel').textContent=audit?'自动只读核对':native?'自动核对原卡结算':'自动核对新回复';
   el('enabled').hidden=false;
-  el('explain').textContent=audit?'仅比对本轮可确认指令与相邻变量快照，不修正、不调用模型。':hostTT()?'TT 兼容测试仅在本地查看和只读核对，不修改变量或请求模型。':readOnly?'正文检查可用。变量仅供核对。':
+  el('explain').textContent=audit?'仅比对本轮可确认指令与相邻变量快照，不修正、不调用模型。':hostTT()?(ttWriteTrial()?'TT 本机人工确认试用；仅单设备、关闭同步及他处编辑。':'TT 默认查看及修正草案；可信本轮可手动确认一次模型分析。写入仍需本机自检及确认。'):readOnly?'正文检查可用。变量仅供核对。':
     native?(watchCard?'角色卡自行更新。手动确认后才修正。':'已暂停自动核对，角色卡仍会照常更新。'):
     enabled?'本地检查。修改和额外调用 AI 都需你确认。':'已暂停自动核对，仍可检查历史回复。';
   el('enabled').disabled=testing||(readOnly&&!audit);
+  if(el('ttProof'))el('ttProof').hidden=!hostTT();
+  if(hostTT())host.dataset.mvuGuardTauriReadOnly=String(!ttWriteTrial());
   el('self').disabled=waiting||!!(pending||testing||flight||generation);
   el('nativeCheck').disabled=waiting||testing||writing||Desk.busy||undoBusy;
   el('undo').disabled=waiting||isToolTail(c)||!!apiFault(c.chat.at(-1)?.mes)||audit||!Reader.mayWrite(c)||(typeof Desk.canWrite==='function'&&!Desk.canWrite(c))||Desk.busy||writing||(typeof undoBusy!=='undefined'&&undoBusy)||!!(pending||testing||flight||generation)||!undoRecord(c);
@@ -2812,7 +3302,7 @@ function report(){
   const missing=counts.missing+counts.unclosed;
   const percent=(n,d)=>d?((100*n)/d).toFixed(1)+'%':'无样本';
   return JSON.stringify({
-    版本:VERSION,客户端:hostTT()?'TT（兼容只读）':'ST 或兼容端',自检:lastTest,
+    版本:VERSION,客户端:hostTT()?'TT（显式分析试验，写入受设备证明保护）':'ST 或兼容端',自检:lastTest,
     已检查:total(),原补丁核对通过:counts.normal,原空数组:counts.empty,
     整块缺失:counts.missing,缺闭合:counts.unclosed,本地修复:counts.local,补请求:counts.requests,
     模型补回:counts.recovered,补救判断无变化:counts.nochange,需核对:counts.review,
@@ -2824,6 +3314,7 @@ function setupPanel(){
   host.hidden=true;
   rootDoc.body.appendChild(host);
   drag=installDrag();Desk.setup();Reader.setup();
+  if(el('ttProof'))el('ttProof').onclick=()=>{if(hostTT())TTDevice.show();};
   el('open').onclick=e=>{
     const dot=e?.target?.tagName==='I'&&host.dataset.tone==='warn';
     show();
@@ -2852,12 +3343,13 @@ function setupPanel(){
   };
   el('undo').onclick=async()=>{
     if(turnWaiting()||isToolTail()||apiFault(ctx().chat.at(-1)?.mes)||auditing()||!Reader.mayWrite(ctx())||(typeof Desk.canWrite==='function'&&!Desk.canWrite(ctx()))||Desk.busy||writing||(typeof undoBusy!=='undefined'&&undoBusy)||el('undo').disabled||rootDoc.hidden)return;
-    const rec=undoRecord(ctx());
-    if(!rec||!window.confirm('撤销第 '+rec.after.id+' 楼候选 '+(rec.after.sid+1)+' 的最近一次整批修改并保存？'))return;
+    const rec=undoRecord(ctx()),ttRisk=hostTT()&&!TTDevice.isProofTransaction(ctx());
+    if(!rec||!window.confirm('撤销第 '+rec.after.id+' 楼候选 '+(rec.after.sid+1)+' 的最近一次整批修改并保存？'+(ttRisk?' 请确认仅本机编辑、已关闭同步和其他写入，并保存了必要备份。':'')))return;
+    if(hostTT()&&(!ttWriteTrial()||ttRisk===TTDevice.isProofTransaction(ctx())))return;
     if(undoRecord(ctx())!==rec)return;
     el('undo').disabled=true;
     const target=identity(ctx());
-    try {await undo();await updateMode();showStory();}
+    try {await undo(false,ttRisk);await updateMode();showStory();}
     catch(e){
       if(ctx().chat[target.id]===target.m&&chatKey(ctx())===target.key&&swipe(target.m)===target.sid)
         say(e.label||'未能完成撤销，请核对末楼','warn');
@@ -2876,8 +3368,8 @@ function setupPanel(){
 // is built solely from the anonymous counters returned by report().
 let page='home', statusTone='idle';
 function go(next){
-  if(auditing()&&['fix','manager','history','stats','quality','diagnose'].includes(next))next='home';
-  const desk=['fix','tags','manager','reader','quality','diagnose'].includes(next);
+  if(auditing()&&['fix','manager','history','stats','quality','diagnose'].includes(next)&&!(next==='manager'&&typeof ttInspectVariables==='function'&&ttInspectVariables(ctx())))next='home';
+  const desk=['fix','tags','manager','reader','quality','diagnose','ttproof'].includes(next);
   Desk.leave();el('desk').hidden=!desk;page=next;
   const home=page==='home',stats=page==='stats';
   el('home').hidden=!home;el('options').hidden=!home;
@@ -2885,7 +3377,7 @@ function go(next){
   if(home)el('more').open=false;
   el('detail').hidden=home||desk;
   el('mark').hidden=!home;el('version').hidden=!home;el('back').hidden=home;
-  el('title').textContent=home?'酒馆守护':next==='reader'?'本轮正文':next==='quality'?'回复检查':next==='diagnose'?'本卡设置与诊断':next==='manager'?'变量管理':next==='fix'?'修正本轮':next==='tags'?'正文范围':stats?'匿名统计':'历史检查';
+  el('title').textContent=home?'酒馆守护':next==='reader'?'本轮正文':next==='quality'?'回复检查':next==='diagnose'?'本卡设置与诊断':next==='ttproof'?'TT 本机验证与试用':next==='manager'?'变量管理':next==='fix'?'修正本轮':next==='tags'?'正文范围':stats?'匿名统计':'历史检查';
   el('results').hidden=page!=='history';
   el('statistics').hidden=!stats;
   el('copied').hidden=el('report').hidden=true;
@@ -3062,6 +3554,9 @@ const Manager=(()=>{
      return f?.parts?.length===parts.length&&parts.every((k,i)=>f.parts[i]===k)?f:undefined;
    };
    function add(parts,value,group,field){
+     // Do not expose known credential strings even under innocuous field
+     // names in the newly available read-only TT snapshot view.
+     if(typeof value==='string'&&Core.credentialText(value)||Array.isArray(value)&&value.some(v=>typeof v==='string'&&Core.credentialText(v)))return;
      if(field){
        if(seenFields.has(field))return;
        if(rows.length>=maxNodes){limited=true;return;}
@@ -3247,10 +3742,13 @@ const Desk=(()=>{
    const m=c.chat.at(-1);
    return candidateAligned(m)&&!m.is_user&&!m.is_system?Fault.detect(m.mes):null;
  }
- function canWrite(c=ctx()){
+ function canPlan(c=ctx()){
    const p=profileNow;
-   return !!(!waiting(c)&&!toolMessage(c.chat.at(-1))&&!toolMessage(c.chat.at(-2))&&p&&p.key===chatKey(c)&&!p.auditOnly&&(p.ok||p.monitor)&&Reader.mayWrite(c)&&!currentFault(c));
+   return !!(!waiting(c)&&!toolMessage(c.chat.at(-1))&&!toolMessage(c.chat.at(-2))&&p&&p.key===chatKey(c)&&!p.auditOnly&&(p.ok||p.monitor)&&
+     (isTauriHost()?p.ttPlan===true&&Reader.mayPlan(c):Reader.mayWrite(c))&&!currentFault(c));
  }
+ function canWrite(c=ctx()){return canPlan(c)&&Reader.mayWrite(c)&&(!isTauriHost()||profileNow?.ttWrite===true);}
+ function canAnalyze(c=ctx()){return canPlan(c)&&(!isTauriHost()||profileNow?.ttAnalyze===true&&!!ttIdentity()&&c.mainApi==='openai'&&typeof c.generateRawData==='function'&&typeof c.extractMessageFromData==='function');}
  function current(force=false){
    const c=ctx(),p=profileNow,id=c.chat.length-1,m=c.chat[id];
    // Even a pruned current/previous variable snapshot can explain whether a
@@ -3304,6 +3802,7 @@ const Desk=(()=>{
    }
    if(profileNow?.key===chatKey(ctx())&&profileNow.auditOnly){
      for(const id of ['manager','fix','restoreIgnored','undo']){el(id).hidden=true;el(id).disabled=true;}
+     if(typeof ttInspectVariables==='function'&&ttInspectVariables(ctx())){el('manager').hidden=busy;el('manager').disabled=busy;}
      el('restoreIgnored').textContent='';el('fix').dataset.warn='false';
      return;
    }
@@ -3314,7 +3813,7 @@ const Desk=(()=>{
    el('restoreIgnored').hidden=!d||!d.ignored.length;el('restoreIgnored').disabled=busy;
    el('restoreIgnored').textContent=d?.ignored.length?'已忽略 '+d.ignored.length+' 项 · 恢复提醒':'';
    el('tags').disabled=busy;el('tags').hidden=!d;
-   el('fix').textContent=d?.active.length?'处理本轮 '+d.active.length+' 个问题':'修正本轮';
+   el('fix').textContent=d?.active.length?(d.p.ttPlan&&!d.p.ttWrite?'预览本轮 ':'处理本轮 ')+d.active.length+' 个问题':'修正本轮';
    el('fix').dataset.warn=String(!!count);
    if(!d||busy||!Reader.awake(ctx())){
      if(busy||Reader.waiting){
@@ -3356,7 +3855,7 @@ const Desk=(()=>{
  }
  const fmt=Manual.fmt;
  function snapshotSession(){
-   const d=current(true),c=ctx();check(canWrite(c)&&!Reader.waiting&&d&&!testing&&!flight&&!pending&&!generation&&!taskBusy&&!undoBusy&&!editing(),'请等待当前 AI 回复和变量更新完成');
+   const d=current(true),c=ctx();check(canPlan(c)&&!Reader.waiting&&d&&!testing&&!flight&&!pending&&!generation&&!taskBusy&&!undoBusy&&!editing(),'请等待当前 AI 回复和变量更新完成');
    const m=c.chat[d.id],prior=adjacent(c,d.id);
    check(!uncertainMessages.has(m),'上次保存未确认，请重开聊天核对');
    check(!d.row.readOnly,'本轮仅能只读核对补丁，保留原卡的指令与存档。');
@@ -3370,10 +3869,11 @@ const Desk=(()=>{
  }
  function ensure(s,t){
    if(t){
+     check(!t.ttRisk||!t.started||el('ttSingleWrite')?.checked===true,'TT 本次单设备与备份确认未勾选');
      check(approval===t&&t.session===s&&(!t.plan||decision===t.plan),cancelled);
      if(t.plan){const old=ctx().chatMetadata?.[SLOT];check(old===t.undoRecord&&old?.version===t.undoVersion&&old?.digest===t.undoDigest,'最近撤销记录已变化，请重新预览');}
    }
-   check(hostAllowed()&&canWrite(ctx())&&!Reader.waiting&&!undoBusy&&s&&s===session&&s.epoch===epoch&&!rootDoc.hidden&&!generation&&!pending&&!flight&&!testing&&!dead&&!editing()&&s.comb===Scope.revision()&&s.model===modelKey(ctx())&&
+   check(hostAllowed()&&canPlan(ctx())&&!Reader.waiting&&!undoBusy&&s&&s===session&&s.epoch===epoch&&!rootDoc.hidden&&!generation&&!pending&&!flight&&!testing&&!dead&&!editing()&&s.comb===Scope.revision()&&s.model===modelKey(ctx())&&
      s.key===chatKey(ctx())&&s.card===currentCard(ctx())&&sameTarget(ctx(),s.before)&&s.message===ctx().chat[s.id]&&s.api===mvu()&&!mvu()?.isDuringExtraAnalysis?.()&&
      s.prevMessage===ctx().chat[s.prevId]&&candidateAligned(s.prevMessage)&&!toolMessage(s.prevMessage)&&swipe(s.prevMessage)===s.prevSid&&s.prevMessage.mes===s.prevRaw&&
      s.prevRef===vars(s.prevMessage)&&Core.equals(s.base,pick(s.prevRef))&&Core.equals(s.fullVars,vars(s.message))&&
@@ -3383,7 +3883,7 @@ const Desk=(()=>{
  async function gateManual(s,t){
    ensure(s,t);
    const p=await profile();ensure(s,t);
-   check(!p.auditOnly&&(p.ok||p.monitor)&&p.key===s.key&&p.name===s.p.name&&p.rules===s.p.rules&&p.legacy===s.p.legacy&&p.monitor===s.p.monitor&&p.mirror===s.p.mirror&&p.ok===s.p.ok,'角色卡配置有变，请重新打开');
+   check(!p.auditOnly&&(p.ok||p.monitor)&&p.key===s.key&&p.name===s.p.name&&p.rules===s.p.rules&&p.legacy===s.p.legacy&&p.monitor===s.p.monitor&&p.mirror===s.p.mirror&&p.ok===s.p.ok&&p.ttPlan===s.p.ttPlan&&p.ttWrite===s.p.ttWrite&&p.ttAnalyze===s.p.ttAnalyze,'角色卡配置有变，请重新打开');
  }
  function notice(s){
    const output=el('deskNotice');output.hidden=false;output.textContent=s;output.scrollIntoView?.({block:'nearest'});
@@ -3438,12 +3938,12 @@ const Desk=(()=>{
  function renderFix(){
    const s=session;
    decision=null;
-   render('<p class="guide">第 '+s.id+' 楼 · 勾选要改的项，预览后再保存。'+(s.p.monitor?'此卡只开放可识别的普通字段。':'')+'</p>'+
+   render('<p class="guide">第 '+s.id+' 楼 · '+(s.p.ttPlan&&!s.p.ttWrite?'本机修正建议，不会修改变量或存档。':'勾选要改的项，预览后再保存。')+(s.p.monitor?'此卡只开放可识别的普通字段。':'')+'</p>'+
      items.map(rowHTML).join('')+
      (items.some(x=>x.close||!x.withheld&&s.map.has(x.path))?'<button class="primary" id="propose">预览所选修改</button>':'')+
      (s.ignored.length?'<p class="guide">另有 '+s.ignored.length+' 项已忽略，在首页可恢复。</p>':'')+
-     '<div class="aid"><p>仅处理本轮检测或 AI 找到的问题。自由调整请到变量管理。本地修正不调用 AI；漏写或无法确定时，可请求当前主模型分析一次，先看发送范围。</p>'+
-     (Quality.presentation(s.scope).ok&&ctx().mainApi==='openai'&&ctx().generateRawData&&ctx().extractMessageFromData&&analysisFields(s).fields.length?
+     '<div class="aid"><p>'+ (s.p.ttPlan&&!s.p.ttWrite?(canAnalyze(ctx())?'可选一次主模型分析，需确认发送范围并可能计费；此状态不修改或保存原回复。':'可核对建议及预览，酒馆原回复不会被修改。'):'仅处理本轮检测或 AI 找到的问题。自由调整请到变量管理。本地修正不调用 AI；漏写或无法确定时，可请求当前主模型分析一次，先看发送范围。')+'</p>'+
+     (canAnalyze(ctx())&&Quality.presentation(s.scope).ok&&ctx().mainApi==='openai'&&ctx().generateRawData&&ctx().extractMessageFromData&&analysisFields(s).fields.length?
        '<button class="minor" id="askAI" '+(saved[s.stamp]?.asked?'disabled':'')+'>'+(saved[s.stamp]?.asked?'这条回复已请求过分析':'查看 AI 分析范围（可选）')+'</button>':'')+'</div>');
    el('deskContent').querySelectorAll('[data-ignore]').forEach(b=>b.onclick=()=>attempt(()=>ignore(items[+b.dataset.ignore],false)));
    el('deskContent').querySelectorAll('[data-restore]').forEach(b=>b.onclick=()=>attempt(()=>ignore(s.ignored[+b.dataset.restore],true)));
@@ -3459,7 +3959,7 @@ const Desk=(()=>{
    return {broader,fields:applicable.filter(f=>!ignored.has(f.path)&&(broader||active.has(f.path)))};
  }
  function showAnalysis(s){
-   ensure(s);
+   ensure(s);check(canAnalyze(ctx()),'当前宿主的模型接口未确认，不发请求');
    const a=analysisFields(s),shown=Quality.presentation(s.scope),rules=s.p.rules||'';
    check(shown.ok,'正文与辅助内容无法可靠分开，本轮不发送 AI 分析');
    const outbound=a.fields.map(f=>({path:'/'+f.parts.join('/'),当前值:f.v}));
@@ -3497,24 +3997,26 @@ const Desk=(()=>{
  function openManager(){
    const c=ctx();
    if(waiting(c)||toolMessage(c.chat.at(-1))||currentFault(c))return;
-   const latest=previous(c,c.chat.length);
-   if(profileNow?.key===chatKey(c)&&profileNow.auditOnly)return;
+   const auditView=profileNow?.key===chatKey(c)&&profileNow.auditOnly;
+   const latest=auditView&&typeof ttInspectVariables==='function'&&ttInspectVariables(c)?{i:c.chat.length-1,data:vars(c.chat.at(-1))}:auditView?null:previous(c,c.chat.length,(typeof isTauriHost==='function'&&isTauriHost())?12:Infinity);
+   if(auditView&&!latest)return;
    if(!latest||testing||flight||generation||pending||taskBusy||undoBusy)return;
-   const id=latest.i,m=c.chat[id],key=chatKey(c),sid=swipe(m),rev=epoch,tail=c.chat.at(-1),card=currentCard(c),comb=Scope.revision();
+   const id=latest.i,m=c.chat[id],key=chatKey(c),sid=swipe(m),rev=epoch,tail=c.chat.at(-1),card=currentCard(c),comb=Scope.revision(),raw=m.mes,ref=typeof vars==='function'?vars(m):null;
    let s,reason='';
-   if(id!==c.chat.length-1||m.is_user||m.is_system||id===0)reason='当前没有可修改的末楼 AI 回复。';
-   else if(!Reader.mayWrite(c))reason='当前为只读模式。';
+   if(auditView)reason='TT 当前候选快照，仅本机查看；不写入或调用模型。';
+   else if(id!==c.chat.length-1||m.is_user||m.is_system||id===0)reason='当前没有可修改的末楼 AI 回复。';
+   else if(!canPlan(c))reason='当前仅可查看变量。';
    else if(!profileNow||profileNow.key!==key)reason='正在识别本卡，稍后请重新打开。';
    else if(!profileNow.ok&&!profileNow.monitor)reason=profileNow.label;
    else try{s=snapshotSession();}catch(e){reason=e.label||'缺少可验证的相邻记录。';}
-   const stat=s?s.before.fields.stat_data:copy(latest.data.stat_data);
+   const stat=s?s.before.fields.stat_data:auditView?latest.data.stat_data:copy(latest.data.stat_data);
    const map=s?Manual.fields(stat,s.p.monitor,true,s.p.legacy):new Map();
    if(s){for(const [path,f] of map)if(Manual.ambiguousRoster(f,s.p,s.base.stat_data))map.delete(path);s.map=map;s.p={...s.p,manager:true};}
    go('manager');session=s;
    const alive=()=>{
      if(dead||waiting(ctx())||currentFault(ctx())||page!=='manager'||rev!==epoch||session!==s)return false;
      const live=ctx();
-     if(key!==chatKey(live)||card!==currentCard(live)||comb!==Scope.revision()||live.chat.at(-1)!==tail||live.chat[id]!==m||swipe(m)!==sid){
+     if(key!==chatKey(live)||card!==currentCard(live)||comb!==Scope.revision()||live.chat.at(-1)!==tail||live.chat[id]!==m||swipe(m)!==sid||m.mes!==raw||(auditView&&(!ttInspectVariables(live)||vars(m)!==ref))){
        go('home');updateMode().catch(()=>{});return false;
      }
      return true;
@@ -3539,7 +4041,18 @@ const Desk=(()=>{
    if(planned.fallback)planned=Manual.plan(s.before,s.base.stat_data,planProfile,values,close,true);
    const mirrorPreview=Manual.mirrorPart(s.before,planned.fields);
    decision=planned;
+   if(!canWrite(ctx())){
+     const text=values.map(x=>x.path+'：'+fmt(s.map.get(x.path).v)+' → '+fmt(x.value)).join('\n')+(close?'\n另需补齐更新指令的结束标签':'');
+     check(text&&!Core.credentialText(text),'建议中包含不宜展示的内容，请重新核对');
+     render('<p class="guide">第 '+s.id+' 楼 · 候选 '+(s.sid+1)+'。以下是本机草案，不写回聊天、变量或存档。'+(planned.only?'本轮原指令与存档无法安全同步。':'已通过本地类型和路径核对，仍需确认实际角色卡规则。')+'</p>'+
+       '<pre id="draftSuggestion" style="white-space:pre-wrap"></pre><button class="primary" id="copyDraft">复制建议</button><button class="minor" id="returnEdit">返回调整</button>');
+     const box=el('draftSuggestion');box.textContent=text;
+     el('copyDraft').onclick=()=>attempt(async()=>{await gateManual(s);check(el('draftSuggestion')===box&&decision===planned,'草案已过期');try{await window.parent.navigator.clipboard.writeText(text);}catch{notice('请长按本机草案手动复制。');return;}if(session===s&&el('draftSuggestion')===box)notice('已复制建议，原聊天未修改。');});
+     el('returnEdit').onclick=()=>{if(session===s&&el('draftSuggestion')===box){decision=null;(returnList||renderFix)();}};
+     return;
+   }
    const oldUndo=ctx().chatMetadata?.[SLOT],older=oldUndo&&oldUndo.version!==VERSION;
+   const ttRisk=isTauriHost()&&typeof TTDevice!=='undefined'&&!TTDevice.isProofTransaction(ctx());
    render('<p class="guide">核对后只更新第 '+s.id+' 楼候选 '+(s.sid+1)+' 并保存。确认后将替换本扩展上一条撤销记录。保存期间请勿切换聊天。</p>'+
      values.map(x=>'<div class="fixrow"><b>'+H(x.path)+'</b><p>'+H(fmt(s.map.get(x.path).v))+' → '+H(fmt(x.value))+'</p></div>').join('')+
      (close?'<p>补齐更新指令的结束标签</p>':'')+
@@ -3547,8 +4060,9 @@ const Desk=(()=>{
      ((s.p.monitor||planned.only)&&planned.retainedDisplay?.length?'<p class="guide">部分自定义显示或变化记录保持原样；变量按预览修改，原楼显示可能暂时不一致。</p>':'')+
      (mirrorPreview.retained.length?'<p class="guide">镜像中独有或原本缺少的可选记录保持原结构；变量值仍会同步。</p>':'')+
      (older?'<p class="risk">存在旧版撤销记录，新版无法读取它。继续修正会替换该记录；如需旧撤销，请先回到旧版完成。</p>':'')+
+     (ttRisk?'<label class="risk"><input type="checkbox" id="ttSingleWrite">本次仅在本设备编辑。已关闭同步接收、自动同步，确认无进行中的同步或其他设备/外部程序编辑此聊天，并已备份。TT 无跨来源内容冲突保护。</label>':'')+
      '<button id="applyFix" class="primary">'+(planned.only?'确认仅改存档':'确认修改并保存')+'</button><button class="minor" id="returnEdit">返回调整</button>');
-   const token=approval={session:s,plan:planned,started:false,submitted:false,undoRecord:oldUndo,undoVersion:oldUndo?.version,undoDigest:oldUndo?.digest};
+   const token=approval={session:s,plan:planned,started:false,submitted:false,ttRisk,undoRecord:oldUndo,undoVersion:oldUndo?.version,undoDigest:oldUndo?.digest};
    el('returnEdit').onclick=()=>{
      if(s!==session||approval!==token)return;
      if(token.submitted){notice('已经提交宿主，正在核对结果；此时不能取消，请稍候。');return;}
@@ -3557,11 +4071,13 @@ const Desk=(()=>{
    el('applyFix').onclick=()=>{
      if(token.started||approval!==token||taskBusy||session!==s||decision!==planned)return;
      if(planned.only&&!el('allowOnly')?.checked){notice('请先确认你了解重算可能丢失修改');return;}
+     if(ttRisk&&!el('ttSingleWrite')?.checked){notice('请先明确确认此次仅本机并已关闭同步与其他写入');return;}
      token.started=true;el('applyFix').disabled=true;notice('正在核对原存档，请等待结果…');
      return attempt(()=>commit(s,planned,token),token);
    };
  }
  async function commit(s,d,t){
+   check(canWrite(ctx()),'当前宿主未开放持久化写入');
    await nativeHost();await gateManual(s,t);
    let fields=d.fields;
    const patch=d.patch||(s.p.legacy&&d.text.match(/<UpdateVariable\s*>[\s\S]*?<\/UpdateVariable\s*>/i)?.[0]);
@@ -3576,7 +4092,7 @@ const Desk=(()=>{
    const rulesHash=await ruleHash(s.p);ensure(s,t);
    const rec={version:VERSION,manual:2,rulesHash,only:d.only,before:s.before,after,ops:d.ops};
    check(Manual.verify(rec),'本次修改无法安全撤销，已阻止写入');
-   const authorize=()=>{ensure(s,t);t.submitted=true;};
+   const authorize=()=>{ensure(s,t);t.submitted=true;return t.ttRisk===true&&el('ttSingleWrite')?.checked===true;};
    const result=await applySnapshot(ctx(),after,rec,s.before,authorize);
    if(writeStatus(ctx())===result&&!s.p.monitor&&!s.p.manager&&!isTest(ctx()))count(s.usedAI?'recovered':'local');
    if(s.key!==chatKey(ctx())||s.epoch!==epoch||s!==session||approval!==t)return;
@@ -3584,6 +4100,7 @@ const Desk=(()=>{
  }
  async function ask(s,allowed,data,t){
    await gateManual(s,t);
+   check(canAnalyze(ctx()),'当前宿主的模型接口未确认，不发请求');
    check(!saved[s.stamp]?.asked&&Quality.presentation(s.scope).ok&&!inRequest&&t.data===data,'不能重复请求或正文/发送范围未确认');
    check(allowed.length,'没有可安全分析的字段');
    check(data.length<=75000&&!/\{\{|<%/.test(data),'数据量过大或含模板，请手动修改');
@@ -3688,7 +4205,7 @@ const Desk=(()=>{
    el('manager').onclick=openManager;
    el('tags').onclick=openTags;
  }
- return {setup,leave,reset,paint,hash,badge,describeStory,latestRow,profileChanged,canWrite,dispose:()=>{clearManager();badge(false);},get busy(){return taskBusy;}};
+ return {setup,leave,reset,paint,hash,badge,describeStory,latestRow,profileChanged,canPlan,canWrite,canAnalyze,dispose:()=>{clearManager();badge(false);},get busy(){return taskBusy;}};
 })();
 // reader.js
 // Shared reader. Only its own settings and bounded ignore fingerprints persist.
@@ -3709,7 +4226,8 @@ const Reader=(()=>{
  const tt=()=>typeof isTauriHost==='function'&&isTauriHost();
  const turnBusy=c=>typeof turnWaiting==='function'&&turnWaiting(c);
  const single=c=>(c.groupId==null||c.groupId==='')&&c.characterId!=null&&!!c.getCurrentChatId();
- const mayWrite=c=>single(c)&&!tt()&&!isAudit(c)&&['smart','manual'].includes(mode(c));
+ const mayPlan=c=>single(c)&&!isAudit(c)&&['smart','manual'].includes(mode(c));
+ const mayWrite=c=>mayPlan(c)&&(!tt()||(typeof ttWriteTrial==='function'&&ttWriteTrial()));
  const automatic=c=>single(c)&&['smart','read'].includes(mode(c));
  const wantsReminder=c=>single(c)&&!tt()&&!isAudit(c)&&mode(c)==='smart'&&options(c).mvuReminder===true;
  const awake=c=>single(c)&&mode(c)!=='off'&&(!el('sheet').hidden||(automatic(c)&&(watching()?watchCard:enabled)));
@@ -3774,7 +4292,7 @@ const Reader=(()=>{
  function controls(c){
    const good=single(c),k=mode(c);
    el('globalMode').value=db.mode;el('cardMode').value=options(c).mode||'';
-   const ttLabel={smart:'自动本地/只读检查新回复。',read:'只在本地核对。',manual:'打开面板时才进行本地检查。',off:'暂停守护，原角色卡照常运行。'};
+   const ttLabel={smart:'自动本地检查新回复；满足规则时可预览修正建议。',read:'只在本地核对。',manual:'打开面板时才进行本地检查；满足规则时可预览修正建议。',off:'暂停守护，原角色卡照常运行。'};
    el('cardMode').disabled=!good;el('modeHint').textContent=good?(tt()?ttLabel[k]:labels[k]):'仅支持单人聊天。';
    el('diagnose').disabled=!good||isAudit(c);
    el('diagnose').hidden=isAudit(c);
@@ -3816,9 +4334,12 @@ const Reader=(()=>{
    el('modeSummary').textContent=activeEffect+' · '+(options(c).mode?'本卡设置':'跟随默认');
    for(const id of ['scan','export','localLabel'])el(id).hidden=!!fault||activeTurn||audit||normal||off;
    if(fault||activeTurn||audit||!mayWrite(c)||off||normal||waiting){
-     el('undo').hidden=el('fix').hidden=el('restoreIgnored').hidden=el('self').hidden=true;
+     el('undo').hidden=el('self').hidden=true;
    }
-   if(fault||activeTurn||audit||normal||off)el('manager').hidden=true;
+   if(fault||activeTurn||audit||!mayPlan(c)||off||normal||waiting||(!mayWrite(c)&&!p?.ttPlan)){
+     el('fix').hidden=el('restoreIgnored').hidden=true;
+   }
+   if(fault||activeTurn||audit&&!(typeof ttInspectVariables==='function'&&ttInspectVariables(c))||normal||off)el('manager').hidden=true;
    if(activeTurn&&live){
      el('floor').textContent='守护状态';
      el('outcome').textContent='等待本轮结果';
@@ -4000,7 +4521,7 @@ const Reader=(()=>{
    el('diagnose').onclick=settings;
 
  }
- return {read,setup,paint,controls,wantsReminder,retry:()=>{if(waiting&&!waitTimer)reset();},reminder:value=>{reminder=value;},reset,schedule,mode,automatic,awake,mayWrite,single,get waiting(){return waiting;}};
+ return {read,setup,paint,controls,wantsReminder,retry:()=>{if(waiting&&!waitTimer)reset();},reminder:value=>{reminder=value;},reset,schedule,mode,automatic,awake,mayPlan,mayWrite,single,get waiting(){return waiting;}};
 })();
 // selftest.js
 // Exercise the production verifier, MVU, storage and undo on one dedicated
@@ -4388,6 +4909,7 @@ function boot() {
     });
   }
   listen(e.CHAT_CHANGED,()=>{
+    if(typeof TTDevice!=='undefined'&&isTauriHost())TTDevice.noteChatChanged();
     Reader.reminder('');Desk.profileChanged(null);invalidate();
     nativeStats=null;monitorKey=null;legacyKey=null;readOnlyKey=null;auditOnlyKey=null;
     el('story').hidden=true;el('story').textContent='';

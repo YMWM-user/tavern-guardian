@@ -93,8 +93,8 @@ function start(){
     instance=mountGuard({menu:menuNode,allowed:()=>active&&!!instance&&!getSettings().paused&&!conflictReason()});
     owner=instance.host;
     const tt=owner?.dataset.mvuGuardTauriReadOnly==='true';
-    text(settingsNode?.querySelector('.mg-native-cap'),tt?'TT 兼容测试：只读核对及正文查看，不修改变量，不发送模型请求，也不注入提醒。':'手动修正需预览后确认。仅保留最近一次整批撤销。AI 分析须另行确认。');
-    announce(tt?'TT 兼容测试已就绪 · 仅本地/只读':'已就绪 · 修正前请核对目标与数值');
+    text(settingsNode?.querySelector('.mg-native-cap'),tt?'TT默认安全核对与草案；完成本机自检及明确试用后才可能手动保存。':'手动修正需预览后确认。仅保留最近一次整批撤销。AI 分析须另行确认。');
+    announce(tt?'TT 已就绪 · 默认安全模式':'已就绪 · 修正前请核对目标与数值');
     return true;
   }catch(e){console.error('Guard startup failed',e.name,e.message);announce('启动失败，请检查扩展环境后刷新。');return false;}
 }
