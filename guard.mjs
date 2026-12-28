@@ -1,8 +1,8 @@
 import {reviewFindings} from './evidence.mjs';
-export const GUARD_VERSION="0.2.10";
+export const GUARD_VERSION="0.2.11";
 export function mountGuard({menu,allowed:hostAllowed}){
 const VERSION=GUARD_VERSION;
-const PANEL="<style>:host{all:initial;position:fixed;right:max(10px,env(safe-area-inset-right));top:clamp(8px,78vh,calc(100vh - 110px));top:clamp(8px,78dvh,calc(100dvh - 110px));z-index:9998;--ui:\"Noto Sans SC\",\"PingFang SC\",\"Microsoft YaHei UI\",\"Microsoft YaHei\",\"MiSans\",\"HarmonyOS Sans SC\",\"Noto Sans CJK SC\",system-ui,sans-serif;--book:\"Noto Serif SC\",\"Songti SC\",\"Source Han Serif SC\",\"Noto Serif CJK SC\",\"STSong\",serif;font:14px/1.55 var(--ui);color:#f2f6fa;--muted:#acb9c7;--mint:#86e8ca;--signal:var(--mint);--bg:#141c26;--line:#ffffff17;color-scheme:dark;letter-spacing:normal;-webkit-text-size-adjust:100%;font-variant-numeric:tabular-nums}\n:host([data-tone=\"warn\"]){--signal:#ffd08b}:host([data-tone=\"busy\"]),:host([data-tone=\"idle\"]){--signal:#acd4ff}\n:host([hidden]),[hidden]{display:none!important}*{box-sizing:border-box}\nbutton,input,textarea{font:inherit;color:inherit;cursor:pointer;margin:0;touch-action:manipulation}\nbutton{padding:0;border:0;background:none;transition:background-color .15s,color .15s}\nbutton:disabled{opacity:.55;cursor:default}button:focus-visible,textarea:focus-visible,input:not([type=text]):focus-visible{outline:2px solid var(--mint);outline-offset:2px}\nbutton:active:enabled{background-color:#ffffff12}\nsvg:not(.scape){display:block;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;width:21px;height:21px;flex-shrink:0;pointer-events:none}\n#open{display:flex;align-items:center;gap:8px;min-height:40px;border:1px solid #ffffff25;border-radius:28px;padding:8px 15px;font-weight:700;font-size:13px;background:#141c26f7;box-shadow:0 5px 18px #0004;letter-spacing:.05em;white-space:nowrap}\ni{border-radius:50%;width:8px;height:8px;background:var(--signal);box-shadow:0 0 9px var(--signal)}\n#sheet{width:min(378px,calc(100vw - 24px));max-height:min(86vh,666px);max-height:min(86dvh,666px);overflow:auto;overscroll-behavior:contain;position:fixed;right:max(12px,env(safe-area-inset-right));top:50vh;top:50dvh;transform:translateY(-50%);touch-action:pan-y;border:1px solid #ffffff25;background:var(--bg);border-radius:23px;box-shadow:0 14px 55px #0006,0 2px 8px #0003;padding:0 16px 16px;text-align:left;scrollbar-width:thin;scrollbar-color:#455264 transparent;overflow-wrap:anywhere}\n#grip,#open{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}\n#grip:active,#open:active{cursor:grabbing}\n#grip{position:sticky;top:0;z-index:1;background:var(--bg);display:flex;align-items:center;height:61px;gap:9px;padding:0 2px}\n#back:not([hidden])+#mark{display:none}\n#grip #mark{color:var(--mint);width:24px;height:24px}\nh2{font-size:18px;line-height:1.35;font-weight:650;margin:0}\n#dismiss,#back{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;color:var(--muted)}\n#dismiss{margin:0 -9px 0 auto}#back{margin:0 -6px 0 -11px}\n.sky{position:relative;isolation:isolate;overflow:hidden;border:1px solid #defbff1f;border-radius:16px;background:#163638}\n.scape{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-2}\n.headline strong{font-weight:650}\n.headline svg{color:var(--signal);width:23px;height:23px}\n.headline circle{fill:currentColor;stroke:none}\n.headline path{stroke:#133334;stroke-width:2.5}\n#attention,#idleTick,:host(:not([data-tone=\"ok\"])) #okTick{display:none}\n:host([data-tone=\"warn\"]) #attention,:host([data-tone=\"busy\"]) #idleTick,:host([data-tone=\"idle\"]) #idleTick{display:block}\n#apiDiagnostic,#explanation,#differences{font-size:13px;line-height:1.6;white-space:pre-line;padding:12px 13px;margin-top:10px;border-radius:12px;background:#ffffff08;color:#d3dee8}\n#differences,:host([data-tone=\"warn\"]) #explanation{background:#efac4512;color:#ffda9d}\n.switch{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;min-height:39px;margin:11px 4px 0}\n#toggleLabel,b{font-size:15px;font-weight:600;line-height:1.5}\ninput:not([type=text]){appearance:none;-webkit-appearance:none;flex-shrink:0;width:42px;height:24px;background:#475568;border-radius:20px;padding:3px;border:none}\ninput:not([type=text]):before{content:\"\";display:block;background:#f5fbff;width:18px;height:18px;border-radius:50%;transition:transform .16s}\ninput:not([type=text]):checked{background:var(--mint)}input:not([type=text]):checked:before{background:#143b36;transform:translateX(18px)}\np,.row small{font-size:13px;line-height:1.55;color:var(--muted);margin:0}\n#explain{margin:0 4px 17px;text-wrap:pretty}\n.menu,#statRows,.group{background:#1c2734;border:1px solid #ffffff0c;border-radius:15px;overflow:hidden}\n.row{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:13px 12px;position:relative;min-height:69px}\n.row+.row:before{content:'';height:1px;position:absolute;right:14px;top:0;left:58px;background:var(--line)}\n.icon{color:#86e8ca;background:#73d7bd13;border-radius:11px;width:36px;height:36px;display:grid;place-items:center;flex-shrink:0}\n#export .icon{color:#b6bcff;background:#aba4ff19}\n.row .arr{width:16px;height:16px;color:#91a2b6;margin-left:auto}\n.row small{display:block;font-size:12.5px;margin-top:2px}\n.minor,.primary{min-height:42px;border-radius:11px;display:flex;align-items:center;gap:7px;justify-content:center;width:100%;font-weight:600}\n.minor{border:1px solid #ffffff2b;color:var(--mint);margin-top:10px}\n.primary{background:var(--mint);color:#0b3330;margin-top:14px}\n#intro{margin:0 2px 14px}\n#privacy,#copied,.note{font-size:13px;margin:12px 2px 0;line-height:1.6;color:var(--muted);white-space:pre-line}\n#copied{color:var(--mint)}\n#results h3{margin:0 0 9px;font-size:16px;font-weight:600;color:var(--mint)}\n#results h3.warning{color:#ffcd87}\n#results .issue{color:#ffdaa1;white-space:pre-line;background:#ffbe630d;border-radius:12px;padding:11px 13px;font-size:13px;line-height:1.65;margin-top:10px}\n.pair{display:flex;align-items:baseline;justify-content:space-between;gap:15px;padding:11px 1px;margin:0 14px;color:#c9d4de;font-size:13px}\n.pair+.pair{border-top:1px solid var(--line)}\n.pair strong{font-weight:600;color:white;font-size:14px;text-align:right}\ntextarea{width:100%;font:12px/1.6 monospace;border:1px solid var(--line);overflow-wrap:anywhere;border-radius:8px;background:#101721;padding:10px;margin-top:10px;cursor:text}\n@media(hover:hover){button:hover:enabled{background-color:#ffffff08}#dismiss:hover,#back:hover{color:white}.primary:hover:enabled{background-color:#9cf5d9}#open:hover{background-color:#223144}}\n@media(max-width:370px){#sheet{padding:0 11px 11px}.row{gap:9px;padding:12px 9px}.row small{font-size:12px}.message{padding-left:13px}.headline{font-size:19px}.sky:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#132a3650,transparent);z-index:-1}}\n@media(max-height:530px){#sheet{max-height:91vh}#grip{height:50px}}\n@media(prefers-reduced-motion:reduce){input:not([type=text]):before,button{transition:none}}\n\n.tools2,.fixhead,.editor,.editval{display:flex;align-items:center;justify-content:space-between;gap:10px}\n.tools2 button,.editor button,.fixhead button{min-height:40px;padding:6px 12px;background:#253446;color:#cae1ef;border-radius:11px;font-size:13px;flex-shrink:0}\n.tools2 button{flex:1;margin-top:12px;font-weight:600}\n#desk h3{font-size:15px;margin:16px 0 4px}\n#desk button{cursor:pointer}#desk .guide{margin:4px 2px 12px;color:#c2d1db}\n#desk .primary,.editor,.aid{margin-top:14px}.aid{border-top:1px solid var(--line);padding-top:12px}\n.fixrow{padding:12px 14px;background:#1d2b3a;border-radius:15px;margin:10px 0}\n.fixhead{font-size:13px}.fixhead button{min-height:35px;padding:4px 10px;color:#f2c287}\n.fixhead label,.risk{display:flex;align-items:center;gap:9px;cursor:pointer}\n#desk input[type=checkbox]{appearance:auto;-webkit-appearance:checkbox;width:19px;height:19px;border-radius:5px;accent-color:var(--mint);padding:0}\n#desk input[type=checkbox]:before{display:none}#desk b{font-size:14px}\n#desk input[type=text],#desk select{appearance:auto;display:block;border:1px solid #ffffff28;background:#111b25;color:#eef6ff;border-radius:9px;padding:9px;font:inherit;width:100%;min-width:0;max-width:100%;min-height:40px;cursor:auto;user-select:text}\n#desk .editval{margin-top:9px;font-size:13px;color:#bdcdda}.editval input,.editval select{flex:1}\n#desk .tag{display:block;margin:14px 0;font-size:13px;color:#c4d9e3}#desk .tag input{margin-top:6px}\n#desk pre{white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-height:24vh;background:#0e1720;padding:12px;border-radius:12px;font:inherit;font-size:13px;line-height:1.65;color:#cedde5;user-select:text}\n#deskNotice,.risk{margin-top:10px;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.55;background:#4c3928;color:#ffd48c}\n.fixrow p{margin-top:4px}\n\n.vm-top,.vm-head,.vm-nav{display:flex;align-items:center;justify-content:space-between;gap:8px}\n.vm-top{margin:0 2px 12px;color:var(--mint)}\n.vm-top span,.vm-head small{font-size:12px;color:var(--muted);flex:none}\n.vm-note,#vmError{color:#ffd08b;font-size:13px;margin-bottom:10px}\n.vm-nav{gap:4px;margin:10px 0;padding:3px;border-radius:12px;background:#0e161f}\n.vm-nav button{flex:1;border-radius:9px;font-size:13px;min-height:36px;color:#aebed0}\n.vm-nav [aria-pressed=true]{color:var(--mint);background:#203f42;font-weight:650}\n#desk #vmSearch:focus,#desk #vmValue:focus{outline:1px solid var(--mint)}\n#desk #vmGroup{font-size:13px;background:#1b2836;border-color:transparent}\n.vm-section{margin-top:13px;background:#1b2734;border-radius:16px;overflow:hidden}\n.vm-head{padding:12px 14px;background:#223242;color:#cde0f1}\n.vm-item{display:grid;grid-template-columns:minmax(60px,1fr) minmax(0,1.5fr) auto;align-items:center;width:100%;min-height:47px;padding:10px 13px;gap:9px;text-align:left;font-size:13px;color:#bccbd8}\n.vm-item+.vm-item{border-top:1px solid var(--line)}\n.vm-item strong{color:#f0f6fc;text-align:right;font-weight:500;overflow-wrap:anywhere}\n.vm-item small{font-size:12px;color:#a2b2c4}\n.vm-item small:last-child{line-height:1.2}\n.vm-item[data-draft=true]{background:#203b3d}\n.vm-item[data-draft=true] :is(strong,small){color:var(--mint)}\n.vm-item:not([data-draft=true]) small:only-of-type{font-size:12px}\n.vm-bar{position:sticky;bottom:-16px;background:linear-gradient(transparent,var(--bg) 22%);padding:1px 0 15px}\n.vm-detail{border-radius:16px;background:#1d2b3a;padding:16px;user-select:text}\n.vm-detail strong{display:block;font-size:19px;color:var(--mint)}\n.vm-detail small{display:block;color:var(--muted);margin:12px 0 3px}\n.vm-detail div{white-space:pre-wrap;max-height:32vh;overflow:auto}\n#desk #vmValue{font-size:16px}\n\n#desk .tag-entry{display:flex;align-items:stretch;gap:6px;margin-top:6px}\n#desk .tag-entry input{flex:1;margin:0}\n.tag-toggle{width:44px;flex:none;background:#253446;border-radius:9px;color:var(--mint);font-size:18px}\n.tag-list{border:1px solid var(--line);border-radius:10px;padding:8px;margin-top:5px;max-height:25vh;overflow:auto;background:#182431}\n.tag-choice{display:flex;align-items:center;gap:10px;min-height:36px}\n.tag-choice input:disabled+span{opacity:.55}\n#desk .tag-choice input{margin:0}\n#desk details{margin:10px 0;color:#c4d9e3;font-size:13px}\n#desk details summary{cursor:pointer;min-height:36px;line-height:36px}\n.analysis-fields{max-height:20vh;overflow:auto;padding:6px;background:#111b25}\n\n\n/* Shared controls */\n:host{--bg:#111923;--surface:#192633;--surface-top:#223342;--line:#9ab6c51f;--muted:#b1bfcd;--mint:#8de9ce;--amber:#ffd092;color:#eef5f8}\n#sheet{width:min(394px,calc(100vw - 24px));border-color:#9cb1c737;border-radius:24px;box-shadow:0 12px 36px #0006;padding:0 16px 16px}\n#back,#dismiss{width:44px;height:44px;flex:none;border-radius:12px}\n#open{min-height:44px;border-color:#8de9ce42;background:#14222d;color:#dffbf3;box-shadow:0 4px 14px #0004}\n.tools2{gap:8px;align-items:stretch}\n.tools2 button{flex:1 1 0;min-height:44px;min-width:0;overflow-wrap:anywhere;margin-top:11px;border:1px solid #8de9ce38;border-radius:12px;background:#1c2d37;color:#d5f3ec}\n.control-card{margin-top:12px;border:1px solid var(--line);border-radius:14px;background:#182531;padding:8px 12px}\n.control-card .switch{margin:0;min-height:44px}\n.control-card #explain{margin:1px 0 5px}\n.control-card #toggleLabel{font-size:14px}\n.section-label{display:flex;align-items:center;gap:8px;color:#b3c4d1;font-size:12px;line-height:1.4;font-weight:650;letter-spacing:.05em;margin:14px 1px 7px}\n.section-label:after{content:\"\";height:1px;background:var(--line);flex:1}\n.menu,#statRows,.group{background:var(--surface);border:1px solid var(--line);border-radius:14px}\n.row{min-height:65px;padding:12px;gap:10px}\n.row small{color:#b1c2cf}\n.icon{border:1px solid #8de9ce26;border-radius:10px;background:#1f3940}\n#export .icon{border-color:#b6bcff29;background:#282f46}\n.minor,.primary{min-height:44px;padding:9px 12px;border-radius:11px;line-height:1.35;text-align:center}\n.minor{border-color:#8daec544;background:#192835;color:#c2e7de}\n.primary{background:#8de9ce;color:#0b302b;border:1px solid #a6f3de;font-weight:700}\n#confirmAI{background:#f3c58c;color:#3b2919;border-color:#ffd6a2}\n.risk+#applyFix{background:#f3c58c;color:#3b2919;border-color:#ffd6a2}\n#vmDrop{color:#ffd092;border-color:#c9955c62}\n#restoreIgnored{color:#eac78e;border-color:#be985e52}\n#desk .guide{color:#c7d5df;line-height:1.6;margin:3px 1px 11px}\n#desk .tag{display:block;margin:13px 0;font-size:13px;color:#d7e4ec}\n#desk .tag>label{font-weight:650}\n#desk input[type=text],#desk select{min-height:44px;border-color:#a4b9c93b;background:#101b25;border-radius:11px;padding:10px 11px;color:#f0f6fa}\n#desk input[type=text]{cursor:text}\n#desk input[type=text]::placeholder{color:#91a3b4;opacity:1}\n#desk .scope-state{display:flex;align-items:flex-start;gap:8px;margin:10px 0 12px;padding:10px;background:#172932;border:1px solid #8de9ce2c;border-radius:12px;line-height:1.5;color:#cfe2e6}\n.scope-pill{flex:none;display:inline-block;border-radius:99px;padding:4px 8px;line-height:1.2;font-weight:650;font-size:11.5px;white-space:nowrap}\n.scope-pill.auto{color:#a6f1dc;background:#203e40;border:1px solid #8de9ce42}\n.scope-pill.custom{color:#ffdda8;background:#453627;border:1px solid #d7a96c52}\n#scopeMode>span:last-child{min-width:0;overflow-wrap:anywhere}\n#scopeSources{border-left:2px solid #6ba99a;padding:5px 9px;margin:2px 0 12px;color:#c2d5de}\n#range{border-top:1px solid var(--line);padding-top:9px;margin:12px 0 6px;color:#d0e7e2;font-weight:600}\n#desk pre{background:#0d1821;border:1px solid #8fa9bd25;border-radius:11px;margin:6px 0 10px;padding:12px;line-height:1.65;color:#e0eaf0}\n#desk .tag-entry{gap:7px}\n.tag-toggle{width:44px;min-height:44px;background:#223641;border:1px solid #8de9ce37;border-radius:11px;color:#a3f0db}\n.tag-toggle[aria-expanded=true]{background:#25464a;border-color:#8de9ce7a}\n.tag-list{border-color:#8de9ce25;border-radius:12px;background:#1a2b36;padding:8px 10px}\n.tag-list>p{padding-bottom:6px;border-bottom:1px solid var(--line)}\n.tag-choice{min-height:44px;padding:3px 0;color:#d2e1e9}\n#desk input[type=checkbox]{width:21px;height:21px}\n#desk details{border:1px solid var(--line);border-radius:11px;padding:0 10px;background:#172530;color:#d4e3e8}\n#desk details summary{min-height:44px;line-height:1.45;padding:12px 2px;cursor:pointer}\n#desk details p{padding-bottom:6px}\n.fixrow{padding:11px 13px;border:1px solid #a8bfce25;border-radius:14px;background:#1a2936}\n.fixhead{min-height:44px;gap:9px}\n.fixhead label{min-width:0;min-height:44px;flex:1;overflow-wrap:anywhere}\n.fixhead b{overflow-wrap:anywhere}\n.fixhead button{min-width:44px;min-height:44px;background:#243341;border:1px solid #bca17b2b;color:#f5cb92}\n#desk .editval{min-height:44px;align-items:center}\n.fixrow p{color:#c4d3df}\n.aid{border:1px solid var(--line);background:#182731;border-radius:13px;padding:11px 12px}\n.aid p{color:#c2d2dd}\n.analysis-info,.analysis-risk{padding:12px;border:1px solid var(--line);border-radius:13px;background:#192a35;margin:5px 0 11px}\n.analysis-info .section-label,.analysis-risk .section-label{margin:0 0 8px}\n.analysis-info .guide{margin-bottom:9px}\n.analysis-info details{margin:6px 0 0;background:#121f2a}\n.analysis-risk{background:#322a23;border-color:#daa86549;color:#f7d6a8}\n.analysis-risk p,.analysis-risk .section-label{color:#f0d2aa}\n.analysis-risk .section-label:after{background:#daa86539}\n.analysis-fields{max-height:20vh;background:#121f2a;padding:7px 8px;border-top:1px solid var(--line)}\n#deskNotice,.risk{background:#362b22;border:1px solid #daa15d63;color:#ffdbac}\n.risk{min-height:44px}\n.vm-top{margin:4px 1px 11px;gap:8px;color:#d4f5eb}\n.vm-top b{min-width:0;overflow-wrap:anywhere}\n.vm-top span{padding:4px 8px;color:#b8d8d5;border-radius:99px;background:#213640;border:1px solid #8de9ce29}\n.vm-nav{border:1px solid var(--line);background:#131f29;gap:3px;padding:3px}\n.vm-nav button{min-height:44px;min-width:0;padding:3px;overflow-wrap:anywhere;font-size:12.5px}\n.vm-nav [aria-pressed=true]{color:#b5f8e4;background:#244448;border:1px solid #8de9ce56}\n#desk #vmGroup{background:#192c37;border-color:#a4b9c934}\n.vm-section{border:1px solid var(--line);border-radius:14px;background:#192733}\n.vm-head{padding:11px 13px;background:#223441;border-bottom:1px solid #9bbdcb1d;color:#d3e2eb}\n.vm-head b{min-width:0;overflow-wrap:anywhere}\n.vm-head small{color:#a9bdcb}\n.vm-item{min-height:47px;padding:10px 13px;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) auto}\n.vm-item>span{min-width:0;overflow-wrap:anywhere}\n.vm-item small:last-child{color:#a9c4d2}\n.vm-item[data-draft=true]{background:#203a3e}\n.vm-item[data-draft=true] small:last-child{padding:3px 5px;border-radius:99px;background:#2a5050;color:#b1f4e1}\n.vm-detail{border:1px solid #8de9ce2a;background:#1a2b36;border-radius:14px}\n.vm-bar{bottom:-16px;background:var(--bg);padding:4px 0 14px}\n:where(button,input,select,textarea,summary):focus-visible{outline:2px solid #a2f0da!important;outline-offset:2px}\nbutton,input:not([type=text]):before{transition:none}\n@media(hover:hover){\n .minor:hover:enabled,.tag-toggle:hover:enabled{background:#253d46;border-color:#8de9ce70}\n .primary:hover:enabled{background:#a6f1dc}\n #confirmAI:hover:enabled,.risk+#applyFix:hover:enabled{background:#ffdbaa}\n .row:hover:enabled,.vm-item:hover:enabled{background:#20323f}\n}\n@media(max-width:370px){\n #sheet{padding:0 11px 11px}\n #grip{height:59px;margin-bottom:7px}\n .row{padding:10px 9px}\n .tools2 button{padding:7px 7px;font-size:12px;line-height:1.3}\n .vm-nav{gap:2px}\n .vm-nav button{font-size:12px}\n #desk .scope-state{padding:9px;gap:6px}\n .scope-pill{padding:4px 6px;font-size:11px}\n .vm-item{gap:6px;padding:9px 10px}\n .vm-bar{bottom:-11px;padding-bottom:10px}\n}\n@media(max-height:530px){#grip{height:54px}}\n\n.control-card .float-setting{margin-top:5px;padding-top:4px;border-top:1px solid var(--line)}\n.control-card .float-setting span{font-size:14px;font-weight:650}\n#floatExplain{margin:1px 0 5px}\n#open[data-compact=true]{position:fixed!important;left:auto!important;right:0!important;top:clamp(8px,70vh,calc(100vh - 52px))!important;top:clamp(8px,70dvh,calc(100dvh - 52px))!important;bottom:auto!important;transform:none!important;box-sizing:border-box;width:44px;height:44px;min-height:44px;padding:3px 2px;gap:2px;flex-direction:column;justify-content:center;border-radius:12px 0 0 12px;font-size:10px;letter-spacing:0;cursor:pointer}\n#open[data-compact=true] i{width:6px;height:6px}\n\n#options{display:grid;place-items:center;margin-left:auto;min-width:44px;min-height:44px;color:#b1bfcd}\n#grip #options:not([hidden])+#dismiss{margin-left:-7px}\n#policy{padding:10px 14px;margin-top:10px}\n#policy label,.check-type{display:flex;min-height:48px;align-items:center;justify-content:space-between;gap:8px}\n#policy select,#minChars{font:inherit;max-width:58%;min-height:44px;border:1px solid #455562;color:#e4f4fa;background:#111e2a;border-radius:10px;padding:0 9px}\n#copyNote,#modeHint,.check-type+p{font-size:13px;color:var(--muted);margin:6px 0}\n:host([data-hard=true]) #quality{color:#ffbdb8;border-color:#d6898059;background:#392429}\n:host([data-hard=true]) #open i{background:#ff827a}\n#quality[data-quiet=true]{color:#bacbdb;background:#192835;border-color:#8daec544}\n#readerText,.evidence{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.8;user-select:text;cursor:text}\n.evidence{font-size:13px;color:#cbd7de}\n#desk .check-type input[type=checkbox]{width:20px;height:20px;accent-color:var(--mint)}\n#sheet .actionlink{min-height:44px;width:100%;color:var(--mint)}\n#open{min-height:44px}\n\n#desk #diag{color:#c3d6e2;font-size:13px;line-height:1.65;margin:0 1px 12px}\n#desk .readerChecks{padding:4px 14px 9px;margin-bottom:12px}\n.readerChecks .check-type+.check-type{border-top:1px solid var(--line)}\n#desk .readerChecks+p,#desk #resetTypes+p{margin:16px 1px 4px;color:var(--muted);font-size:13px}\n#modeHint:empty{display:none}\n\n/* A single horizon, followed by actions and a quieter navigation list. */\n:host{--shore:#112d3c;--bg:#0f1925;--line:#a9c9ed22;--signal:#8df2d2}\n:host([data-tone=idle]),:host([data-tone=busy]){--signal:#b6d5ff}\n:host([data-tone=warn]){--shore:#352930;--signal:#ffd08b}\n:host([data-hard=true]){--signal:#ffaaa1}\n#sheet{padding:0 16px 14px;border-color:#a1c4ed36;box-shadow:0 20px 56px #040c1b66,0 2px 4px #09111b44;line-break:strict}\n#grip{height:61px;gap:7px;margin:0 -1px 3px;border:none}\n#grip h2{min-width:0;font-size:17px;letter-spacing:.025em;font-weight:650}\n#grip #mark{width:23px;height:23px}\n#version{font-size:11.5px;color:#a4b6cb;line-height:1.4;margin-top:3px}\n#options,#dismiss,#back{border-radius:50%;color:#b2c3d8}\n#options svg,#dismiss svg{width:20px;height:20px}\n#grip #options:not([hidden])+#dismiss{margin-left:-10px}\n.sky{border-radius:17px;border:1px solid #c7f4ff28;background:linear-gradient(90deg,var(--shore) 28%,#172d49);box-shadow:inset 0 1px #d3eaff06}\n.scape{top:auto;bottom:0;left:auto;right:0;height:auto;width:100%;max-height:100%;mask-image:linear-gradient(transparent,#000 13%)}\n.message{min-height:clamp(112px,36vw,144px);padding:16px 0 16px 18px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;width:66%;text-shadow:0 1px 4px #06192966}\n#floor{font-size:12px;line-height:1.5;font-weight:500;letter-spacing:.035em;color:#c3d8e5}\n.headline{display:flex;align-items:center;gap:7px;font-size:clamp(18px,5.35vw,22px);line-height:1.36;letter-spacing:.01em;margin:6px 0}\n.headline strong{font-weight:670;text-wrap:balance}\n.headline svg{height:1em;width:1em}\n#context{font-size:13px;color:#d1e4ec;line-height:1.6;text-wrap:balance}\n#readTools{gap:10px;margin:13px 0 0}\n#readTools button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;margin:0;font-size:14px;font-weight:600;border-radius:13px}\n#readTools svg,#copyFull svg{width:18px;height:18px}\n#readBody{background:#8de9ce;color:#0b302b;border-color:transparent}\n#copyBody{background:#203044;color:#e1edf7;border-color:#a9cdf026}\n.routes{background:#182634;border-radius:15px;border:1px solid var(--line);margin-top:13px;overflow:hidden}\n.route{display:flex;align-items:center;gap:10px;width:100%;position:relative;min-height:50px;padding:7px 14px;color:#e0ebf5;cursor:pointer;font-weight:510;text-align:left;font-size:14px;list-style:none}\n.route::-webkit-details-marker{display:none}\n.route>svg{width:19px;height:19px;color:#a6c1d9}\n#manager svg{color:#8de9ce}\n.route small{min-width:0;max-width:41%;margin-left:auto;color:#b1c5da;font-size:12px;font-weight:425;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.route:after,#quality:after,#fix:after{content:\"\";flex:none;width:7px;height:7px;margin:0 2px 0 auto;border:solid currentColor;border-width:1.6px 1.6px 0 0;transform:rotate(45deg)}\n.route:after{color:#8ba4bd}\n.route small:empty{display:none}\n#tags:after,#more summary:after{margin-left:1px}\n.route:not([hidden])~#tags:before,.route:not([hidden])~#more summary:before{content:\"\";position:absolute;height:1px;top:0;left:42px;right:14px;background:var(--line)}\n#more summary:after{transform:rotate(135deg) translate(-1px,1px)}\n#more[open] summary:after{transform:rotate(-45deg) translate(-1px,1px)}\n#more[open]{padding:0 11px 12px;background:#141f2d}\n#more[open] summary{padding-inline:3px}\n#more[open] summary:before{left:-11px;right:-11px}\n#more .control-card{margin-top:0}\n#more .menu:has(>button:not([hidden])){margin-top:8px}\n#more .menu:not(:has(>button:not([hidden]))){display:none}\n#policy select,#minChars{padding:0 10px;font-size:14px}\n#policy label+label{margin-top:4px}\n#modeSummary{color:#a1e7d4}\n#quality,#fix{display:flex;align-items:center;min-height:50px;width:100%;margin-top:11px;padding:11px 16px;background:#ffd49b;color:#3b2815;font-weight:650;font-size:14px;border-radius:13px;line-height:1.45;text-align:left}\n#quality:not([data-quiet=true]):has(~#fix:not([hidden])){background:#362d26;color:#ffda9d}\n#home #differences:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 14px;background:#232a34;color:#c2cfdf}\n#differences span{min-width:0}\n#differences b{color:#e6eef8;margin-left:4px}\n#differences span:last-child b{color:#ffda9d}\n#copyNote{color:var(--mint);text-align:center}\n#desk .guide{line-height:1.75}\n#desk .evidence{color:#d1dfec;font-size:14px;line-height:1.8;margin-top:8px}\n#desk .fixrow{padding:14px}\n#desk .fixrow>b{font-weight:650;color:#ffda9d;font-size:16px}\n#desk .fixrow .tools2 button{margin-top:14px}\n#desk .fixrow [data-once]{color:var(--mint);background:#203c42}\n#desk .fixrow [data-mute]{color:#c2d2e1;background:#233342}\n#desk .check-type input[type=checkbox]{appearance:none;-webkit-appearance:none;background:#42596b;border-radius:20px;padding:3px;width:38px;height:22px}\n#desk .check-type input:before{display:block;width:16px;height:16px}\n#desk .check-type input:checked{background:var(--mint)}\n#desk .check-type input:checked:before{transform:translateX(16px)}\n#desk .check-type{font-weight:480}\n.readingBar{display:flex;align-items:center;gap:3px;margin:0 0 9px}\n.readingBar span{font-size:13px;color:#b7c8db;margin-right:auto}\n.readingBar button{height:44px;min-width:44px;color:#d4e6ef;font-weight:550;background:#1a2a39;border-radius:9px}\n#face{font-size:13px;min-width:50px}\n#readerText{font:450 17px/1.84 var(--book);letter-spacing:.025em;color:#eff3eb;background:#172736;border:1px solid var(--line);padding:16px 17px;border-radius:15px;max-height:min(49vh,390px);overflow:auto;scrollbar-width:thin;cursor:text}\n#readerText[data-face=sans]{font-family:var(--ui);font-weight:400;line-height:1.78}\n#desk #excerpt{font:450 15px/1.85 var(--book)}\n#desk #copyFull,#desk #copyRescue{min-height:48px}\n#desk #rescueText{white-space:pre-wrap;overflow-wrap:anywhere;max-height:min(44vh,390px);overflow:auto;margin:9px 0;padding:14px 15px;line-height:1.8;user-select:text;cursor:text;border:1px solid var(--line);border-radius:13px;background:#172736;color:#eff3eb;font-family:var(--book)}\n#desk #rescueStatus{font-size:13px;line-height:1.6;color:#a7e6d7;margin:10px 1px}\n#desk #rescueSummary{font-size:13px;line-height:1.6;color:var(--muted);margin:8px 1px}\n#desk .vm-item{font-size:14px}\n#sheet :is(button,summary):focus-visible{outline-offset:-3px}\n@media(hover:hover){.route:hover,.readingBar button:hover:enabled{background:#2c4154}#readBody:hover{background:#a6f1dc}#copyBody:hover{background:#2b3d52}}\n@media(max-width:365px){\n #sheet{padding:0 11px 11px}\n #grip{height:55px;gap:5px}\n .message{padding:12px 0 12px 12px;width:68%}\n .headline{font-size:18px;gap:5px}\n #context,#floor{font-size:12px}\n #readTools button,.route{font-size:13.5px}\n #readerText{padding:12px}\n .readingBar span{font-size:12px}\n}\n\n#minChars{width:100px;max-width:50%;font:16px var(--ui);font-variant-numeric:tabular-nums}\n#minChars:before{display:none}\n#fix:not([hidden])~#readTools #readBody,#quality:not([hidden],[data-quiet=true])~#readTools #readBody{background:#20363c;color:#a4ebd6;border-color:#8de9ce30}\n#desk #vmSearch,#desk input[type=text],#desk select{font-size:16px}\n\n#apiDiagnostic:not([hidden]){background:#efac4512;color:#ffda9d;overflow-wrap:anywhere;}</style><button type=\"button\" id=\"open\" aria-label=\"打开酒馆守护\" aria-expanded=\"false\"><i></i>守护</button>\n<section id=\"sheet\" hidden aria-label=\"酒馆守护\" lang=\"zh-CN\">\n  <header id=\"grip\" title=\"拖动移动，双击复位\">\n    <button id=\"back\" aria-label=\"返回首页\" hidden><svg viewBox=\"0 0 24 24\"><path d=\"m14.5 5-7 7 7 7\"/></svg></button>\n    <svg id=\"mark\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 2.2 21 6v5c0 5.4-4 9-9 11-5-2-9-5.6-9-11V6Z\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M12 5.8Q12.8 10.7 17 11q-4.2.6-5 5.4Q11.2 11.6 7 11q4.2-.4 5-5.2\"/></svg>\n    <h2 id=\"title\">酒馆守护</h2><small id=\"version\">原生 0.2.10</small>\n    <button id=\"options\" aria-label=\"守护设置\" title=\"守护设置\"><svg viewBox=\"0 0 24 24\"><path d=\"M3 7h4m4 0h10M3 17h10m4 0h4\"/><circle cx=\"9\" cy=\"7\" r=\"2.4\"/><circle cx=\"15\" cy=\"17\" r=\"2.4\"/></svg></button>\n    <button id=\"dismiss\" aria-label=\"收起\"><svg viewBox=\"0 0 24 24\"><path d=\"M6 6l12 12M6 18 18 6\"/></svg></button>\n  </header>\n  <div id=\"home\">\n    <div class=\"sky\" role=\"status\" aria-live=\"polite\">\n      <svg class=\"scape\" viewBox=\"0 0 360 144\" preserveAspectRatio=\"xMaxYMax meet\" aria-hidden=\"true\">\n <defs>\n  <linearGradient id=\"night\" x2=\"0\" y2=\"1\">\n   <stop stop-color=\"#172d49\"/><stop offset=\".47\" stop-color=\"#336383\"/><stop offset=\".78\" stop-color=\"#72b7ae\"/><stop offset=\"1\" stop-color=\"#152e42\"/>\n  </linearGradient>\n  <radialGradient id=\"halo\"><stop stop-color=\"#ffefd3\" stop-opacity=\".72\"/><stop offset=\"1\" stop-color=\"#8bd7dc\" stop-opacity=\"0\"/></radialGradient>\n  <linearGradient id=\"fade\"><stop stop-color=\"var(--shore)\"/><stop offset=\".41\" stop-color=\"var(--shore)\" stop-opacity=\".99\"/><stop offset=\".62\" stop-color=\"var(--shore)\" stop-opacity=\".60\"/><stop offset=\".81\" stop-color=\"var(--shore)\" stop-opacity=\"0\"/></linearGradient>\n  <linearGradient id=\"lake\" x2=\"0\" y2=\"1\"><stop stop-color=\"#519399\"/><stop offset=\"1\" stop-color=\"#11263a\"/></linearGradient>\n  <path id=\"pine\" d=\"M0 0l4 13-2-1 5 10-3-1 5 9-8-1v5h-2v-5l-8 1 5-9-3 1 5-10-2 2z\"/>\n  <path id=\"star\" d=\"M0-4l.8 3L4 0 .8.9 0 4-.8 1-4 0l3.2-.9z\"/>\n  <path id=\"window\" d=\"M0 0h2v4H0zm3 0h2v4H3zM0 5h2v4H0zm3 0h2v4H3z\"/>\n </defs>\n <path fill=\"url(#night)\" d=\"M0 0h360v144H0z\"/>\n <path fill=\"#71e0ca\" opacity=\".12\" d=\"M156 2h120q-10 19-38 22t-50 24q7-18 25-23T237 3zM244 48q6-14 37-21t45-28h42q-12 13-56 23t-68 26\"/>\n <circle cx=\"286\" cy=\"37\" r=\"65\" fill=\"url(#halo)\"/>\n <circle cx=\"286\" cy=\"37\" r=\"17.5\" fill=\"#fff6d9\"/>\n <g fill=\"#e0ffff\"><use href=\"#star\" x=\"236\" y=\"25\"/><use href=\"#star\" x=\"330\" y=\"17\"/><use href=\"#star\" x=\"188\" y=\"52\"/>\n <path d=\"M211 13h1v1h-1zm29 37h1v1h-1zm60-34h1v1h-1zm14 32h2v1h-2zm15-18h1v1h-1zm-63-17h1v1h-1zm-79 1h2v2h-2zm-19 18h1v1h-1zm47 9h2v1h-2zm39-3h1v1h-1zm91 14h1v1h-1zm-7-46h1v1h-1zm-107 4h1v1h-1z\"/>\n </g>\n <path fill=\"#e4fffe\" opacity=\".24\" d=\"M223 55l28-3 8 1 8-2 32 4zm70-12 28-4 16 3 22 1z\"/>\n <path fill=\"#41728a\" d=\"M140 78l63-27 14 13 10-2 33 17 20-11 7 4 36-18 37 20v36H140z\"/>\n <path fill=\"#2c546b\" d=\"M148 89l60-19 28 9 18-7 32 13 37-24 37 1v54H148z\"/>\n <path fill=\"#122f43\" d=\"M117 103q44-36 106-14l41 12 96-7v26H117z\"/>\n <path fill=\"url(#lake)\" d=\"M147 106h213v38H147z\"/>\n <g fill=\"#16384a\"><use href=\"#pine\" transform=\"translate(244 78) scale(.85)\"/><use href=\"#pine\" transform=\"translate(234 63) scale(1.4)\"/><use href=\"#pine\" x=\"259\" y=\"78\"/><use href=\"#pine\" transform=\"translate(338 59) scale(1.7)\"/></g>\n <path fill=\"#102437\" d=\"M260 106l18-5 82-5v13h-99z\"/>\n <path fill=\"#193044\" d=\"M280 102V85l13-18h26l11 18v18z\"/>\n <path fill=\"#523a36\" d=\"M280 102V85l13-18 12 17v18z\"/>\n <path fill=\"#0e1d30\" d=\"M275 87l17-23h27l15 22h-29l-13-17-12 18zm38-16V59h5v12z\"/>\n <path fill=\"none\" stroke=\"#89b5bc\" stroke-width=\"1.4\" d=\"M275 86l17-22h27l14 20\"/>\n <path fill=\"none\" stroke=\"#c6dfdb\" opacity=\".44\" stroke-linecap=\"round\" stroke-width=\"2\" d=\"M316 55q0-6-6-6t-5-4\"/>\n <circle cx=\"293\" cy=\"92\" r=\"32\" fill=\"url(#halo)\" opacity=\".36\"/>\n <g fill=\"#ffce80\"><use href=\"#window\" x=\"284\" y=\"89\"/><use href=\"#window\" x=\"297\" y=\"89\"/><use href=\"#window\" x=\"309\" y=\"89\"/><use href=\"#window\" x=\"320\" y=\"89\"/><path d=\"M291 79h4v5h-4zm0 12h4v11h-4z\"/></g>\n <path fill=\"#ffdc97\" opacity=\".74\" d=\"M278 109h28l-5 1h-23zm7 4h11l-2 1h-12zm8 3h8v1h-8zm-5 4h9v1h-9zm29-10h11v1h-11zm-9 4h12v1h-12zm-15 11h6v1h-6z\"/>\n <path fill=\"#88bec8\" opacity=\".7\" d=\"M197 112h48v1h-48zm55 5h22v1h-22zm-28 7h37v1h-37zm39 7h20v1h-20zm-7 7h12v1h-12z\"/>\n <g fill=\"#0b1c2b\"><use href=\"#pine\" transform=\"translate(350 29) scale(2.65)\"/><use href=\"#pine\" transform=\"translate(330 82) scale(1.4)\"/><use href=\"#pine\" transform=\"translate(220 81) scale(1.35)\"/><path d=\"M360 144h-90l33-12 36-15 21-25zm-232 0V98l88 17 29 14-33 5 29 10z\"/></g>\n <path fill=\"url(#fade)\" d=\"M0 0h360v144H0z\"/>\n</svg>\n      <div class=\"message\">\n        <div id=\"floor\">MVU</div>\n        <div class=\"headline\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"11\"/><path id=\"okTick\" d=\"m7 12 3.5 3.5 6.5-7\"/><path id=\"attention\" d=\"M12 6.7v6.2m0 4v.1\"/><path id=\"idleTick\" d=\"M12 6.5V12l4 2\"/></svg><strong id=\"outcome\">准备就绪</strong></div>\n        <div id=\"context\"></div>\n      </div>\n    </div>\n    <div id=\"explanation\" hidden></div>\n    <div id=\"apiDiagnostic\" role=\"status\" hidden></div>\n    <div id=\"story\" hidden></div><div id=\"differences\" hidden></div>\n    <div id=\"last\" hidden>准备就绪</div><div id=\"mode\" hidden></div>\n    <button class=\"minor\" id=\"nativeCheck\">核对当前</button>\n    <button class=\"minor\" id=\"quality\" hidden></button>\n    <button id=\"fix\" hidden>修正本轮</button>\n    <button id=\"restoreIgnored\" class=\"minor\" hidden>恢复提醒</button>\n    <button id=\"undo\" class=\"minor\" hidden disabled>撤销最近一次修正</button>\n    <div id=\"readTools\" class=\"tools2\" hidden><button id=\"readBody\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14\"/></svg>查看正文</button><button id=\"copyBody\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M10 8h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2ZM15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1\"/></svg>复制正文</button></div>\n    <p id=\"copyNote\" role=\"status\" hidden></p>\n    <div class=\"routes\">\n      <button class=\"route\" id=\"rescueBody\" hidden><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 5h18v12H9l-5 4v-4H3zM7 9h10m-10 4h6\"/></svg>回复救援<small>干净正文预览</small></button>\n      <button class=\"route\" id=\"manager\" hidden><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5\"/></svg>变量管理</button>\n      <button class=\"route\" id=\"tags\" hidden><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M8 4H5a1 1 0 0 0-1 1v3m12-4h3a1 1 0 0 1 1 1v3M4 16v3a1 1 0 0 0 1 1h3m8 0h3a1 1 0 0 0 1-1v-3M8 10h8m-8 4h5\"/></svg>正文范围<small id=\"tagSummary\"></small></button>\n      <details id=\"more\"><summary class=\"route\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm13 0v6m-3-3h6\"/></svg>更多工具与设置<small id=\"modeSummary\"></small></summary>\n    <div class=\"control-card\"><label class=\"switch\"><span id=\"toggleLabel\">自动守护</span><input id=\"enabled\" role=\"switch\" type=\"checkbox\"></label>\n    <p id=\"explain\"></p><label class=\"switch float-setting\"><span>显示浮动按钮</span><input id=\"floatVisible\" role=\"switch\" type=\"checkbox\" checked></label><p id=\"floatExplain\">关闭只影响浮钮，不停守护。</p></div>\n    <div id=\"policy\" class=\"group\">\n      <p id=\"cardType\" class=\"section-label\">卡片类型：自动识别中</p>\n      <label class=\"switch\"><span>启用守护（本设备）</span><input id=\"deviceGuard\" role=\"switch\" type=\"checkbox\"></label>\n      <label class=\"switch\"><span>检查这张卡</span><input id=\"cardGuard\" role=\"switch\" type=\"checkbox\"></label>\n      <p id=\"modeHint\" role=\"status\"></p>\n      <p class=\"guide\">如需撤销旧版本修正，先用旧版本处理并备份。升级不继承旧撤销记录，TT 写入需重新完成本机验证。</p>\n      <button class=\"minor\" id=\"legacyCheck\" hidden>恢复本卡通常检查</button>\n    </div>\n    <button class=\"minor\" id=\"diagnose\">本卡检查设置与诊断</button><button class=\"minor\" id=\"ttProof\" hidden>TT 本机写入验证与试用</button>\n    <div class=\"section-label\" id=\"localLabel\">MVU 工具</div>\n    <div class=\"menu\">\n        <button id=\"scan\" class=\"row\"><span class=\"icon\"><svg viewBox=\"0 0 24 24\"><path d=\"M3 10a9 9 0 1 1 1.2 7M3 4v6h6M12 7v5l3.5 2\"/></svg></span><span><b>检查历史回复</b><small>找出漏写变量或与剧情不符的楼层</small></span><svg class=\"arr\" viewBox=\"0 0 24 24\"><path d=\"m9 5 7 7-7 7\"/></svg></button>\n      <button id=\"export\" class=\"row\"><span class=\"icon\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 20h16M6 16v-5m6 5V4m6 12V8\"/></svg></span><span><b>查看匿名统计</b><small>排查问题时可复制，不含聊天内容</small></span><svg class=\"arr\" viewBox=\"0 0 24 24\"><path d=\"m9 5 7 7-7 7\"/></svg></button>\n      <button id=\"self\" class=\"row\" hidden><span class=\"icon\"><svg viewBox=\"0 0 24 24\"><path d=\"M9 3h6m-5 0v6L4 19q-1 2 2 2h12q3 0 2-2L14 9V3M8 14h8\"/></svg></span><span><b>一键自检</b><small>用模拟回复测试补救和撤销，不调用 AI</small></span><svg class=\"arr\" viewBox=\"0 0 24 24\"><path d=\"m9 5 7 7-7 7\"/></svg></button>\n    </div>\n      </details>\n    </div>\n  </div>\n  <div id=\"desk\" hidden><div id=\"deskContent\"></div><p id=\"deskNotice\" role=\"status\" hidden></p></div>\n  <div id=\"detail\" hidden>\n    <p id=\"intro\"></p>\n    <div id=\"results\" hidden></div>\n    <div id=\"statistics\" hidden>\n      <div id=\"statRows\"></div>\n      <p id=\"privacy\">只复制版本、模式和统计结果。不会自动上传，也不含角色名、剧情、变量值或密钥。</p>\n      <button id=\"copyReport\" class=\"primary\"><svg viewBox=\"0 0 24 24\"><rect x=\"8\" y=\"8\" width=\"12\" height=\"13\" rx=\"2\"/><path d=\"M15 5V4a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h1\"/></svg>复制匿名统计</button>\n      <p id=\"copied\" role=\"status\" hidden></p>\n      <textarea id=\"report\" readonly hidden rows=\"5\" aria-label=\"手动复制匿名统计\"></textarea>\n    </div>\n  </div>\n</section>";
+const PANEL="<style>:host{all:initial;position:fixed;right:max(10px,env(safe-area-inset-right));top:clamp(8px,78vh,calc(100vh - 110px));top:clamp(8px,78dvh,calc(100dvh - 110px));z-index:9998;--ui:\"Noto Sans SC\",\"PingFang SC\",\"Microsoft YaHei UI\",\"Microsoft YaHei\",\"MiSans\",\"HarmonyOS Sans SC\",\"Noto Sans CJK SC\",system-ui,sans-serif;--book:\"Noto Serif SC\",\"Songti SC\",\"Source Han Serif SC\",\"Noto Serif CJK SC\",\"STSong\",serif;font:14px/1.55 var(--ui);color:#f2f6fa;--muted:#acb9c7;--mint:#86e8ca;--signal:var(--mint);--bg:#141c26;--line:#ffffff17;color-scheme:dark;letter-spacing:normal;-webkit-text-size-adjust:100%;font-variant-numeric:tabular-nums}\n:host([data-tone=\"warn\"]){--signal:#ffd08b}:host([data-tone=\"busy\"]),:host([data-tone=\"idle\"]){--signal:#acd4ff}\n:host([hidden]),[hidden]{display:none!important}*{box-sizing:border-box}\nbutton,input,textarea{font:inherit;color:inherit;cursor:pointer;margin:0;touch-action:manipulation}\nbutton{padding:0;border:0;background:none;transition:background-color .15s,color .15s}\nbutton:disabled{opacity:.55;cursor:default}button:focus-visible,textarea:focus-visible,input:not([type=text]):focus-visible{outline:2px solid var(--mint);outline-offset:2px}\nbutton:active:enabled{background-color:#ffffff12}\nsvg:not(.scape){display:block;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;width:21px;height:21px;flex-shrink:0;pointer-events:none}\n#open{display:flex;align-items:center;gap:8px;min-height:40px;border:1px solid #ffffff25;border-radius:28px;padding:8px 15px;font-weight:700;font-size:13px;background:#141c26f7;box-shadow:0 5px 18px #0004;letter-spacing:.05em;white-space:nowrap}\ni{border-radius:50%;width:8px;height:8px;background:var(--signal);box-shadow:0 0 9px var(--signal)}\n#sheet{width:min(378px,calc(100vw - 24px));max-height:min(86vh,666px);max-height:min(86dvh,666px);overflow:auto;overscroll-behavior:contain;position:fixed;right:max(12px,env(safe-area-inset-right));top:50vh;top:50dvh;transform:translateY(-50%);touch-action:pan-y;border:1px solid #ffffff25;background:var(--bg);border-radius:23px;box-shadow:0 14px 55px #0006,0 2px 8px #0003;padding:0 16px 16px;text-align:left;scrollbar-width:thin;scrollbar-color:#455264 transparent;overflow-wrap:anywhere}\n#grip,#open{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}\n#grip:active,#open:active{cursor:grabbing}\n#grip{position:sticky;top:0;z-index:1;background:var(--bg);display:flex;align-items:center;height:61px;gap:9px;padding:0 2px}\n#back:not([hidden])+#mark{display:none}\n#grip #mark{color:var(--mint);width:24px;height:24px}\nh2{font-size:18px;line-height:1.35;font-weight:650;margin:0}\n#dismiss,#back{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;color:var(--muted)}\n#dismiss{margin:0 -9px 0 auto}#back{margin:0 -6px 0 -11px}\n.sky{position:relative;isolation:isolate;overflow:hidden;border:1px solid #defbff1f;border-radius:16px;background:#163638}\n.scape{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-2}\n.headline strong{font-weight:650}\n.headline svg{color:var(--signal);width:23px;height:23px}\n.headline circle{fill:currentColor;stroke:none}\n.headline path{stroke:#133334;stroke-width:2.5}\n#attention,#idleTick,:host(:not([data-tone=\"ok\"])) #okTick{display:none}\n:host([data-tone=\"warn\"]) #attention,:host([data-tone=\"busy\"]) #idleTick,:host([data-tone=\"idle\"]) #idleTick{display:block}\n#apiDiagnostic,#explanation,#differences{font-size:13px;line-height:1.6;white-space:pre-line;padding:12px 13px;margin-top:10px;border-radius:12px;background:#ffffff08;color:#d3dee8}\n#differences,:host([data-tone=\"warn\"]) #explanation{background:#efac4512;color:#ffda9d}\n.switch{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;min-height:39px;margin:11px 4px 0}\n#toggleLabel,b{font-size:15px;font-weight:600;line-height:1.5}\ninput:not([type=text]){appearance:none;-webkit-appearance:none;flex-shrink:0;width:42px;height:24px;background:#475568;border-radius:20px;padding:3px;border:none}\ninput:not([type=text]):before{content:\"\";display:block;background:#f5fbff;width:18px;height:18px;border-radius:50%;transition:transform .16s}\ninput:not([type=text]):checked{background:var(--mint)}input:not([type=text]):checked:before{background:#143b36;transform:translateX(18px)}\np,.row small{font-size:13px;line-height:1.55;color:var(--muted);margin:0}\n#explain{margin:0 4px 17px;text-wrap:pretty}\n.menu,#statRows,.group{background:#1c2734;border:1px solid #ffffff0c;border-radius:15px;overflow:hidden}\n.row{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:13px 12px;position:relative;min-height:69px}\n.row+.row:before{content:'';height:1px;position:absolute;right:14px;top:0;left:58px;background:var(--line)}\n.icon{color:#86e8ca;background:#73d7bd13;border-radius:11px;width:36px;height:36px;display:grid;place-items:center;flex-shrink:0}\n#export .icon{color:#b6bcff;background:#aba4ff19}\n.row .arr{width:16px;height:16px;color:#91a2b6;margin-left:auto}\n.row small{display:block;font-size:12.5px;margin-top:2px}\n.minor,.primary{min-height:42px;border-radius:11px;display:flex;align-items:center;gap:7px;justify-content:center;width:100%;font-weight:600}\n.minor{border:1px solid #ffffff2b;color:var(--mint);margin-top:10px}\n.primary{background:var(--mint);color:#0b3330;margin-top:14px}\n#intro{margin:0 2px 14px}\n#privacy,#copied,.note{font-size:13px;margin:12px 2px 0;line-height:1.6;color:var(--muted);white-space:pre-line}\n#copied{color:var(--mint)}\n#results h3{margin:0 0 9px;font-size:16px;font-weight:600;color:var(--mint)}\n#results h3.warning{color:#ffcd87}\n#results .issue{color:#ffdaa1;white-space:pre-line;background:#ffbe630d;border-radius:12px;padding:11px 13px;font-size:13px;line-height:1.65;margin-top:10px}\n.pair{display:flex;align-items:baseline;justify-content:space-between;gap:15px;padding:11px 1px;margin:0 14px;color:#c9d4de;font-size:13px}\n.pair+.pair{border-top:1px solid var(--line)}\n.pair strong{font-weight:600;color:white;font-size:14px;text-align:right}\ntextarea{width:100%;font:12px/1.6 monospace;border:1px solid var(--line);overflow-wrap:anywhere;border-radius:8px;background:#101721;padding:10px;margin-top:10px;cursor:text}\n@media(hover:hover){button:hover:enabled{background-color:#ffffff08}#dismiss:hover,#back:hover{color:white}.primary:hover:enabled{background-color:#9cf5d9}#open:hover{background-color:#223144}}\n@media(max-width:370px){#sheet{padding:0 11px 11px}.row{gap:9px;padding:12px 9px}.row small{font-size:12px}.message{padding-left:13px}.headline{font-size:19px}.sky:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#132a3650,transparent);z-index:-1}}\n@media(max-height:530px){#sheet{max-height:91vh}#grip{height:50px}}\n@media(prefers-reduced-motion:reduce){input:not([type=text]):before,button{transition:none}}\n\n.tools2,.fixhead,.editor,.editval{display:flex;align-items:center;justify-content:space-between;gap:10px}\n.tools2 button,.editor button,.fixhead button{min-height:40px;padding:6px 12px;background:#253446;color:#cae1ef;border-radius:11px;font-size:13px;flex-shrink:0}\n.tools2 button{flex:1;margin-top:12px;font-weight:600}\n#desk h3{font-size:15px;margin:16px 0 4px}\n#desk button{cursor:pointer}#desk .guide{margin:4px 2px 12px;color:#c2d1db}\n#desk .primary,.editor,.aid{margin-top:14px}.aid{border-top:1px solid var(--line);padding-top:12px}\n.fixrow{padding:12px 14px;background:#1d2b3a;border-radius:15px;margin:10px 0}\n.fixhead{font-size:13px}.fixhead button{min-height:35px;padding:4px 10px;color:#f2c287}\n.fixhead label,.risk{display:flex;align-items:center;gap:9px;cursor:pointer}\n#desk input[type=checkbox]{appearance:auto;-webkit-appearance:checkbox;width:19px;height:19px;border-radius:5px;accent-color:var(--mint);padding:0}\n#desk input[type=checkbox]:before{display:none}#desk b{font-size:14px}\n#desk input[type=text],#desk select{appearance:auto;display:block;border:1px solid #ffffff28;background:#111b25;color:#eef6ff;border-radius:9px;padding:9px;font:inherit;width:100%;min-width:0;max-width:100%;min-height:40px;cursor:auto;user-select:text}\n#desk .editval{margin-top:9px;font-size:13px;color:#bdcdda}.editval input,.editval select{flex:1}\n#desk .tag{display:block;margin:14px 0;font-size:13px;color:#c4d9e3}#desk .tag input{margin-top:6px}\n#desk pre{white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-height:24vh;background:#0e1720;padding:12px;border-radius:12px;font:inherit;font-size:13px;line-height:1.65;color:#cedde5;user-select:text}\n#deskNotice,.risk{margin-top:10px;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.55;background:#4c3928;color:#ffd48c}\n.fixrow p{margin-top:4px}\n\n.vm-top,.vm-head,.vm-nav{display:flex;align-items:center;justify-content:space-between;gap:8px}\n.vm-top{margin:0 2px 12px;color:var(--mint)}\n.vm-top span,.vm-head small{font-size:12px;color:var(--muted);flex:none}\n.vm-note,#vmError{color:#ffd08b;font-size:13px;margin-bottom:10px}\n.vm-nav{gap:4px;margin:10px 0;padding:3px;border-radius:12px;background:#0e161f}\n.vm-nav button{flex:1;border-radius:9px;font-size:13px;min-height:36px;color:#aebed0}\n.vm-nav [aria-pressed=true]{color:var(--mint);background:#203f42;font-weight:650}\n#desk #vmSearch:focus,#desk #vmValue:focus{outline:1px solid var(--mint)}\n#desk #vmGroup{font-size:13px;background:#1b2836;border-color:transparent}\n.vm-section{margin-top:13px;background:#1b2734;border-radius:16px;overflow:hidden}\n.vm-head{padding:12px 14px;background:#223242;color:#cde0f1}\n.vm-item{display:grid;grid-template-columns:minmax(60px,1fr) minmax(0,1.5fr) auto;align-items:center;width:100%;min-height:47px;padding:10px 13px;gap:9px;text-align:left;font-size:13px;color:#bccbd8}\n.vm-item+.vm-item{border-top:1px solid var(--line)}\n.vm-item strong{color:#f0f6fc;text-align:right;font-weight:500;overflow-wrap:anywhere}\n.vm-item small{font-size:12px;color:#a2b2c4}\n.vm-item small:last-child{line-height:1.2}\n.vm-item[data-draft=true]{background:#203b3d}\n.vm-item[data-draft=true] :is(strong,small){color:var(--mint)}\n.vm-item:not([data-draft=true]) small:only-of-type{font-size:12px}\n.vm-bar{position:sticky;bottom:-16px;background:linear-gradient(transparent,var(--bg) 22%);padding:1px 0 15px}\n.vm-detail{border-radius:16px;background:#1d2b3a;padding:16px;user-select:text}\n.vm-detail strong{display:block;font-size:19px;color:var(--mint)}\n.vm-detail small{display:block;color:var(--muted);margin:12px 0 3px}\n.vm-detail div{white-space:pre-wrap;max-height:32vh;overflow:auto}\n#desk #vmValue{font-size:16px}\n\n#desk .tag-entry{display:flex;align-items:stretch;gap:6px;margin-top:6px}\n#desk .tag-entry input{flex:1;margin:0}\n.tag-toggle{width:44px;flex:none;background:#253446;border-radius:9px;color:var(--mint);font-size:18px}\n.tag-list{border:1px solid var(--line);border-radius:10px;padding:8px;margin-top:5px;max-height:25vh;overflow:auto;background:#182431}\n.tag-choice{display:flex;align-items:center;gap:10px;min-height:36px}\n.tag-choice input:disabled+span{opacity:.55}\n#desk .tag-choice input{margin:0}\n#desk details{margin:10px 0;color:#c4d9e3;font-size:13px}\n#desk details summary{cursor:pointer;min-height:36px;line-height:36px}\n.analysis-fields{max-height:20vh;overflow:auto;padding:6px;background:#111b25}\n\n\n/* Shared controls */\n:host{--bg:#111923;--surface:#192633;--surface-top:#223342;--line:#9ab6c51f;--muted:#b1bfcd;--mint:#8de9ce;--amber:#ffd092;color:#eef5f8}\n#sheet{width:min(394px,calc(100vw - 24px));border-color:#9cb1c737;border-radius:24px;box-shadow:0 12px 36px #0006;padding:0 16px 16px}\n#back,#dismiss{width:44px;height:44px;flex:none;border-radius:12px}\n#open{min-height:44px;border-color:#8de9ce42;background:#14222d;color:#dffbf3;box-shadow:0 4px 14px #0004}\n.tools2{gap:8px;align-items:stretch}\n.tools2 button{flex:1 1 0;min-height:44px;min-width:0;overflow-wrap:anywhere;margin-top:11px;border:1px solid #8de9ce38;border-radius:12px;background:#1c2d37;color:#d5f3ec}\n.control-card{margin-top:12px;border:1px solid var(--line);border-radius:14px;background:#182531;padding:8px 12px}\n.control-card .switch{margin:0;min-height:44px}\n.control-card #explain{margin:1px 0 5px}\n.control-card #toggleLabel{font-size:14px}\n.section-label{display:flex;align-items:center;gap:8px;color:#b3c4d1;font-size:12px;line-height:1.4;font-weight:650;letter-spacing:.05em;margin:14px 1px 7px}\n.section-label:after{content:\"\";height:1px;background:var(--line);flex:1}\n.menu,#statRows,.group{background:var(--surface);border:1px solid var(--line);border-radius:14px}\n.row{min-height:65px;padding:12px;gap:10px}\n.row small{color:#b1c2cf}\n.icon{border:1px solid #8de9ce26;border-radius:10px;background:#1f3940}\n#export .icon{border-color:#b6bcff29;background:#282f46}\n.minor,.primary{min-height:44px;padding:9px 12px;border-radius:11px;line-height:1.35;text-align:center}\n.minor{border-color:#8daec544;background:#192835;color:#c2e7de}\n.primary{background:#8de9ce;color:#0b302b;border:1px solid #a6f3de;font-weight:700}\n#confirmAI{background:#f3c58c;color:#3b2919;border-color:#ffd6a2}\n.risk+#applyFix{background:#f3c58c;color:#3b2919;border-color:#ffd6a2}\n#vmDrop{color:#ffd092;border-color:#c9955c62}\n#restoreIgnored{color:#eac78e;border-color:#be985e52}\n#desk .guide{color:#c7d5df;line-height:1.6;margin:3px 1px 11px}\n#desk .tag{display:block;margin:13px 0;font-size:13px;color:#d7e4ec}\n#desk .tag>label{font-weight:650}\n#desk input[type=text],#desk select{min-height:44px;border-color:#a4b9c93b;background:#101b25;border-radius:11px;padding:10px 11px;color:#f0f6fa}\n#desk input[type=text]{cursor:text}\n#desk input[type=text]::placeholder{color:#91a3b4;opacity:1}\n#desk .scope-state{display:flex;align-items:flex-start;gap:8px;margin:10px 0 12px;padding:10px;background:#172932;border:1px solid #8de9ce2c;border-radius:12px;line-height:1.5;color:#cfe2e6}\n.scope-pill{flex:none;display:inline-block;border-radius:99px;padding:4px 8px;line-height:1.2;font-weight:650;font-size:11.5px;white-space:nowrap}\n.scope-pill.auto{color:#a6f1dc;background:#203e40;border:1px solid #8de9ce42}\n.scope-pill.custom{color:#ffdda8;background:#453627;border:1px solid #d7a96c52}\n#scopeMode>span:last-child{min-width:0;overflow-wrap:anywhere}\n#scopeSources{border-left:2px solid #6ba99a;padding:5px 9px;margin:2px 0 12px;color:#c2d5de}\n#range{border-top:1px solid var(--line);padding-top:9px;margin:12px 0 6px;color:#d0e7e2;font-weight:600}\n#desk pre{background:#0d1821;border:1px solid #8fa9bd25;border-radius:11px;margin:6px 0 10px;padding:12px;line-height:1.65;color:#e0eaf0}\n#desk .tag-entry{gap:7px}\n.tag-toggle{width:44px;min-height:44px;background:#223641;border:1px solid #8de9ce37;border-radius:11px;color:#a3f0db}\n.tag-toggle[aria-expanded=true]{background:#25464a;border-color:#8de9ce7a}\n.tag-list{border-color:#8de9ce25;border-radius:12px;background:#1a2b36;padding:8px 10px}\n.tag-list>p{padding-bottom:6px;border-bottom:1px solid var(--line)}\n.tag-choice{min-height:44px;padding:3px 0;color:#d2e1e9}\n#desk input[type=checkbox]{width:21px;height:21px}\n#desk details{border:1px solid var(--line);border-radius:11px;padding:0 10px;background:#172530;color:#d4e3e8}\n#desk details summary{min-height:44px;line-height:1.45;padding:12px 2px;cursor:pointer}\n#desk details p{padding-bottom:6px}\n.fixrow{padding:11px 13px;border:1px solid #a8bfce25;border-radius:14px;background:#1a2936}\n.fixhead{min-height:44px;gap:9px}\n.fixhead label{min-width:0;min-height:44px;flex:1;overflow-wrap:anywhere}\n.fixhead b{overflow-wrap:anywhere}\n.fixhead button{min-width:44px;min-height:44px;background:#243341;border:1px solid #bca17b2b;color:#f5cb92}\n#desk .editval{min-height:44px;align-items:center}\n.fixrow p{color:#c4d3df}\n.aid{border:1px solid var(--line);background:#182731;border-radius:13px;padding:11px 12px}\n.aid p{color:#c2d2dd}\n.analysis-info,.analysis-risk{padding:12px;border:1px solid var(--line);border-radius:13px;background:#192a35;margin:5px 0 11px}\n.analysis-info .section-label,.analysis-risk .section-label{margin:0 0 8px}\n.analysis-info .guide{margin-bottom:9px}\n.analysis-info details{margin:6px 0 0;background:#121f2a}\n.analysis-risk{background:#322a23;border-color:#daa86549;color:#f7d6a8}\n.analysis-risk p,.analysis-risk .section-label{color:#f0d2aa}\n.analysis-risk .section-label:after{background:#daa86539}\n.analysis-fields{max-height:20vh;background:#121f2a;padding:7px 8px;border-top:1px solid var(--line)}\n#deskNotice,.risk{background:#362b22;border:1px solid #daa15d63;color:#ffdbac}\n.risk{min-height:44px}\n.vm-top{margin:4px 1px 11px;gap:8px;color:#d4f5eb}\n.vm-top b{min-width:0;overflow-wrap:anywhere}\n.vm-top span{padding:4px 8px;color:#b8d8d5;border-radius:99px;background:#213640;border:1px solid #8de9ce29}\n.vm-nav{border:1px solid var(--line);background:#131f29;gap:3px;padding:3px}\n.vm-nav button{min-height:44px;min-width:0;padding:3px;overflow-wrap:anywhere;font-size:12.5px}\n.vm-nav [aria-pressed=true]{color:#b5f8e4;background:#244448;border:1px solid #8de9ce56}\n#desk #vmGroup{background:#192c37;border-color:#a4b9c934}\n.vm-section{border:1px solid var(--line);border-radius:14px;background:#192733}\n.vm-head{padding:11px 13px;background:#223441;border-bottom:1px solid #9bbdcb1d;color:#d3e2eb}\n.vm-head b{min-width:0;overflow-wrap:anywhere}\n.vm-head small{color:#a9bdcb}\n.vm-item{min-height:47px;padding:10px 13px;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) auto}\n.vm-item>span{min-width:0;overflow-wrap:anywhere}\n.vm-item small:last-child{color:#a9c4d2}\n.vm-item[data-draft=true]{background:#203a3e}\n.vm-item[data-draft=true] small:last-child{padding:3px 5px;border-radius:99px;background:#2a5050;color:#b1f4e1}\n.vm-detail{border:1px solid #8de9ce2a;background:#1a2b36;border-radius:14px}\n.vm-bar{bottom:-16px;background:var(--bg);padding:4px 0 14px}\n:where(button,input,select,textarea,summary):focus-visible{outline:2px solid #a2f0da!important;outline-offset:2px}\nbutton,input:not([type=text]):before{transition:none}\n@media(hover:hover){\n .minor:hover:enabled,.tag-toggle:hover:enabled{background:#253d46;border-color:#8de9ce70}\n .primary:hover:enabled{background:#a6f1dc}\n #confirmAI:hover:enabled,.risk+#applyFix:hover:enabled{background:#ffdbaa}\n .row:hover:enabled,.vm-item:hover:enabled{background:#20323f}\n}\n@media(max-width:370px){\n #sheet{padding:0 11px 11px}\n #grip{height:59px;margin-bottom:7px}\n .row{padding:10px 9px}\n .tools2 button{padding:7px 7px;font-size:12px;line-height:1.3}\n .vm-nav{gap:2px}\n .vm-nav button{font-size:12px}\n #desk .scope-state{padding:9px;gap:6px}\n .scope-pill{padding:4px 6px;font-size:11px}\n .vm-item{gap:6px;padding:9px 10px}\n .vm-bar{bottom:-11px;padding-bottom:10px}\n}\n@media(max-height:530px){#grip{height:54px}}\n\n.control-card .float-setting{margin-top:5px;padding-top:4px;border-top:1px solid var(--line)}\n.control-card .float-setting span{font-size:14px;font-weight:650}\n#floatExplain{margin:1px 0 5px}\n#open[data-compact=true]{position:fixed!important;left:auto!important;right:0!important;top:clamp(8px,70vh,calc(100vh - 52px))!important;top:clamp(8px,70dvh,calc(100dvh - 52px))!important;bottom:auto!important;transform:none!important;box-sizing:border-box;width:44px;height:44px;min-height:44px;padding:3px 2px;gap:2px;flex-direction:column;justify-content:center;border-radius:12px 0 0 12px;font-size:10px;letter-spacing:0;cursor:pointer}\n#open[data-compact=true] i{width:6px;height:6px}\n\n#options{display:grid;place-items:center;margin-left:auto;min-width:44px;min-height:44px;color:#b1bfcd}\n#grip #options:not([hidden])+#dismiss{margin-left:-7px}\n#policy{padding:10px 14px;margin-top:10px}\n#policy label,.check-type{display:flex;min-height:48px;align-items:center;justify-content:space-between;gap:8px}\n#policy select,#minChars{font:inherit;max-width:58%;min-height:44px;border:1px solid #455562;color:#e4f4fa;background:#111e2a;border-radius:10px;padding:0 9px}\n#copyNote,#modeHint,.check-type+p{font-size:13px;color:var(--muted);margin:6px 0}\n:host([data-hard=true]) #quality{color:#ffbdb8;border-color:#d6898059;background:#392429}\n:host([data-hard=true]) #open i{background:#ff827a}\n#quality[data-quiet=true]{color:#bacbdb;background:#192835;border-color:#8daec544}\n#readerText,.evidence{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.8;user-select:text;cursor:text}\n.evidence{font-size:13px;color:#cbd7de}\n#desk .check-type input[type=checkbox]{width:20px;height:20px;accent-color:var(--mint)}\n#sheet .actionlink{min-height:44px;width:100%;color:var(--mint)}\n#open{min-height:44px}\n\n#desk #diag{color:#c3d6e2;font-size:13px;line-height:1.65;margin:0 1px 12px}\n#desk .readerChecks{padding:4px 14px 9px;margin-bottom:12px}\n.readerChecks .check-type+.check-type{border-top:1px solid var(--line)}\n#desk .readerChecks+p,#desk #resetTypes+p{margin:16px 1px 4px;color:var(--muted);font-size:13px}\n#modeHint:empty{display:none}\n\n/* A single horizon, followed by actions and a quieter navigation list. */\n:host{--shore:#112d3c;--bg:#0f1925;--line:#a9c9ed22;--signal:#8df2d2}\n:host([data-tone=idle]),:host([data-tone=busy]){--signal:#b6d5ff}\n:host([data-tone=warn]){--shore:#352930;--signal:#ffd08b}\n:host([data-hard=true]){--signal:#ffaaa1}\n#sheet{padding:0 16px 14px;border-color:#a1c4ed36;box-shadow:0 20px 56px #040c1b66,0 2px 4px #09111b44;line-break:strict}\n#grip{height:61px;gap:7px;margin:0 -1px 3px;border:none}\n#grip h2{min-width:0;font-size:17px;letter-spacing:.025em;font-weight:650}\n#grip #mark{width:23px;height:23px}\n#version{font-size:11.5px;color:#a4b6cb;line-height:1.4;margin-top:3px}\n#options,#dismiss,#back{border-radius:50%;color:#b2c3d8}\n#options svg,#dismiss svg{width:20px;height:20px}\n#grip #options:not([hidden])+#dismiss{margin-left:-10px}\n.sky{border-radius:17px;border:1px solid #c7f4ff28;background:linear-gradient(90deg,var(--shore) 28%,#172d49);box-shadow:inset 0 1px #d3eaff06}\n.scape{top:auto;bottom:0;left:auto;right:0;height:auto;width:100%;max-height:100%;mask-image:linear-gradient(transparent,#000 13%)}\n.message{min-height:clamp(112px,36vw,144px);padding:16px 0 16px 18px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;width:66%;text-shadow:0 1px 4px #06192966}\n#floor{font-size:12px;line-height:1.5;font-weight:500;letter-spacing:.035em;color:#c3d8e5}\n.headline{display:flex;align-items:center;gap:7px;font-size:clamp(18px,5.35vw,22px);line-height:1.36;letter-spacing:.01em;margin:6px 0}\n.headline strong{font-weight:670;text-wrap:balance}\n.headline svg{height:1em;width:1em}\n#context{font-size:13px;color:#d1e4ec;line-height:1.6;text-wrap:balance}\n#readTools{gap:10px;margin:13px 0 0}\n#readTools button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;margin:0;font-size:14px;font-weight:600;border-radius:13px}\n#readTools svg,#copyFull svg{width:18px;height:18px}\n#readBody{background:#8de9ce;color:#0b302b;border-color:transparent}\n#copyBody{background:#203044;color:#e1edf7;border-color:#a9cdf026}\n.routes{background:#182634;border-radius:15px;border:1px solid var(--line);margin-top:13px;overflow:hidden}\n.route{display:flex;align-items:center;gap:10px;width:100%;position:relative;min-height:50px;padding:7px 14px;color:#e0ebf5;cursor:pointer;font-weight:510;text-align:left;font-size:14px;list-style:none}\n.route::-webkit-details-marker{display:none}\n.route>svg{width:19px;height:19px;color:#a6c1d9}\n#manager svg{color:#8de9ce}\n.route small{min-width:0;max-width:41%;margin-left:auto;color:#b1c5da;font-size:12px;font-weight:425;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.route:after,#quality:after,#fix:after{content:\"\";flex:none;width:7px;height:7px;margin:0 2px 0 auto;border:solid currentColor;border-width:1.6px 1.6px 0 0;transform:rotate(45deg)}\n.route:after{color:#8ba4bd}\n.route small:empty{display:none}\n#tags:after,#more summary:after{margin-left:1px}\n.route:not([hidden])~#tags:before,.route:not([hidden])~#more summary:before{content:\"\";position:absolute;height:1px;top:0;left:42px;right:14px;background:var(--line)}\n#more summary:after{transform:rotate(135deg) translate(-1px,1px)}\n#more[open] summary:after{transform:rotate(-45deg) translate(-1px,1px)}\n#more[open]{padding:0 11px 12px;background:#141f2d}\n#more[open] summary{padding-inline:3px}\n#more[open] summary:before{left:-11px;right:-11px}\n#more .control-card{margin-top:0}\n#more .menu:has(>button:not([hidden])){margin-top:8px}\n#more .menu:not(:has(>button:not([hidden]))){display:none}\n#policy select,#minChars{padding:0 10px;font-size:14px}\n#policy label+label{margin-top:4px}\n#modeSummary{color:#a1e7d4}\n#quality,#fix{display:flex;align-items:center;min-height:50px;width:100%;margin-top:11px;padding:11px 16px;background:#ffd49b;color:#3b2815;font-weight:650;font-size:14px;border-radius:13px;line-height:1.45;text-align:left}\n#quality:not([data-quiet=true]):has(~#fix:not([hidden])){background:#362d26;color:#ffda9d}\n#home #differences:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 14px;background:#232a34;color:#c2cfdf}\n#differences span{min-width:0}\n#differences b{color:#e6eef8;margin-left:4px}\n#differences span:last-child b{color:#ffda9d}\n#copyNote{color:var(--mint);text-align:center}\n#desk .guide{line-height:1.75}\n#desk .evidence{color:#d1dfec;font-size:14px;line-height:1.8;margin-top:8px}\n#desk .fixrow{padding:14px}\n#desk .fixrow>b{font-weight:650;color:#ffda9d;font-size:16px}\n#desk .fixrow .tools2 button{margin-top:14px}\n#desk .fixrow [data-once]{color:var(--mint);background:#203c42}\n#desk .fixrow [data-mute]{color:#c2d2e1;background:#233342}\n#desk .check-type input[type=checkbox]{appearance:none;-webkit-appearance:none;background:#42596b;border-radius:20px;padding:3px;width:38px;height:22px}\n#desk .check-type input:before{display:block;width:16px;height:16px}\n#desk .check-type input:checked{background:var(--mint)}\n#desk .check-type input:checked:before{transform:translateX(16px)}\n#desk .check-type{font-weight:480}\n.readingBar{display:flex;align-items:center;gap:3px;margin:0 0 9px}\n.readingBar span{font-size:13px;color:#b7c8db;margin-right:auto}\n.readingBar button{height:44px;min-width:44px;color:#d4e6ef;font-weight:550;background:#1a2a39;border-radius:9px}\n#face{font-size:13px;min-width:50px}\n#readerText{font:450 17px/1.84 var(--book);letter-spacing:.025em;color:#eff3eb;background:#172736;border:1px solid var(--line);padding:16px 17px;border-radius:15px;max-height:min(49vh,390px);overflow:auto;scrollbar-width:thin;cursor:text}\n#readerText[data-face=sans]{font-family:var(--ui);font-weight:400;line-height:1.78}\n#desk #excerpt{font:450 15px/1.85 var(--book)}\n#desk #copyFull,#desk #copyRescue{min-height:48px}\n#desk #rescueText{white-space:pre-wrap;overflow-wrap:anywhere;max-height:min(44vh,390px);overflow:auto;margin:9px 0;padding:14px 15px;line-height:1.8;user-select:text;cursor:text;border:1px solid var(--line);border-radius:13px;background:#172736;color:#eff3eb;font-family:var(--book)}\n#desk #rescueStatus{font-size:13px;line-height:1.6;color:#a7e6d7;margin:10px 1px}\n#desk #rescueSummary{font-size:13px;line-height:1.6;color:var(--muted);margin:8px 1px}\n#desk .vm-item{font-size:14px}\n#sheet :is(button,summary):focus-visible{outline-offset:-3px}\n@media(hover:hover){.route:hover,.readingBar button:hover:enabled{background:#2c4154}#readBody:hover{background:#a6f1dc}#copyBody:hover{background:#2b3d52}}\n@media(max-width:365px){\n #sheet{padding:0 11px 11px}\n #grip{height:55px;gap:5px}\n .message{padding:12px 0 12px 12px;width:68%}\n .headline{font-size:18px;gap:5px}\n #context,#floor{font-size:12px}\n #readTools button,.route{font-size:13.5px}\n #readerText{padding:12px}\n .readingBar span{font-size:12px}\n}\n\n#minChars{width:100px;max-width:50%;font:16px var(--ui);font-variant-numeric:tabular-nums}\n#minChars:before{display:none}\n#fix:not([hidden])~#readTools #readBody,#quality:not([hidden],[data-quiet=true])~#readTools #readBody{background:#20363c;color:#a4ebd6;border-color:#8de9ce30}\n#desk #vmSearch,#desk input[type=text],#desk select{font-size:16px}\n\n#apiDiagnostic:not([hidden]){background:#efac4512;color:#ffda9d;overflow-wrap:anywhere;}\n\n.diagnostic-notebook{display:flex;flex-direction:column;gap:9px;min-width:0}.diagnostic-notebook .group,.diagnostic-notebook .control-card{min-width:0;display:flex;flex-direction:column;gap:7px}.diagnostic-notebook textarea,.diagnostic-notebook select{max-width:100%;box-sizing:border-box;font:inherit;overflow-wrap:anywhere}.diagnostic-notebook button{min-height:44px;white-space:normal}.journal-readable{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;max-width:100%;margin:0}.diagnostic-notebook details{max-width:100%;overflow:hidden}.diagnostic-notebook summary{cursor:pointer;padding:8px 0}</style><button type=\"button\" id=\"open\" aria-label=\"打开酒馆守护\" aria-expanded=\"false\"><i></i>守护</button>\n<section id=\"sheet\" hidden aria-label=\"酒馆守护\" lang=\"zh-CN\">\n  <header id=\"grip\" title=\"拖动移动，双击复位\">\n    <button id=\"back\" aria-label=\"返回首页\" hidden><svg viewBox=\"0 0 24 24\"><path d=\"m14.5 5-7 7 7 7\"/></svg></button>\n    <svg id=\"mark\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 2.2 21 6v5c0 5.4-4 9-9 11-5-2-9-5.6-9-11V6Z\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M12 5.8Q12.8 10.7 17 11q-4.2.6-5 5.4Q11.2 11.6 7 11q4.2-.4 5-5.2\"/></svg>\n    <h2 id=\"title\">酒馆守护</h2><small id=\"version\">原生 0.2.11</small>\n    <button id=\"options\" aria-label=\"守护设置\" title=\"守护设置\"><svg viewBox=\"0 0 24 24\"><path d=\"M3 7h4m4 0h10M3 17h10m4 0h4\"/><circle cx=\"9\" cy=\"7\" r=\"2.4\"/><circle cx=\"15\" cy=\"17\" r=\"2.4\"/></svg></button>\n    <button id=\"dismiss\" aria-label=\"收起\"><svg viewBox=\"0 0 24 24\"><path d=\"M6 6l12 12M6 18 18 6\"/></svg></button>\n  </header>\n  <div id=\"home\">\n    <div class=\"sky\" role=\"status\" aria-live=\"polite\">\n      <svg class=\"scape\" viewBox=\"0 0 360 144\" preserveAspectRatio=\"xMaxYMax meet\" aria-hidden=\"true\">\n <defs>\n  <linearGradient id=\"night\" x2=\"0\" y2=\"1\">\n   <stop stop-color=\"#172d49\"/><stop offset=\".47\" stop-color=\"#336383\"/><stop offset=\".78\" stop-color=\"#72b7ae\"/><stop offset=\"1\" stop-color=\"#152e42\"/>\n  </linearGradient>\n  <radialGradient id=\"halo\"><stop stop-color=\"#ffefd3\" stop-opacity=\".72\"/><stop offset=\"1\" stop-color=\"#8bd7dc\" stop-opacity=\"0\"/></radialGradient>\n  <linearGradient id=\"fade\"><stop stop-color=\"var(--shore)\"/><stop offset=\".41\" stop-color=\"var(--shore)\" stop-opacity=\".99\"/><stop offset=\".62\" stop-color=\"var(--shore)\" stop-opacity=\".60\"/><stop offset=\".81\" stop-color=\"var(--shore)\" stop-opacity=\"0\"/></linearGradient>\n  <linearGradient id=\"lake\" x2=\"0\" y2=\"1\"><stop stop-color=\"#519399\"/><stop offset=\"1\" stop-color=\"#11263a\"/></linearGradient>\n  <path id=\"pine\" d=\"M0 0l4 13-2-1 5 10-3-1 5 9-8-1v5h-2v-5l-8 1 5-9-3 1 5-10-2 2z\"/>\n  <path id=\"star\" d=\"M0-4l.8 3L4 0 .8.9 0 4-.8 1-4 0l3.2-.9z\"/>\n  <path id=\"window\" d=\"M0 0h2v4H0zm3 0h2v4H3zM0 5h2v4H0zm3 0h2v4H3z\"/>\n </defs>\n <path fill=\"url(#night)\" d=\"M0 0h360v144H0z\"/>\n <path fill=\"#71e0ca\" opacity=\".12\" d=\"M156 2h120q-10 19-38 22t-50 24q7-18 25-23T237 3zM244 48q6-14 37-21t45-28h42q-12 13-56 23t-68 26\"/>\n <circle cx=\"286\" cy=\"37\" r=\"65\" fill=\"url(#halo)\"/>\n <circle cx=\"286\" cy=\"37\" r=\"17.5\" fill=\"#fff6d9\"/>\n <g fill=\"#e0ffff\"><use href=\"#star\" x=\"236\" y=\"25\"/><use href=\"#star\" x=\"330\" y=\"17\"/><use href=\"#star\" x=\"188\" y=\"52\"/>\n <path d=\"M211 13h1v1h-1zm29 37h1v1h-1zm60-34h1v1h-1zm14 32h2v1h-2zm15-18h1v1h-1zm-63-17h1v1h-1zm-79 1h2v2h-2zm-19 18h1v1h-1zm47 9h2v1h-2zm39-3h1v1h-1zm91 14h1v1h-1zm-7-46h1v1h-1zm-107 4h1v1h-1z\"/>\n </g>\n <path fill=\"#e4fffe\" opacity=\".24\" d=\"M223 55l28-3 8 1 8-2 32 4zm70-12 28-4 16 3 22 1z\"/>\n <path fill=\"#41728a\" d=\"M140 78l63-27 14 13 10-2 33 17 20-11 7 4 36-18 37 20v36H140z\"/>\n <path fill=\"#2c546b\" d=\"M148 89l60-19 28 9 18-7 32 13 37-24 37 1v54H148z\"/>\n <path fill=\"#122f43\" d=\"M117 103q44-36 106-14l41 12 96-7v26H117z\"/>\n <path fill=\"url(#lake)\" d=\"M147 106h213v38H147z\"/>\n <g fill=\"#16384a\"><use href=\"#pine\" transform=\"translate(244 78) scale(.85)\"/><use href=\"#pine\" transform=\"translate(234 63) scale(1.4)\"/><use href=\"#pine\" x=\"259\" y=\"78\"/><use href=\"#pine\" transform=\"translate(338 59) scale(1.7)\"/></g>\n <path fill=\"#102437\" d=\"M260 106l18-5 82-5v13h-99z\"/>\n <path fill=\"#193044\" d=\"M280 102V85l13-18h26l11 18v18z\"/>\n <path fill=\"#523a36\" d=\"M280 102V85l13-18 12 17v18z\"/>\n <path fill=\"#0e1d30\" d=\"M275 87l17-23h27l15 22h-29l-13-17-12 18zm38-16V59h5v12z\"/>\n <path fill=\"none\" stroke=\"#89b5bc\" stroke-width=\"1.4\" d=\"M275 86l17-22h27l14 20\"/>\n <path fill=\"none\" stroke=\"#c6dfdb\" opacity=\".44\" stroke-linecap=\"round\" stroke-width=\"2\" d=\"M316 55q0-6-6-6t-5-4\"/>\n <circle cx=\"293\" cy=\"92\" r=\"32\" fill=\"url(#halo)\" opacity=\".36\"/>\n <g fill=\"#ffce80\"><use href=\"#window\" x=\"284\" y=\"89\"/><use href=\"#window\" x=\"297\" y=\"89\"/><use href=\"#window\" x=\"309\" y=\"89\"/><use href=\"#window\" x=\"320\" y=\"89\"/><path d=\"M291 79h4v5h-4zm0 12h4v11h-4z\"/></g>\n <path fill=\"#ffdc97\" opacity=\".74\" d=\"M278 109h28l-5 1h-23zm7 4h11l-2 1h-12zm8 3h8v1h-8zm-5 4h9v1h-9zm29-10h11v1h-11zm-9 4h12v1h-12zm-15 11h6v1h-6z\"/>\n <path fill=\"#88bec8\" opacity=\".7\" d=\"M197 112h48v1h-48zm55 5h22v1h-22zm-28 7h37v1h-37zm39 7h20v1h-20zm-7 7h12v1h-12z\"/>\n <g fill=\"#0b1c2b\"><use href=\"#pine\" transform=\"translate(350 29) scale(2.65)\"/><use href=\"#pine\" transform=\"translate(330 82) scale(1.4)\"/><use href=\"#pine\" transform=\"translate(220 81) scale(1.35)\"/><path d=\"M360 144h-90l33-12 36-15 21-25zm-232 0V98l88 17 29 14-33 5 29 10z\"/></g>\n <path fill=\"url(#fade)\" d=\"M0 0h360v144H0z\"/>\n</svg>\n      <div class=\"message\">\n        <div id=\"floor\">MVU</div>\n        <div class=\"headline\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"11\"/><path id=\"okTick\" d=\"m7 12 3.5 3.5 6.5-7\"/><path id=\"attention\" d=\"M12 6.7v6.2m0 4v.1\"/><path id=\"idleTick\" d=\"M12 6.5V12l4 2\"/></svg><strong id=\"outcome\">准备就绪</strong></div>\n        <div id=\"context\"></div>\n      </div>\n    </div>\n    <div id=\"explanation\" hidden></div>\n    <div id=\"apiDiagnostic\" role=\"status\" hidden></div>\n    <button class=\"minor\" id=\"diagnosticAlert\" hidden>记录这次故障（仅本机）</button>\n    <div id=\"story\" hidden></div><div id=\"differences\" hidden></div>\n    <div id=\"last\" hidden>准备就绪</div><div id=\"mode\" hidden></div>\n    <button class=\"minor\" id=\"nativeCheck\">核对当前</button>\n    <button class=\"minor\" id=\"quality\" hidden></button>\n    <button id=\"fix\" hidden>修正本轮</button>\n    <button id=\"restoreIgnored\" class=\"minor\" hidden>恢复提醒</button>\n    <button id=\"undo\" class=\"minor\" hidden disabled>撤销最近一次修正</button>\n    <div id=\"readTools\" class=\"tools2\" hidden><button id=\"readBody\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14\"/></svg>查看正文</button><button id=\"copyBody\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M10 8h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2ZM15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1\"/></svg>复制正文</button></div>\n    <p id=\"copyNote\" role=\"status\" hidden></p>\n    <div class=\"routes\">\n      <button class=\"route\" id=\"rescueBody\" hidden><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 5h18v12H9l-5 4v-4H3zM7 9h10m-10 4h6\"/></svg>回复救援<small>干净正文预览</small></button>\n      <button class=\"route\" id=\"manager\" hidden><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5\"/></svg>变量管理</button>\n      <button class=\"route\" id=\"tags\" hidden><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M8 4H5a1 1 0 0 0-1 1v3m12-4h3a1 1 0 0 1 1 1v3M4 16v3a1 1 0 0 0 1 1h3m8 0h3a1 1 0 0 0 1-1v-3M8 10h8m-8 4h5\"/></svg>正文范围<small id=\"tagSummary\"></small></button>\n      <details id=\"more\"><summary class=\"route\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm13 0v6m-3-3h6\"/></svg>更多工具与设置<small id=\"modeSummary\"></small></summary>\n    <div class=\"control-card\"><label class=\"switch\"><span id=\"toggleLabel\">自动守护</span><input id=\"enabled\" role=\"switch\" type=\"checkbox\"></label>\n    <p id=\"explain\"></p><label class=\"switch float-setting\"><span>显示浮动按钮</span><input id=\"floatVisible\" role=\"switch\" type=\"checkbox\" checked></label><p id=\"floatExplain\">关闭只影响浮钮，不停守护。</p></div>\n    <div id=\"policy\" class=\"group\">\n      <p id=\"cardType\" class=\"section-label\">卡片类型：自动识别中</p>\n      <label class=\"switch\"><span>启用守护（本设备）</span><input id=\"deviceGuard\" role=\"switch\" type=\"checkbox\"></label>\n      <label class=\"switch\"><span>检查这张卡</span><input id=\"cardGuard\" role=\"switch\" type=\"checkbox\"></label>\n      <p id=\"modeHint\" role=\"status\"></p>\n      <p class=\"guide\">如需撤销旧版本修正，先用旧版本处理并备份。升级不继承旧撤销记录，TT 写入需重新完成本机验证。</p>\n      <button class=\"minor\" id=\"legacyCheck\" hidden>恢复本卡通常检查</button>\n    </div>\n    <button class=\"minor\" id=\"diagnosticJournal\">故障记录与导出</button>\n    <button class=\"minor\" id=\"diagnose\">本卡检查设置与诊断</button><button class=\"minor\" id=\"ttProof\" hidden>TT 本机写入验证与试用</button>\n    <div class=\"section-label\" id=\"localLabel\">MVU 工具</div>\n    <div class=\"menu\">\n        <button id=\"scan\" class=\"row\"><span class=\"icon\"><svg viewBox=\"0 0 24 24\"><path d=\"M3 10a9 9 0 1 1 1.2 7M3 4v6h6M12 7v5l3.5 2\"/></svg></span><span><b>检查历史回复</b><small>找出漏写变量或与剧情不符的楼层</small></span><svg class=\"arr\" viewBox=\"0 0 24 24\"><path d=\"m9 5 7 7-7 7\"/></svg></button>\n      <button id=\"export\" class=\"row\"><span class=\"icon\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 20h16M6 16v-5m6 5V4m6 12V8\"/></svg></span><span><b>查看匿名统计</b><small>排查问题时可复制，不含聊天内容</small></span><svg class=\"arr\" viewBox=\"0 0 24 24\"><path d=\"m9 5 7 7-7 7\"/></svg></button>\n      <button id=\"self\" class=\"row\" hidden><span class=\"icon\"><svg viewBox=\"0 0 24 24\"><path d=\"M9 3h6m-5 0v6L4 19q-1 2 2 2h12q3 0 2-2L14 9V3M8 14h8\"/></svg></span><span><b>一键自检</b><small>用模拟回复测试补救和撤销，不调用 AI</small></span><svg class=\"arr\" viewBox=\"0 0 24 24\"><path d=\"m9 5 7 7-7 7\"/></svg></button>\n    </div>\n      </details>\n    </div>\n  </div>\n  <div id=\"desk\" hidden><div id=\"deskContent\"></div><p id=\"deskNotice\" role=\"status\" hidden></p></div>\n  <div id=\"detail\" hidden>\n    <p id=\"intro\"></p>\n    <div id=\"results\" hidden></div>\n    <div id=\"statistics\" hidden>\n      <div id=\"statRows\"></div>\n      <p id=\"privacy\">只复制版本、模式和统计结果。不会自动上传，也不含角色名、剧情、变量值或密钥。</p>\n      <button id=\"copyReport\" class=\"primary\"><svg viewBox=\"0 0 24 24\"><rect x=\"8\" y=\"8\" width=\"12\" height=\"13\" rx=\"2\"/><path d=\"M15 5V4a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h1\"/></svg>复制匿名统计</button>\n      <p id=\"copied\" role=\"status\" hidden></p>\n      <textarea id=\"report\" readonly hidden rows=\"5\" aria-label=\"手动复制匿名统计\"></textarea>\n    </div>\n  </div>\n</section>";
 const TT_WRITE_TRIAL=false;
 // bridge.js
 const SillyTavern=window.SillyTavern;
@@ -601,7 +601,9 @@ async function ttVersion(){
     const response=await fetch('/version',{cache:'no-store',credentials:'same-origin',redirect:'error'});
     if(!response.ok)return false;
     const data=await response.json();
-    return h===ttIdentity()&&host===window.parent.__TAURITAVERN__&&data?.tauriVersion==='2.5.1'&&data?.pkgVersion==='1.19.1'&&data?.agent==='SillyTavern:1.19.1:TauriTavern';
+    const verified=h===ttIdentity()&&host===window.parent.__TAURITAVERN__&&data?.tauriVersion==='2.5.1'&&data?.pkgVersion==='1.19.1'&&data?.agent==='SillyTavern:1.19.1:TauriTavern';
+    if(verified&&ttVersionCache?.h===h&&ttVersionCache.host===host)ttVersionCache.verified=true;
+    return verified;
   }catch{return false;}})();
   ttVersionCache={h,host,result};
   return result;
@@ -3656,7 +3658,7 @@ function report(){
 function setupPanel(){
   host.hidden=true;
   rootDoc.body.appendChild(host);
-  drag=installDrag();Desk.setup();Reader.setup();
+  drag=installDrag();Desk.setup();Reader.setup();if(typeof DiagnosticJournal!=='undefined')DiagnosticJournal.setup();
   if(el('ttProof'))el('ttProof').onclick=()=>{if(hostTT())TTDevice.show();};
   el('open').onclick=e=>{
     const dot=e?.target?.tagName==='I'&&host.dataset.tone==='warn';
@@ -3712,7 +3714,8 @@ function setupPanel(){
 let page='home', statusTone='idle';
 function go(next){
   if(auditing()&&['fix','manager','history','stats','quality','diagnose'].includes(next)&&!(next==='manager'&&typeof ttInspectVariables==='function'&&ttInspectVariables(ctx())))next='home';
-  const desk=['fix','tags','manager','reader','quality','diagnose','ttproof'].includes(next);
+  if(page==='diagnosticJournal'&&next!=='diagnosticJournal'&&typeof DiagnosticJournal!=='undefined')DiagnosticJournal.cancel();
+  const desk=['fix','tags','manager','reader','quality','diagnose','ttproof','diagnosticJournal'].includes(next);
   Desk.leave();el('desk').hidden=!desk;page=next;
   const home=page==='home',stats=page==='stats';
   el('home').hidden=!home;el('options').hidden=!home;
@@ -3720,7 +3723,7 @@ function go(next){
   if(home)el('more').open=false;
   el('detail').hidden=home||desk;
   el('mark').hidden=!home;el('version').hidden=!home;el('back').hidden=home;
-  el('title').textContent=home?'酒馆守护':next==='reader'?'本轮正文':next==='quality'?'回复检查':next==='diagnose'?'本卡设置与诊断':next==='ttproof'?'TT 本机验证与试用':next==='manager'?'变量管理':next==='fix'?'修正本轮':next==='tags'?'正文范围':stats?'匿名统计':'历史检查';
+  el('title').textContent=home?'酒馆守护':next==='reader'?'本轮正文':next==='quality'?'回复检查':next==='diagnose'?'本卡设置与诊断':next==='ttproof'?'TT 本机验证与试用':next==='diagnosticJournal'?'故障记录与导出':next==='manager'?'变量管理':next==='fix'?'修正本轮':next==='tags'?'正文范围':stats?'匿名统计':'历史检查';
   el('results').hidden=page!=='history';
   el('statistics').hidden=!stats;
   el('copied').hidden=el('report').hidden=true;
@@ -4472,7 +4475,7 @@ const Desk=(()=>{
    try{
      const promise=fn();
      if(promise?.then){taskBusy=true;await promise;}
-   }catch(e){if(session!==active||(token&&approval!==token))return;if(page==='fix'&&el('confirmAI')&&!el('propose')&&session)renderFix();notice(e.label||'操作未完成，请重新打开并核对本轮。');}
+   }catch(e){if(session!==active||(token&&approval!==token))return;if(e?.name==='Error'&&!e.label&&typeof DiagnosticJournal!=='undefined')DiagnosticJournal.plugin('operation-failed');if(page==='fix'&&el('confirmAI')&&!el('propose')&&session)renderFix();notice(e.label||'操作未完成，请重新打开并核对本轮。');}
    finally{taskBusy=false;refreshUI();}
  }
  function openTags(){
@@ -4652,7 +4655,9 @@ const Reader=(()=>{
    if(fault){
      // No scope parse, previous-reply scan, diagnostics or persistence for errors.
      cache=null;
-     return {id,key,sid,fault,scope:{plain:'',skip:true,source:'API请求错误',tags:[],fault:true},cfg:{include:[]},active:[],ignored:0};
+     const result={id,key,sid,fault,scope:{plain:'',skip:true,source:'API请求错误',tags:[],fault:true},cfg:{include:[]},active:[],ignored:0};
+     // Internal selected reference for the constant-time diagnostic marker; never serialized.
+     return Object.defineProperty(result,'m',{value:m,enumerable:false});
    }
    const cfg=d?.cfg||Scope.config(),comb=Scope.revision(cfg);
    const prefs=options(c),mute=prefs.mute||[],audit=isAudit(c),opening=typeof Monitor!=='undefined'&&typeof Monitor.opening==='function'?Monitor.opening(c.chat,id):null;
@@ -4701,6 +4706,7 @@ const Reader=(()=>{
    el('cardType').textContent='卡片类型：'+(profileKind==='plain'?'普通卡':profileKind==='mvu'?'MVU 变量卡':profileKind==='audit'?'变量规则未确认（只读）':'自动识别中');
    const live=!off&&awake(c),on=automatic(c)&&(watching()?watchCard:enabled);
    const data=!busy&&live&&!waiting?read(d):null;
+   if(typeof DiagnosticJournal!=='undefined')DiagnosticJournal.observe(data,c,profileKind,busy);
    const {scope,shown,fault,apiFragment,active=[],ignored=0}=data||{};
    // Diagnostic only; never hide or mutate normal narrative when a fragment is found.
    const apiLine=el('apiDiagnostic');if(apiLine){const fragment=apiFragment?.kind==='api_fragment'?apiFragment:null;apiLine.hidden=!fragment;apiLine.textContent=fragment?'疑似 API 错误片段 · '+fragment.title+'\n'+faultExplanation(fragment)+'\n保留原有正文；不能据此确认本轮原生变量结算已完成。':'';}
@@ -4928,6 +4934,630 @@ const Reader=(()=>{
  }
  return {read,setup,paint,controls,wantsReminder,retry:()=>{if(waiting&&!waitTimer)reset();},reminder:value=>{reminder=value;},reset,schedule,mode,automatic,awake,mayPlan,mayWrite,single,get waiting(){return waiting;}};
 })();
+// diagnostic-privacy.js
+// Diagnostic report privacy boundary. Only called on explicit capture,
+// review, save, display or export, never per generation/paint.
+const DiagnosticPrivacy=(()=>{
+ 'use strict';
+ const PROTECTED='〔已脱敏〕', own=Object.hasOwn;
+ const apiCodes=new Set(['bad_request','context_length','auth','payment','quota','forbidden','not_found','timeout','payload_too_large','validation','rate_limit','server','gateway','unavailable','channel_unavailable','overloaded','safety','empty','connection','stream_interrupted','cancelled','json','html_gateway','unknown','conflicting']);
+ const pluginCodes=new Set(['handler-failed','operation-failed','analysis-failed','manual-note']);
+ const kinds=new Set(['api','suspected-api','plugin','manual']);
+ const exact=(o,ks)=>{try{if(!o||typeof o!=='object'||Array.isArray(o))return false;const ds=Object.getOwnPropertyDescriptors(o);return Reflect.ownKeys(ds).length===ks.length&&ks.every(k=>own(ds,k)&&own(ds[k],'value')&&ds[k].enumerable)}catch{return false}};
+ const dense=a=>{try{return Array.isArray(a)&&a.length<=10&&Reflect.ownKeys(a).length===a.length+1&&Array.from({length:a.length},(_,i)=>Object.getOwnPropertyDescriptor(a,String(i))).every(d=>d&&own(d,'value')&&d.enumerable)}catch{return false}};
+ const enumOf=(v,arr)=>arr.includes(v);
+ const trunc=(x,n)=>Array.from(x).slice(0,n).join('');
+ const integer=(x,min,max)=>Number.isSafeInteger(x)&&x>=min&&x<=max;
+ const version=v=>v===null||typeof v==='string'&&v.trim()===v&&/^[0-9]{1,4}(?:\.[0-9]{1,4}){1,3}$/.test(v);
+ const status=v=>v===null||integer(v,100,599);
+ const escapeRx=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+ const structure=/(?:<\/?\s*[\p{L}_]|&(?:amp;)*(?:lt|#0*60|#x0*3c);|\x60{3}|~{3}|<!--|-->|\{\{|\}\}|<%|%>|(?:^|\n)\s*(?:role\s*[:=]\s*system|system\s*prompt|system\s*message|系统提示词|系统指令|提示词原文)(?:\b|\s*[:：])|(?:^|\s)_\.(?:set|insert|remove|add|assign|delete)\s*\()/iu;
+ const privateLine=/(?:\bauthorization\b|\b(?:proxy-authorization|set-cookie|cookie|x-api-key|api[-_ ]?key|private[-_ ]?key|secret(?:[-_ ]?key)?|access[-_ ]?token|refresh[-_ ]?token|token|client[-_ ]?secret|password|passwd|credentials?|headers?|worldbook|system[-_ ]?prompt|character[-_ ]?card|stat_data|variables|session[-_ ]?id|endpoint|base[-_ ]?url)\b|密钥|令牌|访问令牌|授权码|密码|凭据|接口地址|请求头|请求载荷|完整响应|完整提示词|原始系统提示|世界书|设定条目|角色设定|卡片原文|提示词|系统指令|变量全量)\s*(?:[:=：]|\bis\b|为|是)/iu;
+ function cleanText(text,max=1000,{labels=[]}={}){
+  if(typeof text!=='string'||text.length>48000||!integer(max,0,8000)||!Array.isArray(labels))return null;
+  let s=text.normalize('NFKC').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]/gu,'').replace(/\r\n?/g,'\n');
+  if(s.length>65536||/[{}]/.test(s)||/(?:^|\n)\s*(?:worldbook|character[-_ ]?card|system[-_ ]?prompt|preset[-_ ]?prompt|messages|stat_data|variables|世界书|设定条目|角色设定|角色卡原文|提示词|系统指令|变量全量|请求载荷|完整响应)\s*(?:[:=：]|$)/imu.test(s)||structure.test(s)||/(?:&(?:amp;)*(?:gt|#0*62|#x0*3e);|\bBEGIN\s+(?:RSA\s+)?PRIVATE KEY\b)/iu.test(s))return null;
+  // Private labels are provided only by the local, explicitly opened preview.
+  // They are never placed in the report or used as persistent cleartext keys.
+  for(const label of [...new Set(labels.filter(x=>typeof x==='string'&&x.length>=2&&x.length<=300).map(x=>x.normalize('NFKC')))].slice(0,16)){
+   if(label!==PROTECTED)s=s.replace(new RegExp(escapeRx(label),'giu'),PROTECTED)
+  }
+  // Drop whole potentially structured secret lines; then remove unlabelled
+  // credential, URL, endpoint, email, phone, path and long opaque tokens.
+  s=s.split('\n').map(x=>privateLine.test(x)?PROTECTED:x).join('\n')
+    .replace(/\b(?:Bearer|Basic)\s+[A-Za-z0-9._~+/=\-]+/giu,PROTECTED)
+    .replace(/\b(?:sk|pk|rk|ghp|gho|github_pat|AIza)[_\-]?[A-Za-z0-9_\-]{8,}\b/gu,PROTECTED)
+    .replace(/[\p{L}\p{N}._%+\-]+@[\p{L}\p{N}.-]+\.[\p{L}]{2,24}/giu,PROTECTED)
+    .replace(/\b(?:https?|wss?|ftp|socks[45]?|file):\/\/[^\s<>"'\x60]+/giu,PROTECTED)
+    .replace(/\b(?:localhost|(?:[0-9]{1,3}\.){3}[0-9]{1,3})(?::[0-9]{1,5})?(?:\/[^\s<>"']*)?/giu,PROTECTED)
+    .replace(/(?<![\p{L}\p{N}])\[?(?:[0-9a-f]{0,4}:){2,}[0-9a-f]{0,4}\]?(?::[0-9]{1,5})?(?:\/[^\s<>"']*)?/giu,PROTECTED)
+    .replace(/\b(?:[A-Za-z0-9\-]{1,63}\.)+[A-Za-z]{2,24}(?::[0-9]{1,5})?(?:\/[^\s<>"']*)?/giu,PROTECTED)
+    .replace(/\\\\[^\\\s<>"'|]+(?:\\[^\r\n<>"'|]+)?/gu,PROTECTED)
+    .replace(/\b[A-Z]:[\\/][^\r\n<>"'|]+/giu,PROTECTED)
+    .replace(/(?:^|(?<=\s))\/(?:home|users|root|private|var|tmp|mnt|data|etc|sdcard|storage)\/[^\s<>"']+/gimu,PROTECTED)
+    .replace(/(?<!\d)(?:\+?\d[ ()\-]?){8,15}(?!\d)/gu,PROTECTED)
+    .replace(/\b(?:[A-Za-z0-9_\-]{10,}\.){2}[A-Za-z0-9_\-]{10,}\b/gu,PROTECTED)
+    .replace(/(?<![A-Za-z0-9])(?:[A-Fa-f0-9]{16,}|[A-Za-z0-9_\-+/=]{24,})(?![A-Za-z0-9])/gu,PROTECTED);
+  if(structure.test(s)||privateLine.test(s)||/\b(?:Bearer|Basic)\s+[A-Za-z0-9._~+/=\-]{4,}/i.test(s))return null;
+  return trunc(s.trim(),max)
+ }
+ const baseFault=(kind,code,title,detail,sourceHint)=>({kind,code,httpStatus:null,innerStatus:null,title,detail,sourceHint,excerpt:''});
+ const labels={bad_request:'请求格式异常',context_length:'上下文超限',auth:'认证未通过',payment:'余额或付费问题',quota:'额度或配额不足',forbidden:'请求被拒绝',not_found:'路径或模型不存在',timeout:'请求超时',payload_too_large:'请求体过大',validation:'参数无法处理',rate_limit:'请求受限',server:'服务内部异常',gateway:'网关异常',unavailable:'服务暂不可用',channel_unavailable:'暂无可用渠道',overloaded:'服务过载',safety:'内容安全限制',empty:'返回结果为空',connection:'连接失败',stream_interrupted:'响应读取中断',cancelled:'请求中止',json:'响应格式异常',html_gateway:'收到网页而非 API 响应',unknown:'请求异常',conflicting:'错误证据不一致'};
+ function apiStub(kind,code,httpStatus,innerStatus){
+  return {kind,code,httpStatus,innerStatus,title:'API'+(httpStatus?' '+httpStatus:'')+' · '+labels[code],
+   detail:'从酒馆返回的错误文本检测到此类别；请根据实际请求和供应商后台核对，不代表已经确定故障根因。',
+   sourceHint:'错误文本（故障方未确认）',excerpt:''}
+ }
+ // Provider replies are arbitrary untrusted text even inside a recognized API
+ // envelope. Do not persist a regex-redacted raw excerpt: identifiers can be
+ // short, quoted, spaced, nested, unfamiliar or completely unlabelled.
+ // A closed, locally authored summary preserves the useful diagnostic while
+ // never copying provider text. The same allowlist applies to edited, stored
+ // and exported fault fields through cleanReport.
+ const faultSummaries=Object.freeze({
+  bad_request:'检查请求格式与参数；错误原始内容未保存。',
+  context_length:'检查模型上下文限制及本轮输入长度；错误原始内容未保存。',
+  auth:'核对供应商后台与本地认证配置；勿分享凭据。',
+  payment:'核对账户余额及付费状态；勿分享账户标识。',
+  quota:'核对配额和额度，避免盲目重试。',
+  forbidden:'核对请求权限及供应商策略；勿分享权限标识。',
+  not_found:'核对接口路径及模型可用性；勿分享实际路径和模型标识。',
+  timeout:'核对网络和上游超时情况，避免盲目重试。',
+  payload_too_large:'检查请求体大小及服务限制。',
+  validation:'核对请求参数和接口兼容性。',
+  rate_limit:'核对速率限制，按供应商提示等待。',
+  server:'核对供应商服务状态，避免盲目重试。',
+  gateway:'核对网络、代理和上游状态；勿分享接口地址。',
+  unavailable:'核对供应商状态与当前路由是否可用。',
+  channel_unavailable:'核对模型、分组和可用渠道；模型、分组、路由及请求标识等原文未保存。',
+  overloaded:'查看供应商状态，勿将服务过载直接判断为余额不足。',
+  safety:'核对供应商给出的安全过滤原因和适用政策。',
+  empty:'核对返回结果及接口格式。',
+  connection:'核对网络、代理及供应商状态；勿分享接口地址。',
+  stream_interrupted:'先保留可见正文，核对响应是否完成；勿自动续写。',
+  cancelled:'核对是否主动停止、页面变化或连接中断。',
+  json:'核对接口返回格式；勿分享原始响应或凭据。',
+  html_gateway:'核对网关和接口状态，不直接打开错误中的未知链接。'
+ });
+ const isApiKind=k=>k==='api'||k==='suspected-api';
+ const fixedExcerpt=f=>isApiKind(f.kind)&&own(faultSummaries,f.code)?faultSummaries[f.code]:'';
+ function cleanErrorExcerpt(text,f){
+  if(typeof text!=='string'||text.length>48000)return null;
+  // An empty field is always a valid privacy choice. Non-allowlisted edits
+  // become empty and the existing UI requires a fresh explicit review.
+  const expected=fixedExcerpt(f);return expected&&text===expected?expected:''
+ }
+ // Free-form diagnostic notes remain user-editable. A provider/route field
+ // or recognizable routing error drops the entire note (continuation lines
+ // and unknown nested values cannot be safely attributed);
+ // never apply these diagnostic-only rules to optional story context.
+ // NFKC and generic credential cleaning still apply to notes as before.
+ const providerField=/(?:^|[^\p{L}\p{N}_])["']?(?:model|group|team|account|org(?:anization|anisation)?|project|route|routing(?:[-_ ]?group)?|channel|deployment|provider|endpoint|tenant|request[-_ ]?id|trace[-_ ]?id|correlation[-_ ]?id)(?:[-_ ]?(?:id|name|slug|key|alias|token|url|uri|identifier))?["']?\s*[:=：]|(?:模型|分组|团队|账号|账户|组织|项目|路由|渠道|部署|供应商|接口地址|请求(?:标识|ID)|跟踪(?:标识|ID)|租户)(?:名称|编号|标识|ID)?\s*[:=：]/iu;
+ const providerRoute=s=>/\b(?:no available channel for (?:the )?(?:requested )?model|failed to route(?: a)? request)\b/iu.test(s)||/\b(?:for model|under group)\b/iu.test(s)&&/\b(?:under group|request id|distributor|route|channel)\b/iu.test(s);
+ function cleanNote(text,max,opts){
+  // Run the existing bounded normalization/structure gate before the new
+  // field filtering (also rejects unsafe JSON/markup rather than projecting it).
+  const clean=cleanText(text,max,opts);if(clean===null)return null;
+  const normalized=text.normalize('NFKC').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]/gu,'').replace(/\r\n?/g,'\n');
+  // Work from full bounded normalized input so no label is lost due to a
+  // generic-redaction truncation. Return only the already cleaned text.
+  if(normalized.length>65536)return null;
+  return providerField.test(normalized)||providerRoute(normalized)?PROTECTED:clean
+ }
+ function fromFault(fault,raw='',opts={}){
+  // Re-read only this explicit user-chosen bounded candidate using the
+  // existing Fault parser. Do not trust arbitrary caller-supplied title/raw fields.
+  if(typeof raw!=='string'||raw.length>8192)return null;
+  let actual;try{actual=Fault.detect(raw)||Fault.inspect(raw)}catch{return null}
+  if(!actual||!fault||actual.kind!==fault.kind||actual.code!==fault.code||actual.mode!==fault.mode||actual.httpStatus!==fault.httpStatus||
+     !apiCodes.has(actual.code)||!status(actual.httpStatus??null)||!status(actual.innerHttpStatus??null)||
+     !(actual.kind==='api'&&actual.wholeMessage===true&&actual.mode==='whole'||actual.kind==='api_fragment'&&actual.mode==='mixed-suffix'&&actual.wholeMessage===false))return null;
+  const kind=actual.kind==='api'?'api':'suspected-api',fixed=apiStub(kind,actual.code,actual.httpStatus??null,actual.innerHttpStatus??null);
+  return {...fixed,excerpt:fixedExcerpt(fixed)}
+ }
+ function plugin(code){
+  if(!pluginCodes.has(code)||code==='manual-note')return null;
+  const title=code==='handler-failed'?'守护处理本轮时遇到异常':code==='analysis-failed'?'显式分析未完成':'守护操作未完成';
+  return baseFault('plugin',code,title,'守护自身的异常处理边界被触发；未主动保存原始异常对象或堆栈。','插件内部处理，根因未确认')
+ }
+ function manual(){return baseFault('manual','manual-note','手动故障记录','使用者主动记录；没有检测到已确认的插件异常。','使用者报告，来源未确认')}
+ function cleanReport(r,opts={}){
+  const keys=['pluginVersion','host','hostVersion','helperVersion','floor','swipe','mode','cardType','fault','context','note'];
+  if(!exact(r,keys)||!version(r.pluginVersion)||r.pluginVersion===null||!enumOf(r.host,['st','tt','unknown'])||!version(r.hostVersion)||!version(r.helperVersion)||
+     !((r.floor===null&&r.swipe===null)||(integer(r.floor,0,10000000)&&integer(r.swipe,0,10000)))||!enumOf(r.mode,['smart','manual','read','off','unknown'])||
+     !enumOf(r.cardType,['plain','mvu','audit','unknown'])||!dense(r.context))return null;
+  const f=r.fault;
+  if(!exact(f,['kind','code','httpStatus','innerStatus','title','detail','sourceHint','excerpt'])||!kinds.has(f.kind)||!status(f.httpStatus)||!status(f.innerStatus)||
+     ((f.kind==='api'||f.kind==='suspected-api')?!apiCodes.has(f.code):!pluginCodes.has(f.code)||f.httpStatus!==null||f.innerStatus!==null)||
+     (f.kind==='manual')!==(f.code==='manual-note'))return null;
+  const expected=f.kind==='api'||f.kind==='suspected-api'?apiStub(f.kind,f.code,f.httpStatus,f.innerHttpStatus):f.kind==='manual'?manual():plugin(f.code);
+  if(!expected||f.title!==expected.title||f.detail!==expected.detail||f.sourceHint!==expected.sourceHint)return null;
+  const {title,detail,sourceHint}=expected,excerpt=cleanErrorExcerpt(f.excerpt,expected),note=cleanNote(r.note,600,opts);
+  if(excerpt===null||note===null)return null;
+  const context=[];let total=0,last=-1;
+  for(const entry of r.context){
+   if(!exact(entry,['floor','role','text'])||!integer(entry.floor,0,10000000)||entry.floor<=last||r.floor===null||entry.floor>r.floor||
+      entry.role!=='assistant')return null;
+   const text=cleanText(entry.text,1000,opts);if(text===null)return null;
+   if(!text)continue;
+   total+=Array.from(text).length;if(total>5000)return null;
+   context.push({floor:entry.floor,role:entry.role,text});last=entry.floor
+  }
+  // Fixed key order gives the store an exact canonical equality check. No
+  // arbitrary extension/plugin state, raw config, credentials or identifiers.
+  return {pluginVersion:r.pluginVersion,host:r.host,hostVersion:r.hostVersion,helperVersion:r.helperVersion,floor:r.floor,swipe:r.swipe,mode:r.mode,cardType:r.cardType,
+   fault:{kind:f.kind,code:f.code,httpStatus:f.httpStatus,innerStatus:f.innerStatus,title,detail,sourceHint,excerpt},context,note}
+ }
+ return Object.freeze({cleanText,fromFault,plugin,manual,cleanReport})
+})()
+// fault-log.js
+// Explicit local fault journal model: pure transformations only.
+// Never accesses storage, host history, network, timers, or generates IDs/hashes.
+// The UI owns user consent, privacy review, anonymized identifiers and commit/readback.
+const FaultLog=(()=>{
+  'use strict';
+  const LIMITS=Object.freeze({records:20,recordBytes:16384,totalBytes:131072});
+  const ID=/^[0-9a-f]{32}$/;
+  const KEY=/^[0-9a-f]{64}$/;
+  const SOURCE=/^[0-9a-f]{16}$/;
+  const own=(x,k)=>Object.prototype.hasOwnProperty.call(x,k);
+  const bytes=s=>new TextEncoder().encode(s).length;
+  const encode=x=>JSON.stringify(x);
+  const freeze=x=>{if(x&&typeof x==='object'&&!Object.isFrozen(x)){Object.values(x).forEach(freeze);Object.freeze(x)}return x};
+  const stamp=x=>Number.isSafeInteger(x)&&x>=0&&x<=8640000000000000;
+  const exact=(x,keys)=>{
+    if(!x||typeof x!=='object'||Array.isArray(x))return false;
+    const d=Object.getOwnPropertyDescriptors(x), ks=Reflect.ownKeys(d);
+    return ks.length===keys.length&&keys.every(k=>own(d,k)&&own(d[k],'value')&&d[k].enumerable);
+  };
+  const dense=x=>{
+    if(!Array.isArray(x)||x.length>LIMITS.records)return false;
+    const ks=Reflect.ownKeys(x);
+    return ks.length===x.length+1&&Array.from({length:x.length},(_,i)=>Object.getOwnPropertyDescriptor(x,String(i))).every(d=>d&&own(d,'value')&&d.enumerable);
+  };
+  const strhex=(x,re)=>typeof x==='string'&&re.exec(x)?.[0]===x;
+  // The privacy provider has a deliberately narrow schema. Require exact
+  // canonical equality, not "cleaned enough": a corrupted record is never
+  // repaired/silently republished by the storage layer.
+  function report(input){
+    try{
+      // Reject non-JSON values, aliases, accessors, unknown magical keys and
+      // overlong/deep structures before passing to the trusted scrubber.
+      const seen=new Set();let budget=0,spent=0;
+      function clone(v,depth){
+        if(++budget>4096||depth>10)throw new Error('shape');
+        if(v===null||typeof v==='boolean')return v;
+        if(typeof v==='string'){if(v.length>LIMITS.recordBytes)throw new Error('size');spent+=bytes(v);if(spent>LIMITS.recordBytes)throw new Error('size');return v;}
+        if(typeof v==='number'){if(!Number.isFinite(v)||Object.is(v,-0))throw new Error('number');return v;}
+        if(!v||typeof v!=='object'||seen.has(v))throw new Error('shape');seen.add(v);
+        const ds=Object.getOwnPropertyDescriptors(v),ks=Reflect.ownKeys(ds);
+        if(Array.isArray(v)){
+          if(v.length>100||ks.length!==v.length+1)throw new Error('array');
+          return Array.from({length:v.length},(_,i)=>{let d=ds[String(i)];if(!d||!own(d,'value')||!d.enumerable)throw new Error('array');return clone(d.value,depth+1);});
+        }
+        if(ks.length>64)throw new Error('object');
+        const out={};
+        for(const k of ks){
+          if(typeof k!=='string'||!k||k.length>64||['__proto__','prototype','constructor','toJSON'].includes(k)||!own(ds[k],'value')||!ds[k].enumerable)throw new Error('key');
+          out[k]=clone(ds[k].value,depth+1);
+        }
+        return out;
+      }
+      if(!input||typeof input!=='object'||Array.isArray(input))return;
+      const copy=clone(input,0), s=encode(copy);
+      if(bytes(s)>LIMITS.recordBytes)return;
+      const clean=DiagnosticPrivacy.cleanReport(copy);
+      if(!clean||typeof clean!=='object'||Array.isArray(clean))return;
+      const safe=cloneOutput(clean);
+      if(encode(safe)!==s)return;
+      return safe;
+      function cloneOutput(value){seen.clear();budget=0;spent=0;return clone(value,0);}
+    }catch{return;}
+  }
+  function readRecord(r){
+    const names=['id','key','source','firstAt','lastAt','count','report'];
+    if(!exact(r,names)||!strhex(r.id,ID)||!strhex(r.key,KEY)||!strhex(r.source,SOURCE)||
+       !stamp(r.firstAt)||!stamp(r.lastAt)||r.firstAt>r.lastAt||!Number.isSafeInteger(r.count)||r.count<1||r.count>1000000)return;
+    const p=report(r.report);if(!p)return;
+    const out={id:r.id,key:r.key,source:r.source,firstAt:r.firstAt,lastAt:r.lastAt,count:r.count,report:p};
+    return bytes(encode(out))<=LIMITS.recordBytes?out:undefined;
+  }
+  const fail=(text,reason,base)=>Object.freeze({ok:false,status:'blocked',reason,text,salt:base?.salt??null,records:base?.records??null});
+  function open(raw){
+    try{
+      if(raw===null)return freeze({ok:true,status:'ready',reason:null,text:null,salt:null,records:[]});
+      if(typeof raw!=='string'||!raw||raw.length>LIMITS.totalBytes||bytes(raw)>LIMITS.totalBytes)return fail(raw,'invalid-size');
+      const state=JSON.parse(raw);
+      if(!exact(state,['schemaVersion','salt','records'])||state.schemaVersion!==1||!strhex(state.salt,ID)||!dense(state.records))return fail(raw,'invalid-schema');
+      const records=[],ids=new Set(),keys=new Set();
+      for(const r of state.records){
+        const e=readRecord(r);
+        if(!e||ids.has(e.id)||keys.has(e.key))return fail(raw,'invalid-record');
+        ids.add(e.id);keys.add(e.key);records.push(e);
+      }
+      // Canonical encoding rejects ambiguous duplicate JSON keys, unknown
+      // fields, and alternative whitespace. Do not import arbitrary journals.
+      if(encode({schemaVersion:1,salt:state.salt,records})!==raw)return fail(raw,'not-canonical');
+      return freeze({ok:true,status:'ready',reason:null,text:raw,salt:state.salt,records});
+    }catch{return fail(raw,'invalid-record')}
+  }
+  function save(base,salt,records,status,record){
+    const text=encode({schemaVersion:1,salt,records});
+    if(bytes(text)>LIMITS.totalBytes)return fail(base.text,'capacity',base);
+    return freeze({ok:true,status,reason:null,text,salt,records,...(record?{record}:{})});
+  }
+  function add(raw,input,salt){
+    const base=open(raw);if(!base.ok)return base;
+    try{
+      if(!strhex(salt,ID)||base.salt!==null&&salt!==base.salt)return fail(raw,'salt-mismatch',base);
+      if(!exact(input,['id','key','source','at','report'])||!strhex(input.id,ID)||!strhex(input.key,KEY)||!strhex(input.source,SOURCE)||!stamp(input.at))return fail(raw,'invalid-input',base);
+      const p=report(input.report);if(!p)return fail(raw,'invalid-report',base);
+      const duplicate=base.records.find(r=>r.key===input.key);
+      const collidingID=base.records.find(r=>r.id===input.id);
+      if(collidingID&&collidingID!==duplicate)return fail(raw,'id-collision',base);
+      if(duplicate){
+        if(duplicate.source!==input.source||encode(duplicate.report)!==encode(p))return fail(raw,'key-collision',base);
+        if(duplicate.count>=1000000)return fail(raw,'count-limit',base);
+        const updated={id:duplicate.id,key:duplicate.key,source:duplicate.source,firstAt:Math.min(duplicate.firstAt,input.at),lastAt:Math.max(duplicate.lastAt,input.at),count:duplicate.count+1,report:p};
+        if(!readRecord(updated))return fail(raw,'record-limit',base);
+        return save(base,salt,base.records.map(r=>r.id===updated.id?updated:r),'updated',updated);
+      }
+      if(base.records.length>=LIMITS.records)return fail(raw,'capacity',base);
+      const record={id:input.id,key:input.key,source:input.source,firstAt:input.at,lastAt:input.at,count:1,report:p};
+      if(!readRecord(record))return fail(raw,'record-limit',base);
+      return save(base,salt,[...base.records,record],'added',record);
+    }catch{return fail(raw,'invalid-input',base)}
+  }
+  function pick(base,ids){
+    if(!dense(ids)||!ids.length||ids.some(x=>!strhex(x,ID))||new Set(ids).size!==ids.length)return;
+    const s=new Set(ids),records=base.records.filter(r=>s.has(r.id));
+    return records.length===ids.length?records:undefined;
+  }
+  function remove(raw,ids){
+    const base=open(raw);if(!base.ok)return base;
+    const records=pick(base,ids);if(!records)return fail(raw,'invalid-selection',base);
+    const selected=new Set(records.map(r=>r.id));
+    return save(base,base.salt,base.records.filter(r=>!selected.has(r.id)),'removed');
+  }
+  function clear(raw){
+    // Explicit UI confirmation is mandatory even for a corrupted notebook.
+    // Null means remove the one notebook key; never enumerate other storage.
+    const base=open(raw);
+    return freeze({ok:true,status:base.ok?'cleared':'cleared-corrupt',reason:null,text:null,salt:null,records:[]});
+  }
+  function exportSelected(raw,ids,format){
+    const base=open(raw);
+    const blocked=reason=>Object.freeze({ok:false,status:'blocked',reason,text:null,records:null});
+    if(!base.ok)return blocked(base.reason);
+    const records=pick(base,ids);if(!records||!['json','text'].includes(format))return blocked('invalid-selection');
+    // Neither persistent salt, dedup key nor storage/record ID leaves the device.
+    // The source token is the caller-provided salted anonymous source, never raw ID.
+    const out=records.map(({source,firstAt,lastAt,count,report})=>({source,firstAt,lastAt,count,report}));
+    const text=format==='json'?JSON.stringify({schemaVersion:1,records:out},null,2):
+      out.map((r,i)=>['['+(i+1)+'] Source: '+r.source,'First: '+new Date(r.firstAt).toISOString(),'Last: '+new Date(r.lastAt).toISOString(),'Count: '+r.count,JSON.stringify(r.report,null,2)].join('\n')).join('\n\n---\n\n');
+    return freeze({ok:true,status:'export-ready',reason:null,text,mime:format==='json'?'application/json':'text/plain',records:out});
+  }
+  return freeze({LIMITS,open,add,remove,clear,exportSelected});
+})();
+// diagnostic-capture.js
+// Bounded click-only context projection. Normal host refresh never calls it.
+// This is a non-writing view of the selected assistant, not MVU evidence.
+const DiagnosticCapture=(()=>{
+ const LIMIT={steps:18,rawPer:24000,rawTotal:48000,visibleTotal:5000};
+ const valid=(m)=>!!m&&!m.is_user&&!m.is_system&&!toolMessage(m)&&candidateAligned(m)&&typeof m.mes==='string';
+ const witness=(m,id)=>({m,id,sid:swipe(m),raw:m.mes});
+ function selected(c){
+  try{const id=c.chat.length-1,m=c.chat[id];return valid(m)?witness(m,id):null}catch{return null}
+ }
+ function matches(c,rows){
+  try{return Array.isArray(rows)&&rows.every(x=>c.chat[x.id]===x.m&&valid(x.m)&&swipe(x.m)===x.sid&&x.m.mes===x.raw)}catch{return false}
+ }
+ function clean(raw,cfg,labels){
+  if(typeof raw!=='string'||raw.length>LIMIT.rawPer)return null;
+  let body=raw;
+  const marker=Array.from(raw.matchAll(/^[ \t]*\[(?:API Error|API 错误)\][ \t]*\r?$/gim));
+  let f;try{f=Fault.detect(raw)||Fault.inspect(raw)}catch{return null}
+  if(f?.mode==='whole'||f?.mode==='structured-text')return null;
+  if(f?.mode==='mixed-suffix'){
+   // Scope may retain a plain API suffix. Exclude the tail only if there is
+   // exactly one authentic, independently parsed full error envelope.
+   if(marker.length!==1||marker[0].index<=0)return null;
+   const at=marker[0].index,tail=Fault.detect(raw.slice(at));
+   if(!tail||tail.code!==f.code||tail.httpStatus!==f.httpStatus||tail.innerHttpStatus!==f.innerHttpStatus)return null;
+   body=raw.slice(0,at).trim();
+  }else if(marker.length||/\[(?:API Error|API 错误)\]/i.test(raw))return null;
+  try{
+   const scope=Scope.read(body,cfg),shown=Quality.presentation(scope);
+   if(!shown?.ok||typeof shown.plain!=='string'||!shown.plain.trim())return null;
+   return DiagnosticPrivacy.cleanText(shown.plain,1000,{labels})||null
+  }catch{return null}
+ }
+ function collect(c,count,include,cfg,labels=[]){
+  try{
+   if(![1,3,5].includes(count)||typeof include!=='boolean')return null;
+   const initial=selected(c);if(!initial)return null;
+   if(!include)return {anchors:[initial],context:[],steps:0,rawChars:0,omitted:0};
+   const rows=[],context=[];let steps=0,seen=0,rawChars=0,visible=0,omitted=0;
+   for(let i=initial.id;i>=0&&steps<LIMIT.steps&&seen<count;i--){
+    steps++;const m=c.chat[i];
+    if(!m||m.is_user||m.is_system||toolMessage(m))continue;
+    if(!valid(m)){omitted++;break} // Never cross an unconfirmed candidate.
+    const w=witness(m,i);seen++;rows.push(w);
+    if(w.raw.length>LIMIT.rawPer||rawChars+w.raw.length>LIMIT.rawTotal){omitted++;continue}
+    rawChars+=w.raw.length;const text=clean(w.raw,cfg,labels);
+    if(!text||visible+Array.from(text).length>LIMIT.visibleTotal){omitted++;continue}
+    visible+=Array.from(text).length;context.push({floor:i,role:'assistant',text})
+   }
+   if(seen<count&&steps>=LIMIT.steps)omitted+=count-seen;
+   if(!rows.length||rows[0].m!==initial.m||rows[0].raw!==initial.raw)return null;
+   return {anchors:rows,context:context.reverse(),steps,rawChars,omitted}
+  }catch{return null}
+ }
+ return Object.freeze({selected,matches,collect,LIMIT})
+})()
+// diagnostic-journal.js
+/* Local, user-reviewed diagnostic journal. Normal observation is O(1):
+   no history scan, serialisation, storage access, timers, model/network or
+   extra global listeners. All costly operations live behind explicit UI. */
+const DiagnosticJournal=(()=>{
+ const STORAGE='mvu.guard.diagnostic.journal.v1';
+ let marker=null,lastKind=null,ui=null,draft=null,mutationPending=false;
+ const validCard=c=>Reader.single(c);
+ const blocked=c=>dead||testing||writing||undoBusy||Desk.busy||inRequest||rootDoc.hidden||!hostAllowed()||Reader.waiting||turnWaiting(c)||hostGenerating(c)||editing();
+ const allowedKind=k=>['plain','mvu','audit'].includes(k)?k:'unknown';
+ const markerScope=(c,m)=>!!m&&m.key===chatKey(c)&&m.rev===epoch&&m.card===currentCard(c)&&
+   (m.unbound||c.chat.at(-1)===m.m&&c.chat.length-1===m.id&&swipe(m.m)===m.sid);
+ const apiMarker=f=>!!f&&(f.kind==='api'&&f.wholeMessage===true&&f.mode==='whole'||f.kind==='api_fragment'&&f.wholeMessage===false&&f.mode==='mixed-suffix');
+ const present=on=>{try{const e=el('diagnosticAlert');if(e&&e.hidden===on)e.hidden=!on}catch{}};
+ function observe(data,c,cardType,busy){
+  // Use the already-computed existing Reader fault. Never call Fault or read
+  // storage/history here; marker retains a selected object reference only.
+  try{
+   if(!data||busy||rootDoc.hidden||dead){present(!busy&&!rootDoc.hidden&&!dead&&marker?.type==='plugin'&&markerScope(c,marker));return}
+   // Reader has already checked the current message and alignment.
+   // Reuse that exact object; even another chat index read is unnecessary.
+   const tail=data.m;if(!tail||data.id<0){present(false);return}
+   const kind=allowedKind(cardType);
+   if(!lastKind||lastKind.key!==data.key||lastKind.rev!==epoch||lastKind.m!==tail||lastKind.sid!==data.sid||lastKind.kind!==kind)lastKind={key:data.key,rev:epoch,m:tail,sid:data.sid,kind};
+   const f=apiMarker(data.fault)?data.fault:apiMarker(data.apiFragment)?data.apiFragment:null;
+   if(f){
+    if(!marker||marker.type!=='api'||marker.key!==data.key||marker.rev!==epoch||marker.m!==tail||marker.sid!==data.sid||marker.fault.code!==f.code||marker.fault.mode!==f.mode||marker.fault.httpStatus!==f.httpStatus){
+     marker={type:'api',key:data.key,rev:epoch,card:currentCard(c),m:tail,id:data.id,sid:data.sid,at:Date.now(),
+       fault:{kind:f.kind,code:f.code,mode:f.mode,httpStatus:f.httpStatus,innerHttpStatus:f.innerHttpStatus}};
+    }
+    present(true);return
+   }
+   if(marker?.type==='api')marker=null;
+   if(marker?.type==='plugin'&&(marker.key!==data.key||marker.rev!==epoch||marker.card!==currentCard(c)||!marker.unbound&&(marker.m!==tail||marker.sid!==data.sid)))marker=null;
+   present(!!marker)
+  }catch{present(false)}
+ }
+ function plugin(code,rev=epoch){
+  // Only called from already-existing plugin-owned catch boundaries, never
+  // window/global handlers, and never read exceptions' stack/message/headers.
+  try{
+   if(rev!==epoch||dead||testing||!hostAllowed())return;
+   const c=ctx();if(!validCard(c))return;
+   const key=chatKey(c),tail=c.chat.at(-1),unbound=blocked(c)||!tail||tail.is_user||tail.is_system||toolMessage(tail)||!candidateAligned(tail);
+   if(!DiagnosticPrivacy.plugin(code))return;
+   if(marker?.type==='plugin'&&marker.code===code&&marker.key===key&&marker.rev===epoch&&marker.m===(unbound?null:tail))return;
+   marker={type:'plugin',code,key,rev:epoch,card:currentCard(c),unbound,m:unbound?null:tail,id:unbound?null:c.chat.length-1,sid:unbound?null:swipe(tail),at:Date.now()};
+   present(!blocked(c))
+  }catch{}
+ }
+ function cancel(){draft=null;ui=null;mutationPending=false}
+ function reset(){marker=null;lastKind=null;cancel();present(false)}
+ function storage(){return window.parent.localStorage}
+ function readStore(){
+  try{const raw=storage().getItem(STORAGE);return {ok:true,raw,base:FaultLog.open(raw)}}catch{return {ok:false}}
+ }
+ function commit(before,result){
+  // LocalStorage has no cross-tab CAS. Check exact baseline before and after;
+  // if anything differs fail without blind retry/rollback.
+  if(!result?.ok)return {ok:false,reason:result?.reason||'invalid'};
+  try{
+   const s=storage();if(s.getItem(STORAGE)!==before)return {ok:false,reason:'changed'};
+   if(result.text===null)s.removeItem(STORAGE);else s.setItem(STORAGE,result.text);
+   if(s.getItem(STORAGE)!==result.text)return {ok:false,reason:'unconfirmed'};
+   return {ok:true}
+  }catch{return {ok:false,reason:'storage'}}
+ }
+ const errorText=x=>({capacity:'本机记录已满。先导出并删除旧记录；不会自动清除。',changed:'记录已在另一处变化，未覆盖；请重新打开记录。',storage:'本机保存失败或被禁止。请复制已审阅报告；不会自动重试。',unconfirmed:'保存后回读未确认，请重新打开核对；不要重复提交。'}[x]||'记录格式或本机状态未确认，操作未执行。');
+ function nameLabels(c){
+  // Local exact labels redacted only on user request; no raw IDs in storage.
+  const card=c.characters?.[c.characterId],v=[card?.name,card?.data?.name,card?.avatar,c.name1,c.name2,c.getCurrentChatId()];
+  try{if(typeof c.getChatCompletionModel==='function')v.push(c.getChatCompletionModel())}catch{}
+  return v.filter(x=>typeof x==='string'&&x.length>=2&&x.length<=300)
+ }
+ function safeVersion(x){return typeof x==='string'&&/^[0-9]{1,4}(?:\.[0-9]{1,4}){1,3}$/.test(x)&&x.trim()===x?x:null}
+ function hostMeta(){
+  let host='unknown',hostVersion=null,helperVersion=null;
+  try{
+   const th=window.TavernHelper;
+   const localVersion=fn=>{const v=fn();if(v?.then){Promise.resolve(v).catch(()=>{});return null}return safeVersion(v)};
+   host=isTauriHost()?'tt':'st';
+   if(host==='tt'){
+    // Only reuse the existing host compatibility probe's in-memory evidence.
+    // Never request /version or nativeHost() from this feature.
+    if(ttVersionCache?.verified===true&&ttVersionCache.h===ttIdentity()&&ttVersionCache.host===window.parent.__TAURITAVERN__)hostVersion='2.5.1'
+   }else if(typeof th?.getTavernVersion==='function')hostVersion=localVersion(()=>th.getTavernVersion());
+   if(typeof th?.getTavernHelperVersion==='function')helperVersion=localVersion(()=>th.getTavernHelperVersion())
+  }catch{}
+  return {host,hostVersion,helperVersion}
+ }
+ function stage(count,include){
+  // This is reached only after explicit click; no history inspection by paint.
+  const c=ctx();if(blocked(c)||!validCard(c))return {ok:false,reason:'等待当前回复稳定后再记录。'};
+  const a=DiagnosticCapture.selected(c),key=chatKey(c),labels=nameLabels(c);
+  if(typeof key!=='string'||key.length>4096)return {ok:false,reason:'本机来源标识异常，未读取上下文。'};
+  const current=markerScope(c,marker)?marker:null;
+  let fault=null,unbound=!!current?.unbound;
+  if(current?.type==='api'&&a){
+   fault=DiagnosticPrivacy.fromFault(current.fault,a.raw,{labels});
+   if(!fault)return {ok:false,reason:'当前报错或候选已变化，请重新核对。'}
+  }else if(current?.type==='plugin')fault=DiagnosticPrivacy.plugin(current.code);
+  else if(a&&a.raw.length<=8192){
+   // A manual open may discover a strong current fault that Reader did
+   // not present while paused. Still only user-initiated and bounded.
+   const f=Fault.detect(a.raw)||Fault.inspect(a.raw);
+   if(apiMarker(f))fault=DiagnosticPrivacy.fromFault(f,a.raw,{labels})
+  }
+  fault??=DiagnosticPrivacy.manual();
+  if(include&&(!a||unbound))return {ok:false,reason:'本次故障未绑定稳定回复，不能附带正文。可关闭正文选项，只写备注。'};
+  const cfg=include?Scope.config():null,cap=a&&!unbound?DiagnosticCapture.collect(c,count,include,cfg,labels):{anchors:a?[a]:[],context:[],steps:0,rawChars:0,omitted:0};
+  if(!cap)return {ok:false,reason:'选中回复或正文范围无法安全确认。'};
+  const report=DiagnosticPrivacy.cleanReport({pluginVersion:VERSION,...hostMeta(),floor:a&&!unbound?a.id:null,swipe:a&&!unbound?a.sid:null,
+   mode:Reader.mode(c)||'unknown',cardType:lastKind?.key===key&&lastKind.rev===epoch&&lastKind.m===a?.m&&lastKind.sid===a?.sid?lastKind.kind:'unknown',
+   fault,context:cap.context,note:''},{labels});
+  if(!report)return {ok:false,reason:'故障信息无法安全规范化。'};
+  return {ok:true,draft:{report,labels,anchors:cap.anchors,tail:a,key,card:currentCard(c),rev:epoch,scope:include?Scope.revision(cfg):null,at:current?.at||Date.now(),count,include,omitted:cap.omitted,
+   scanSteps:cap.steps,rawChars:cap.rawChars}}
+ }
+ function bound(d){
+  try{
+   const c=ctx(),a=DiagnosticCapture.selected(c);
+   return !!d&&page==='diagnosticJournal'&&!blocked(c)&&validCard(c)&&d.key===chatKey(c)&&d.card===currentCard(c)&&d.rev===epoch&&(d.scope===null||d.scope===Scope.revision())&&
+    (d.tail?a&&a.id===d.tail.id&&a.sid===d.tail.sid&&a.m===d.tail.m&&a.raw===d.tail.raw:!a)&&DiagnosticCapture.matches(c,d.anchors)
+  }catch{return false}
+ }
+ function n(tag,text,cls){
+  const e=rootDoc.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e
+ }
+ function button(label,act,fn,cls='minor'){const e=n('button',label,cls);e.type='button';e.dataset.journalAct=act;e.onclick=()=>{try{const x=fn();return x?.catch?x.catch(()=>status('操作未完成，原数据未确认；可复制已审阅内容。')):x}catch{status('操作未完成；不会自动重试。')}};return e}
+ function field(value,rows,act,changed,maxLength){
+  const e=n('textarea');e.rows=rows;e.value=value;e.dataset.journalField=act;e.style.width='100%';if(maxLength)e.maxLength=maxLength;e.oninput=changed;return e
+ }
+ function tick(label,act,on=false){
+  const l=n('label',null,'check-type'),t=n('span',label),b=n('input');b.type='checkbox';b.checked=on;b.dataset.journalCheck=act;l.append(t,b);return {l,b}
+ }
+ function status(text){if(ui?.status)ui.status.textContent=text}
+ function copyBox(text){
+  if(!ui)return;
+  ui.exportBox.hidden=false;ui.exportBox.value=text;ui.exportBox.focus?.();ui.exportBox.select?.();
+  const current=ui;
+  // Explicit user button only; clipboard is optional. The textarea always
+  // remains available for long-press/select-all in TT mobile.
+  try{const p=navigator.clipboard?.writeText(text);if(p?.then)p.then(()=>{if(ui===current)status('已复制所选脱敏报告。')}).catch(()=>{if(ui===current)status('自动复制不可用，请长按或全选下方报告。')});
+  else status('请长按或全选下方报告复制。')}catch{status('请长按或全选下方报告复制。')}
+ }
+ const reportTitle=r=>r.report.fault.title;
+ function render(msg=''){
+  if(!ui||page!=='diagnosticJournal')return;
+  const container=n('div',null,'diagnostic-notebook');
+  const statusNode=n('p',msg,'guide');statusNode.dataset.journalStatus='';ui.status=statusNode;
+  container.append(n('p','仅本机故障记录。不会自动保存正文、上传、调用模型或修复。每次导出前仍应人工检查，自动脱敏不能保证识别所有私密内容。','guide'),statusNode);
+  const records=ui.read?.base?.records??[];
+  const ok=ui.read?.ok&&ui.read.base.ok;
+  if(!ui.read?.ok)container.append(n('p','本机存储无法访问。你仍可审阅并复制当前报告。','guide'));
+  else if(!ok)container.append(n('p','本机记录无法安全验证（可能含旧版未脱敏错误内容或损坏字段）。不会自动显示、修复、覆盖或导出；可明确确认清空。','guide'));
+  const opts=n('div',null,'group'),sel=n('select');sel.setAttribute('aria-label','最近AI回复轮数');sel.dataset.journalField='rounds';
+  for(const num of [1,3,5]){const o=n('option','最近 '+num+' 轮 AI 回复');o.value=String(num);sel.append(o)}sel.value=String(draft?.count||1);
+  const ctxTick=tick('附带选中 AI 净正文（可删改；不含用户输入、系统提示或世界书）','context',!!draft?.include);
+  opts.append(n('p','记录当前故障或手写备注','section-label'),sel,ctxTick.l,button(draft?'重新选择范围 · 生成新预览':'生成脱敏预览','preview',()=>{
+    const x=stage(Number(sel.value),ctxTick.b.checked);
+    if(!x.ok){status(x.reason);return}
+    draft=x.draft;render('已生成预览，尚未保存。'+(draft.omitted?'部分正文因范围/长度/格式未确认而省略。':''))
+  },'primary'));
+  container.append(opts);
+  if(draft){
+   const d=draft,r=d.report,wrap=n('div',null,'group'),ack=tick('我已逐段核对，愿意仅在本机保存或复制这些内容','review');
+   const changed=()=>{ack.b.checked=false;save.disabled=previewCopy.disabled=true};
+   const fixed=n('p',r.fault.title+' · '+r.fault.sourceHint+'\n本机识别/预览时间 '+new Date(d.at).toLocaleString()+'\n版本 '+r.pluginVersion+' / '+r.host+' '+(r.hostVersion||'未确认')+' / 助手 '+(r.helperVersion||'未确认')+'\n'+(r.floor===null?'发生时未绑定稳定回复':'第 '+r.floor+' 楼 · 候选 '+r.swipe),'journal-readable');
+   wrap.append(n('p','待确认预览（不回显原卡名/聊天标识）','section-label'),fixed,n('p',r.fault.detail,'guide'));
+   const err=field(r.fault.excerpt,3,'excerpt',changed,1200);err.setAttribute('aria-label','安全故障摘要，可删除；详情请写入脱敏备注');
+   wrap.append(n('p','安全故障摘要（仅固定诊断与建议；不自动保存供应商原始错误。可删除，其他信息请用脱敏备注补充）','guide'),err);
+   const controls=[];
+   for(const e of r.context){
+    const t=tick('附带第 '+e.floor+' 楼 AI 净正文','segment-'+e.floor,true);
+    const area=field(e.text,4,'body-'+e.floor,changed,2000);area.setAttribute('aria-label','第 '+e.floor+' 楼净正文');t.b.onchange=changed;
+    wrap.append(t.l,area);controls.push({entry:e,check:t.b,area})
+   }
+   const note=field(r.note,4,'note',changed,1600);note.setAttribute('aria-label','可选故障备注（请勿粘贴密钥/系统提示）');
+   wrap.append(n('p','可选手写备注：补充出错前的操作，不要粘贴密钥、预设、原始提示或私人资料。','guide'),note,ack.l);
+   const finalize=()=>{
+    if(!ack.b.checked||!bound(d)||draft!==d){status('本轮候选或范围已变化，未保存；请重新预览。');return null}
+    const candidate={...r,fault:{...r.fault,excerpt:err.value},context:controls.filter(x=>x.check.checked).map(({entry,area})=>({...entry,text:area.value})),note:note.value};
+    const clean=DiagnosticPrivacy.cleanReport(candidate,{labels:d.labels});
+    if(!clean){changed();status('有未能安全清理的内容或超长字段，请删减后再次确认。');return null}
+    if(JSON.stringify(clean)!==JSON.stringify(candidate)){
+     d.report=clean;render('二次脱敏或限长已更新预览。请重新逐段检查再确认。');return null
+    }
+    return clean
+   };
+   const save=button('确认保存到本机','save',async()=>{
+    const report=finalize();if(!report||mutationPending)return;
+    if(!ui?.read?.ok||!ui.read.base.ok){status('本机存储无法安全确认，请复制预览。');return}
+    const current=ui,base=ui.read;mutationPending=true;save.disabled=previewCopy.disabled=true;
+    try{
+     const random=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');
+     const digest=async value=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value))),x=>x.toString(16).padStart(2,'0')).join('');
+     const salt=base.base.salt||random(),source=(await digest(salt+'\0'+d.key)).slice(0,16);
+     // Dedup the same explicit reviewed report for the same observed occurrence;
+     // counts are manual record counts, not automatic failure counts.
+     const key=await digest(salt+'\0'+source+'\0'+d.at+'\0'+JSON.stringify(report));
+     if(ui!==current||draft!==d||!bound(d)||!ack.b.checked){status('候选已变化，未保存。');return}
+     const latest=finalize();if(!latest||JSON.stringify(latest)!==JSON.stringify(report)){status('预览在保存核对中变化，请重新确认。');return}
+     const result=FaultLog.add(base.raw,{id:random(),key,source,at:d.at,report},salt);
+     const saved=commit(base.raw,result);
+     if(!saved.ok){status(errorText(saved.reason));return}
+     current.read={ok:true,raw:result.text,base:FaultLog.open(result.text)};draft=null;
+     render(result.status==='updated'?'已更新同一份记录的收藏次数。':'已保存本机脱敏报告。');
+    }catch{status('匿名来源或本机存储不可用，未确认保存；请复制预览。')}
+    finally{if(ui===current){mutationPending=false;save.disabled=!ack.b.checked;previewCopy.disabled=!ack.b.checked}}
+   },'primary');
+   const previewCopy=button('复制此预览（不保存）','copy-preview',()=>{const report=finalize();if(report)copyBox(JSON.stringify({schemaVersion:1,unsaved:true,observedAt:d.at,report},null,2))});
+   save.disabled=previewCopy.disabled=true;
+   ack.b.onchange=()=>{save.disabled=previewCopy.disabled=!ack.b.checked||mutationPending};
+   wrap.append(save,previewCopy,button('放弃本轮预览','cancel-preview',()=>{draft=null;render('已丢弃未保存预览。')}));
+   container.append(wrap)
+  }
+  const list=n('div',null,'group');
+  list.append(n('p','本机记录 '+records.length+'/'+FaultLog.LIMITS.records+'  ·  只显示脱敏内容','section-label'));
+  const chosen=[];
+  if(ok)for(const r of [...records].reverse()){
+   const row=n('div',null,'control-card'),select=tick(reportTitle(r),'pick-'+r.id,false),detail=n('details'),caption=n('summary','查看已保存内容'),text=n('pre',JSON.stringify({source:r.source,firstAt:r.firstAt,lastAt:r.lastAt,count:r.count,report:r.report},null,2),'journal-readable');
+   detail.append(caption,text);
+   row.append(select.l,n('p','匿名来源 '+r.source+' · '+new Date(r.lastAt).toLocaleString()+' · 记录次数 '+r.count,'guide'),detail);chosen.push({id:r.id,check:select.b});list.append(row)
+  }
+  const ids=()=>chosen.filter(x=>x.check.checked).map(x=>x.id);
+  const exportFormat=format=>{const now=readStore();if(!now.ok||now.raw!==ui.read?.raw){status('本机记录已变化，请重新打开。');return}const res=FaultLog.exportSelected(now.raw,ids(),format);if(!res.ok){status('请勾选要导出的已确认记录。');return}copyBox(res.text)};
+  const eJson=button('导出所选 JSON','export-json',()=>exportFormat('json')),eText=button('导出所选文本','export-text',()=>exportFormat('text'));
+  const del=button('删除所选记录','remove',()=>confirmDelete(false,ids())),clear=button('清空本机记录','clear',()=>confirmDelete(true,[]));
+  const sync=()=>{eJson.disabled=eText.disabled=del.disabled=!ids().length||!ok};for(const x of chosen)x.check.onchange=sync;sync();clear.disabled=!ui.read?.ok||ui.read.raw===null;
+  list.append(eJson,eText,del,clear);
+  container.append(list);
+  const box=field('',9,'export',()=>{},undefined);box.readOnly=true;box.hidden=true;box.setAttribute('aria-label','完整脱敏导出报告，可全选复制');
+  ui.exportBox=box;container.append(box);
+  el('deskContent').replaceChildren(container);el('deskNotice').hidden=true;drag?.layout()
+ }
+ function confirmDelete(all,ids){
+  if(!ui||!ui.read?.ok||(!all&&!ids.length))return;
+  const current=ui,before=ui.read.raw;
+  if(draft){status('先保存或放弃当前预览，再删除本机记录。');return}
+  const box=n('div',null,'group'),ack=tick(all?'确认清空本机全部故障记录（不可撤销）':'确认删除选中的故障记录（不可撤销）','confirm-delete');
+  const confirm=button('确认删除','confirm-delete',()=>{
+   if(ui!==current||!ack.b.checked)return;
+   const result=all?FaultLog.clear(before):FaultLog.remove(before,ids),saved=commit(before,result);
+   if(!saved.ok){status(errorText(saved.reason));return}
+   current.read={ok:true,raw:result.text,base:FaultLog.open(result.text)};render('已删除所选本机记录。')
+  },'primary');
+  confirm.disabled=true;ack.b.onchange=()=>{confirm.disabled=!ack.b.checked};
+  const message=n('p','','guide');current.status=message;box.append(message,ack.l,confirm,button('取消','cancel-delete',()=>render()));
+  el('deskContent').replaceChildren(box)
+ }
+ function open(capture=false){
+  cancel();go('diagnosticJournal');ui={read:readStore()};
+  let message='';
+  if(capture){const r=stage(1,false);if(r.ok)draft=r.draft;else message=r.reason}
+  render(message)
+ }
+ function setup(){
+  const quick=el('diagnosticAlert'),route=el('diagnosticJournal');
+  if(quick)quick.onclick=()=>open(true);
+  if(route)route.onclick=()=>open(false)
+ }
+ return Object.freeze({observe,plugin,setup,cancel,reset})
+})()
 // selftest.js
 // Exercise the production verifier, MVU, storage and undo on one dedicated
 // empty fixture chat. Test replies are fixed strings, never an API request.
@@ -5047,7 +5677,7 @@ function turnNote(c=ctx()){
 function invalidate(nextTurn){
   const c=ctx(),old=turnState;
   if(old?.timer)clearTimeout(old.timer);
-  epoch++;Desk.reset();Reader.reset();
+  epoch++;if(typeof DiagnosticJournal!=='undefined')DiagnosticJournal.reset();Desk.reset();Reader.reset();
   pending=null; generation=null;
   // On settings changes/reopen during generation keep a passive barrier. Do
   // not carry prompt/write authorization into a new epoch or conversation.
@@ -5294,10 +5924,11 @@ function boot() {
   const listen=(name,fn,last=false)=>{
     if(!name)return;
     subscribe(name,(...args)=>{
+      const diagnosticRev=epoch;
       try {
         const res=fn(...args);
-        if(res?.then) return res.catch(()=>{if(!dead)say('无法确认运行状态，已暂停本轮','warn');});
-      } catch {if(!dead)say('未能核对本轮，请检查角色卡','warn');}
+        if(res?.then) return res.catch(()=>{if(!dead){if(typeof DiagnosticJournal!=='undefined')DiagnosticJournal.plugin('handler-failed',diagnosticRev);say('无法确认运行状态，已暂停本轮','warn')}});
+      } catch {if(!dead){if(typeof DiagnosticJournal!=='undefined')DiagnosticJournal.plugin('handler-failed',diagnosticRev);say('未能核对本轮，请检查角色卡','warn')}}
     },last);
   };
   let timer;

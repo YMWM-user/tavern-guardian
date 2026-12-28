@@ -7,7 +7,7 @@
   "js": "index.js",
   "css": "style.css",
   "author": "酒馆守护助手项目",
-  "version": "0.2.10",
+  "version": "0.2.11",
   "hooks": {
     "activate": "activate",
     "disable": "deactivate",
