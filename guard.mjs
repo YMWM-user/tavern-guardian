@@ -1,8 +1,8 @@
 import {reviewFindings} from './evidence.mjs';
-export const GUARD_VERSION="0.3.13";
+export const GUARD_VERSION="0.3.14";
 export function mountGuard({menu,allowed:hostAllowed}){
 const VERSION=GUARD_VERSION;
-const PANEL="<style>:host{all:initial;position:fixed;right:max(10px,env(safe-area-inset-right));top:clamp(8px,78vh,calc(100vh - 110px));top:clamp(8px,78dvh,calc(100dvh - 110px));z-index:9998;--ui:\"Noto Sans SC\",\"PingFang SC\",\"Microsoft YaHei UI\",\"Microsoft YaHei\",\"MiSans\",\"HarmonyOS Sans SC\",\"Noto Sans CJK SC\",system-ui,sans-serif;--book:\"Noto Serif SC\",\"Songti SC\",\"Source Han Serif SC\",\"Noto Serif CJK SC\",\"STSong\",serif;font:14px/1.55 var(--ui);color:#f2f6fa;--muted:#acb9c7;--mint:#86e8ca;--signal:var(--mint);--bg:#141c26;--line:#ffffff17;color-scheme:dark;letter-spacing:normal;-webkit-text-size-adjust:100%;font-variant-numeric:tabular-nums}\r\n:host([data-tone=\"warn\"]){--signal:#ffd08b}:host([data-tone=\"busy\"]),:host([data-tone=\"idle\"]){--signal:#acd4ff}\r\n:host([hidden]),[hidden]{display:none!important}*{box-sizing:border-box}\r\nbutton,input,textarea{font:inherit;color:inherit;cursor:pointer;margin:0;touch-action:manipulation}\r\nbutton{padding:0;border:0;background:none;transition:background-color .15s,color .15s}\r\nbutton:disabled{opacity:.55;cursor:default}button:focus-visible,textarea:focus-visible,input:not([type=text]):focus-visible{outline:2px solid var(--mint);outline-offset:2px}\r\nbutton:active:enabled{background-color:#ffffff12}\r\nsvg:not(.scape){display:block;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;width:21px;height:21px;flex-shrink:0;pointer-events:none}\r\n#open{display:flex;align-items:center;gap:8px;min-height:40px;border:1px solid #ffffff25;border-radius:28px;padding:8px 15px;font-weight:700;font-size:13px;background:#141c26f7;box-shadow:0 5px 18px #0004;letter-spacing:.05em;white-space:nowrap}\r\ni{border-radius:50%;width:8px;height:8px;background:var(--signal);box-shadow:0 0 9px var(--signal)}\r\n#sheet{width:min(378px,calc(100vw - 24px));max-height:min(86vh,666px);max-height:min(86dvh,666px);overflow:auto;overscroll-behavior:contain;position:fixed;right:max(12px,env(safe-area-inset-right));top:50vh;top:50dvh;transform:translateY(-50%);touch-action:pan-y;border:1px solid #ffffff25;background:var(--bg);border-radius:23px;box-shadow:0 14px 55px #0006,0 2px 8px #0003;padding:0 16px 16px;text-align:left;scrollbar-width:thin;scrollbar-color:#455264 transparent;overflow-wrap:anywhere}\r\n#grip,#open{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}\r\n#grip:active,#open:active{cursor:grabbing}\r\n#grip{position:sticky;top:0;z-index:1;background:var(--bg);display:flex;align-items:center;height:61px;gap:9px;padding:0 2px}\r\n#back:not([hidden])+#mark{display:none}\r\n#grip #mark{color:var(--mint);width:24px;height:24px}\r\nh2{font-size:18px;line-height:1.35;font-weight:650;margin:0}\r\n#dismiss,#back{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;color:var(--muted)}\r\n#dismiss{margin:0 -9px 0 auto}#back{margin:0 -6px 0 -11px}\r\n.sky{position:relative;isolation:isolate;overflow:hidden;border:1px solid #defbff1f;border-radius:16px;background:#163638}\r\n.scape{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-2}\r\n.headline strong{font-weight:650}\r\n.headline svg{color:var(--signal);width:23px;height:23px}\r\n.headline circle{fill:currentColor;stroke:none}\r\n.headline path{stroke:#133334;stroke-width:2.5}\r\n#attention,#idleTick,:host(:not([data-tone=\"ok\"])) #okTick{display:none}\r\n:host([data-tone=\"warn\"]) #attention,:host([data-tone=\"busy\"]) #idleTick,:host([data-tone=\"idle\"]) #idleTick{display:block}\r\n#apiDiagnostic,#explanation,#differences{font-size:13px;line-height:1.6;white-space:pre-line;padding:12px 13px;margin-top:10px;border-radius:12px;background:#ffffff08;color:#d3dee8}\r\n#differences,:host([data-tone=\"warn\"]) #explanation{background:#efac4512;color:#ffda9d}\r\n.switch{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;min-height:39px;margin:11px 4px 0}\r\n#toggleLabel,b{font-size:15px;font-weight:600;line-height:1.5}\r\ninput:not([type=text]){appearance:none;-webkit-appearance:none;flex-shrink:0;width:42px;height:24px;background:#475568;border-radius:20px;padding:3px;border:none}\r\ninput:not([type=text]):before{content:\"\";display:block;background:#f5fbff;width:18px;height:18px;border-radius:50%;transition:transform .16s}\r\ninput:not([type=text]):checked{background:var(--mint)}input:not([type=text]):checked:before{background:#143b36;transform:translateX(18px)}\r\np,.row small{font-size:13px;line-height:1.55;color:var(--muted);margin:0}\r\n#explain{margin:0 4px 17px;text-wrap:pretty}\r\n.menu,#statRows,.group{background:#1c2734;border:1px solid #ffffff0c;border-radius:15px;overflow:hidden}\r\n.row{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:13px 12px;position:relative;min-height:69px}\r\n.row+.row:before{content:'';height:1px;position:absolute;right:14px;top:0;left:58px;background:var(--line)}\r\n.icon{color:#86e8ca;background:#73d7bd13;border-radius:11px;width:36px;height:36px;display:grid;place-items:center;flex-shrink:0}\r\n#export .icon{color:#b6bcff;background:#aba4ff19}\r\n.row .arr{width:16px;height:16px;color:#91a2b6;margin-left:auto}\r\n.row small{display:block;font-size:12.5px;margin-top:2px}\r\n.minor,.primary{min-height:42px;border-radius:11px;display:flex;align-items:center;gap:7px;justify-content:center;width:100%;font-weight:600}\r\n.minor{border:1px solid #ffffff2b;color:var(--mint);margin-top:10px}\r\n.primary{background:var(--mint);color:#0b3330;margin-top:14px}\r\n#intro{margin:0 2px 14px}\r\n#privacy,#copied,.note{font-size:13px;margin:12px 2px 0;line-height:1.6;color:var(--muted);white-space:pre-line}\r\n#copied{color:var(--mint)}\r\n#results h3{margin:0 0 9px;font-size:16px;font-weight:600;color:var(--mint)}\r\n#results h3.warning{color:#ffcd87}\r\n#results .issue{color:#ffdaa1;white-space:pre-line;background:#ffbe630d;border-radius:12px;padding:11px 13px;font-size:13px;line-height:1.65;margin-top:10px}\r\n.pair{display:flex;align-items:baseline;justify-content:space-between;gap:15px;padding:11px 1px;margin:0 14px;color:#c9d4de;font-size:13px}\r\n.pair+.pair{border-top:1px solid var(--line)}\r\n.pair strong{font-weight:600;color:white;font-size:14px;text-align:right}\r\ntextarea{width:100%;font:12px/1.6 monospace;border:1px solid var(--line);overflow-wrap:anywhere;border-radius:8px;background:#101721;padding:10px;margin-top:10px;cursor:text}\r\n@media(hover:hover){button:hover:enabled{background-color:#ffffff08}#dismiss:hover,#back:hover{color:white}.primary:hover:enabled{background-color:#9cf5d9}#open:hover{background-color:#223144}}\r\n@media(max-width:370px){#sheet{padding:0 11px 11px}.row{gap:9px;padding:12px 9px}.row small{font-size:12px}.message{padding-left:13px}.headline{font-size:19px}.sky:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#132a3650,transparent);z-index:-1}}\r\n@media(max-height:530px){#sheet{max-height:91vh}#grip{height:50px}}\r\n@media(prefers-reduced-motion:reduce){input:not([type=text]):before,button{transition:none}}\r\n\r\n.tools2,.fixhead,.editor,.editval{display:flex;align-items:center;justify-content:space-between;gap:10px}\r\n.tools2 button,.editor button,.fixhead button{min-height:40px;padding:6px 12px;background:#253446;color:#cae1ef;border-radius:11px;font-size:13px;flex-shrink:0}\r\n.tools2 button{flex:1;margin-top:12px;font-weight:600}\r\n#desk h3{font-size:15px;margin:16px 0 4px}\r\n#desk button{cursor:pointer}#desk .guide{margin:4px 2px 12px;color:#c2d1db}\r\n#desk .primary,.editor,.aid{margin-top:14px}.aid{border-top:1px solid var(--line);padding-top:12px}\r\n.fixrow{padding:12px 14px;background:#1d2b3a;border-radius:15px;margin:10px 0}\r\n.fixhead{font-size:13px}.fixhead button{min-height:35px;padding:4px 10px;color:#f2c287}\r\n.fixhead label,.risk{display:flex;align-items:center;gap:9px;cursor:pointer}\r\n#desk input[type=checkbox]{appearance:auto;-webkit-appearance:checkbox;width:19px;height:19px;border-radius:5px;accent-color:var(--mint);padding:0}\r\n#desk input[type=checkbox]:before{display:none}#desk b{font-size:14px}\r\n#desk input[type=text],#desk select{appearance:auto;display:block;border:1px solid #ffffff28;background:#111b25;color:#eef6ff;border-radius:9px;padding:9px;font:inherit;width:100%;min-width:0;max-width:100%;min-height:40px;cursor:auto;user-select:text}\r\n#desk .editval{margin-top:9px;font-size:13px;color:#bdcdda}.editval input,.editval select{flex:1}\r\n#desk .tag{display:block;margin:14px 0;font-size:13px;color:#c4d9e3}#desk .tag input{margin-top:6px}\r\n#desk pre{white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-height:24vh;background:#0e1720;padding:12px;border-radius:12px;font:inherit;font-size:13px;line-height:1.65;color:#cedde5;user-select:text}\r\n#deskNotice,.risk{margin-top:10px;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.55;background:#4c3928;color:#ffd48c}\r\n.fixrow p{margin-top:4px}\r\n\r\n.vm-top,.vm-head,.vm-nav{display:flex;align-items:center;justify-content:space-between;gap:8px}\r\n.vm-top{margin:0 2px 12px;color:var(--mint)}\r\n.vm-top span,.vm-head small{font-size:12px;color:var(--muted);flex:none}\r\n.vm-note,#vmError{color:#ffd08b;font-size:13px;margin-bottom:10px}\r\n.vm-nav{gap:4px;margin:10px 0;padding:3px;border-radius:12px;background:#0e161f}\r\n.vm-nav button{flex:1;border-radius:9px;font-size:13px;min-height:36px;color:#aebed0}\r\n.vm-nav [aria-pressed=true]{color:var(--mint);background:#203f42;font-weight:650}\r\n#desk #vmSearch:focus,#desk #vmValue:focus{outline:1px solid var(--mint)}\r\n#desk #vmGroup{font-size:13px;background:#1b2836;border-color:transparent}\r\n.vm-section{margin-top:13px;background:#1b2734;border-radius:16px;overflow:hidden}\r\n.vm-head{padding:12px 14px;background:#223242;color:#cde0f1}\r\n.vm-item{display:grid;grid-template-columns:minmax(60px,1fr) minmax(0,1.5fr) auto;align-items:center;width:100%;min-height:47px;padding:10px 13px;gap:9px;text-align:left;font-size:13px;color:#bccbd8}\r\n.vm-item+.vm-item{border-top:1px solid var(--line)}\r\n.vm-item strong{color:#f0f6fc;text-align:right;font-weight:500;overflow-wrap:anywhere}\r\n.vm-item small{font-size:12px;color:#a2b2c4}\r\n.vm-item small:last-child{line-height:1.2}\r\n.vm-item[data-draft=true]{background:#203b3d}\r\n.vm-item[data-draft=true] :is(strong,small){color:var(--mint)}\r\n.vm-item:not([data-draft=true]) small:only-of-type{font-size:12px}\r\n.vm-bar{position:sticky;bottom:-16px;background:linear-gradient(transparent,var(--bg) 22%);padding:1px 0 15px}\r\n.vm-detail{border-radius:16px;background:#1d2b3a;padding:16px;user-select:text}\r\n.vm-detail strong{display:block;font-size:19px;color:var(--mint)}\r\n.vm-detail small{display:block;color:var(--muted);margin:12px 0 3px}\r\n.vm-detail div{white-space:pre-wrap;max-height:32vh;overflow:auto}\r\n#desk #vmValue{font-size:16px}\r\n\r\n#desk .tag-entry{display:flex;align-items:stretch;gap:6px;margin-top:6px}\r\n#desk .tag-entry input{flex:1;margin:0}\r\n.tag-toggle{width:44px;flex:none;background:#253446;border-radius:9px;color:var(--mint);font-size:18px}\r\n.tag-list{border:1px solid var(--line);border-radius:10px;padding:8px;margin-top:5px;max-height:25vh;overflow:auto;background:#182431}\r\n.tag-choice{display:flex;align-items:center;gap:10px;min-height:36px}\r\n.tag-choice input:disabled+span{opacity:.55}\r\n#desk .tag-choice input{margin:0}\r\n#desk details{margin:10px 0;color:#c4d9e3;font-size:13px}\r\n#desk details summary{cursor:pointer;min-height:36px;line-height:36px}\r\n.analysis-fields{max-height:20vh;overflow:auto;padding:6px;background:#111b25}\r\n\r\n\r\n/* Shared controls */\r\n:host{--bg:#111923;--surface:#192633;--surface-top:#223342;--line:#9ab6c51f;--muted:#b1bfcd;--mint:#8de9ce;--amber:#ffd092;color:#eef5f8}\r\n#sheet{width:min(394px,calc(100vw - 24px));border-color:#9cb1c737;border-radius:24px;box-shadow:0 12px 36px #0006;padding:0 16px 16px}\r\n#back,#dismiss{width:44px;height:44px;flex:none;border-radius:12px}\r\n#open{min-height:44px;border-color:#8de9ce42;background:#14222d;color:#dffbf3;box-shadow:0 4px 14px #0004}\r\n.tools2{gap:8px;align-items:stretch}\r\n.tools2 button{flex:1 1 0;min-height:44px;min-width:0;overflow-wrap:anywhere;margin-top:11px;border:1px solid #8de9ce38;border-radius:12px;background:#1c2d37;color:#d5f3ec}\r\n.control-card{margin-top:12px;border:1px solid var(--line);border-radius:14px;background:#182531;padding:8px 12px}\r\n.control-card .switch{margin:0;min-height:44px}\r\n.control-card #explain{margin:1px 0 5px}\r\n.control-card #toggleLabel{font-size:14px}\r\n.section-label{display:flex;align-items:center;gap:8px;color:#b3c4d1;font-size:12px;line-height:1.4;font-weight:650;letter-spacing:.05em;margin:14px 1px 7px}\r\n.section-label:after{content:\"\";height:1px;background:var(--line);flex:1}\r\n.menu,#statRows,.group{background:var(--surface);border:1px solid var(--line);border-radius:14px}\r\n.row{min-height:65px;padding:12px;gap:10px}\r\n.row small{color:#b1c2cf}\r\n.icon{border:1px solid #8de9ce26;border-radius:10px;background:#1f3940}\r\n#export .icon{border-color:#b6bcff29;background:#282f46}\r\n.minor,.primary{min-height:44px;padding:9px 12px;border-radius:11px;line-height:1.35;text-align:center}\r\n.minor{border-color:#8daec544;background:#192835;color:#c2e7de}\r\n.primary{background:#8de9ce;color:#0b302b;border:1px solid #a6f3de;font-weight:700}\r\n#confirmAI{background:#f3c58c;color:#3b2919;border-color:#ffd6a2}\r\n.risk+#applyFix{background:#f3c58c;color:#3b2919;border-color:#ffd6a2}\r\n#vmDrop{color:#ffd092;border-color:#c9955c62}\r\n#restoreIgnored{color:#eac78e;border-color:#be985e52}\r\n#desk .guide{color:#c7d5df;line-height:1.6;margin:3px 1px 11px}\r\n#desk .tag{display:block;margin:13px 0;font-size:13px;color:#d7e4ec}\r\n#desk .tag>label{font-weight:650}\r\n#desk input[type=text],#desk select{min-height:44px;border-color:#a4b9c93b;background:#101b25;border-radius:11px;padding:10px 11px;color:#f0f6fa}\r\n#desk input[type=text]{cursor:text}\r\n#desk input[type=text]::placeholder{color:#91a3b4;opacity:1}\r\n#desk .scope-state{display:flex;align-items:flex-start;gap:8px;margin:10px 0 12px;padding:10px;background:#172932;border:1px solid #8de9ce2c;border-radius:12px;line-height:1.5;color:#cfe2e6}\r\n.scope-pill{flex:none;display:inline-block;border-radius:99px;padding:4px 8px;line-height:1.2;font-weight:650;font-size:11.5px;white-space:nowrap}\r\n.scope-pill.auto{color:#a6f1dc;background:#203e40;border:1px solid #8de9ce42}\r\n.scope-pill.custom{color:#ffdda8;background:#453627;border:1px solid #d7a96c52}\r\n#scopeMode>span:last-child{min-width:0;overflow-wrap:anywhere}\r\n#scopeSources{border-left:2px solid #6ba99a;padding:5px 9px;margin:2px 0 12px;color:#c2d5de}\r\n#range{border-top:1px solid var(--line);padding-top:9px;margin:12px 0 6px;color:#d0e7e2;font-weight:600}\r\n#desk pre{background:#0d1821;border:1px solid #8fa9bd25;border-radius:11px;margin:6px 0 10px;padding:12px;line-height:1.65;color:#e0eaf0}\r\n#desk .tag-entry{gap:7px}\r\n.tag-toggle{width:44px;min-height:44px;background:#223641;border:1px solid #8de9ce37;border-radius:11px;color:#a3f0db}\r\n.tag-toggle[aria-expanded=true]{background:#25464a;border-color:#8de9ce7a}\r\n.tag-list{border-color:#8de9ce25;border-radius:12px;background:#1a2b36;padding:8px 10px}\r\n.tag-list>p{padding-bottom:6px;border-bottom:1px solid var(--line)}\r\n.tag-choice{min-height:44px;padding:3px 0;color:#d2e1e9}\r\n#desk input[type=checkbox]{width:21px;height:21px}\r\n#desk details{border:1px solid var(--line);border-radius:11px;padding:0 10px;background:#172530;color:#d4e3e8}\r\n#desk details summary{min-height:44px;line-height:1.45;padding:12px 2px;cursor:pointer}\r\n#desk details p{padding-bottom:6px}\r\n.fixrow{padding:11px 13px;border:1px solid #a8bfce25;border-radius:14px;background:#1a2936}\r\n.fixhead{min-height:44px;gap:9px}\r\n.fixhead label{min-width:0;min-height:44px;flex:1;overflow-wrap:anywhere}\r\n.fixhead b{overflow-wrap:anywhere}\r\n.fixhead button{min-width:44px;min-height:44px;background:#243341;border:1px solid #bca17b2b;color:#f5cb92}\r\n#desk .editval{min-height:44px;align-items:center}\r\n.fixrow p{color:#c4d3df}\r\n.aid{border:1px solid var(--line);background:#182731;border-radius:13px;padding:11px 12px}\r\n.aid p{color:#c2d2dd}\r\n.analysis-info,.analysis-risk{padding:12px;border:1px solid var(--line);border-radius:13px;background:#192a35;margin:5px 0 11px}\r\n.analysis-info .section-label,.analysis-risk .section-label{margin:0 0 8px}\r\n.analysis-info .guide{margin-bottom:9px}\r\n.analysis-info details{margin:6px 0 0;background:#121f2a}\r\n.analysis-risk{background:#322a23;border-color:#daa86549;color:#f7d6a8}\r\n.analysis-risk p,.analysis-risk .section-label{color:#f0d2aa}\r\n.analysis-risk .section-label:after{background:#daa86539}\r\n.analysis-fields{max-height:20vh;background:#121f2a;padding:7px 8px;border-top:1px solid var(--line)}\r\n#deskNotice,.risk{background:#362b22;border:1px solid #daa15d63;color:#ffdbac}\r\n.risk{min-height:44px}\r\n.vm-top{margin:4px 1px 11px;gap:8px;color:#d4f5eb}\r\n.vm-top b{min-width:0;overflow-wrap:anywhere}\r\n.vm-top span{padding:4px 8px;color:#b8d8d5;border-radius:99px;background:#213640;border:1px solid #8de9ce29}\r\n.vm-nav{border:1px solid var(--line);background:#131f29;gap:3px;padding:3px}\r\n.vm-nav button{min-height:44px;min-width:0;padding:3px;overflow-wrap:anywhere;font-size:12.5px}\r\n.vm-nav [aria-pressed=true]{color:#b5f8e4;background:#244448;border:1px solid #8de9ce56}\r\n#desk #vmGroup{background:#192c37;border-color:#a4b9c934}\r\n.vm-section{border:1px solid var(--line);border-radius:14px;background:#192733}\r\n.vm-head{padding:11px 13px;background:#223441;border-bottom:1px solid #9bbdcb1d;color:#d3e2eb}\r\n.vm-head b{min-width:0;overflow-wrap:anywhere}\r\n.vm-head small{color:#a9bdcb}\r\n.vm-item{min-height:47px;padding:10px 13px;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) auto}\r\n.vm-item>span{min-width:0;overflow-wrap:anywhere}\r\n.vm-item small:last-child{color:#a9c4d2}\r\n.vm-item[data-draft=true]{background:#203a3e}\r\n.vm-item[data-draft=true] small:last-child{padding:3px 5px;border-radius:99px;background:#2a5050;color:#b1f4e1}\r\n.vm-detail{border:1px solid #8de9ce2a;background:#1a2b36;border-radius:14px}\r\n.vm-bar{bottom:-16px;background:var(--bg);padding:4px 0 14px}\r\n:where(button,input,select,textarea,summary):focus-visible{outline:2px solid #a2f0da!important;outline-offset:2px}\r\nbutton,input:not([type=text]):before{transition:none}\r\n@media(hover:hover){\r\n .minor:hover:enabled,.tag-toggle:hover:enabled{background:#253d46;border-color:#8de9ce70}\r\n .primary:hover:enabled{background:#a6f1dc}\r\n #confirmAI:hover:enabled,.risk+#applyFix:hover:enabled{background:#ffdbaa}\r\n .row:hover:enabled,.vm-item:hover:enabled{background:#20323f}\r\n}\r\n@media(max-width:370px){\r\n #sheet{padding:0 11px 11px}\r\n #grip{height:59px;margin-bottom:7px}\r\n .row{padding:10px 9px}\r\n .tools2 button{padding:7px 7px;font-size:12px;line-height:1.3}\r\n .vm-nav{gap:2px}\r\n .vm-nav button{font-size:12px}\r\n #desk .scope-state{padding:9px;gap:6px}\r\n .scope-pill{padding:4px 6px;font-size:11px}\r\n .vm-item{gap:6px;padding:9px 10px}\r\n .vm-bar{bottom:-11px;padding-bottom:10px}\r\n}\r\n@media(max-height:530px){#grip{height:54px}}\r\n\r\n.control-card .float-setting{margin-top:5px;padding-top:4px;border-top:1px solid var(--line)}\r\n.control-card .float-setting span{font-size:14px;font-weight:650}\r\n#floatExplain{margin:1px 0 5px}\r\n#open[data-compact=true]{position:fixed!important;left:auto!important;right:0!important;top:clamp(8px,70vh,calc(100vh - 52px))!important;top:clamp(8px,70dvh,calc(100dvh - 52px))!important;bottom:auto!important;transform:none!important;box-sizing:border-box;width:44px;height:44px;min-height:44px;padding:3px 2px;gap:2px;flex-direction:column;justify-content:center;border-radius:12px 0 0 12px;font-size:10px;letter-spacing:0;cursor:pointer}\r\n#open[data-compact=true] i{width:6px;height:6px}\r\n\r\n#options{display:grid;place-items:center;margin-left:auto;min-width:44px;min-height:44px;color:#b1bfcd}\r\n#grip #options:not([hidden])+#dismiss{margin-left:-7px}\r\n#policy{padding:10px 14px;margin-top:10px}\r\n#policy label,.check-type{display:flex;min-height:48px;align-items:center;justify-content:space-between;gap:8px}\r\n#policy select,#minChars{font:inherit;max-width:58%;min-height:44px;border:1px solid #455562;color:#e4f4fa;background:#111e2a;border-radius:10px;padding:0 9px}\r\n#copyNote,#modeHint,.check-type+p{font-size:13px;color:var(--muted);margin:6px 0}\r\n:host([data-hard=true]) #quality{color:#ffbdb8;border-color:#d6898059;background:#392429}\r\n:host([data-hard=true]) #open i{background:#ff827a}\r\n#quality[data-quiet=true]{color:#bacbdb;background:#192835;border-color:#8daec544}\r\n#readerText,.evidence{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.8;user-select:text;cursor:text}\r\n.evidence{font-size:13px;color:#cbd7de}\r\n#desk .check-type input[type=checkbox]{width:20px;height:20px;accent-color:var(--mint)}\r\n#sheet .actionlink{min-height:44px;width:100%;color:var(--mint)}\r\n#open{min-height:44px}\r\n\r\n#desk #diag{color:#c3d6e2;font-size:13px;line-height:1.65;margin:0 1px 12px}\r\n#desk .readerChecks{padding:4px 14px 9px;margin-bottom:12px}\r\n.readerChecks .check-type+.check-type{border-top:1px solid var(--line)}\r\n#desk .readerChecks+p,#desk #resetTypes+p{margin:16px 1px 4px;color:var(--muted);font-size:13px}\r\n#modeHint:empty{display:none}\r\n\r\n/* A single horizon, followed by actions and a quieter navigation list. */\r\n:host{--shore:#112d3c;--bg:#0f1925;--line:#a9c9ed22;--signal:#8df2d2}\r\n:host([data-tone=idle]),:host([data-tone=busy]){--signal:#b6d5ff}\r\n:host([data-tone=warn]){--shore:#352930;--signal:#ffd08b}\r\n:host([data-hard=true]){--signal:#ffaaa1}\r\n#sheet{padding:0 16px 14px;border-color:#a1c4ed36;box-shadow:0 20px 56px #040c1b66,0 2px 4px #09111b44;line-break:strict}\r\n#grip{height:61px;gap:7px;margin:0 -1px 3px;border:none}\r\n#grip h2{min-width:0;font-size:17px;letter-spacing:.025em;font-weight:650}\r\n#grip #mark{width:23px;height:23px}\r\n#version{font-size:11.5px;color:#a4b6cb;line-height:1.4;margin-top:3px}\r\n#options,#dismiss,#back{border-radius:50%;color:#b2c3d8}\r\n#options svg,#dismiss svg{width:20px;height:20px}\r\n#grip #options:not([hidden])+#dismiss{margin-left:-10px}\r\n.sky{border-radius:17px;border:1px solid #c7f4ff28;background:linear-gradient(90deg,var(--shore) 28%,#172d49);box-shadow:inset 0 1px #d3eaff06}\r\n.scape{top:auto;bottom:0;left:auto;right:0;height:auto;width:100%;max-height:100%;mask-image:linear-gradient(transparent,#000 13%)}\r\n.message{min-height:clamp(112px,36vw,144px);padding:16px 0 16px 18px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;width:66%;text-shadow:0 1px 4px #06192966}\r\n#floor{font-size:12px;line-height:1.5;font-weight:500;letter-spacing:.035em;color:#c3d8e5}\r\n.headline{display:flex;align-items:center;gap:7px;font-size:clamp(18px,5.35vw,22px);line-height:1.36;letter-spacing:.01em;margin:6px 0}\r\n.headline strong{font-weight:670;text-wrap:balance}\r\n.headline svg{height:1em;width:1em}\r\n#context{font-size:13px;color:#d1e4ec;line-height:1.6;text-wrap:balance}\r\n#readTools{gap:10px;margin:13px 0 0}\r\n#readTools button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;margin:0;font-size:14px;font-weight:600;border-radius:13px}\r\n#readTools svg,#copyFull svg{width:18px;height:18px}\r\n#readBody{background:#8de9ce;color:#0b302b;border-color:transparent}\r\n#copyBody{background:#203044;color:#e1edf7;border-color:#a9cdf026}\r\n.routes{background:#182634;border-radius:15px;border:1px solid var(--line);margin-top:13px;overflow:hidden}\r\n.route{display:flex;align-items:center;gap:10px;width:100%;position:relative;min-height:50px;padding:7px 14px;color:#e0ebf5;cursor:pointer;font-weight:510;text-align:left;font-size:14px;list-style:none}\r\n.route::-webkit-details-marker{display:none}\r\n.route>svg{width:19px;height:19px;color:#a6c1d9}\r\n#manager svg{color:#8de9ce}\r\n.route small{min-width:0;max-width:41%;margin-left:auto;color:#b1c5da;font-size:12px;font-weight:425;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\r\n.route:after,#quality:after,#fix:after{content:\"\";flex:none;width:7px;height:7px;margin:0 2px 0 auto;border:solid currentColor;border-width:1.6px 1.6px 0 0;transform:rotate(45deg)}\r\n.route:after{color:#8ba4bd}\r\n.route small:empty{display:none}\r\n#tags:after,#more summary:after{margin-left:1px}\r\n.route:not([hidden])~#tags:before,.route:not([hidden])~#more summary:before{content:\"\";position:absolute;height:1px;top:0;left:42px;right:14px;background:var(--line)}\r\n#more summary:after{transform:rotate(135deg) translate(-1px,1px)}\r\n#more[open] summary:after{transform:rotate(-45deg) translate(-1px,1px)}\r\n#more[open]{padding:0 11px 12px;background:#141f2d}\r\n#more[open] summary{padding-inline:3px}\r\n#more[open] summary:before{left:-11px;right:-11px}\r\n#more .control-card{margin-top:0}\r\n#more .menu:has(>button:not([hidden])){margin-top:8px}\r\n#more .menu:not(:has(>button:not([hidden]))){display:none}\r\n#policy select,#minChars{padding:0 10px;font-size:14px}\r\n#policy label+label{margin-top:4px}\r\n#modeSummary{color:#a1e7d4}\r\n#quality,#fix{display:flex;align-items:center;min-height:50px;width:100%;margin-top:11px;padding:11px 16px;background:#ffd49b;color:#3b2815;font-weight:650;font-size:14px;border-radius:13px;line-height:1.45;text-align:left}\r\n#quality:not([data-quiet=true]):has(~#fix:not([hidden])){background:#362d26;color:#ffda9d}\r\n#home #differences:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 14px;background:#232a34;color:#c2cfdf}\r\n#differences span{min-width:0}\r\n#differences b{color:#e6eef8;margin-left:4px}\r\n#differences span:last-child b{color:#ffda9d}\r\n#copyNote{color:var(--mint);text-align:center}\r\n#desk .guide{line-height:1.75}\r\n#desk .evidence{color:#d1dfec;font-size:14px;line-height:1.8;margin-top:8px}\r\n#desk .fixrow{padding:14px}\r\n#desk .fixrow>b{font-weight:650;color:#ffda9d;font-size:16px}\r\n#desk .fixrow .tools2 button{margin-top:14px}\r\n#desk .fixrow [data-once]{color:var(--mint);background:#203c42}\r\n#desk .fixrow [data-mute]{color:#c2d2e1;background:#233342}\r\n#desk .check-type input[type=checkbox]{appearance:none;-webkit-appearance:none;background:#42596b;border-radius:20px;padding:3px;width:38px;height:22px}\r\n#desk .check-type input:before{display:block;width:16px;height:16px}\r\n#desk .check-type input:checked{background:var(--mint)}\r\n#desk .check-type input:checked:before{transform:translateX(16px)}\r\n#desk .check-type{font-weight:480}\r\n.readingBar{display:flex;align-items:center;gap:3px;margin:0 0 9px}\r\n.readingBar span{font-size:13px;color:#b7c8db;margin-right:auto}\r\n.readingBar button{height:44px;min-width:44px;color:#d4e6ef;font-weight:550;background:#1a2a39;border-radius:9px}\r\n#face{font-size:13px;min-width:50px}\r\n#readerText{font:450 17px/1.84 var(--book);letter-spacing:.025em;color:#eff3eb;background:#172736;border:1px solid var(--line);padding:16px 17px;border-radius:15px;max-height:min(49vh,390px);overflow:auto;scrollbar-width:thin;cursor:text}\r\n#readerText[data-face=sans]{font-family:var(--ui);font-weight:400;line-height:1.78}\r\n#desk #excerpt{font:450 15px/1.85 var(--book)}\r\n#desk #copyFull,#desk #copyRescue{min-height:48px}\r\n#desk #rescueText{white-space:pre-wrap;overflow-wrap:anywhere;max-height:min(44vh,390px);overflow:auto;margin:9px 0;padding:14px 15px;line-height:1.8;user-select:text;cursor:text;border:1px solid var(--line);border-radius:13px;background:#172736;color:#eff3eb;font-family:var(--book)}\r\n#desk #rescueStatus{font-size:13px;line-height:1.6;color:#a7e6d7;margin:10px 1px}\r\n#desk #rescueSummary{font-size:13px;line-height:1.6;color:var(--muted);margin:8px 1px}\r\n#desk .vm-item{font-size:14px}\r\n#sheet :is(button,summary):focus-visible{outline-offset:-3px}\r\n@media(hover:hover){.route:hover,.readingBar button:hover:enabled{background:#2c4154}#readBody:hover{background:#a6f1dc}#copyBody:hover{background:#2b3d52}}\r\n@media(max-width:365px){\r\n #sheet{padding:0 11px 11px}\r\n #grip{height:55px;gap:5px}\r\n .message{padding:12px 0 12px 12px;width:68%}\r\n .headline{font-size:18px;gap:5px}\r\n #context,#floor{font-size:12px}\r\n #readTools button,.route{font-size:13.5px}\r\n #readerText{padding:12px}\r\n .readingBar span{font-size:12px}\r\n}\r\n\r\n#minChars{width:100px;max-width:50%;font:16px var(--ui);font-variant-numeric:tabular-nums}\r\n#minChars:before{display:none}\r\n#fix:not([hidden])~#readTools #readBody,#quality:not([hidden],[data-quiet=true])~#readTools #readBody{background:#20363c;color:#a4ebd6;border-color:#8de9ce30}\r\n#desk #vmSearch,#desk input[type=text],#desk select{font-size:16px}\r\n\r\n#apiDiagnostic:not([hidden]){background:#efac4512;color:#ffda9d;overflow-wrap:anywhere;}\r\n\r\n.diagnostic-notebook{display:flex;flex-direction:column;gap:9px;min-width:0}.diagnostic-notebook .group,.diagnostic-notebook .control-card{min-width:0;display:flex;flex-direction:column;gap:7px}.diagnostic-notebook textarea,.diagnostic-notebook select{max-width:100%;box-sizing:border-box;font:inherit;overflow-wrap:anywhere}.diagnostic-notebook button{min-height:44px;white-space:normal}.journal-readable{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;max-width:100%;margin:0}.diagnostic-notebook details{max-width:100%;overflow:hidden}.diagnostic-notebook summary{cursor:pointer;padding:8px 0}\r\n\r\n\r\n/* Player-first UI: a status, common actions, then optional tools. */\r\n.home-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}\r\n.card-pill{font-size:12px;line-height:1.45;color:#c6dfeb;background:#1e3140;border:1px solid #a9c9ed28;border-radius:10px;padding:7px 9px;min-width:0}\r\n.help-link{flex:none;min-height:44px;padding:5px 9px;color:var(--mint);font-weight:650;border-radius:9px;font-size:13px}\r\n.message{min-height:104px;width:72%;padding-top:13px;padding-bottom:13px}\r\n.task-title{font-size:13px;line-height:1.5;font-weight:650;color:#b6cddd;margin:17px 0 6px;letter-spacing:.01em}\r\n.task-group:has(> .routes > button[hidden]):not(:has(> .routes > button:not([hidden]))),.daily-routes:not(:has(>button:not([hidden]))){display:none}\r\n.task-routes{margin-top:5px}\r\n.task-route{min-height:64px;gap:11px;padding:10px 13px}\r\n.task-route+ .task-route:before,.task-route:not([hidden])~#more summary:before{content:\"\";position:absolute;height:1px;top:0;left:44px;right:13px;background:var(--line)}\r\n.task-route>span:nth-child(2){min-width:0;flex:1}\r\n.task-route b{display:block;font-size:14px}\r\n.task-route small{display:block;max-width:none;margin:2px 0 0;white-space:normal;overflow:visible;line-height:1.55;font-size:12px;color:#b7c8d6}\r\n.task-icon{display:grid;place-items:center;flex:none;width:30px;height:30px;background:#23404a;border:1px solid #75d9be33;border-radius:9px;color:#a8f1dc;font-size:18px;font-weight:600}\r\n#nativeCheck{font-size:13px;font-weight:550;background:#172635;color:#c1d6e7}\r\n#help h3{margin:0 0 7px;font-size:16px;color:#e5f4f0}\r\n#help .help-intro{background:#1a3039;border:1px solid #8de9ce30;border-radius:14px;padding:15px}\r\n#help p{line-height:1.7;font-size:13px;color:#c6d5e0}\r\n.help-steps{list-style:none;padding:0;margin:13px 0;counter-reset:guide}\r\n.help-steps li{position:relative;counter-increment:guide;margin:0;padding:12px 10px 12px 40px;border-bottom:1px solid var(--line)}\r\n.help-steps li:before{content:counter(guide);position:absolute;left:3px;top:12px;border-radius:50%;background:#24434a;color:var(--mint);width:27px;height:27px;display:grid;place-items:center;font-weight:700}\r\n.help-steps strong{display:block;color:#e6f2f8;margin-bottom:3px}\r\n#help details{border:1px solid var(--line);border-radius:11px;background:#172530;margin:8px 0;padding:0 11px}\r\n#help details summary{min-height:44px;padding:12px 0;cursor:pointer;font-weight:550;font-size:13px;line-height:1.5}\r\n#help details p{padding:0 0 12px}\r\n#contextDiagnosticAutoGate{margin-top:12px;padding:13px;background:#1a3039;border:1px solid #8de9ce32;border-radius:14px;min-width:0}\r\n#contextDiagnosticAutoGate p{line-height:1.65;margin:8px 0}\r\n#contextDiagnosticAutoGate label{display:flex;align-items:flex-start;gap:8px;margin:12px 0;line-height:1.6;font-size:13px;color:#d6e7ef}\r\n#contextDiagnosticAutoGate label input{flex:none;margin-top:3px}\r\n#contextDiagnosticAutoGate button:not([hidden]){width:100%;min-height:44px;padding:9px 10px;border-radius:10px;border:1px solid #8de9ce46;background:#233b45;color:#def9f3;white-space:normal;margin-top:7px}\r\n#contextDiagnosticAutoGate #contextDiagnosticAutoArm:enabled,#contextDiagnosticAutoGate #contextDiagnosticAutoSession:enabled{background:#8de9ce;color:#0b302b;font-weight:650}\r\n#contextDiagnosticAutoStatus{font-size:13px;color:#b4dece;overflow-wrap:anywhere}\r\n#contextDiagnosticArm{min-height:44px;border:1px solid #8de9ce46;border-radius:10px;display:block;width:100%;margin:9px 0;padding:7px 10px;color:#d5eee8}\r\n#contextDiagnosticResult{margin:9px 0 12px;line-height:1.65;overflow-wrap:anywhere}\r\n@media(max-width:365px){.task-route{padding:8px 10px}.task-route b{font-size:13px}.home-meta{gap:5px}.card-pill{padding:6px}.message{width:76%}}\r\n\r\n#home #nativeCheck{background:transparent;border-color:transparent;min-height:44px;color:#b5c9db;margin-top:9px;text-align:center}#home #nativeCheck:focus-visible{outline-offset:-2px}\r\n\r\n/* Compact, action-first mobile UI. Keep actual warnings, not repeated explanations. */\r\n.sky{background:#192d39;min-height:0}\r\n.sky .scape{display:none}\r\n.sky:after{display:none}\r\n.sky .message{width:100%;min-height:0;padding:10px 12px}\r\n.sky .headline strong{font-size:18px;line-height:1.4}\r\n#home #context{font-size:12px;line-height:1.5}\r\n#home .task-title{margin:12px 0 4px}\r\n#home .task-route{min-height:46px;padding:7px 11px}\r\n#home .task-route small{display:none}\r\n#home .task-icon{width:27px;height:27px}\r\n#enhancementBanner{display:flex;align-items:center;justify-content:space-between;min-height:44px;width:100%;text-align:left;border:1px solid #8de9ce55;background:#203b3e;color:#a6f3d8;border-radius:11px;padding:7px 11px;margin-bottom:8px;font-weight:650}\r\n:host([data-enhancement=\"not-applied\"]) #enhancementBanner,:host([data-enhancement=\"unknown\"]) #enhancementBanner{color:#ffda9d;border-color:#ffd08b55;background:#3b2d24}\r\n#contextDiagnosticAutoGate{margin-top:3px;padding:13px}\r\n#contextDiagnosticAutoStatus{font-size:16px;font-weight:700;line-height:1.45;color:#e8f5f2;margin:0 0 10px}\r\n#contextDiagnosticAutoGate[data-phase=\"armed\"] #contextDiagnosticAutoStatus{color:#86e8ca}\r\n#contextDiagnosticAutoGate #contextDiagnosticGoPlay{background:#86e8ca;color:#0b302b;font-weight:700}\r\n#contextDiagnosticAutoGate details{margin-top:9px}\r\n#contextDiagnosticAutoGate details summary{cursor:pointer;color:#bdd1db;min-height:36px;padding:8px 0}\r\n#contextDiagnosticAutoGate details p{font-size:12px;color:#b6c8d3}\r\n#contextDiagnosticAutoGate label{margin:10px 0}\r\n.step-progress{color:var(--mint)!important;font-weight:650;margin:4px 0 10px}\r\n.help-nav{display:flex;gap:9px;align-items:center;margin-top:10px}\r\n.help-nav button{flex:1;margin-top:0}\r\n#help .help-intro{min-height:140px}\r\n\r\n#enhancementBanner .enhance-main{display:flex;flex-direction:column;gap:4px;min-width:0}#enhancementHint{font-size:.82em;line-height:1.45;font-weight:400;color:#c3d3dd;white-space:normal}#enhancementBanner[data-active=\"false\"]{border-color:#7f9bad55;background:#192b3a;color:#e3edf5}#repairPermission{margin:5px 3px 9px;font-size:12px;line-height:1.5;color:#a9bfcf}#helpText{line-height:1.65;white-space:normal}</style><button type=\"button\" id=\"open\" aria-label=\"打开酒馆守护\" aria-expanded=\"false\"><i></i>守护</button>\r\n<section id=\"sheet\" hidden aria-label=\"酒馆守护\" lang=\"zh-CN\">\r\n  <header id=\"grip\" title=\"拖动移动，双击复位\">\r\n    <button id=\"back\" aria-label=\"返回首页\" hidden><svg viewBox=\"0 0 24 24\"><path d=\"m14.5 5-7 7 7 7\"/></svg></button>\r\n    <svg id=\"mark\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 2.2 21 6v5c0 5.4-4 9-9 11-5-2-9-5.6-9-11V6Z\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M12 5.8Q12.8 10.7 17 11q-4.2.6-5 5.4Q11.2 11.6 7 11q4.2-.4 5-5.2\"/></svg>\r\n    <h2 id=\"title\">酒馆守护</h2><small id=\"version\">原生 0.3.13 RC</small>\r\n    <button id=\"options\" aria-label=\"守护设置\" title=\"守护设置\"><svg viewBox=\"0 0 24 24\"><path d=\"M3 7h4m4 0h10M3 17h10m4 0h4\"/><circle cx=\"9\" cy=\"7\" r=\"2.4\"/><circle cx=\"15\" cy=\"17\" r=\"2.4\"/></svg></button>\r\n    <button id=\"dismiss\" aria-label=\"收起\"><svg viewBox=\"0 0 24 24\"><path d=\"M6 6l12 12M6 18 18 6\"/></svg></button>\r\n  </header>\r\n  <div id=\"home\">\r\n    <div class=\"home-meta\"><p id=\"cardType\" class=\"card-pill\">自动识别中</p><button id=\"helpOpen\" class=\"help-link\">使用教程</button></div>\r\n    <button id=\"enhancementBanner\" hidden type=\"button\" aria-live=\"polite\"><span class=\"enhance-main\"><span id=\"enhancementLabel\"></span><small id=\"enhancementHint\"></small></span><span aria-hidden=\"true\">›</span></button>\r\n    <div class=\"sky\" role=\"status\" aria-live=\"polite\">\r\n      <svg class=\"scape\" viewBox=\"0 0 360 144\" preserveAspectRatio=\"xMaxYMax meet\" aria-hidden=\"true\">\n <defs>\n  <linearGradient id=\"night\" x2=\"0\" y2=\"1\">\n   <stop stop-color=\"#172d49\"/><stop offset=\".47\" stop-color=\"#336383\"/><stop offset=\".78\" stop-color=\"#72b7ae\"/><stop offset=\"1\" stop-color=\"#152e42\"/>\n  </linearGradient>\n  <radialGradient id=\"halo\"><stop stop-color=\"#ffefd3\" stop-opacity=\".72\"/><stop offset=\"1\" stop-color=\"#8bd7dc\" stop-opacity=\"0\"/></radialGradient>\n  <linearGradient id=\"fade\"><stop stop-color=\"var(--shore)\"/><stop offset=\".41\" stop-color=\"var(--shore)\" stop-opacity=\".99\"/><stop offset=\".62\" stop-color=\"var(--shore)\" stop-opacity=\".60\"/><stop offset=\".81\" stop-color=\"var(--shore)\" stop-opacity=\"0\"/></linearGradient>\n  <linearGradient id=\"lake\" x2=\"0\" y2=\"1\"><stop stop-color=\"#519399\"/><stop offset=\"1\" stop-color=\"#11263a\"/></linearGradient>\n  <path id=\"pine\" d=\"M0 0l4 13-2-1 5 10-3-1 5 9-8-1v5h-2v-5l-8 1 5-9-3 1 5-10-2 2z\"/>\n  <path id=\"star\" d=\"M0-4l.8 3L4 0 .8.9 0 4-.8 1-4 0l3.2-.9z\"/>\n  <path id=\"window\" d=\"M0 0h2v4H0zm3 0h2v4H3zM0 5h2v4H0zm3 0h2v4H3z\"/>\n </defs>\n <path fill=\"url(#night)\" d=\"M0 0h360v144H0z\"/>\n <path fill=\"#71e0ca\" opacity=\".12\" d=\"M156 2h120q-10 19-38 22t-50 24q7-18 25-23T237 3zM244 48q6-14 37-21t45-28h42q-12 13-56 23t-68 26\"/>\n <circle cx=\"286\" cy=\"37\" r=\"65\" fill=\"url(#halo)\"/>\n <circle cx=\"286\" cy=\"37\" r=\"17.5\" fill=\"#fff6d9\"/>\n <g fill=\"#e0ffff\"><use href=\"#star\" x=\"236\" y=\"25\"/><use href=\"#star\" x=\"330\" y=\"17\"/><use href=\"#star\" x=\"188\" y=\"52\"/>\n <path d=\"M211 13h1v1h-1zm29 37h1v1h-1zm60-34h1v1h-1zm14 32h2v1h-2zm15-18h1v1h-1zm-63-17h1v1h-1zm-79 1h2v2h-2zm-19 18h1v1h-1zm47 9h2v1h-2zm39-3h1v1h-1zm91 14h1v1h-1zm-7-46h1v1h-1zm-107 4h1v1h-1z\"/>\n </g>\n <path fill=\"#e4fffe\" opacity=\".24\" d=\"M223 55l28-3 8 1 8-2 32 4zm70-12 28-4 16 3 22 1z\"/>\n <path fill=\"#41728a\" d=\"M140 78l63-27 14 13 10-2 33 17 20-11 7 4 36-18 37 20v36H140z\"/>\n <path fill=\"#2c546b\" d=\"M148 89l60-19 28 9 18-7 32 13 37-24 37 1v54H148z\"/>\n <path fill=\"#122f43\" d=\"M117 103q44-36 106-14l41 12 96-7v26H117z\"/>\n <path fill=\"url(#lake)\" d=\"M147 106h213v38H147z\"/>\n <g fill=\"#16384a\"><use href=\"#pine\" transform=\"translate(244 78) scale(.85)\"/><use href=\"#pine\" transform=\"translate(234 63) scale(1.4)\"/><use href=\"#pine\" x=\"259\" y=\"78\"/><use href=\"#pine\" transform=\"translate(338 59) scale(1.7)\"/></g>\n <path fill=\"#102437\" d=\"M260 106l18-5 82-5v13h-99z\"/>\n <path fill=\"#193044\" d=\"M280 102V85l13-18h26l11 18v18z\"/>\n <path fill=\"#523a36\" d=\"M280 102V85l13-18 12 17v18z\"/>\n <path fill=\"#0e1d30\" d=\"M275 87l17-23h27l15 22h-29l-13-17-12 18zm38-16V59h5v12z\"/>\n <path fill=\"none\" stroke=\"#89b5bc\" stroke-width=\"1.4\" d=\"M275 86l17-22h27l14 20\"/>\n <path fill=\"none\" stroke=\"#c6dfdb\" opacity=\".44\" stroke-linecap=\"round\" stroke-width=\"2\" d=\"M316 55q0-6-6-6t-5-4\"/>\n <circle cx=\"293\" cy=\"92\" r=\"32\" fill=\"url(#halo)\" opacity=\".36\"/>\n <g fill=\"#ffce80\"><use href=\"#window\" x=\"284\" y=\"89\"/><use href=\"#window\" x=\"297\" y=\"89\"/><use href=\"#window\" x=\"309\" y=\"89\"/><use href=\"#window\" x=\"320\" y=\"89\"/><path d=\"M291 79h4v5h-4zm0 12h4v11h-4z\"/></g>\n <path fill=\"#ffdc97\" opacity=\".74\" d=\"M278 109h28l-5 1h-23zm7 4h11l-2 1h-12zm8 3h8v1h-8zm-5 4h9v1h-9zm29-10h11v1h-11zm-9 4h12v1h-12zm-15 11h6v1h-6z\"/>\n <path fill=\"#88bec8\" opacity=\".7\" d=\"M197 112h48v1h-48zm55 5h22v1h-22zm-28 7h37v1h-37zm39 7h20v1h-20zm-7 7h12v1h-12z\"/>\n <g fill=\"#0b1c2b\"><use href=\"#pine\" transform=\"translate(350 29) scale(2.65)\"/><use href=\"#pine\" transform=\"translate(330 82) scale(1.4)\"/><use href=\"#pine\" transform=\"translate(220 81) scale(1.35)\"/><path d=\"M360 144h-90l33-12 36-15 21-25zm-232 0V98l88 17 29 14-33 5 29 10z\"/></g>\n <path fill=\"url(#fade)\" d=\"M0 0h360v144H0z\"/>\n</svg>\r\n      <div class=\"message\">\r\n        <div id=\"floor\">MVU</div>\r\n        <div class=\"headline\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"11\"/><path id=\"okTick\" d=\"m7 12 3.5 3.5 6.5-7\"/><path id=\"attention\" d=\"M12 6.7v6.2m0 4v.1\"/><path id=\"idleTick\" d=\"M12 6.5V12l4 2\"/></svg><strong id=\"outcome\">准备就绪</strong></div>\r\n        <div id=\"context\"></div>\r\n      </div>\r\n    </div>\r\n    <p id=\"repairPermission\" hidden></p><div id=\"explanation\" hidden></div>\r\n    <div id=\"apiDiagnostic\" role=\"status\" hidden></div>\r\n    <div id=\"story\" hidden></div><div id=\"differences\" hidden></div>\r\n    <div id=\"last\" hidden>准备就绪</div><div id=\"mode\" hidden></div>\r\n    <button class=\"minor\" id=\"quality\" hidden></button>\r\n    <button id=\"fix\" hidden>修正本轮</button>\r\n    <button id=\"restoreIgnored\" class=\"minor\" hidden>恢复提醒</button>\r\n    <button id=\"undo\" class=\"minor\" hidden disabled>撤销最近一次修正</button>\r\n    <div id=\"readTools\" class=\"tools2\" hidden><button id=\"readBody\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14\"/></svg>查看正文</button><button id=\"copyBody\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M10 8h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2ZM15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1\"/></svg>复制正文</button></div>\r\n    <p id=\"copyNote\" role=\"status\" hidden></p>\r\n    <div class=\"routes daily-routes\">\r\n      <button class=\"route\" id=\"rescueBody\" hidden><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 5h18v12H9l-5 4v-4H3zM7 9h10m-10 4h6\"/></svg>回复救援<small>干净正文预览</small></button>\r\n      <button class=\"route\" id=\"manager\" hidden><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5\"/></svg>变量管理</button>\r\n      <button class=\"route\" id=\"tags\" hidden><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M8 4H5a1 1 0 0 0-1 1v3m12-4h3a1 1 0 0 1 1 1v3M4 16v3a1 1 0 0 0 1 1h3m8 0h3a1 1 0 0 0 1-1v-3M8 10h8m-8 4h5\"/></svg>正文范围<small id=\"tagSummary\"></small></button>\r\n      </div>\r\n    <button class=\"minor\" id=\"nativeCheck\">重新检查当前回复</button>\r\n    <button class=\"minor\" id=\"diagnosticAlert\" hidden>记录这次故障（仅本机）</button>\r\n    <div class=\"section-label task-title\">故障与设置</div>\r\n    <div class=\"routes task-routes\">\r\n      <button class=\"route task-route\" id=\"diagnosticJournal\"><span class=\"task-icon\" aria-hidden=\"true\">◷</span><span><b>故障记录与导出</b></span></button>\r\n      <details id=\"more\"><summary class=\"route\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm13 0v6m-3-3h6\"/></svg>高级设置与工具<small id=\"modeSummary\"></small></summary>\r\n    <div class=\"control-card\"><label class=\"switch\"><span id=\"toggleLabel\">自动检查新回复</span><input id=\"enabled\" role=\"switch\" type=\"checkbox\"></label>\r\n    <p id=\"explain\"></p><label class=\"switch float-setting\"><span>显示输入栏守护按钮</span><input id=\"floatVisible\" role=\"switch\" type=\"checkbox\" checked></label><p id=\"floatExplain\">关闭入口不影响检查。</p></div>\r\n    <div id=\"policy\" class=\"group\">\r\n      <label class=\"switch\"><span>此设备总开关</span><input id=\"deviceGuard\" role=\"switch\" type=\"checkbox\"></label>\r\n      <label class=\"switch\"><span>此卡检查开关</span><input id=\"cardGuard\" role=\"switch\" type=\"checkbox\"></label>\r\n      <p id=\"modeHint\" role=\"status\"></p>\r\n      <p class=\"guide\">如需撤销旧版本修正，先用旧版本处理并备份。升级不继承旧撤销记录，TT 写入需重新完成本机验证。</p>\r\n      <button class=\"minor\" id=\"legacyCheck\" hidden>恢复本卡通常检查</button>\r\n    </div>\r\n    \r\n    <section id=\"mvuTools\" class=\"task-group\" aria-label=\"MVU 变量工具\">\r\n      <h3 class=\"task-title\">变量工具</h3>\r\n      <div class=\"routes task-routes\">\r\n        <button class=\"route task-route\" id=\"contextDiagnostic\" hidden><span class=\"task-icon\" aria-hidden=\"true\">✦</span><span><b>随 AI 输出增强</b></span></button>\r\n        <button class=\"route task-route\" id=\"ruleArchive\" hidden><span class=\"task-icon\" aria-hidden=\"true\">≡</span><span><b>本卡规则档案</b></span></button>\r\n      </div>\r\n    </section>\r\n    <button class=\"minor\" id=\"diagnose\">本卡检查设置与诊断</button><button class=\"minor\" id=\"ttProof\" hidden>TT 修改权限与本机自检</button>\r\n    <div class=\"section-label\" id=\"localLabel\">MVU 工具</div>\r\n    <div class=\"menu\">\r\n        <button id=\"scan\" class=\"row\"><span class=\"icon\"><svg viewBox=\"0 0 24 24\"><path d=\"M3 10a9 9 0 1 1 1.2 7M3 4v6h6M12 7v5l3.5 2\"/></svg></span><span><b>检查历史回复</b><small>找出漏写变量或与剧情不符的楼层</small></span><svg class=\"arr\" viewBox=\"0 0 24 24\"><path d=\"m9 5 7 7-7 7\"/></svg></button>\r\n      <button id=\"export\" class=\"row\"><span class=\"icon\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 20h16M6 16v-5m6 5V4m6 12V8\"/></svg></span><span><b>查看匿名统计</b><small>排查问题时可复制，不含聊天内容</small></span><svg class=\"arr\" viewBox=\"0 0 24 24\"><path d=\"m9 5 7 7-7 7\"/></svg></button>\r\n      <button id=\"self\" class=\"row\" hidden><span class=\"icon\"><svg viewBox=\"0 0 24 24\"><path d=\"M9 3h6m-5 0v6L4 19q-1 2 2 2h12q3 0 2-2L14 9V3M8 14h8\"/></svg></span><span><b>一键自检</b><small>用模拟回复测试补救和撤销，不调用 AI</small></span><svg class=\"arr\" viewBox=\"0 0 24 24\"><path d=\"m9 5 7 7-7 7\"/></svg></button>\r\n    </div>\r\n      </details>\r\n    </div>\r\n  </div>\r\n  <section id=\"help\" class=\"help-page\" hidden aria-label=\"使用说明\">\r\n    <p id=\"helpProgress\" class=\"step-progress\" aria-live=\"polite\"></p>\r\n    <div class=\"help-intro\"><h3 id=\"helpTitle\"></h3><p id=\"helpText\"></p><button id=\"helpAction\" type=\"button\" class=\"primary\" hidden></button></div>\r\n    <div class=\"help-nav\"><button id=\"helpPrev\" type=\"button\" class=\"minor\">上一步</button><button id=\"helpNext\" type=\"button\" class=\"primary\">下一步</button></div>\r\n  </section>\r\n  <div id=\"desk\" hidden><div id=\"deskContent\"></div><p id=\"deskNotice\" role=\"status\" hidden></p></div>\r\n  <div id=\"detail\" hidden>\r\n    <p id=\"intro\"></p>\r\n    <div id=\"results\" hidden></div>\r\n    <div id=\"statistics\" hidden>\r\n      <div id=\"statRows\"></div>\r\n      <p id=\"privacy\">只复制版本、模式和统计结果。不会自动上传，也不含角色名、剧情、变量值或密钥。</p>\r\n      <button id=\"copyReport\" class=\"primary\"><svg viewBox=\"0 0 24 24\"><rect x=\"8\" y=\"8\" width=\"12\" height=\"13\" rx=\"2\"/><path d=\"M15 5V4a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h1\"/></svg>复制匿名统计</button>\r\n      <p id=\"copied\" role=\"status\" hidden></p>\r\n      <textarea id=\"report\" readonly hidden rows=\"5\" aria-label=\"手动复制匿名统计\"></textarea>\r\n    </div>\r\n  </div>\r\n</section>";
+const PANEL="<style>:host{all:initial;position:fixed;right:max(10px,env(safe-area-inset-right));top:clamp(8px,78vh,calc(100vh - 110px));top:clamp(8px,78dvh,calc(100dvh - 110px));z-index:9998;--ui:\"Noto Sans SC\",\"PingFang SC\",\"Microsoft YaHei UI\",\"Microsoft YaHei\",\"MiSans\",\"HarmonyOS Sans SC\",\"Noto Sans CJK SC\",system-ui,sans-serif;--book:\"Noto Serif SC\",\"Songti SC\",\"Source Han Serif SC\",\"Noto Serif CJK SC\",\"STSong\",serif;font:14px/1.55 var(--ui);color:#f2f6fa;--muted:#acb9c7;--mint:#86e8ca;--signal:var(--mint);--bg:#141c26;--line:#ffffff17;color-scheme:dark;letter-spacing:normal;-webkit-text-size-adjust:100%;font-variant-numeric:tabular-nums}\r\n:host([data-tone=\"warn\"]){--signal:#ffd08b}:host([data-tone=\"busy\"]),:host([data-tone=\"idle\"]){--signal:#acd4ff}\r\n:host([hidden]),[hidden]{display:none!important}*{box-sizing:border-box}\r\nbutton,input,textarea{font:inherit;color:inherit;cursor:pointer;margin:0;touch-action:manipulation}\r\nbutton{padding:0;border:0;background:none;transition:background-color .15s,color .15s}\r\nbutton:disabled{opacity:.55;cursor:default}button:focus-visible,textarea:focus-visible,input:not([type=text]):focus-visible{outline:2px solid var(--mint);outline-offset:2px}\r\nbutton:active:enabled{background-color:#ffffff12}\r\nsvg:not(.scape){display:block;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;width:21px;height:21px;flex-shrink:0;pointer-events:none}\r\n#open{display:flex;align-items:center;gap:8px;min-height:40px;border:1px solid #ffffff25;border-radius:28px;padding:8px 15px;font-weight:700;font-size:13px;background:#141c26f7;box-shadow:0 5px 18px #0004;letter-spacing:.05em;white-space:nowrap}\r\ni{border-radius:50%;width:8px;height:8px;background:var(--signal);box-shadow:0 0 9px var(--signal)}\r\n#sheet{width:min(378px,calc(100vw - 24px));max-height:min(86vh,666px);max-height:min(86dvh,666px);overflow:auto;overscroll-behavior:contain;position:fixed;right:max(12px,env(safe-area-inset-right));top:50vh;top:50dvh;transform:translateY(-50%);touch-action:pan-y;border:1px solid #ffffff25;background:var(--bg);border-radius:23px;box-shadow:0 14px 55px #0006,0 2px 8px #0003;padding:0 16px 16px;text-align:left;scrollbar-width:thin;scrollbar-color:#455264 transparent;overflow-wrap:anywhere}\r\n#grip,#open{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}\r\n#grip:active,#open:active{cursor:grabbing}\r\n#grip{position:sticky;top:0;z-index:1;background:var(--bg);display:flex;align-items:center;height:61px;gap:9px;padding:0 2px}\r\n#back:not([hidden])+#mark{display:none}\r\n#grip #mark{color:var(--mint);width:24px;height:24px}\r\nh2{font-size:18px;line-height:1.35;font-weight:650;margin:0}\r\n#dismiss,#back{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;color:var(--muted)}\r\n#dismiss{margin:0 -9px 0 auto}#back{margin:0 -6px 0 -11px}\r\n.sky{position:relative;isolation:isolate;overflow:hidden;border:1px solid #defbff1f;border-radius:16px;background:#163638}\r\n.scape{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-2}\r\n.headline strong{font-weight:650}\r\n.headline svg{color:var(--signal);width:23px;height:23px}\r\n.headline circle{fill:currentColor;stroke:none}\r\n.headline path{stroke:#133334;stroke-width:2.5}\r\n#attention,#idleTick,:host(:not([data-tone=\"ok\"])) #okTick{display:none}\r\n:host([data-tone=\"warn\"]) #attention,:host([data-tone=\"busy\"]) #idleTick,:host([data-tone=\"idle\"]) #idleTick{display:block}\r\n#apiDiagnostic,#explanation,#differences{font-size:13px;line-height:1.6;white-space:pre-line;padding:12px 13px;margin-top:10px;border-radius:12px;background:#ffffff08;color:#d3dee8}\r\n#differences,:host([data-tone=\"warn\"]) #explanation{background:#efac4512;color:#ffda9d}\r\n.switch{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;min-height:39px;margin:11px 4px 0}\r\n#toggleLabel,b{font-size:15px;font-weight:600;line-height:1.5}\r\ninput:not([type=text]){appearance:none;-webkit-appearance:none;flex-shrink:0;width:42px;height:24px;background:#475568;border-radius:20px;padding:3px;border:none}\r\ninput:not([type=text]):before{content:\"\";display:block;background:#f5fbff;width:18px;height:18px;border-radius:50%;transition:transform .16s}\r\ninput:not([type=text]):checked{background:var(--mint)}input:not([type=text]):checked:before{background:#143b36;transform:translateX(18px)}\r\np,.row small{font-size:13px;line-height:1.55;color:var(--muted);margin:0}\r\n#explain{margin:0 4px 17px;text-wrap:pretty}\r\n.menu,#statRows,.group{background:#1c2734;border:1px solid #ffffff0c;border-radius:15px;overflow:hidden}\r\n.row{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:13px 12px;position:relative;min-height:69px}\r\n.row+.row:before{content:'';height:1px;position:absolute;right:14px;top:0;left:58px;background:var(--line)}\r\n.icon{color:#86e8ca;background:#73d7bd13;border-radius:11px;width:36px;height:36px;display:grid;place-items:center;flex-shrink:0}\r\n#export .icon{color:#b6bcff;background:#aba4ff19}\r\n.row .arr{width:16px;height:16px;color:#91a2b6;margin-left:auto}\r\n.row small{display:block;font-size:12.5px;margin-top:2px}\r\n.minor,.primary{min-height:42px;border-radius:11px;display:flex;align-items:center;gap:7px;justify-content:center;width:100%;font-weight:600}\r\n.minor{border:1px solid #ffffff2b;color:var(--mint);margin-top:10px}\r\n.primary{background:var(--mint);color:#0b3330;margin-top:14px}\r\n#intro{margin:0 2px 14px}\r\n#privacy,#copied,.note{font-size:13px;margin:12px 2px 0;line-height:1.6;color:var(--muted);white-space:pre-line}\r\n#copied{color:var(--mint)}\r\n#results h3{margin:0 0 9px;font-size:16px;font-weight:600;color:var(--mint)}\r\n#results h3.warning{color:#ffcd87}\r\n#results .issue{color:#ffdaa1;white-space:pre-line;background:#ffbe630d;border-radius:12px;padding:11px 13px;font-size:13px;line-height:1.65;margin-top:10px}\r\n.pair{display:flex;align-items:baseline;justify-content:space-between;gap:15px;padding:11px 1px;margin:0 14px;color:#c9d4de;font-size:13px}\r\n.pair+.pair{border-top:1px solid var(--line)}\r\n.pair strong{font-weight:600;color:white;font-size:14px;text-align:right}\r\ntextarea{width:100%;font:12px/1.6 monospace;border:1px solid var(--line);overflow-wrap:anywhere;border-radius:8px;background:#101721;padding:10px;margin-top:10px;cursor:text}\r\n@media(hover:hover){button:hover:enabled{background-color:#ffffff08}#dismiss:hover,#back:hover{color:white}.primary:hover:enabled{background-color:#9cf5d9}#open:hover{background-color:#223144}}\r\n@media(max-width:370px){#sheet{padding:0 11px 11px}.row{gap:9px;padding:12px 9px}.row small{font-size:12px}.message{padding-left:13px}.headline{font-size:19px}.sky:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#132a3650,transparent);z-index:-1}}\r\n@media(max-height:530px){#sheet{max-height:91vh}#grip{height:50px}}\r\n@media(prefers-reduced-motion:reduce){input:not([type=text]):before,button{transition:none}}\r\n\r\n.tools2,.fixhead,.editor,.editval{display:flex;align-items:center;justify-content:space-between;gap:10px}\r\n.tools2 button,.editor button,.fixhead button{min-height:40px;padding:6px 12px;background:#253446;color:#cae1ef;border-radius:11px;font-size:13px;flex-shrink:0}\r\n.tools2 button{flex:1;margin-top:12px;font-weight:600}\r\n#desk h3{font-size:15px;margin:16px 0 4px}\r\n#desk button{cursor:pointer}#desk .guide{margin:4px 2px 12px;color:#c2d1db}\r\n#desk .primary,.editor,.aid{margin-top:14px}.aid{border-top:1px solid var(--line);padding-top:12px}\r\n.fixrow{padding:12px 14px;background:#1d2b3a;border-radius:15px;margin:10px 0}\r\n.fixhead{font-size:13px}.fixhead button{min-height:35px;padding:4px 10px;color:#f2c287}\r\n.fixhead label,.risk{display:flex;align-items:center;gap:9px;cursor:pointer}\r\n#desk input[type=checkbox]{appearance:auto;-webkit-appearance:checkbox;width:19px;height:19px;border-radius:5px;accent-color:var(--mint);padding:0}\r\n#desk input[type=checkbox]:before{display:none}#desk b{font-size:14px}\r\n#desk input[type=text],#desk select{appearance:auto;display:block;border:1px solid #ffffff28;background:#111b25;color:#eef6ff;border-radius:9px;padding:9px;font:inherit;width:100%;min-width:0;max-width:100%;min-height:40px;cursor:auto;user-select:text}\r\n#desk .editval{margin-top:9px;font-size:13px;color:#bdcdda}.editval input,.editval select{flex:1}\r\n#desk .tag{display:block;margin:14px 0;font-size:13px;color:#c4d9e3}#desk .tag input{margin-top:6px}\r\n#desk pre{white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-height:24vh;background:#0e1720;padding:12px;border-radius:12px;font:inherit;font-size:13px;line-height:1.65;color:#cedde5;user-select:text}\r\n#deskNotice,.risk{margin-top:10px;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.55;background:#4c3928;color:#ffd48c}\r\n.fixrow p{margin-top:4px}\r\n\r\n.vm-top,.vm-head,.vm-nav{display:flex;align-items:center;justify-content:space-between;gap:8px}\r\n.vm-top{margin:0 2px 12px;color:var(--mint)}\r\n.vm-top span,.vm-head small{font-size:12px;color:var(--muted);flex:none}\r\n.vm-note,#vmError{color:#ffd08b;font-size:13px;margin-bottom:10px}\r\n.vm-nav{gap:4px;margin:10px 0;padding:3px;border-radius:12px;background:#0e161f}\r\n.vm-nav button{flex:1;border-radius:9px;font-size:13px;min-height:36px;color:#aebed0}\r\n.vm-nav [aria-pressed=true]{color:var(--mint);background:#203f42;font-weight:650}\r\n#desk #vmSearch:focus,#desk #vmValue:focus{outline:1px solid var(--mint)}\r\n#desk #vmGroup{font-size:13px;background:#1b2836;border-color:transparent}\r\n.vm-section{margin-top:13px;background:#1b2734;border-radius:16px;overflow:hidden}\r\n.vm-head{padding:12px 14px;background:#223242;color:#cde0f1}\r\n.vm-item{display:grid;grid-template-columns:minmax(60px,1fr) minmax(0,1.5fr) auto;align-items:center;width:100%;min-height:47px;padding:10px 13px;gap:9px;text-align:left;font-size:13px;color:#bccbd8}\r\n.vm-item+.vm-item{border-top:1px solid var(--line)}\r\n.vm-item strong{color:#f0f6fc;text-align:right;font-weight:500;overflow-wrap:anywhere}\r\n.vm-item small{font-size:12px;color:#a2b2c4}\r\n.vm-item small:last-child{line-height:1.2}\r\n.vm-item[data-draft=true]{background:#203b3d}\r\n.vm-item[data-draft=true] :is(strong,small){color:var(--mint)}\r\n.vm-item:not([data-draft=true]) small:only-of-type{font-size:12px}\r\n.vm-bar{position:sticky;bottom:-16px;background:linear-gradient(transparent,var(--bg) 22%);padding:1px 0 15px}\r\n.vm-detail{border-radius:16px;background:#1d2b3a;padding:16px;user-select:text}\r\n.vm-detail strong{display:block;font-size:19px;color:var(--mint)}\r\n.vm-detail small{display:block;color:var(--muted);margin:12px 0 3px}\r\n.vm-detail div{white-space:pre-wrap;max-height:32vh;overflow:auto}\r\n#desk #vmValue{font-size:16px}\r\n\r\n#desk .tag-entry{display:flex;align-items:stretch;gap:6px;margin-top:6px}\r\n#desk .tag-entry input{flex:1;margin:0}\r\n.tag-toggle{width:44px;flex:none;background:#253446;border-radius:9px;color:var(--mint);font-size:18px}\r\n.tag-list{border:1px solid var(--line);border-radius:10px;padding:8px;margin-top:5px;max-height:25vh;overflow:auto;background:#182431}\r\n.tag-choice{display:flex;align-items:center;gap:10px;min-height:36px}\r\n.tag-choice input:disabled+span{opacity:.55}\r\n#desk .tag-choice input{margin:0}\r\n#desk details{margin:10px 0;color:#c4d9e3;font-size:13px}\r\n#desk details summary{cursor:pointer;min-height:36px;line-height:36px}\r\n.analysis-fields{max-height:20vh;overflow:auto;padding:6px;background:#111b25}\r\n\r\n\r\n/* Shared controls */\r\n:host{--bg:#111923;--surface:#192633;--surface-top:#223342;--line:#9ab6c51f;--muted:#b1bfcd;--mint:#8de9ce;--amber:#ffd092;color:#eef5f8}\r\n#sheet{width:min(394px,calc(100vw - 24px));border-color:#9cb1c737;border-radius:24px;box-shadow:0 12px 36px #0006;padding:0 16px 16px}\r\n#back,#dismiss{width:44px;height:44px;flex:none;border-radius:12px}\r\n#open{min-height:44px;border-color:#8de9ce42;background:#14222d;color:#dffbf3;box-shadow:0 4px 14px #0004}\r\n.tools2{gap:8px;align-items:stretch}\r\n.tools2 button{flex:1 1 0;min-height:44px;min-width:0;overflow-wrap:anywhere;margin-top:11px;border:1px solid #8de9ce38;border-radius:12px;background:#1c2d37;color:#d5f3ec}\r\n.control-card{margin-top:12px;border:1px solid var(--line);border-radius:14px;background:#182531;padding:8px 12px}\r\n.control-card .switch{margin:0;min-height:44px}\r\n.control-card #explain{margin:1px 0 5px}\r\n.control-card #toggleLabel{font-size:14px}\r\n.section-label{display:flex;align-items:center;gap:8px;color:#b3c4d1;font-size:12px;line-height:1.4;font-weight:650;letter-spacing:.05em;margin:14px 1px 7px}\r\n.section-label:after{content:\"\";height:1px;background:var(--line);flex:1}\r\n.menu,#statRows,.group{background:var(--surface);border:1px solid var(--line);border-radius:14px}\r\n.row{min-height:65px;padding:12px;gap:10px}\r\n.row small{color:#b1c2cf}\r\n.icon{border:1px solid #8de9ce26;border-radius:10px;background:#1f3940}\r\n#export .icon{border-color:#b6bcff29;background:#282f46}\r\n.minor,.primary{min-height:44px;padding:9px 12px;border-radius:11px;line-height:1.35;text-align:center}\r\n.minor{border-color:#8daec544;background:#192835;color:#c2e7de}\r\n.primary{background:#8de9ce;color:#0b302b;border:1px solid #a6f3de;font-weight:700}\r\n#confirmAI{background:#f3c58c;color:#3b2919;border-color:#ffd6a2}\r\n.risk+#applyFix{background:#f3c58c;color:#3b2919;border-color:#ffd6a2}\r\n#vmDrop{color:#ffd092;border-color:#c9955c62}\r\n#restoreIgnored{color:#eac78e;border-color:#be985e52}\r\n#desk .guide{color:#c7d5df;line-height:1.6;margin:3px 1px 11px}\r\n#desk .tag{display:block;margin:13px 0;font-size:13px;color:#d7e4ec}\r\n#desk .tag>label{font-weight:650}\r\n#desk input[type=text],#desk select{min-height:44px;border-color:#a4b9c93b;background:#101b25;border-radius:11px;padding:10px 11px;color:#f0f6fa}\r\n#desk input[type=text]{cursor:text}\r\n#desk input[type=text]::placeholder{color:#91a3b4;opacity:1}\r\n#desk .scope-state{display:flex;align-items:flex-start;gap:8px;margin:10px 0 12px;padding:10px;background:#172932;border:1px solid #8de9ce2c;border-radius:12px;line-height:1.5;color:#cfe2e6}\r\n.scope-pill{flex:none;display:inline-block;border-radius:99px;padding:4px 8px;line-height:1.2;font-weight:650;font-size:11.5px;white-space:nowrap}\r\n.scope-pill.auto{color:#a6f1dc;background:#203e40;border:1px solid #8de9ce42}\r\n.scope-pill.custom{color:#ffdda8;background:#453627;border:1px solid #d7a96c52}\r\n#scopeMode>span:last-child{min-width:0;overflow-wrap:anywhere}\r\n#scopeSources{border-left:2px solid #6ba99a;padding:5px 9px;margin:2px 0 12px;color:#c2d5de}\r\n#range{border-top:1px solid var(--line);padding-top:9px;margin:12px 0 6px;color:#d0e7e2;font-weight:600}\r\n#desk pre{background:#0d1821;border:1px solid #8fa9bd25;border-radius:11px;margin:6px 0 10px;padding:12px;line-height:1.65;color:#e0eaf0}\r\n#desk .tag-entry{gap:7px}\r\n.tag-toggle{width:44px;min-height:44px;background:#223641;border:1px solid #8de9ce37;border-radius:11px;color:#a3f0db}\r\n.tag-toggle[aria-expanded=true]{background:#25464a;border-color:#8de9ce7a}\r\n.tag-list{border-color:#8de9ce25;border-radius:12px;background:#1a2b36;padding:8px 10px}\r\n.tag-list>p{padding-bottom:6px;border-bottom:1px solid var(--line)}\r\n.tag-choice{min-height:44px;padding:3px 0;color:#d2e1e9}\r\n#desk input[type=checkbox]{width:21px;height:21px}\r\n#desk details{border:1px solid var(--line);border-radius:11px;padding:0 10px;background:#172530;color:#d4e3e8}\r\n#desk details summary{min-height:44px;line-height:1.45;padding:12px 2px;cursor:pointer}\r\n#desk details p{padding-bottom:6px}\r\n.fixrow{padding:11px 13px;border:1px solid #a8bfce25;border-radius:14px;background:#1a2936}\r\n.fixhead{min-height:44px;gap:9px}\r\n.fixhead label{min-width:0;min-height:44px;flex:1;overflow-wrap:anywhere}\r\n.fixhead b{overflow-wrap:anywhere}\r\n.fixhead button{min-width:44px;min-height:44px;background:#243341;border:1px solid #bca17b2b;color:#f5cb92}\r\n#desk .editval{min-height:44px;align-items:center}\r\n.fixrow p{color:#c4d3df}\r\n.aid{border:1px solid var(--line);background:#182731;border-radius:13px;padding:11px 12px}\r\n.aid p{color:#c2d2dd}\r\n.analysis-info,.analysis-risk{padding:12px;border:1px solid var(--line);border-radius:13px;background:#192a35;margin:5px 0 11px}\r\n.analysis-info .section-label,.analysis-risk .section-label{margin:0 0 8px}\r\n.analysis-info .guide{margin-bottom:9px}\r\n.analysis-info details{margin:6px 0 0;background:#121f2a}\r\n.analysis-risk{background:#322a23;border-color:#daa86549;color:#f7d6a8}\r\n.analysis-risk p,.analysis-risk .section-label{color:#f0d2aa}\r\n.analysis-risk .section-label:after{background:#daa86539}\r\n.analysis-fields{max-height:20vh;background:#121f2a;padding:7px 8px;border-top:1px solid var(--line)}\r\n#deskNotice,.risk{background:#362b22;border:1px solid #daa15d63;color:#ffdbac}\r\n.risk{min-height:44px}\r\n.vm-top{margin:4px 1px 11px;gap:8px;color:#d4f5eb}\r\n.vm-top b{min-width:0;overflow-wrap:anywhere}\r\n.vm-top span{padding:4px 8px;color:#b8d8d5;border-radius:99px;background:#213640;border:1px solid #8de9ce29}\r\n.vm-nav{border:1px solid var(--line);background:#131f29;gap:3px;padding:3px}\r\n.vm-nav button{min-height:44px;min-width:0;padding:3px;overflow-wrap:anywhere;font-size:12.5px}\r\n.vm-nav [aria-pressed=true]{color:#b5f8e4;background:#244448;border:1px solid #8de9ce56}\r\n#desk #vmGroup{background:#192c37;border-color:#a4b9c934}\r\n.vm-section{border:1px solid var(--line);border-radius:14px;background:#192733}\r\n.vm-head{padding:11px 13px;background:#223441;border-bottom:1px solid #9bbdcb1d;color:#d3e2eb}\r\n.vm-head b{min-width:0;overflow-wrap:anywhere}\r\n.vm-head small{color:#a9bdcb}\r\n.vm-item{min-height:47px;padding:10px 13px;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) auto}\r\n.vm-item>span{min-width:0;overflow-wrap:anywhere}\r\n.vm-item small:last-child{color:#a9c4d2}\r\n.vm-item[data-draft=true]{background:#203a3e}\r\n.vm-item[data-draft=true] small:last-child{padding:3px 5px;border-radius:99px;background:#2a5050;color:#b1f4e1}\r\n.vm-detail{border:1px solid #8de9ce2a;background:#1a2b36;border-radius:14px}\r\n.vm-bar{bottom:-16px;background:var(--bg);padding:4px 0 14px}\r\n:where(button,input,select,textarea,summary):focus-visible{outline:2px solid #a2f0da!important;outline-offset:2px}\r\nbutton,input:not([type=text]):before{transition:none}\r\n@media(hover:hover){\r\n .minor:hover:enabled,.tag-toggle:hover:enabled{background:#253d46;border-color:#8de9ce70}\r\n .primary:hover:enabled{background:#a6f1dc}\r\n #confirmAI:hover:enabled,.risk+#applyFix:hover:enabled{background:#ffdbaa}\r\n .row:hover:enabled,.vm-item:hover:enabled{background:#20323f}\r\n}\r\n@media(max-width:370px){\r\n #sheet{padding:0 11px 11px}\r\n #grip{height:59px;margin-bottom:7px}\r\n .row{padding:10px 9px}\r\n .tools2 button{padding:7px 7px;font-size:12px;line-height:1.3}\r\n .vm-nav{gap:2px}\r\n .vm-nav button{font-size:12px}\r\n #desk .scope-state{padding:9px;gap:6px}\r\n .scope-pill{padding:4px 6px;font-size:11px}\r\n .vm-item{gap:6px;padding:9px 10px}\r\n .vm-bar{bottom:-11px;padding-bottom:10px}\r\n}\r\n@media(max-height:530px){#grip{height:54px}}\r\n\r\n.control-card .float-setting{margin-top:5px;padding-top:4px;border-top:1px solid var(--line)}\r\n.control-card .float-setting span{font-size:14px;font-weight:650}\r\n#floatExplain{margin:1px 0 5px}\r\n#open[data-compact=true]{position:fixed!important;left:auto!important;right:0!important;top:clamp(8px,70vh,calc(100vh - 52px))!important;top:clamp(8px,70dvh,calc(100dvh - 52px))!important;bottom:auto!important;transform:none!important;box-sizing:border-box;width:44px;height:44px;min-height:44px;padding:3px 2px;gap:2px;flex-direction:column;justify-content:center;border-radius:12px 0 0 12px;font-size:10px;letter-spacing:0;cursor:pointer}\r\n#open[data-compact=true] i{width:6px;height:6px}\r\n\r\n#options{display:grid;place-items:center;margin-left:auto;min-width:44px;min-height:44px;color:#b1bfcd}\r\n#grip #options:not([hidden])+#dismiss{margin-left:-7px}\r\n#policy{padding:10px 14px;margin-top:10px}\r\n#policy label,.check-type{display:flex;min-height:48px;align-items:center;justify-content:space-between;gap:8px}\r\n#policy select,#minChars{font:inherit;max-width:58%;min-height:44px;border:1px solid #455562;color:#e4f4fa;background:#111e2a;border-radius:10px;padding:0 9px}\r\n#copyNote,#modeHint,.check-type+p{font-size:13px;color:var(--muted);margin:6px 0}\r\n:host([data-hard=true]) #quality{color:#ffbdb8;border-color:#d6898059;background:#392429}\r\n:host([data-hard=true]) #open i{background:#ff827a}\r\n#quality[data-quiet=true]{color:#bacbdb;background:#192835;border-color:#8daec544}\r\n#readerText,.evidence{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.8;user-select:text;cursor:text}\r\n.evidence{font-size:13px;color:#cbd7de}\r\n#desk .check-type input[type=checkbox]{width:20px;height:20px;accent-color:var(--mint)}\r\n#sheet .actionlink{min-height:44px;width:100%;color:var(--mint)}\r\n#open{min-height:44px}\r\n\r\n#desk #diag{color:#c3d6e2;font-size:13px;line-height:1.65;margin:0 1px 12px}\r\n#desk .readerChecks{padding:4px 14px 9px;margin-bottom:12px}\r\n.readerChecks .check-type+.check-type{border-top:1px solid var(--line)}\r\n#desk .readerChecks+p,#desk #resetTypes+p{margin:16px 1px 4px;color:var(--muted);font-size:13px}\r\n#modeHint:empty{display:none}\r\n\r\n/* A single horizon, followed by actions and a quieter navigation list. */\r\n:host{--shore:#112d3c;--bg:#0f1925;--line:#a9c9ed22;--signal:#8df2d2}\r\n:host([data-tone=idle]),:host([data-tone=busy]){--signal:#b6d5ff}\r\n:host([data-tone=warn]){--shore:#352930;--signal:#ffd08b}\r\n:host([data-hard=true]){--signal:#ffaaa1}\r\n#sheet{padding:0 16px 14px;border-color:#a1c4ed36;box-shadow:0 20px 56px #040c1b66,0 2px 4px #09111b44;line-break:strict}\r\n#grip{height:61px;gap:7px;margin:0 -1px 3px;border:none}\r\n#grip h2{min-width:0;font-size:17px;letter-spacing:.025em;font-weight:650}\r\n#grip #mark{width:23px;height:23px}\r\n#version{font-size:11.5px;color:#a4b6cb;line-height:1.4;margin-top:3px}\r\n#options,#dismiss,#back{border-radius:50%;color:#b2c3d8}\r\n#options svg,#dismiss svg{width:20px;height:20px}\r\n#grip #options:not([hidden])+#dismiss{margin-left:-10px}\r\n.sky{border-radius:17px;border:1px solid #c7f4ff28;background:linear-gradient(90deg,var(--shore) 28%,#172d49);box-shadow:inset 0 1px #d3eaff06}\r\n.scape{top:auto;bottom:0;left:auto;right:0;height:auto;width:100%;max-height:100%;mask-image:linear-gradient(transparent,#000 13%)}\r\n.message{min-height:clamp(112px,36vw,144px);padding:16px 0 16px 18px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;width:66%;text-shadow:0 1px 4px #06192966}\r\n#floor{font-size:12px;line-height:1.5;font-weight:500;letter-spacing:.035em;color:#c3d8e5}\r\n.headline{display:flex;align-items:center;gap:7px;font-size:clamp(18px,5.35vw,22px);line-height:1.36;letter-spacing:.01em;margin:6px 0}\r\n.headline strong{font-weight:670;text-wrap:balance}\r\n.headline svg{height:1em;width:1em}\r\n#context{font-size:13px;color:#d1e4ec;line-height:1.6;text-wrap:balance}\r\n#readTools{gap:10px;margin:13px 0 0}\r\n#readTools button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;margin:0;font-size:14px;font-weight:600;border-radius:13px}\r\n#readTools svg,#copyFull svg{width:18px;height:18px}\r\n#readBody{background:#8de9ce;color:#0b302b;border-color:transparent}\r\n#copyBody{background:#203044;color:#e1edf7;border-color:#a9cdf026}\r\n.routes{background:#182634;border-radius:15px;border:1px solid var(--line);margin-top:13px;overflow:hidden}\r\n.route{display:flex;align-items:center;gap:10px;width:100%;position:relative;min-height:50px;padding:7px 14px;color:#e0ebf5;cursor:pointer;font-weight:510;text-align:left;font-size:14px;list-style:none}\r\n.route::-webkit-details-marker{display:none}\r\n.route>svg{width:19px;height:19px;color:#a6c1d9}\r\n#manager svg{color:#8de9ce}\r\n.route small{min-width:0;max-width:41%;margin-left:auto;color:#b1c5da;font-size:12px;font-weight:425;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\r\n.route:after,#quality:after,#fix:after{content:\"\";flex:none;width:7px;height:7px;margin:0 2px 0 auto;border:solid currentColor;border-width:1.6px 1.6px 0 0;transform:rotate(45deg)}\r\n.route:after{color:#8ba4bd}\r\n.route small:empty{display:none}\r\n#tags:after,#more summary:after{margin-left:1px}\r\n.route:not([hidden])~#tags:before,.route:not([hidden])~#more summary:before{content:\"\";position:absolute;height:1px;top:0;left:42px;right:14px;background:var(--line)}\r\n#more summary:after{transform:rotate(135deg) translate(-1px,1px)}\r\n#more[open] summary:after{transform:rotate(-45deg) translate(-1px,1px)}\r\n#more[open]{padding:0 11px 12px;background:#141f2d}\r\n#more[open] summary{padding-inline:3px}\r\n#more[open] summary:before{left:-11px;right:-11px}\r\n#more .control-card{margin-top:0}\r\n#more .menu:has(>button:not([hidden])){margin-top:8px}\r\n#more .menu:not(:has(>button:not([hidden]))){display:none}\r\n#policy select,#minChars{padding:0 10px;font-size:14px}\r\n#policy label+label{margin-top:4px}\r\n#modeSummary{color:#a1e7d4}\r\n#quality,#fix{display:flex;align-items:center;min-height:50px;width:100%;margin-top:11px;padding:11px 16px;background:#ffd49b;color:#3b2815;font-weight:650;font-size:14px;border-radius:13px;line-height:1.45;text-align:left}\r\n#quality:not([data-quiet=true]):has(~#fix:not([hidden])){background:#362d26;color:#ffda9d}\r\n#home #differences:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 14px;background:#232a34;color:#c2cfdf}\r\n#differences span{min-width:0}\r\n#differences b{color:#e6eef8;margin-left:4px}\r\n#differences span:last-child b{color:#ffda9d}\r\n#copyNote{color:var(--mint);text-align:center}\r\n#desk .guide{line-height:1.75}\r\n#desk .evidence{color:#d1dfec;font-size:14px;line-height:1.8;margin-top:8px}\r\n#desk .fixrow{padding:14px}\r\n#desk .fixrow>b{font-weight:650;color:#ffda9d;font-size:16px}\r\n#desk .fixrow .tools2 button{margin-top:14px}\r\n#desk .fixrow [data-once]{color:var(--mint);background:#203c42}\r\n#desk .fixrow [data-mute]{color:#c2d2e1;background:#233342}\r\n#desk .check-type input[type=checkbox]{appearance:none;-webkit-appearance:none;background:#42596b;border-radius:20px;padding:3px;width:38px;height:22px}\r\n#desk .check-type input:before{display:block;width:16px;height:16px}\r\n#desk .check-type input:checked{background:var(--mint)}\r\n#desk .check-type input:checked:before{transform:translateX(16px)}\r\n#desk .check-type{font-weight:480}\r\n.readingBar{display:flex;align-items:center;gap:3px;margin:0 0 9px}\r\n.readingBar span{font-size:13px;color:#b7c8db;margin-right:auto}\r\n.readingBar button{height:44px;min-width:44px;color:#d4e6ef;font-weight:550;background:#1a2a39;border-radius:9px}\r\n#face{font-size:13px;min-width:50px}\r\n#readerText{font:450 17px/1.84 var(--book);letter-spacing:.025em;color:#eff3eb;background:#172736;border:1px solid var(--line);padding:16px 17px;border-radius:15px;max-height:min(49vh,390px);overflow:auto;scrollbar-width:thin;cursor:text}\r\n#readerText[data-face=sans]{font-family:var(--ui);font-weight:400;line-height:1.78}\r\n#desk #excerpt{font:450 15px/1.85 var(--book)}\r\n#desk #copyFull,#desk #copyRescue{min-height:48px}\r\n#desk #rescueText{white-space:pre-wrap;overflow-wrap:anywhere;max-height:min(44vh,390px);overflow:auto;margin:9px 0;padding:14px 15px;line-height:1.8;user-select:text;cursor:text;border:1px solid var(--line);border-radius:13px;background:#172736;color:#eff3eb;font-family:var(--book)}\r\n#desk #rescueStatus{font-size:13px;line-height:1.6;color:#a7e6d7;margin:10px 1px}\r\n#desk #rescueSummary{font-size:13px;line-height:1.6;color:var(--muted);margin:8px 1px}\r\n#desk .vm-item{font-size:14px}\r\n#sheet :is(button,summary):focus-visible{outline-offset:-3px}\r\n@media(hover:hover){.route:hover,.readingBar button:hover:enabled{background:#2c4154}#readBody:hover{background:#a6f1dc}#copyBody:hover{background:#2b3d52}}\r\n@media(max-width:365px){\r\n #sheet{padding:0 11px 11px}\r\n #grip{height:55px;gap:5px}\r\n .message{padding:12px 0 12px 12px;width:68%}\r\n .headline{font-size:18px;gap:5px}\r\n #context,#floor{font-size:12px}\r\n #readTools button,.route{font-size:13.5px}\r\n #readerText{padding:12px}\r\n .readingBar span{font-size:12px}\r\n}\r\n\r\n#minChars{width:100px;max-width:50%;font:16px var(--ui);font-variant-numeric:tabular-nums}\r\n#minChars:before{display:none}\r\n#fix:not([hidden])~#readTools #readBody,#quality:not([hidden],[data-quiet=true])~#readTools #readBody{background:#20363c;color:#a4ebd6;border-color:#8de9ce30}\r\n#desk #vmSearch,#desk input[type=text],#desk select{font-size:16px}\r\n\r\n#apiDiagnostic:not([hidden]){background:#efac4512;color:#ffda9d;overflow-wrap:anywhere;}\r\n\r\n.diagnostic-notebook{display:flex;flex-direction:column;gap:9px;min-width:0}.diagnostic-notebook .group,.diagnostic-notebook .control-card{min-width:0;display:flex;flex-direction:column;gap:7px}.diagnostic-notebook textarea,.diagnostic-notebook select{max-width:100%;box-sizing:border-box;font:inherit;overflow-wrap:anywhere}.diagnostic-notebook button{min-height:44px;white-space:normal}.journal-readable{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;max-width:100%;margin:0}.diagnostic-notebook details{max-width:100%;overflow:hidden}.diagnostic-notebook summary{cursor:pointer;padding:8px 0}\r\n\r\n\r\n/* Player-first UI: a status, common actions, then optional tools. */\r\n.home-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}\r\n.card-pill{font-size:12px;line-height:1.45;color:#c6dfeb;background:#1e3140;border:1px solid #a9c9ed28;border-radius:10px;padding:7px 9px;min-width:0}\r\n.help-link{flex:none;min-height:44px;padding:5px 9px;color:var(--mint);font-weight:650;border-radius:9px;font-size:13px}\r\n.message{min-height:104px;width:72%;padding-top:13px;padding-bottom:13px}\r\n.task-title{font-size:13px;line-height:1.5;font-weight:650;color:#b6cddd;margin:17px 0 6px;letter-spacing:.01em}\r\n.task-group:has(> .routes > button[hidden]):not(:has(> .routes > button:not([hidden]))),.daily-routes:not(:has(>button:not([hidden]))){display:none}\r\n.task-routes{margin-top:5px}\r\n.task-route{min-height:64px;gap:11px;padding:10px 13px}\r\n.task-route+ .task-route:before,.task-route:not([hidden])~#more summary:before{content:\"\";position:absolute;height:1px;top:0;left:44px;right:13px;background:var(--line)}\r\n.task-route>span:nth-child(2){min-width:0;flex:1}\r\n.task-route b{display:block;font-size:14px}\r\n.task-route small{display:block;max-width:none;margin:2px 0 0;white-space:normal;overflow:visible;line-height:1.55;font-size:12px;color:#b7c8d6}\r\n.task-icon{display:grid;place-items:center;flex:none;width:30px;height:30px;background:#23404a;border:1px solid #75d9be33;border-radius:9px;color:#a8f1dc;font-size:18px;font-weight:600}\r\n#nativeCheck{font-size:13px;font-weight:550;background:#172635;color:#c1d6e7}\r\n#help h3{margin:0 0 7px;font-size:16px;color:#e5f4f0}\r\n#help .help-intro{background:#1a3039;border:1px solid #8de9ce30;border-radius:14px;padding:15px}\r\n#help p{line-height:1.7;font-size:13px;color:#c6d5e0}\r\n.help-steps{list-style:none;padding:0;margin:13px 0;counter-reset:guide}\r\n.help-steps li{position:relative;counter-increment:guide;margin:0;padding:12px 10px 12px 40px;border-bottom:1px solid var(--line)}\r\n.help-steps li:before{content:counter(guide);position:absolute;left:3px;top:12px;border-radius:50%;background:#24434a;color:var(--mint);width:27px;height:27px;display:grid;place-items:center;font-weight:700}\r\n.help-steps strong{display:block;color:#e6f2f8;margin-bottom:3px}\r\n#help details{border:1px solid var(--line);border-radius:11px;background:#172530;margin:8px 0;padding:0 11px}\r\n#help details summary{min-height:44px;padding:12px 0;cursor:pointer;font-weight:550;font-size:13px;line-height:1.5}\r\n#help details p{padding:0 0 12px}\r\n#contextDiagnosticAutoGate{margin-top:12px;padding:13px;background:#1a3039;border:1px solid #8de9ce32;border-radius:14px;min-width:0}\r\n#contextDiagnosticAutoGate p{line-height:1.65;margin:8px 0}\r\n#contextDiagnosticAutoGate label{display:flex;align-items:flex-start;gap:8px;margin:12px 0;line-height:1.6;font-size:13px;color:#d6e7ef}\r\n#contextDiagnosticAutoGate label input{flex:none;margin-top:3px}\r\n#contextDiagnosticAutoGate button:not([hidden]){width:100%;min-height:44px;padding:9px 10px;border-radius:10px;border:1px solid #8de9ce46;background:#233b45;color:#def9f3;white-space:normal;margin-top:7px}\r\n#contextDiagnosticAutoGate #contextDiagnosticAutoArm:enabled,#contextDiagnosticAutoGate #contextDiagnosticAutoSession:enabled{background:#8de9ce;color:#0b302b;font-weight:650}\r\n#contextDiagnosticAutoStatus{font-size:13px;color:#b4dece;overflow-wrap:anywhere}\r\n#contextDiagnosticArm{min-height:44px;border:1px solid #8de9ce46;border-radius:10px;display:block;width:100%;margin:9px 0;padding:7px 10px;color:#d5eee8}\r\n#contextDiagnosticResult{margin:9px 0 12px;line-height:1.65;overflow-wrap:anywhere}\r\n@media(max-width:365px){.task-route{padding:8px 10px}.task-route b{font-size:13px}.home-meta{gap:5px}.card-pill{padding:6px}.message{width:76%}}\r\n\r\n#home #nativeCheck{background:transparent;border-color:transparent;min-height:44px;color:#b5c9db;margin-top:9px;text-align:center}#home #nativeCheck:focus-visible{outline-offset:-2px}\r\n\r\n/* Compact, action-first mobile UI. Keep actual warnings, not repeated explanations. */\r\n.sky{background:#192d39;min-height:0}\r\n.sky .scape{display:none}\r\n.sky:after{display:none}\r\n.sky .message{width:100%;min-height:0;padding:10px 12px}\r\n.sky .headline strong{font-size:18px;line-height:1.4}\r\n#home #context{font-size:12px;line-height:1.5}\r\n#home .task-title{margin:12px 0 4px}\r\n#home .task-route{min-height:46px;padding:7px 11px}\r\n#home .task-route small{display:none}\r\n#home .task-icon{width:27px;height:27px}\r\n#enhancementBanner{display:flex;align-items:center;justify-content:space-between;min-height:44px;width:100%;text-align:left;border:1px solid #8de9ce55;background:#203b3e;color:#a6f3d8;border-radius:11px;padding:7px 11px;margin-bottom:8px;font-weight:650}\r\n:host([data-enhancement=\"not-applied\"]) #enhancementBanner,:host([data-enhancement=\"unknown\"]) #enhancementBanner{color:#ffda9d;border-color:#ffd08b55;background:#3b2d24}\r\n#contextDiagnosticAutoGate{margin-top:3px;padding:13px}\r\n#contextDiagnosticAutoStatus{font-size:16px;font-weight:700;line-height:1.45;color:#e8f5f2;margin:0 0 10px}\r\n#contextDiagnosticAutoGate[data-phase=\"armed\"] #contextDiagnosticAutoStatus{color:#86e8ca}\r\n#contextDiagnosticAutoGate #contextDiagnosticGoPlay{background:#86e8ca;color:#0b302b;font-weight:700}\r\n#contextDiagnosticAutoGate details{margin-top:9px}\r\n#contextDiagnosticAutoGate details summary{cursor:pointer;color:#bdd1db;min-height:36px;padding:8px 0}\r\n#contextDiagnosticAutoGate details p{font-size:12px;color:#b6c8d3}\r\n#contextDiagnosticAutoGate label{margin:10px 0}\r\n.step-progress{color:var(--mint)!important;font-weight:650;margin:4px 0 10px}\r\n.help-nav{display:flex;gap:9px;align-items:center;margin-top:10px}\r\n.help-nav button{flex:1;margin-top:0}\r\n#help .help-intro{min-height:140px}\r\n\r\n#enhancementBanner .enhance-main{display:flex;flex-direction:column;gap:4px;min-width:0}#enhancementHint{font-size:.82em;line-height:1.45;font-weight:400;color:#c3d3dd;white-space:normal}#enhancementBanner[data-active=\"false\"]{border-color:#7f9bad55;background:#192b3a;color:#e3edf5}#repairPermission{margin:5px 3px 9px;font-size:12px;line-height:1.5;color:#a9bfcf}#helpText{line-height:1.65;white-space:normal}</style><button type=\"button\" id=\"open\" aria-label=\"打开酒馆守护\" aria-expanded=\"false\"><i></i>守护</button>\r\n<section id=\"sheet\" hidden aria-label=\"酒馆守护\" lang=\"zh-CN\">\r\n  <header id=\"grip\" title=\"拖动移动，双击复位\">\r\n    <button id=\"back\" aria-label=\"返回首页\" hidden><svg viewBox=\"0 0 24 24\"><path d=\"m14.5 5-7 7 7 7\"/></svg></button>\r\n    <svg id=\"mark\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 2.2 21 6v5c0 5.4-4 9-9 11-5-2-9-5.6-9-11V6Z\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M12 5.8Q12.8 10.7 17 11q-4.2.6-5 5.4Q11.2 11.6 7 11q4.2-.4 5-5.2\"/></svg>\r\n    <h2 id=\"title\">酒馆守护</h2><small id=\"version\">原生 0.3.14 RC</small>\r\n    <button id=\"options\" aria-label=\"守护设置\" title=\"守护设置\"><svg viewBox=\"0 0 24 24\"><path d=\"M3 7h4m4 0h10M3 17h10m4 0h4\"/><circle cx=\"9\" cy=\"7\" r=\"2.4\"/><circle cx=\"15\" cy=\"17\" r=\"2.4\"/></svg></button>\r\n    <button id=\"dismiss\" aria-label=\"收起\"><svg viewBox=\"0 0 24 24\"><path d=\"M6 6l12 12M6 18 18 6\"/></svg></button>\r\n  </header>\r\n  <div id=\"home\">\r\n    <div class=\"home-meta\"><p id=\"cardType\" class=\"card-pill\">自动识别中</p><button id=\"helpOpen\" class=\"help-link\">使用教程</button></div>\r\n    <button id=\"enhancementBanner\" hidden type=\"button\" aria-live=\"polite\"><span class=\"enhance-main\"><span id=\"enhancementLabel\"></span><small id=\"enhancementHint\"></small></span><span aria-hidden=\"true\">›</span></button>\r\n    <div class=\"sky\" role=\"status\" aria-live=\"polite\">\r\n      <svg class=\"scape\" viewBox=\"0 0 360 144\" preserveAspectRatio=\"xMaxYMax meet\" aria-hidden=\"true\">\n <defs>\n  <linearGradient id=\"night\" x2=\"0\" y2=\"1\">\n   <stop stop-color=\"#172d49\"/><stop offset=\".47\" stop-color=\"#336383\"/><stop offset=\".78\" stop-color=\"#72b7ae\"/><stop offset=\"1\" stop-color=\"#152e42\"/>\n  </linearGradient>\n  <radialGradient id=\"halo\"><stop stop-color=\"#ffefd3\" stop-opacity=\".72\"/><stop offset=\"1\" stop-color=\"#8bd7dc\" stop-opacity=\"0\"/></radialGradient>\n  <linearGradient id=\"fade\"><stop stop-color=\"var(--shore)\"/><stop offset=\".41\" stop-color=\"var(--shore)\" stop-opacity=\".99\"/><stop offset=\".62\" stop-color=\"var(--shore)\" stop-opacity=\".60\"/><stop offset=\".81\" stop-color=\"var(--shore)\" stop-opacity=\"0\"/></linearGradient>\n  <linearGradient id=\"lake\" x2=\"0\" y2=\"1\"><stop stop-color=\"#519399\"/><stop offset=\"1\" stop-color=\"#11263a\"/></linearGradient>\n  <path id=\"pine\" d=\"M0 0l4 13-2-1 5 10-3-1 5 9-8-1v5h-2v-5l-8 1 5-9-3 1 5-10-2 2z\"/>\n  <path id=\"star\" d=\"M0-4l.8 3L4 0 .8.9 0 4-.8 1-4 0l3.2-.9z\"/>\n  <path id=\"window\" d=\"M0 0h2v4H0zm3 0h2v4H3zM0 5h2v4H0zm3 0h2v4H3z\"/>\n </defs>\n <path fill=\"url(#night)\" d=\"M0 0h360v144H0z\"/>\n <path fill=\"#71e0ca\" opacity=\".12\" d=\"M156 2h120q-10 19-38 22t-50 24q7-18 25-23T237 3zM244 48q6-14 37-21t45-28h42q-12 13-56 23t-68 26\"/>\n <circle cx=\"286\" cy=\"37\" r=\"65\" fill=\"url(#halo)\"/>\n <circle cx=\"286\" cy=\"37\" r=\"17.5\" fill=\"#fff6d9\"/>\n <g fill=\"#e0ffff\"><use href=\"#star\" x=\"236\" y=\"25\"/><use href=\"#star\" x=\"330\" y=\"17\"/><use href=\"#star\" x=\"188\" y=\"52\"/>\n <path d=\"M211 13h1v1h-1zm29 37h1v1h-1zm60-34h1v1h-1zm14 32h2v1h-2zm15-18h1v1h-1zm-63-17h1v1h-1zm-79 1h2v2h-2zm-19 18h1v1h-1zm47 9h2v1h-2zm39-3h1v1h-1zm91 14h1v1h-1zm-7-46h1v1h-1zm-107 4h1v1h-1z\"/>\n </g>\n <path fill=\"#e4fffe\" opacity=\".24\" d=\"M223 55l28-3 8 1 8-2 32 4zm70-12 28-4 16 3 22 1z\"/>\n <path fill=\"#41728a\" d=\"M140 78l63-27 14 13 10-2 33 17 20-11 7 4 36-18 37 20v36H140z\"/>\n <path fill=\"#2c546b\" d=\"M148 89l60-19 28 9 18-7 32 13 37-24 37 1v54H148z\"/>\n <path fill=\"#122f43\" d=\"M117 103q44-36 106-14l41 12 96-7v26H117z\"/>\n <path fill=\"url(#lake)\" d=\"M147 106h213v38H147z\"/>\n <g fill=\"#16384a\"><use href=\"#pine\" transform=\"translate(244 78) scale(.85)\"/><use href=\"#pine\" transform=\"translate(234 63) scale(1.4)\"/><use href=\"#pine\" x=\"259\" y=\"78\"/><use href=\"#pine\" transform=\"translate(338 59) scale(1.7)\"/></g>\n <path fill=\"#102437\" d=\"M260 106l18-5 82-5v13h-99z\"/>\n <path fill=\"#193044\" d=\"M280 102V85l13-18h26l11 18v18z\"/>\n <path fill=\"#523a36\" d=\"M280 102V85l13-18 12 17v18z\"/>\n <path fill=\"#0e1d30\" d=\"M275 87l17-23h27l15 22h-29l-13-17-12 18zm38-16V59h5v12z\"/>\n <path fill=\"none\" stroke=\"#89b5bc\" stroke-width=\"1.4\" d=\"M275 86l17-22h27l14 20\"/>\n <path fill=\"none\" stroke=\"#c6dfdb\" opacity=\".44\" stroke-linecap=\"round\" stroke-width=\"2\" d=\"M316 55q0-6-6-6t-5-4\"/>\n <circle cx=\"293\" cy=\"92\" r=\"32\" fill=\"url(#halo)\" opacity=\".36\"/>\n <g fill=\"#ffce80\"><use href=\"#window\" x=\"284\" y=\"89\"/><use href=\"#window\" x=\"297\" y=\"89\"/><use href=\"#window\" x=\"309\" y=\"89\"/><use href=\"#window\" x=\"320\" y=\"89\"/><path d=\"M291 79h4v5h-4zm0 12h4v11h-4z\"/></g>\n <path fill=\"#ffdc97\" opacity=\".74\" d=\"M278 109h28l-5 1h-23zm7 4h11l-2 1h-12zm8 3h8v1h-8zm-5 4h9v1h-9zm29-10h11v1h-11zm-9 4h12v1h-12zm-15 11h6v1h-6z\"/>\n <path fill=\"#88bec8\" opacity=\".7\" d=\"M197 112h48v1h-48zm55 5h22v1h-22zm-28 7h37v1h-37zm39 7h20v1h-20zm-7 7h12v1h-12z\"/>\n <g fill=\"#0b1c2b\"><use href=\"#pine\" transform=\"translate(350 29) scale(2.65)\"/><use href=\"#pine\" transform=\"translate(330 82) scale(1.4)\"/><use href=\"#pine\" transform=\"translate(220 81) scale(1.35)\"/><path d=\"M360 144h-90l33-12 36-15 21-25zm-232 0V98l88 17 29 14-33 5 29 10z\"/></g>\n <path fill=\"url(#fade)\" d=\"M0 0h360v144H0z\"/>\n</svg>\r\n      <div class=\"message\">\r\n        <div id=\"floor\">MVU</div>\r\n        <div class=\"headline\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"11\"/><path id=\"okTick\" d=\"m7 12 3.5 3.5 6.5-7\"/><path id=\"attention\" d=\"M12 6.7v6.2m0 4v.1\"/><path id=\"idleTick\" d=\"M12 6.5V12l4 2\"/></svg><strong id=\"outcome\">准备就绪</strong></div>\r\n        <div id=\"context\"></div>\r\n      </div>\r\n    </div>\r\n    <p id=\"repairPermission\" hidden></p><div id=\"explanation\" hidden></div>\r\n    <div id=\"apiDiagnostic\" role=\"status\" hidden></div>\r\n    <div id=\"story\" hidden></div><div id=\"differences\" hidden></div>\r\n    <div id=\"last\" hidden>准备就绪</div><div id=\"mode\" hidden></div>\r\n    <button class=\"minor\" id=\"quality\" hidden></button>\r\n    <button id=\"fix\" hidden>修正本轮</button>\r\n    <button id=\"restoreIgnored\" class=\"minor\" hidden>恢复提醒</button>\r\n    <button id=\"undo\" class=\"minor\" hidden disabled>撤销最近一次修正</button>\r\n    <div id=\"readTools\" class=\"tools2\" hidden><button id=\"readBody\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14\"/></svg>查看正文</button><button id=\"copyBody\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M10 8h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2ZM15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1\"/></svg>复制正文</button></div>\r\n    <p id=\"copyNote\" role=\"status\" hidden></p>\r\n    <div class=\"routes daily-routes\">\r\n      <button class=\"route\" id=\"rescueBody\" hidden><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 5h18v12H9l-5 4v-4H3zM7 9h10m-10 4h6\"/></svg>回复救援<small>干净正文预览</small></button>\r\n      <button class=\"route\" id=\"manager\" hidden><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5\"/></svg>变量管理</button>\r\n      <button class=\"route\" id=\"tags\" hidden><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M8 4H5a1 1 0 0 0-1 1v3m12-4h3a1 1 0 0 1 1 1v3M4 16v3a1 1 0 0 0 1 1h3m8 0h3a1 1 0 0 0 1-1v-3M8 10h8m-8 4h5\"/></svg>正文范围<small id=\"tagSummary\"></small></button>\r\n      </div>\r\n    <button class=\"minor\" id=\"nativeCheck\">重新检查当前回复</button>\r\n    <button class=\"minor\" id=\"diagnosticAlert\" hidden>记录这次故障（仅本机）</button>\r\n    <div class=\"section-label task-title\">故障与设置</div>\r\n    <div class=\"routes task-routes\">\r\n      <button class=\"route task-route\" id=\"diagnosticJournal\"><span class=\"task-icon\" aria-hidden=\"true\">◷</span><span><b>故障记录与导出</b></span></button>\r\n      <details id=\"more\"><summary class=\"route\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm13 0v6m-3-3h6\"/></svg>高级设置与工具<small id=\"modeSummary\"></small></summary>\r\n    <div class=\"control-card\"><label class=\"switch\"><span id=\"toggleLabel\">自动检查新回复</span><input id=\"enabled\" role=\"switch\" type=\"checkbox\"></label>\r\n    <p id=\"explain\"></p><label class=\"switch float-setting\"><span>显示输入栏守护按钮</span><input id=\"floatVisible\" role=\"switch\" type=\"checkbox\" checked></label><p id=\"floatExplain\">关闭入口不影响检查。</p></div>\r\n    <div id=\"policy\" class=\"group\">\r\n      <label class=\"switch\"><span>此设备总开关</span><input id=\"deviceGuard\" role=\"switch\" type=\"checkbox\"></label>\r\n      <label class=\"switch\"><span>此卡检查开关</span><input id=\"cardGuard\" role=\"switch\" type=\"checkbox\"></label>\r\n      <p id=\"modeHint\" role=\"status\"></p>\r\n      <p class=\"guide\">如需撤销旧版本修正，先用旧版本处理并备份。升级不继承旧撤销记录，TT 写入需重新完成本机验证。</p>\r\n      <button class=\"minor\" id=\"legacyCheck\" hidden>恢复本卡通常检查</button>\r\n    </div>\r\n    \r\n    <section id=\"mvuTools\" class=\"task-group\" aria-label=\"MVU 变量工具\">\r\n      <h3 class=\"task-title\">变量工具</h3>\r\n      <div class=\"routes task-routes\">\r\n        <button class=\"route task-route\" id=\"contextDiagnostic\" hidden><span class=\"task-icon\" aria-hidden=\"true\">✦</span><span><b>随 AI 输出增强</b></span></button>\r\n        <button class=\"route task-route\" id=\"ruleArchive\" hidden><span class=\"task-icon\" aria-hidden=\"true\">≡</span><span><b>本卡规则档案</b></span></button>\r\n      </div>\r\n    </section>\r\n    <button class=\"minor\" id=\"diagnose\">本卡检查设置与诊断</button><button class=\"minor\" id=\"ttProof\" hidden>TT 修改权限与本机自检</button>\r\n    <div class=\"section-label\" id=\"localLabel\">MVU 工具</div>\r\n    <div class=\"menu\">\r\n        <button id=\"scan\" class=\"row\"><span class=\"icon\"><svg viewBox=\"0 0 24 24\"><path d=\"M3 10a9 9 0 1 1 1.2 7M3 4v6h6M12 7v5l3.5 2\"/></svg></span><span><b>检查历史回复</b><small>找出漏写变量或与剧情不符的楼层</small></span><svg class=\"arr\" viewBox=\"0 0 24 24\"><path d=\"m9 5 7 7-7 7\"/></svg></button>\r\n      <button id=\"export\" class=\"row\"><span class=\"icon\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 20h16M6 16v-5m6 5V4m6 12V8\"/></svg></span><span><b>查看匿名统计</b><small>排查问题时可复制，不含聊天内容</small></span><svg class=\"arr\" viewBox=\"0 0 24 24\"><path d=\"m9 5 7 7-7 7\"/></svg></button>\r\n      <button id=\"self\" class=\"row\" hidden><span class=\"icon\"><svg viewBox=\"0 0 24 24\"><path d=\"M9 3h6m-5 0v6L4 19q-1 2 2 2h12q3 0 2-2L14 9V3M8 14h8\"/></svg></span><span><b>一键自检</b><small>用模拟回复测试补救和撤销，不调用 AI</small></span><svg class=\"arr\" viewBox=\"0 0 24 24\"><path d=\"m9 5 7 7-7 7\"/></svg></button>\r\n    </div>\r\n      </details>\r\n    </div>\r\n  </div>\r\n  <section id=\"help\" class=\"help-page\" hidden aria-label=\"使用说明\">\r\n    <p id=\"helpProgress\" class=\"step-progress\" aria-live=\"polite\"></p>\r\n    <div class=\"help-intro\"><h3 id=\"helpTitle\"></h3><p id=\"helpText\"></p><button id=\"helpAction\" type=\"button\" class=\"primary\" hidden></button></div>\r\n    <div class=\"help-nav\"><button id=\"helpPrev\" type=\"button\" class=\"minor\">上一步</button><button id=\"helpNext\" type=\"button\" class=\"primary\">下一步</button></div>\r\n  </section>\r\n  <div id=\"desk\" hidden><div id=\"deskContent\"></div><p id=\"deskNotice\" role=\"status\" hidden></p></div>\r\n  <div id=\"detail\" hidden>\r\n    <p id=\"intro\"></p>\r\n    <div id=\"results\" hidden></div>\r\n    <div id=\"statistics\" hidden>\r\n      <div id=\"statRows\"></div>\r\n      <p id=\"privacy\">只复制版本、模式和统计结果。不会自动上传，也不含角色名、剧情、变量值或密钥。</p>\r\n      <button id=\"copyReport\" class=\"primary\"><svg viewBox=\"0 0 24 24\"><rect x=\"8\" y=\"8\" width=\"12\" height=\"13\" rx=\"2\"/><path d=\"M15 5V4a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h1\"/></svg>复制匿名统计</button>\r\n      <p id=\"copied\" role=\"status\" hidden></p>\r\n      <textarea id=\"report\" readonly hidden rows=\"5\" aria-label=\"手动复制匿名统计\"></textarea>\r\n    </div>\r\n  </div>\r\n</section>";
 const TT_WRITE_TRIAL=false;
 const TT_SELFTEST_CARD={"spec":"chara_card_v2","spec_version":"2.0","name":"MVU自检卡","description":"仅用于 酒馆守护助手的隔离测试。","personality":"","scenario":"","mes_example":"","first_mes":"欢迎使用 MVU 自检卡。初始值为 10 枚金币，地点为大厅。\n\n请先导入本卡世界书，允许本卡的酒馆助手脚本和局部正则，再打开「酒馆守护」点击「一键自检」。\n\n自检会写入这份专用测试聊天，无需发送消息或连接模型。手动发消息仍可能调用当前模型。\n\n<StatusPlaceHolderImpl/>","data":{"name":"MVU自检卡","description":"仅用于 酒馆守护助手的隔离测试。","personality":"","scenario":"","mes_example":"","first_mes":"欢迎使用 MVU 自检卡。初始值为 10 枚金币，地点为大厅。\n\n请先导入本卡世界书，允许本卡的酒馆助手脚本和局部正则，再打开「酒馆守护」点击「一键自检」。\n\n自检会写入这份专用测试聊天，无需发送消息或连接模型。手动发消息仍可能调用当前模型。\n\n<StatusPlaceHolderImpl/>","creator":"酒馆守护助手","character_version":"1.0.0","tags":["MVU","自检"],"creator_notes":"专用于新建测试聊天。先启用酒馆助手并导入全局酒馆守护脚本。首次加载固定版本的 MVU 依赖需要联网。","system_prompt":"","post_history_instructions":"","alternate_greetings":[],"character_book":{"name":"MVU自检卡","description":"隔离自检专用变量与规则","extensions":{},"entries":[{"id":0,"name":"[initvar]自检初值","keys":[],"secondary_keys":[],"comment":"[initvar]自检初值","content":"{\"金币\":10,\"地点\":\"大厅\"}","constant":false,"enabled":false,"selective":false,"case_sensitive":false,"insertion_order":100,"position":"after_char","extensions":{"position":4,"depth":0,"role":0,"display_index":0,"probability":100,"useProbability":true,"exclude_recursion":true,"prevent_recursion":true}},{"id":1,"name":"[config_override]","keys":[],"secondary_keys":[],"comment":"[config_override]","content":"{\"更新方式\":\"随AI输出\",\"额外模型解析配置\":{\"启用自动请求\":false},\"兼容性\":{\"更新到聊天变量\":true}}","constant":false,"enabled":false,"selective":false,"case_sensitive":false,"insertion_order":101,"position":"after_char","extensions":{"position":4,"depth":0,"role":0,"display_index":1,"probability":100,"useProbability":true,"exclude_recursion":true,"prevent_recursion":true}},{"id":2,"name":"[mvu_update]变量更新规则","keys":[],"secondary_keys":[],"comment":"[mvu_update]变量更新规则","content":"金币为非负整数，地点为字符串。仅按本轮明确发生的收支、余额或移动更新相应字段。结算后使用 replace 设置最终值。不要新增其他字段。","constant":true,"enabled":true,"selective":false,"case_sensitive":false,"insertion_order":102,"position":"after_char","extensions":{"position":4,"depth":0,"role":0,"display_index":2,"probability":100,"useProbability":true,"exclude_recursion":true,"prevent_recursion":true}},{"id":3,"name":"[mvu_update]变量输出格式","keys":[],"secondary_keys":[],"comment":"[mvu_update]变量输出格式","content":"回复末尾用一个 <UpdateVariable><JSONPatch>...</JSONPatch></UpdateVariable> 块输出严格 JSON 数组。只用 /金币、/地点 两条路径，无变化用 []。","constant":true,"enabled":true,"selective":false,"case_sensitive":false,"insertion_order":103,"position":"after_char","extensions":{"position":4,"depth":0,"role":0,"display_index":3,"probability":100,"useProbability":true,"exclude_recursion":true,"prevent_recursion":true}},{"id":4,"name":"变量列表","keys":[],"secondary_keys":[],"comment":"变量列表","content":"<status_current_variables>\n{{format_message_variable::stat_data}}\n</status_current_variables>","constant":true,"enabled":true,"selective":false,"case_sensitive":false,"insertion_order":104,"position":"after_char","extensions":{"position":4,"depth":0,"role":0,"display_index":4,"probability":100,"useProbability":true,"exclude_recursion":true,"prevent_recursion":true}}]},"extensions":{"world":"MVU自检卡","mvu_guard_fixture":"v1","tavern_helper":{"scripts":[{"type":"script","enabled":true,"name":"MVU 变量框架（自检卡）","id":"2164caeb-30c5-48bd-b028-a03cbbcc9df0","content":"import 'https://testingcf.jsdelivr.net/gh/MagicalAstrogy/MagVarUpdate@61010dab47bc3a08a1b626320bf7fc8c9573eca4/artifact/bundle.js';","info":"本卡的变量框架来自 MagicalAstrogy/MagVarUpdate，固定版本 61010dab47bc3a08a1b626320bf7fc8c9573eca4。首次加载需联网。","button":{"enabled":true,"buttons":[]},"data":{},"export_with":{"button":true,"data":true}}],"variables":{}},"regex_scripts":[{"id":"72ff4f13-1ab3-4ec6-a1d2-97fdf593e141","scriptName":"自检 · 隐藏更新块","findRegex":"/<UpdateVariable>[\\s\\S]*?<\\/UpdateVariable>/gi","replaceString":"","trimStrings":[],"placement":[2],"disabled":false,"markdownOnly":true,"promptOnly":true,"runOnEdit":true,"substituteRegex":0,"minDepth":null,"maxDepth":null},{"id":"72ff4f13-1ab3-4ec6-a1d2-97fdf593e142","scriptName":"自检 · 不发送占位符","findRegex":"/<StatusPlaceHolderImpl\\s*\\/>/gi","replaceString":"","trimStrings":[],"placement":[2],"disabled":false,"markdownOnly":false,"promptOnly":true,"runOnEdit":true,"substituteRegex":0,"minDepth":null,"maxDepth":null},{"id":"72ff4f13-1ab3-4ec6-a1d2-97fdf593e143","scriptName":"自检 · 只读楼层状态","findRegex":"/<StatusPlaceHolderImpl\\s*\\/>/gi","replaceString":"\n\n```html\n<!doctype html><html lang=\"zh-CN\"><head><meta charset=\"utf-8\">\n<style>*{box-sizing:border-box}body{margin:0;font:14px/1.55 system-ui,sans-serif;color:#d7e7ed;background:transparent}section{display:flex;gap:18px;flex-wrap:wrap;background:#162831;border:1px solid #37505c;border-radius:10px;padding:10px 14px}b{margin-left:7px;color:#8de5c1}</style></head>\n<body><section><span>金币<b id=\"coins\">—</b></span><span>地点<b id=\"place\">—</b></span></section>\n<script>function refresh(){\n  const d = getVariables({type:\"message\",message_id:getCurrentMessageId()}).stat_data;\n  if(!d) return;\n  document.getElementById(\"coins\").textContent = String(d.金币 ?? \"—\");\n  document.getElementById(\"place\").textContent = String(d.地点 ?? \"—\");\n}\nrefresh(); setTimeout(refresh,700); setTimeout(refresh,2200);</script></body></html>\n```\n","trimStrings":[],"placement":[2],"disabled":false,"markdownOnly":true,"promptOnly":false,"runOnEdit":true,"substituteRegex":0,"minDepth":null,"maxDepth":null}]}}};
 // bridge.js
@@ -670,6 +670,54 @@ function ttInspectVariables(c){
 }
 const chatKey = c => JSON.stringify([c.groupId,c.characters?.[c.characterId]?.avatar??c.characterId,c.getCurrentChatId()]);
 const currentCard = c => c.characters?.[c.characterId]?.data;
+// This is ONLY positive MVU identification for entry visibility. Neither
+// scripts, worldbook markers nor stale snapshots authorize model/write work.
+function mvuCardSignal(c){
+  try{
+    const card=c?.characters?.[c.characterId],data=card?.data;
+    if(!card||c.groupId!=null&&c.groupId!==''||c.characterId==null||typeof c.getCurrentChatId!=='function'||!c.getCurrentChatId()||!Array.isArray(c.chat))return false;
+    for(let i=c.chat.length-1;i>=Math.max(0,c.chat.length-12);i--){
+      const m=c.chat[i];
+      if(m&&!m.is_user&&!m.is_system&&!toolMessage(m)&&candidateAligned(m)&&hasData(vars(m)))return true;
+    }
+    // Only the actual selected character's installed script metadata: never
+    // global/preset script state or a character name/loose textual mention.
+    let n=0,bytes=0;
+    const script=rows=>{
+      if(!Array.isArray(rows)||rows.length>256)return false;
+      for(const r of rows){
+        if(!r||++n>256)return false;if(r.enabled===false)continue;
+        if(typeof r.content==='string'&&(bytes+=r.content.length)<=500000&&/^\s*import\s*['"]https:\/\/[^'"]*\/MagicalAstrogy\/MagVarUpdate(?:@[^/'"\s]+)?\/artifact\/bundle\.js['"]\s*;?\s*$/i.test(r.content))return true;
+        if(r.type==='folder'&&script(r.scripts))return true;
+      }
+      return false;
+    };
+    if(script(data?.extensions?.tavern_helper?.scripts))return true;
+    // Embedded original card worldbook: require independent native
+    // initialization and protocol evidence, not arbitrary state descriptions.
+    const entries=data?.character_book?.entries;
+    if(!Array.isArray(entries)||entries.length>512)return false;
+    let init=false,protocol=false,total=0;
+    for(const e of entries){
+      if(!e||typeof e.content!=='string'||e.content.length>20000||(total+=e.content.length)>500000)continue;
+      const name=String(e.name||e.comment||'');
+      if(/\[initvar\]/i.test(name)&&e.content.trim())init=true;
+      if(e.enabled!==false&&/<UpdateVariable\b[^>]*>/i.test(e.content)&&/<\/UpdateVariable>/i.test(e.content)&&
+        (/<JSONPatch\b[^>]*>[\s\S]*?<\/JSONPatch>/i.test(e.content)||/_\s*\.\s*set\s*\(/.test(e.content)))protocol=true;
+      if(init&&protocol)return true;
+    }
+    return false;
+  }catch{return false}
+}
+// Only bind after checking the actual current single-character chat; a
+// positive signal is not cached across card edits/chat replacement/loading.
+let mvuScope=null;
+function mvuScopeCurrent(c=ctx()){
+  try{return !!mvuScope&&mvuScope.key===chatKey(c)&&mvuScope.card===c.characters?.[c.characterId]&&mvuScope.first===c.chat?.[0]&&mvuScope.chat===c.chat&&(c.groupId==null||c.groupId==='');}catch{return false}
+}
+function bindMvuScope(c){mvuScope={key:chatKey(c),card:c.characters?.[c.characterId],first:c.chat?.[0],chat:c.chat};}
+function clearMvuScope(){mvuScope=null;}
+
 const isTest = c => currentCard(c)?.extensions?.mvu_guard_fixture === 'v1' && c.name2 === FIXTURE;
 // A name/marker alone is not the dedicated proof fixture. Only the project's
 // reviewed synthetic self-test (or the isolated extended synthetic fixture)
@@ -2127,6 +2175,8 @@ const Scope=(()=>{
  function candidates(raw,cfg={}){
    const found=[];
    if(typeof raw==='string'&&raw.length<=200000)for(const m of raw.matchAll(tagRE()))found.push(m[2].toLowerCase());
+   // Configurable candidates may include preset suggestions or saved names.
+   // They are never expected/required output tags, nor automatic observations.
    return [...new Set([...found,...(cfg.presetTags||[]),...(cfg.hint||[]),...(cfg.include||[]),...(cfg.exclude||[]),...known])].filter(valid);
  }
  // Read-only views only. Never add a closing delimiter or infer where an
@@ -2252,7 +2302,10 @@ const Scope=(()=>{
      const adjustable=h.every(k=>!omit.includes(k));
      return skip('所选正文位于已排除的外层 '+labels+' 内，排除优先。'+(adjustable?'如该标签只是包裹正文的外壳，可从额外排除移除它并保留所选正文标签；不会读取外壳文字。':'内置辅助标签不可解除排除，请在辅助区外选择独立正文。'));
    }
-   if(!found.size)return skip('没有找到独立完整的指定正文标签，请核对实际标签名称');
+   if(!found.size){
+     const present=[...input.matchAll(tagRE())].some(m=>body.has(m[2].toLowerCase()));
+     return skip(present?'本轮没有确认独立完整的指定正文标签，未判定格式错误':'本轮未输出所选的指定正文标签，未判定格式错误');
+   }
    const plain=out.join('').trim();if(!plain)return skip('未找到完整正文');
    const source=[...found].map(named).join('、');
    const notes=[];
@@ -2406,34 +2459,77 @@ const Scope=(()=>{
      ...(projected?{recovered:true}:{}),
      ...(unknown.size?{note:'正文已识别：'+source+'。独立完整区域 '+unknownNames()+' 已排除，不参与剧情核对；无需为此调整正文范围。',independentUnknown:[...unknown]}:{})};
  }
- // A complete independently delimited story preceding an incomplete optional
- // terminal options/recap block can still be read. Do not guess any hidden
- // prefix or salvage malformed story/variable blocks; never use this view
- // for MVU inference, extra AI analysis or transactional writes.
+ // A declaration is a classifier of observed tags, never a requirement to
+ // produce a tag. No matching selection/unknown region is a safe refusal,
+ // not evidence of broken markup. Only recognizable emitted delimiters
+ // (including those named by the card/preset/user) can cause a tag fault.
+ function classify(result,cfg={}){
+   if(!result.skip)return result;
+   const why=result.source||'';
+   const tagged=[...why.matchAll(tagRE())].map(m=>m[2].toLowerCase());
+   const recognizable=new Set([...known,...omit,...formatting,...(cfg.presetTags||[]),...(cfg.hint||[]),...(cfg.aux||[]),...(cfg.include||[]),...(cfg.exclude||[])]);
+   const broken=/未闭合|缺少开头|边界不完整|发现截断|交叉闭合|不应有结束标签/.test(why);
+   const notice=why==='未找到完整正文'?'empty':broken&&(!tagged.length||tagged.some(k=>recognizable.has(k)))?'format':'unconfirmed';
+   return {...result,notice};
+ }
+ // A complete independently delimited story before an optional auxiliary
+ // suffix can still be read. A suffix with ambiguous quotes or incomplete
+ // delimiters is isolated wholesale; never treat the prefix as semantic
+ // evidence or expose any text from the suffix, even if its last token
+ // resembles a closing delimiter. Do not salvage an unfinished body or
+ // a hidden-prefix body, and never skip unrelated body tags to guess a range.
  function read(raw,cfg={}){
    const result=readCore(raw,cfg);
+   const finish=()=>classify(result,cfg);
    if(!result.skip||typeof raw!=='string'||raw.length>200000||
-      !/未闭合|缺少开头|边界不完整/.test(result.source))return result;
-   const optional=new Set(['option','options','choice','choices','summary','recap','选项','摘要','总结']);
-   let previous=null,last=null;
-   for(const m of raw.matchAll(tagRE())){previous=last;last=m;}
-   if(!previous||!last||!previous[1]||previous[3]||last[3]||!optional.has(last[2].toLowerCase()))return result;
-   const before=previous.index+previous[0].length,after=last.index+last[0].length;
-   const gap=raw.slice(before,last.index),tail=raw.slice(after);
-   // Nothing beyond the single terminal delimiter may itself contain
-   // markup, escapes, fenced/code/macro markers or hidden structure.
-   const safe=s=>!/[<>{}`\\]|~~~|&(?:lt|gt|#0*6[02]|#x0*3[ce]);|<!--|-->|<%|%>/iu.test(s);
-   if(!safe(gap)||!safe(tail)||(!last[1]&&gap.trim())||(last[1]&&tail.trim()))return result;
+      !/未闭合|缺少开头|边界不完整|交叉闭合|不完整标签/.test(result.source))return finish();
+   const body=new Set((cfg.include||[]).length?cfg.include:[...known,...(cfg.hint||[])]);
+   const optional=new Set(['option','options','choice','choices','summary','recap','选项','摘要','总结',
+     'comment','background','notes','note','history','think','think_nya','thinking','analysis','reasoning','cot','reflection','scratchpad','memory','思考',
+     'statusbar','status',...(cfg.aux||[]),...(cfg.exclude||[])].filter(k=>!body.has(k)&&!['updatevariable','jsonpatch','script','style','code','pre','statusplaceholderimpl'].includes(k)));
+   let previous=null,possible=null,fallback=null,sawBody=false;
+   // Prefer the independently delimited story immediately preceding an
+   // optional suffix. Some MVU cards put a complete variable block or
+   // placeholder first: only then consider a later proven prefix. Any
+   // later body token cancels the earlier candidate. Test one prefix only.
+   for(const m of raw.matchAll(tagRE())){
+     const k=m[2].toLowerCase();
+     if(body.has(k)){possible=fallback=null;sawBody=!!m[1]&&!m[3];}
+     if(previous&&!m[3]&&optional.has(k)){
+       const p=previous[2].toLowerCase();
+       if(previous[1]&&!previous[3]&&body.has(p))possible={previous,first:m};
+       else if(!possible&&!fallback&&sawBody&&
+         (previous[1]&&['updatevariable','jsonpatch','statusplaceholderimpl'].includes(p)||
+          previous[3]&&p==='statusplaceholderimpl'))fallback={previous,first:m,afterNative:true};
+     }
+     previous=m;
+   }
+   const candidate=possible||fallback;if(!candidate)return finish();
+   const {previous:closer,first,afterNative}=candidate, before=closer.index+closer[0].length,after=first.index+first[0].length;
+   const gap=raw.slice(before,first.index),suffix=raw.slice(after);
+   // Opening auxiliary must follow the proven body without loose prose.
+   // For an orphan closer, only bounded plain text may precede it; never
+   // reclassify fenced examples, markup, escaped tokens or hidden structure.
+   const safe=s=>!/[<>{}\\`]|~~~|&(?:lt|gt|#0*6[02]|#x0*3[ce]);|<!--|-->|<%|%>/iu.test(s);
+   if(!safe(gap)||(!first[1]&&gap.trim())||(first[1]&&suffix.trim())||
+      badAttributes(first[0]))return finish();
    const prefix=readCore(raw.slice(0,before),cfg);
-   if(prefix.skip||prefix.presentationOnly||prefix.note||!prefix.tags.includes(previous[2].toLowerCase())||!safeEvidence(prefix.plain))return result;
-   return {...prefix,presentationOnly:true,note:'完整正文之后的可选辅助标签不完整，已安全隔离末尾；仅供阅读，不用于剧情变量判断。'};
+   if(prefix.skip||prefix.presentationOnly||prefix.note||!prefix.tags.length||(!afterNative&&!prefix.tags.includes(closer[2].toLowerCase()))||!safeEvidence(prefix.plain))return finish();
+   // The source parser reported an actual problem. If the final optional
+   // delimiter is present, do not claim it is missing merely because a
+   // quotation or nested example made the stricter parser uncertain.
+   const firstName=first[2].toLowerCase();
+   const closed=!first[1]&&[...suffix.matchAll(tagRE())].some(m=>m[1]&&m[2].toLowerCase()===firstName);
+   const detail=first[1]?'末尾辅助区域只确认到结束标签':closed?'末尾辅助区域的边界未确认':'末尾辅助区域未见对应结束标签';
+   const note='独立完整正文已保留；'+detail+'并已隔离。仅供阅读，不用于剧情变量判断。';
+   return {...prefix,presentationOnly:true,note};
  }
  return {read,config,key,revision,names,valid,omit,candidates,safeEvidence,presentationEvidence,stripFences,thoughtView};
 })();
 // quality.js
 // Pure, bounded local checks. Never run a card's regex or render its markup.
 const Quality=(()=>{
- const titles={format:'标签或格式不完整',empty:'未找到剧情正文',leak:'正文与辅助内容未分开',
+ const titles={format:'实际输出的标签或格式不完整',empty:'未找到剧情正文',leak:'正文与辅助内容未分开',
    cut:'结尾可能被截断',repeat:'本轮有大段重复',echo:'与上一条回复重复',length:'正文偏短'};
  function prior(chat,id){
    for(let i=id-1;i>=Math.max(0,id-12);i--){
@@ -2489,7 +2585,7 @@ const Quality=(()=>{
    if(scope.skip){
      const why=scope.source;
      if(!raw.trim()||why==='未找到完整正文') add('empty','仅找到空白或被排除的内容。请核对正文范围。');
-     else if(/未闭合|缺少开头|边界不完整|发现截断/.test(why))add('format',why,true);
+     else if(scope.notice==='format'||scope.notice==null&&/未闭合|缺少开头|边界不完整|发现截断/.test(why))add('format',why,true);
      return {issues,length};
    }
    if(!visible.ok){
@@ -3932,13 +4028,13 @@ function installDrag(){
   resize?.observe(sheet);
   let watched=null,watchedParent=null,watchedForm=null;
     const rowSelector='#catgod-oracle-qr-button,#catgod-oracle-qrbar,#qr--bar,.qr--buttons';
-    const rowObserver=typeof win.MutationObserver==='function'?new win.MutationObserver(records=>{if(records.some(r=>[...r.addedNodes,...r.removedNodes].some(n=>n.nodeType===1&&(n.matches?.(rowSelector)||n.querySelector?.(rowSelector)))))layout()}):null;
+    const rowObserver=typeof win.MutationObserver==='function'?new win.MutationObserver(records=>{if(records.some(r=>r.type==='attributes'?(!r.target.matches?.('#mvu-guard-composer-entry,#mvu-guard-composer-dock,#send_textarea')&&(r.target.matches?.(rowSelector)||r.target!==watchedForm&&!!r.target.querySelector?.('#catgod-oracle-qr-button'))):[...r.addedNodes,...r.removedNodes].some(n=>n.nodeType===1&&(n.matches?.(rowSelector)||n.querySelector?.(rowSelector)))))layout()}):null;
   // Reuse the existing geometry observer. Only while float is off and the independent
   // toolbar physically exists, observe its ancestor chain shallowly for disappearing/
   // hiding or replacing that entry. No polling, whole-document subtree, or chat traversal.
   const entryObserver=typeof win.MutationObserver==='function'?new win.MutationObserver(layout):null;
   function watchEntry(node){
-    const form=rootDoc.getElementById('send_form');if(form!==watchedForm){rowObserver?.disconnect();watchedForm=form;if(form)rowObserver?.observe(form,{childList:true,subtree:true});}
+    const form=rootDoc.getElementById('send_form');if(form!==watchedForm){rowObserver?.disconnect();watchedForm=form;if(form)rowObserver?.observe(form,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden','style','aria-hidden']});}
       if(node===watched&&node?.parentElement===watchedParent)return;
     if(watched)resize?.unobserve(watched);
     entryObserver?.disconnect();watched=node;watchedParent=node?.parentElement;
@@ -3967,7 +4063,7 @@ let enabled=prefs.enabled!==false, testing=false, flight=null, pending=null, inR
 let generation=null, lastTest=typeof prefs.lastTest==='string' && /^(通过|中止|失败|未运行)$/.test(prefs.lastTest)?prefs.lastTest:'未运行';
 let monitorKey=null, nativeStats=null, drag=null, watchCard=prefs.watchCard!==false;
 let readOnlyKey=null,legacyKey=null,auditOnlyKey=null;
-let showFloatingButton=prefs.composerEntry!==false,toolbarBound=false,composerEntry=null;
+let showFloatingButton=prefs.composerEntry!==false,toolbarBound=false,composerEntry=null,composerDock=null;
 const isToolTail=(c=ctx())=>typeof toolMessage==='function'&&toolMessage(c.chat.at(-1));
 const autoLegacy=()=>legacyKey!==null&&legacyKey===chatKey(ctx());
 // Associate transient UI results with one current reply, not only its floor number.
@@ -4026,29 +4122,70 @@ function reachableToolbar(b){
     return true;
   }catch{return false;}
 }
+function removeComposerDock(){
+  composerEntry?.remove();composerDock?.remove();composerDock=null;
+}
+function toolRowForComposer(form,inputRow,row,cat=null){
+  if(!row||!row.isConnected||row===form||!form.contains(row)||row.contains(inputRow)||inputRow.contains(row))return false;
+  try{
+    const win=window.parent,input=inputRow.getBoundingClientRect(),r=row.getBoundingClientRect();
+    for(let n=row;n&&n!==form;n=n.parentElement){
+      const st=win.getComputedStyle(n);
+      if(n.hidden||n.getAttribute('aria-hidden')==='true'||st.display==='none'||st.visibility==='hidden'||Number(st.opacity)===0||st.pointerEvents==='none')return false;
+      // Do not strand a new button at the invisible end of an already
+      // horizontally clipped/scrolled third-party tool strip.
+      if(/^(?:auto|scroll|hidden|clip)$/.test(st.overflowX)&&n.clientWidth>0&&(n.scrollWidth>n.clientWidth+2||Math.abs(n.scrollLeft)>2))return false;
+    }
+    if(r.height>0&&input.height>0&&r.bottom>input.top+2)return false;
+    if(cat){const c=cat.getBoundingClientRect();if(cat.hidden||c.width<1||c.height<1||c.bottom>input.top+2)return false;}
+    const st=win.getComputedStyle(row),children=[...row.children].filter(n=>n!==composerEntry&&!n.hidden&&win.getComputedStyle(n).display!=='none'&&win.getComputedStyle(n).position!=='absolute');
+    if(st.flexWrap==='nowrap'&&r.width>0&&children.length&&st.display!=='contents'){
+      // Widths of the other actual controls only, not a guess from their labels.
+      const occupied=children.reduce((sum,n)=>sum+n.getBoundingClientRect().width,0);
+      const gap=parseFloat(st.columnGap)||0,needed=Math.max(96,composerEntry?.getBoundingClientRect().width||0);
+      if(occupied+gap*children.length+needed>r.width+2)return false;
+    }
+    return true;
+  }catch{return false;}
+}
 function dockButton(){
-  const form=rootDoc.getElementById('send_form'),parent=form?.parentElement;
-  if(!form||!parent||!form.contains(rootDoc.getElementById('send_textarea'))){composerEntry?.remove();return null}
+  const form=rootDoc.getElementById('send_form'),parent=form?.parentElement,input=rootDoc.getElementById('send_textarea');
+  if(!form||!parent||!input||!form.contains(input)){removeComposerDock();return null}
   if(!composerEntry){
     composerEntry=rootDoc.createElement('button');composerEntry.id='mvu-guard-composer-entry';composerEntry.type='button';
     composerEntry.setAttribute('aria-label','打开酒馆守护');composerEntry.addEventListener('click',()=>show(el('sheet').hidden));
   }
-  const cat=rootDoc.getElementById('catgod-oracle-qr-button');
-  const catRow=cat?.parentElement,qr=rootDoc.getElementById('qr--bar');
-  const row=catRow&&form.contains(catRow)&&catRow!==form?catRow:
-    qr&&form.contains(qr)?qr.querySelector(':scope > .qr--buttons')||qr:null;
-  if(row&&row!==form&&!row.hidden&&window.parent.getComputedStyle(row).display!=='none'){
+  // TT 2.5.1's native #nonQRFormItems is a direct flex child at order 25.
+  // Derive the direct child even if the host wraps the textarea differently.
+  let inputRow=input;while(inputRow.parentElement&&inputRow.parentElement!==form)inputRow=inputRow.parentElement;
+  const cat=rootDoc.getElementById('catgod-oracle-qr-button'),catRow=cat?.parentElement,qr=rootDoc.getElementById('qr--bar');
+  const qrRow=qr&&form.contains(qr)?qr.querySelector(':scope > .qr--buttons')||qr:null;
+  const useCat=hostTT()?toolRowForComposer(form,inputRow,catRow,cat):!!(catRow&&form.contains(catRow)&&catRow!==form);
+  const candidateRow=useCat?catRow:qrRow;
+  const row=hostTT()?(useCat?catRow:toolRowForComposer(form,inputRow,qrRow)?qrRow:null):(candidateRow&&candidateRow!==form&&!candidateRow.hidden&&window.parent.getComputedStyle(candidateRow).display!=='none'?candidateRow:null);
+  if(row){
     composerEntry.dataset.dock='tools';
-    if(composerEntry.parentElement!==row)row.append(composerEntry);
+    if(hostTT()&&useCat){
+      if(composerEntry.parentElement!==row||composerEntry.previousElementSibling!==cat)cat.insertAdjacentElement('afterend',composerEntry);
+    }else if(composerEntry.parentElement!==row){if(hostTT())row.prepend(composerEntry);else row.append(composerEntry);}
+    composerDock?.remove();composerDock=null;
+  }else if(hostTT()&&inputRow.parentElement===form){
+    // TT must keep its fallback inside the native composer, not as an
+    // external sibling or overlay. This row uses the same native flex order
+    // as Quick Reply and owns no third-party elements.
+    if(!composerDock){composerDock=rootDoc.createElement('div');composerDock.id='mvu-guard-composer-dock';composerDock.setAttribute('data-swipe-ignore','true');}
+    composerEntry.dataset.dock='tt-native';
+    if(composerEntry.parentElement!==composerDock)composerDock.append(composerEntry);
+    if(composerDock.parentElement!==form||composerDock.nextElementSibling!==inputRow)form.insertBefore(composerDock,inputRow);
   }else{
-    composerEntry.dataset.dock='fallback';
+    composerDock?.remove();composerDock=null;composerEntry.dataset.dock='fallback';
     if(composerEntry.parentElement!==parent||composerEntry.nextElementSibling!==form)parent.insertBefore(composerEntry,form);
   }
   return composerEntry;
 }
 function enhancementBadge(phase='idle',session=false,output=null,reason=null,gate=null){
   // Only controller state, not an inference from the current floor.
-  const label=phase==='armed'?(session?'增强已开启 · 本聊天':'增强已开启 · 下一轮'):
+  const label=phase==='armed'?(session?(host.dataset.enhancementOrigin==='new-chat-default'?'自动开启 · 本聊天':'增强已开启 · 本聊天'):'增强已开启 · 下一轮'):
     phase==='confirming'?'正在开启增强':phase==='previewing'||phase==='applying'?'增强 · 本轮核验中':
     phase==='paused'&&session?'持续增强 · 暂停核验':phase==='checking'&&session?'增强 · 正在准备下一轮':phase==='applied'?'增强 · 本轮已加入约束':
     phase==='not-applied'?'增强 · 本轮未确认加入':phase==='unknown'?'增强 · 本轮结果未确认':phase==='idle'||phase==='ready'||phase==='cancelled'?'随 AI 输出增强 · 未开启':phase==='unavailable'?'随 AI 输出增强 · 暂不可用':'正在核验增强资格';
@@ -4057,15 +4194,21 @@ function enhancementBadge(phase='idle',session=false,output=null,reason=null,gat
   el('enhancementBanner').hidden=!label||el('contextDiagnostic').hidden;const c=ctx();if(['applied','not-applied','unknown','paused'].includes(phase)&&!hostGenerating(c)&&!testing&&!writing&&!undoBusy)el('contextDiagnostic').disabled=false;el('enhancementBanner').disabled=el('contextDiagnostic').disabled;
   el('enhancementLabel').textContent=label;
   const receipt=gate==='present'?'上轮发送前已加入增强提醒'+(output==='missing-block'?'，但没有更新段':output==='empty-array'?'，回复为空更新':output==='commands-present'?'，回复包含指令':'，更新段未确认'):'';
-  el('enhancementHint').textContent=phase==='armed'?(receipt?receipt+'。下一轮正常发送即可。':'收起面板，正常发送下一轮。'):phase==='paused'?(reason==='guard-disabled'?'守护已停用；在高级设置重新开启后自动恢复。':'持续选择仍保留，条件恢复后继续。'):phase==='idle'||phase==='ready'||phase==='cancelled'?'点击这里开启，帮助 AI 更新变量。':phase==='applied'?(receipt||'本轮发送前观察到增强约束，不代表更新成功。'):phase==='not-applied'||phase==='unknown'?'查看详情，确认本轮是否加入提醒。':phase==='unavailable'?'点击查看未能开启的原因。':'正在检查，请稍候。';
+  el('enhancementHint').textContent=phase==='armed'?(receipt?receipt+'。下一轮正常发送即可。':(host.dataset.enhancementOrigin==='new-chat-default'?'新聊天已自动开启提醒；可随时停止。':'收起面板，正常发送下一轮。')):phase==='paused'?(reason==='guard-disabled'?'守护已停用；在高级设置重新开启后自动恢复。':'持续选择仍保留，条件恢复后继续。'):phase==='idle'||phase==='ready'||phase==='cancelled'?'点击这里开启，帮助 AI 更新变量。':phase==='applied'?(receipt||'本轮发送前观察到增强约束，不代表更新成功。'):phase==='not-applied'||phase==='unknown'?'查看详情，确认本轮是否加入提醒。':phase==='unavailable'?'点击查看未能开启的原因。':'正在检查，请稍候。';
   el('enhancementBanner').dataset.active=String(phase==='armed'||phase==='applying'||phase==='previewing');
   if(composerEntry){const text=label&&['armed','confirming','applying','previewing','checking'].includes(phase)?'守护 · '+label.replace(/^增强 · /,'').replace(/^增强已开启 · /,''):phase==='applied'&&output==='missing-block'?'守护 · 未见更新段':reason==='session-stopped'?'守护 · 持续已停止':'守护';const short=session&&phase==='paused'?'守护 · 暂停':session&&['armed','checking','confirming','previewing','applying'].includes(phase)?'守护 · 持续':text;
     if(composerEntry.textContent!==short)composerEntry.textContent=short;
     composerEntry.title=text+(output==='missing-block'?' · 上轮未见更新段':output==='unknown'?' · 上轮结果待核对':'');composerEntry.dataset.enhancement=phase;}
 }
 function syncFloatingUI(){
+  const active=mvuScopeCurrent(ctx()),toolbar=toolbarEntry(),settings=rootDoc.getElementById('mvu-guard-native-open');
+  if(toolbar)toolbar.hidden=!active;if(settings)settings.hidden=!active;
+  if(!active){
+    if(typeof removeComposerDock==='function')removeComposerDock();else composerEntry?.remove();
+    el('open').hidden=true;drag?.watchEntry?.(null);return;
+  }
   const open=el('open'),closed=el('sheet').hidden,dock=dockButton();
-  if(dock){const hide=!showFloatingButton||host.hidden;if(dock.hidden!==hide)dock.hidden=hide;dock.setAttribute('aria-expanded',String(!closed));enhancementBadge(host.dataset.enhancement||'idle',host.dataset.enhancementSession==='true',host.dataset.enhancementOutput||null,host.dataset.enhancementReason||null,host.dataset.enhancementGate||null);}
+  if(dock){const hide=!showFloatingButton||host.hidden;if(dock.hidden!==hide)dock.hidden=hide;if(composerDock&&composerDock.hidden!==hide)composerDock.hidden=hide;dock.setAttribute('aria-expanded',String(!closed));enhancementBadge(host.dataset.enhancement||'idle',host.dataset.enhancementSession==='true',host.dataset.enhancementOutput||null,host.dataset.enhancementReason||null,host.dataset.enhancementGate||null);}
   const anchored=showFloatingButton&&reachableToolbar(dock);
   const backup=!showFloatingButton&&reachableToolbar(toolbarEntry());
   drag?.watchEntry?.(showFloatingButton?dock:toolbarEntry());
@@ -4079,8 +4222,22 @@ function syncFloatingUI(){
 
 if(!Number.isSafeInteger(prefs.turns))counts.turns=counts.normal+counts.empty+counts.local+counts.recovered+counts.review+counts.nochange;
 const total=()=>counts.turns;
+function hideMvuUI(){
+  const wasMvu=host.dataset.mvuGuardScope==='mvu';clearMvuScope();host.hidden=true;host.dataset.mvuGuardScope='hidden';
+  if(wasMvu){
+    nativeStats=null;resultIdentity=null;monitorKey=legacyKey=readOnlyKey=auditOnlyKey=null;
+    Desk.reset();Desk.profileChanged(null);Reader.reset();if(typeof DiagnosticJournal!=='undefined')DiagnosticJournal.reset();
+    el('last').textContent='';el('story').textContent='';statusTone='idle';host.dataset.tone='idle';host.dataset.hard='false';
+    for(const key of ['enhancement','enhancementOrigin','enhancementSession','enhancementOutput','enhancementReason','enhancementGate'])delete host.dataset[key];
+  }
+  el('sheet').hidden=true;el('open').hidden=true;el('open').setAttribute('aria-expanded','false');
+  el('contextDiagnostic').hidden=true;el('ruleArchive').hidden=true;el('enhancementBanner').hidden=true;el('repairPermission').hidden=true;
+  if(page!=='home')go('home');
+  syncFloatingUI();
+}
 function refreshUI(){
-  const c=ctx();observeHostTurn(c);const waiting=turnWaiting(c);
+  const c=ctx();if(!mvuScopeCurrent(c)){hideMvuUI();return;}
+  observeHostTurn(c);const waiting=turnWaiting(c);
   if((waiting||isToolTail(c))&&!testing){
     nativeStats=null;resultIdentity=null;
     el('last').textContent='';el('story').textContent='';statusTone='idle';
@@ -4114,7 +4271,7 @@ function refreshUI(){
   permission.textContent=audit||readOnly||hostTT()&&!ttWriteTrial()||!Reader.mayWrite(c)?'变量修改：仅查看，不影响随 AI 输出增强。':'变量修改：需核验并手动确认，不会自动改存档。';
   syncFloatingUI();summary();
 }
-function renderMode(p){if(el('contextDiagnostic'))el('contextDiagnostic').hidden=!!(p.plain||p.hide)&&!ContextDiagnostic.preference();if(el('ruleArchive'))el('ruleArchive').hidden=!!(p.plain||p.hide);
+function renderMode(p){if(!mvuScopeCurrent(ctx()))return;if(el('contextDiagnostic'))el('contextDiagnostic').hidden=!!(p.plain||p.hide)&&!ContextDiagnostic.preference();if(el('ruleArchive'))el('ruleArchive').hidden=!!(p.plain||p.hide);
   const oldAudit=auditing(),oldNative=watching();
   const safeAudit=p.auditOnly===true;
   auditOnlyKey=safeAudit?p.key:null;
@@ -4130,6 +4287,7 @@ function renderMode(p){if(el('contextDiagnostic'))el('contextDiagnostic').hidden
   refreshUI();
 }
 function readCard(){
+  if(!mvuScopeCurrent(ctx()))return;
   const audit=auditing();
   if((!watching()&&!audit)||!Reader.awake(ctx()))return;
   const c=ctx(),id=c.chat.length-1,m=c.chat[id];
@@ -4151,12 +4309,12 @@ function readCard(){
   if(page==='history')historyView();
 }
 function count(k){
-  if(!keys.includes(k)) return;
+  if(!keys.includes(k)||!mvuScopeCurrent(ctx())) return;
   counts[k]++;
   savePrefs(); refreshUI();
 }
 function say(text,tone='ok'){
-  if(dead) return;
+  if(dead||!mvuScopeCurrent(ctx())) return;
   resultIdentity=identity(ctx());
   el('last').textContent=text;
   statusTone=tone;el('story').textContent='';
@@ -4164,10 +4322,19 @@ function say(text,tone='ok'){
 }
 let modeRequest=0;
 async function updateMode(){
-  const ticket=++modeRequest,rev=epoch,card=currentCard(ctx());
-  if(turnWaiting()&&!testing){if(turnGate()&&adoptFault())return;refreshUI();return;}
-  const p=Reader.awake(ctx())?await profile():{key:chatKey(ctx()),plain:true,label:'未执行自动检查',hide:!Reader.single(ctx())};
-  if(dead||ticket!==modeRequest||rev!==epoch||card!==currentCard(ctx())||p.key!==chatKey(ctx())||turnWaiting()&&!testing) return;
+  const c=ctx(),ticket=++modeRequest,rev=epoch,card=currentCard(c),key=chatKey(c),ref=c.characters?.[c.characterId],first=c.chat?.[0],chat=c.chat;
+  if(!mvuScopeCurrent(c)&&!mvuCardSignal(c)){hideMvuUI();return;}
+  if(turnWaiting()&&!testing){if(mvuScopeCurrent(c)&&turnGate()&&adoptFault())return;refreshUI();return;}
+  // Identification is independent of the device/card pause and hidden
+  // entry. Still show a positively identified MVU card when paused, so
+  // the player can reopen and resume it; retain original write safeguards.
+  let p=Reader.mode(c)==='off'?{key,auditOnly:true,label:'MVU 卡已识别 · 守护暂停'}:await profile();
+  const live=ctx();
+  if(dead||ticket!==modeRequest||rev!==epoch||card!==currentCard(live)||p.key!==chatKey(live)||key!==chatKey(live)||ref!==live.characters?.[live.characterId]||first!==live.chat?.[0]||chat!==live.chat||turnWaiting()&&!testing)return;
+  if(!mvuScopeCurrent(live)&&!mvuCardSignal(live)){hideMvuUI();return;}
+  bindMvuScope(live);host.dataset.mvuGuardScope='mvu';
+  // A card signal with no snapshot or qualified profile remains read-only.
+  if(p.plain||p.hide)p={...p,plain:false,hide:false,ok:false,auditOnly:true,label:'已识别 MVU 卡；当前变量记录尚未确认 · 只读'};
   renderMode(p);
   host.hidden=p.hide===true && el('sheet').hidden;
   if(!testing && !pending && !flight){
@@ -4180,6 +4347,7 @@ async function updateMode(){
   drag?.layout();ContextDiagnostic.wake();
 }
 function show(open=true){
+  if(!mvuScopeCurrent(ctx())){hideMvuUI();return;}
   if(!open)ContextDiagnostic.panelClosed();
   if(open)Reader.retry();
   host.hidden=false;
@@ -4208,10 +4376,10 @@ function report(){
   },null,2);
 }
 function setupPanel(){
-  host.hidden=true;
+  host.hidden=true;host.dataset.mvuGuardScope='hidden';
   rootDoc.body.appendChild(host);
   drag=installDrag();Desk.setup();Reader.setup();if(typeof DiagnosticJournal!=='undefined')DiagnosticJournal.setup();if(typeof RuleArchiveHost!=='undefined')RuleArchiveHost.setup();ContextDiagnostic.setup();
-  if(el('ttProof'))el('ttProof').onclick=()=>{if(hostTT())TTDevice.show();};
+  if(el('ttProof'))el('ttProof').onclick=()=>{if(mvuScopeCurrent(ctx())&&hostTT())TTDevice.show();};
   el('open').onclick=e=>{
     const dot=e?.target?.tagName==='I'&&host.dataset.tone==='warn';
     show();
@@ -4235,7 +4403,7 @@ function setupPanel(){
     say(enabled?'已开启，从下一次正常生成生效':'已暂停 · 仍可诊断和撤销',enabled?'ok':'warn');
   };
   el('nativeCheck').onclick=async()=>{
-    if(dead||testing||writing||Desk.busy||undoBusy||turnWaiting()||editing()||page!=='home')return;
+    if(dead||!mvuScopeCurrent(ctx())||testing||writing||Desk.busy||undoBusy||turnWaiting()||editing()||page!=='home')return;
     Desk.reset();Reader.reset();await updateMode();
   };
   el('undo').onclick=async()=>{
@@ -4252,9 +4420,9 @@ function setupPanel(){
         say(e.label||'未能完成撤销，请核对末楼','warn');
     }finally{refreshUI();}
   };
-  el('scan').onclick=()=>{if(turnWaiting()||apiFault(ctx().chat.at(-1)?.mes))return;if(!auditing()){historyView();go('history');}};
-  el('self').onclick=()=>{if(hostTT()||turnWaiting()||apiFault(ctx().chat.at(-1)?.mes))return;if(!auditing()&&window.confirm('仅在专用自检卡空聊天中执行，测试将创建并保存两条虚构消息，再撤销最后一项。继续？'))selftest();};
-  el('export').onclick=()=>{if(turnWaiting()||apiFault(ctx().chat.at(-1)?.mes))return;if(!auditing()){statsView();go('stats');}};
+  el('scan').onclick=()=>{if(!mvuScopeCurrent(ctx())||turnWaiting()||apiFault(ctx().chat.at(-1)?.mes))return;if(!auditing()){historyView();go('history');}};
+  el('self').onclick=()=>{if(!mvuScopeCurrent(ctx())||hostTT()||turnWaiting()||apiFault(ctx().chat.at(-1)?.mes))return;if(!auditing()&&window.confirm('仅在专用自检卡空聊天中执行，测试将创建并保存两条虚构消息，再撤销最后一项。继续？'))selftest();};
+  el('export').onclick=()=>{if(!mvuScopeCurrent(ctx())||turnWaiting()||apiFault(ctx().chat.at(-1)?.mes))return;if(!auditing()){statsView();go('stats');}};
   el('helpOpen').onclick=()=>{go('help');helpStep(0);};
   el('helpPrev').onclick=()=>helpStep(helpIndex-1);el('helpNext').onclick=()=>{if(helpIndex===helpSteps().length-1)go('home');else helpStep(helpIndex+1);};
   el('enhancementBanner').onclick=()=>{if(!el('contextDiagnostic').hidden&&!el('contextDiagnostic').disabled)el('contextDiagnostic').click();};
@@ -4268,16 +4436,11 @@ function setupPanel(){
 // is built solely from the anonymous counters returned by report().
 let page='home', statusTone='idle',helpIndex=0,helpReturn=false;
 function helpSteps(){
-  const plain=el('contextDiagnostic').hidden;
-  return plain?[
-   ['正常游玩','普通卡不需要变量增强。像平时一样发送消息。',''],
-   ['检查正文','回复完成后点输入栏工具排的守护，查看或复制正文。正文识别不对时调整正文范围。',''],
-   ['反馈异常','遇到错误提示，可打开故障记录与导出，确认脱敏内容后记录。','']
-  ]:[
-   ['开启增强','点击下方打开增强设置，勾选风险提示，选择「本聊天持续增强」。看到已开启即可。','打开增强设置'],
+  return [
+   ['开启增强','新建 MVU 聊天会自动检测，符合条件则开启随 AI 输出增强；已有聊天可手动进入增强设置开启。可随时停止。','打开增强设置'],
    ['正常发送','点击「收起面板，开始聊天」，点击原生发送按钮（支持普通 Enter 发送时也可使用）。不用每轮重新开启，也不用额外调用 AI。',''],
-   ['看两项结果','上方是增强开关与发送前提醒结果；下方是最近回复的变量核对。「未见更新段」表示 AI 没给可核对指令，不是增强被关闭。',''],
-   ['需要修正或反馈','增强只帮助 AI 按原卡规则更新，不直接改存档。若多轮漏更，在增强页打开「核对发送前的规则」，正常发送一轮；仍异常可在故障记录中生成脱敏预览。','']
+   ['看两项结果','上方是增强开关与发送前提醒结果；下方是最近回复的变量核对。只检查实际输出的标签。「未见更新段」表示 AI 没给可核对指令，不是增强被关闭。',''],
+   ['需要修正或反馈','增强不直接改存档。遇到变量差异先核对：有依据时预览并确认修正；需要额外 AI 分析可主动选择。仍异常可在故障记录中生成脱敏预览。','']
   ];
 }
 function helpStep(n){
@@ -4671,7 +4834,7 @@ const Desk=(()=>{
  function profileChanged(p){profileNow=p;observed=null;}
  const waiting=c=>typeof turnWaiting==='function'?turnWaiting(c):!!(generation||pending||flight||Reader.waiting);
  function currentFault(c){
-   if(waiting(c)||toolMessage(c.chat.at(-1))||typeof Fault==='undefined')return null;
+   if(!mvuScopeCurrent(c)||waiting(c)||toolMessage(c.chat.at(-1))||typeof Fault==='undefined')return null;
    const m=c.chat.at(-1);
    return candidateAligned(m)&&!m.is_user&&!m.is_system?Fault.detect(m.mes):null;
  }
@@ -4713,6 +4876,7 @@ const Desk=(()=>{
    const d=current();return d?.row;
  }
  function paint(){
+   if(!mvuScopeCurrent(ctx()))return;
    const busy=!!(waiting(ctx())||taskBusy||testing||writing||undoBusy);
    const d=busy||Reader.waiting?null:current();
    paintVariables(d,busy);
@@ -5083,7 +5247,7 @@ const Desk=(()=>{
    finally{taskBusy=false;refreshUI();}
  }
  function openTags(){
-   if(waiting(ctx())||toolMessage(ctx().chat.at(-1))||currentFault(ctx()))return;
+   if(!mvuScopeCurrent(ctx())||waiting(ctx())||toolMessage(ctx().chat.at(-1))||currentFault(ctx()))return;
    const d=current(true)||Reader.read();if(!d)return;
    const c=ctx(),m=c.chat[d.id],sid=swipe(m),rev=epoch,card=currentCard(c),raw=m.mes;
    const storageKey=Scope.key();go('tags');viewKey=d.comb;
@@ -5128,13 +5292,13 @@ const Desk=(()=>{
      const excluded=r.skip?[]:uniqueNonHard(Object.keys(r.excluded||{}),ignore);
      const isolated=r.skip?[]:uniqueNonHard(r.independentUnknown||[],[...ignore,...excluded]);
      const aux=uniqueNonHard(cfg.aux||[],[...ignore,...excluded,...isolated]);
-     const observedRead=r.skip?recommended:actual;
-     const observedExclude=uniqueNonHard([...excluded,...isolated,...aux],ignore);
+     const observedRead=actual;
+     const observedExclude=uniqueNonHard([...excluded,...isolated],ignore);
      if(editing!=='include')el('include').value=(auto?observedRead:draft.include).join(', ');
      if(editing!=='exclude')el('exclude').value=(autoExclude?observedExclude:draft.exclude).join(', ');
-     let modeCopy=auto?(r.skip?'正文范围未确认；栏内若有标签仅为预设建议，不代表已经读取。':
+     let modeCopy=auto?(r.skip?'本轮正文范围未确认；没有实际命中的标签就不回填。':
        actual.length?'读取栏为本轮实际命中，不是固定读取标签。':'本轮为无包裹正文，读取栏留空。'):'仅取手动指定的读取标签。';
-     modeCopy+=' '+(autoExclude?'排除栏为本轮实际剔除、隔离或预设建议；自动回显不保存为手动设置。':'额外排除栏为手动设置。');
+     modeCopy+=' '+(autoExclude?'排除栏仅回显本轮实际剔除或隔离的标签；预设建议单独显示，不保存为手动设置。':'额外排除栏为手动设置。');
      el('scopeMode').innerHTML='<span class="scope-pill '+(auto?'auto':'custom')+'">'+(auto?(autoExclude?'自动识别':'自动识别 · 自定义排除'):'自定义读取')+'</span> <span>'+H(modeCopy)+'</span>';
      el('scopeSources').textContent='本轮实际读取：'+(r.skip?'未确认':actual.length?actual.join('、'):'无包裹正文')+'；预设推荐：'+(recommended.length?recommended.join('、'):'无')+'。';
      el('scopeExcludeSources').textContent='本轮实际额外剔除：'+(excluded.length?excluded.join('、'):'无')+'；独立隔离（用途未确认）：'+(isolated.length?isolated.join('、'):'无')+'；预设辅助建议：'+(aux.length?aux.join('、'):'无')+'。'+(wrappers.length?'正文外壳 '+wrappers.join('、')+' 不列为自动排除。':'');
@@ -5163,9 +5327,9 @@ const Desk=(()=>{
    });
  }
  function setup(){
-   el('fix').onclick=()=>{try{openFix();}catch(e){el('explanation').textContent=e.label||'请重新打开当前聊天';el('explanation').hidden=false;}};
-   el('restoreIgnored').onclick=()=>{try{openIgnored();}catch(e){el('explanation').textContent=e.label||'请重新打开当前聊天';el('explanation').hidden=false;}};
-   el('manager').onclick=openManager;
+   el('fix').onclick=()=>{if(!mvuScopeCurrent(ctx()))return;try{openFix();}catch(e){el('explanation').textContent=e.label||'请重新打开当前聊天';el('explanation').hidden=false;}};
+   el('restoreIgnored').onclick=()=>{if(!mvuScopeCurrent(ctx()))return;try{openIgnored();}catch(e){el('explanation').textContent=e.label||'请重新打开当前聊天';el('explanation').hidden=false;}};
+   el('manager').onclick=()=>{if(mvuScopeCurrent(ctx()))openManager();};
    el('tags').onclick=openTags;
  }
  return {setup,leave,reset,paint,hash,badge,describeStory,latestRow,profileChanged,canPlan,canWrite,canAnalyze,dispose:()=>{clearManager();badge(false);},get busy(){return taskBusy;}};
@@ -5174,7 +5338,7 @@ const Desk=(()=>{
 // Shared reader. Only its own settings and bounded ignore fingerprints persist.
 const Reader=(()=>{
  const modes={smart:'智能',read:'只读',manual:'手动',off:'暂停'};
- const labels={smart:'自动检查新回复，修改前询问。MVU 生成提醒需按卡另行开启。',read:'只在本地核对，不注入、不写入、不调用模型。',manual:'打开面板时才检查，支持手动操作，不注入。',off:'暂停守护，原角色卡照常运行。'};
+ const labels={smart:'自动检查新回复，修改前询问。新建 MVU 聊天自动核验增强资格，已有聊天手动开启。',read:'只在本地核对，不注入、不写入、不调用模型。',manual:'打开面板时才检查，支持手动操作，不注入。',off:'暂停守护，原角色卡照常运行。'};
  const continuePrompt='请从上一条回复的中断处继续，保持原视角和设定，补齐必要的结束标签，不重复已有内容。';
  const storage='mvu.guard.native.reader.3';
  let reminder='',db={mode:'smart',cards:{},ignored:{}},cache,waitTimer,waiting=false,revision=0,profileKey='',profileKind='',rescueTarget=null;
@@ -5212,11 +5376,11 @@ const Reader=(()=>{
  const tt=()=>typeof isTauriHost==='function'&&isTauriHost();
  const turnBusy=c=>typeof turnWaiting==='function'&&turnWaiting(c);
  const single=c=>(c.groupId==null||c.groupId==='')&&c.characterId!=null&&!!c.getCurrentChatId();
- const mayPlan=c=>single(c)&&!isAudit(c)&&['smart','manual'].includes(mode(c));
+ const mayPlan=c=>mvuScopeCurrent(c)&&single(c)&&!isAudit(c)&&['smart','manual'].includes(mode(c));
  const mayWrite=c=>mayPlan(c)&&(!tt()||(typeof ttWriteTrial==='function'&&ttWriteTrial()));
- const automatic=c=>single(c)&&['smart','read'].includes(mode(c));
- const wantsReminder=c=>single(c)&&!tt()&&!isAudit(c)&&mode(c)==='smart'&&options(c).mvuReminder===true;
- const awake=c=>single(c)&&mode(c)!=='off'&&(!el('sheet').hidden||(automatic(c)&&(watching()?watchCard:enabled)));
+ const automatic=c=>mvuScopeCurrent(c)&&single(c)&&['smart','read'].includes(mode(c));
+ const wantsReminder=c=>mvuScopeCurrent(c)&&single(c)&&!tt()&&!isAudit(c)&&mode(c)==='smart'&&options(c).mvuReminder===true;
+ const awake=c=>mvuScopeCurrent(c)&&single(c)&&mode(c)!=='off'&&(!el('sheet').hidden||(automatic(c)&&(watching()?watchCard:enabled)));
  function persist(){
    const keys=Object.keys(db.ignored);while(keys.length>120)delete db.ignored[keys.shift()];
    try{window.parent.localStorage.setItem(storage,JSON.stringify(db));}catch{persistent=false;}
@@ -5280,7 +5444,7 @@ const Reader=(()=>{
    return cache={m,id,raw,sid,key,priorId,old,comb,scope,shown,cfg,length,stamp,active,ignored:visible.length-active.length,audit,opening,p:{key},apiFragment};
  }
  function controls(c){
-   const good=single(c),k=mode(c),base=configuredMode(c),paused=db.devicePaused===true;
+   const good=mvuScopeCurrent(c)&&single(c),k=mode(c),base=configuredMode(c),paused=db.devicePaused===true;
    const changing=testing||writing||Desk.busy||undoBusy||turnBusy(c);
    const type=profileKey===chatKey(c)?profileKind:'';
    el('cardType').textContent=type==='plain'?'普通卡':type==='mvu'?'MVU 变量卡':type==='audit'?'MVU 变量卡':'自动识别中';
@@ -5303,6 +5467,7 @@ const Reader=(()=>{
  }
  function faultExplanation(fault){return [fault.detail,fault.possibleSource?'可能来源：'+fault.possibleSource+'（仅错误文本，不确认故障方）':'',fault.innerHttpStatus?'外层状态 '+fault.httpStatus+' / 内层状态 '+fault.innerHttpStatus+'：需要核对原始响应。':'',fault.advice,fault.safePreview?'脱敏错误摘录：'+fault.safePreview:fault.previewNote||''].filter(Boolean).join('\n');}
  function paint(d,p,busy){
+   if(!mvuScopeCurrent(ctx()))return;
    const c=ctx(),audit=p?.auditOnly===true||isAudit(c),normal=!audit&&(p?.plain||!p),manual=mode(c)==='manual',off=!single(c)||mode(c)==='off';
    const activeTurn=turnBusy(c);busy=busy||activeTurn;
    profileKey=p?.key===chatKey(c)?p.key:'';
@@ -5326,18 +5491,16 @@ const Reader=(()=>{
      let reportCode=null;
      if(!audit&&!fault&&data&&!busy&&!(data.opening&&data.opening.kind!=='generated')){
        const first=alerts[0]?.code,why=scope?.skip?scope.source:'';
-       if(first==='format'||why){
+       // Scope uncertainty, absent selected labels and preset-only
+       // declarations are not output faults. Store only a visible actual
+       // quality finding (or the independently confirmed MVU review).
+       if(first==='format'){
          if(/未闭合/.test(why))reportCode='scope-unclosed';
          else if(/缺少开头/.test(why))reportCode='scope-orphan-close';
-         else if(/边界不完整|交叉闭合|截断/.test(why))reportCode='scope-boundary';
-         else if(/冲突/.test(why))reportCode='scope-conflict';
-         else if(/注释|未明确用途|未识别标签|未识别区域/.test(why))reportCode='scope-unknown-region';
-         else if(first==='empty')reportCode='reply-empty';
-         else reportCode='scope-unconfirmed';
+         else reportCode='scope-boundary';
        }else if(first==='empty')reportCode='reply-empty';
        else if(first==='leak')reportCode='reply-leak';
        else if(first==='cut')reportCode='reply-cut';
-       else if(!shown?.ok)reportCode='scope-unconfirmed';
        else if(mvAlert)reportCode='mvu-review';
      }
      DiagnosticJournal.observe(data,c,profileKind,busy,reportCode);
@@ -5515,13 +5678,13 @@ const Reader=(()=>{
  }
  function settings(){
    const c=ctx(),key=chatKey(c),card=cardId(c),pref=options(c),mute=pref.mute||[];
-   if(!single(c)||isAudit(c))return;
+   if(!mvuScopeCurrent(c)||!single(c)||isAudit(c))return;
    const valid=()=>page==='diagnose'&&key===chatKey(ctx())&&card===cardId(ctx());
    const size=JSON.stringify(db).length,list=read(),isMvu=!tt()&&profileKind==='mvu'&&profileKey===key;
    showPage('diagnose','<p class="guide">酒馆守护 '+VERSION+' · '+modes[mode(c)]+'模式</p><p id="diag"></p>'+
      '<div class="group readerChecks">'+Object.entries(Quality.titles).filter(([k])=>k!=='length').map(([k,title])=>'<label class="check-type">'+title+'<input type="checkbox" data-type="'+k+'" '+(mute.includes(k)?'':'checked')+'></label>').join('')+
      '<label class="check-type">最少字数<input id="minChars" type="number" min="0" max="99999" step="1"></label><p>设为 0 时不提示短文。</p></div>'+
-     (isMvu?'<div class="group readerChecks"><label class="check-type">本卡 MVU 生成提醒<input type="checkbox" id="mvuReminder"></label><p>默认关闭。按卡开启后，仅智能模式可随正常请求附一句提醒；可增加少量本次输入，不追加模型请求。</p></div>':'')+
+     (isMvu?'<div class="group readerChecks"><label class="check-type">本卡 MVU 生成提醒<input type="checkbox" id="mvuReminder"></label><p>旧版兼容提醒，默认关闭，并非上方随 AI 输出增强的开启入口。按卡开启后，仅智能模式可随正常请求附一句提醒；不追加模型请求。</p></div>':'')+
      (list?.active.length||list?.ignored?'<button id="inspectReply" class="minor">查看本轮回复诊断（含复读、字数）</button>':'')+
      '<button id="applyTypes" class="primary">保存本卡检查设置</button><button class="minor" id="resetTypes">恢复本卡默认检查</button>'+
      '<p class="guide">设备上的回复检查设置与忽略记录共 '+size+' 字符。清理仅移除本地回复忽略记录。</p><button class="minor" id="clearLocal">清理回复忽略记录</button>');
@@ -5545,7 +5708,7 @@ const Reader=(()=>{
    el('clearLocal').onclick=()=>{if(valid()){db.ignored={};persist();cache=null;refreshUI();settings();note('已清理回复忽略记录。');}};
  }
  function setup(){
-   const canChange=()=>!testing&&!writing&&!Desk.busy&&!undoBusy&&!turnBusy(ctx());
+   const canChange=()=>mvuScopeCurrent(ctx())&&!testing&&!writing&&!Desk.busy&&!undoBusy&&!turnBusy(ctx());
    const changed=()=>{persist();invalidate();updateMode().catch(()=>{});};
    el('deviceGuard').onchange=()=>{if(!canChange()){controls(ctx());return;}db.devicePaused=!el('deviceGuard').checked;changed();};
    el('cardGuard').onchange=()=>{const c=ctx();if(!canChange()||!single(c)||db.devicePaused===true){controls(c);return;}setCardGuard(c,el('cardGuard').checked);changed();};
@@ -5977,7 +6140,7 @@ const DiagnosticCapture=(()=>{
 const DiagnosticJournal=(()=>{
  const STORAGE='mvu.guard.diagnostic.journal.v1';
  let marker=null,lastKind=null,ui=null,draft=null,mutationPending=false;
- const validCard=c=>Reader.single(c);
+ const validCard=c=>mvuScopeCurrent(c)&&Reader.single(c);
  const blocked=c=>dead||testing||writing||undoBusy||Desk.busy||inRequest||rootDoc.hidden||!hostAllowed()||Reader.waiting||turnWaiting(c)||hostGenerating(c)||editing();
  const allowedKind=k=>['plain','mvu','audit'].includes(k)?k:'unknown';
  const markerScope=(c,m)=>!!m&&m.key===chatKey(c)&&m.rev===epoch&&m.card===currentCard(c)&&
@@ -5988,6 +6151,7 @@ const DiagnosticJournal=(()=>{
   // Use the already-computed existing Reader fault. Never call Fault or read
   // storage/history here; marker retains a selected object reference only.
   try{
+   if(!validCard(c)){reset();return}
    if(!data||busy||rootDoc.hidden||dead){present(!busy&&!rootDoc.hidden&&!dead&&marker?.type==='plugin'&&markerScope(c,marker));return}
    // Reader has already checked the current message and alignment.
    // Reuse that exact object; even another chat index read is unnecessary.
@@ -6102,7 +6266,7 @@ const DiagnosticJournal=(()=>{
  }
  function bound(d){
   try{
-   const c=ctx(),a=DiagnosticCapture.selected(c);
+   const c=ctx();if(!validCard(c))return false;const a=DiagnosticCapture.selected(c);
    return !!d&&page==='diagnosticJournal'&&!blocked(c)&&validCard(c)&&d.key===chatKey(c)&&d.card===currentCard(c)&&d.rev===epoch&&(d.scope===null||d.scope===Scope.revision())&&
     (d.tail?a&&a.id===d.tail.id&&a.sid===d.tail.sid&&a.m===d.tail.m&&a.raw===d.tail.raw:!a)&&DiagnosticCapture.matches(c,d.anchors)
   }catch{return false}
@@ -6242,6 +6406,7 @@ const DiagnosticJournal=(()=>{
   el('deskContent').replaceChildren(box)
  }
  function open(capture=false){
+  if(!validCard(ctx()))return;
   cancel();go('diagnosticJournal');ui={read:readStore()};
   let message='';
   if(capture){const r=stage(1,false);if(r.ok)draft=r.draft;else message=r.reason}
@@ -6648,7 +6813,7 @@ const ResourceArchive=(()=>{
 const RuleArchiveHost=(()=>{
  const token=new WeakMap();let next=0;
  const id=o=>{if(!o||typeof o!=='object')return null;if(!token.has(o))token.set(o,++next);return token.get(o)};
- const ok=c=>!dead&&!rootDoc.hidden&&!testing&&!editing()&&!writing&&!undoBusy&&!inRequest&&Reader.single(c)&&!turnWaiting(c)&&!apiFault(c.chat?.at(-1)?.mes)&&!mvu()?.isDuringExtraAnalysis?.();
+ const ok=c=>mvuScopeCurrent(c)&&!dead&&!rootDoc.hidden&&!testing&&!editing()&&!writing&&!undoBusy&&!inRequest&&Reader.single(c)&&!turnWaiting(c)&&!apiFault(c.chat?.at(-1)?.mes)&&!mvu()?.isDuringExtraAnalysis?.();
  const current=c=>c.characters?.[c.characterId];
  const selected=c=>{const m=c.chat?.at(-1),s=vars(m);return JSON.stringify([chatKey(c),id(current(c)),id(m),c.chat?.length,swipe(m),id(s),id(s?.schema),id(s?.stat_data),Scope.revision()])};
  
@@ -6866,6 +7031,7 @@ const RuleArchiveHost=(()=>{
  }
 
  function open(){
+   if(!mvuScopeCurrent(ctx()))return;
    go('ruleArchive');const container=rootDoc.createElement('div'),intro=rootDoc.createElement('p'),status=rootDoc.createElement('p'),refresh=rootDoc.createElement('button'),content=rootDoc.createElement('div');
    intro.textContent='只读浏览当前卡的规则来源和变量结构。定位到字段不代表触发条件、结算方式或目标值已得到验证；默认本地核对，不调用 AI、写入或执行原卡脚本；可选深度建档需单独确认。';
    status.dataset.ruleArchiveStatus='';status.setAttribute('role','status');
@@ -7909,17 +8075,25 @@ const C6TrialContinuationStudy=(()=>{
 // c6-consent-ui-controller.js
 // Explicit one-turn or durable per-chat intent; every active receipt stays in memory.
 // A session is never an authorization to write state or reuse the previous plan.
-function createC6ConsentUI({prepare,bound,port,paint,settled=()=>true,preference=()=>null,remember=()=>{},onPause=()=>{},now=()=>Date.now(),setTimer=(f,n)=>setTimeout(f,n),clearTimer=t=>clearTimeout(t)}){
- let revision=0,state={phase:'idle',session:false},job=null,active=null,lastReceipt=null,session=null,rearmTimer=null,rearmResolve=null;
+function createC6ConsentUI({prepare,bound,port,paint,settled=()=>true,preference=()=>null,remember=()=>{},onPause=()=>{},newChatAllowed=()=>false,onCancel=()=>{},observe=()=>null,now=()=>Date.now(),setTimer=(f,n)=>setTimeout(f,n),clearTimer=t=>clearTimeout(t)}){
+ let revision=0,state={phase:'idle',session:false},job=null,active=null,lastReceipt=null,session=null,rearmTimer=null,rearmResolve=null,lastObservation=null;
  const phases=['idle','checking','unavailable','ready','confirming','armed','previewing','applying','applied','not-applied','cancelled','unknown','paused'];
- const publish=(phase,reason=null,detail=null)=>{if(!phases.includes(phase))phase='unknown';state=Object.freeze({phase,reason,detail,session:!!session||!!preference(),...(session?.trial===true||preference()?.tier==='trial'?{trialSession:true}:{}),sessionRounds:session?.rounds??0,lastOutput:session?.lastOutput??detail?.output??null,lastGate:session?.lastGate??detail?.gate??null});try{paint(state)}catch{}return state};
+ // Display only an independently observed completed normal round, bound to
+ // the exact current chat, floor, selected message/swipe and original bytes.
+ // This evidence is separate from an authorization to rearm or modify state.
+ function observedDetail(){
+  if(!lastObservation)return null;
+  try{const o=observe(),p=lastObservation.identity;if(o&&o.chat===p.chat&&o.card===p.card&&o.floor===p.floor&&o.m===p.m&&o.swipe===p.swipe&&o.raw===p.raw)return lastObservation.detail}catch{}
+  lastObservation=null;return null
+ }
+ const publish=(phase,reason=null,detail=null)=>{if(!phases.includes(phase))phase='unknown';const seen=observedDetail();state=Object.freeze({phase,reason,detail,session:!!session||!!preference(),...(session?.trial===true||preference()?.tier==='trial'?{trialSession:true}:{}),origin:session?.origin??preference()?.origin??null,sessionRounds:session?.rounds??0,lastOutput:session?.lastOutput??detail?.output??seen?.output??null,lastGate:session?.lastGate??detail?.gate??seen?.gate??null});try{paint(state)}catch{}return state};
  const clearWait=()=>{if(rearmTimer!==null){clearTimer(rearmTimer);rearmTimer=null}const f=rearmResolve;rearmResolve=null;if(f)f(false)};
  function wait(ms){clearWait();return new Promise(resolve=>{rearmResolve=resolve;rearmTimer=setTimer(()=>{rearmTimer=null;rearmResolve=null;resolve(true)},ms)})}
  function clearHandle(){const h=active;active=null;if(h)try{h.cancel()}catch{}}
  async function prepareBounded(opts){let timer;try{return await Promise.race([Promise.resolve().then(()=>prepare(opts)),new Promise(resolve=>{timer=setTimer(()=>resolve({ok:false,reason:'prepare-timeout'}),15000)})])}finally{if(timer!==undefined)clearTimer(timer)}}
  function stopSession(){session=null;clearWait()}
  function pause(phase,reason,detail=null){stopSession();const p=preference();const result=publish(p?'paused':phase,reason,detail);if(p)try{onPause()}catch{}return result}
- function preferenceMatches(p){const n=preference();return !!p&&!!n&&p.key===n.key&&p.tier===n.tier&&p.protocol===n.protocol}
+ function preferenceMatches(p){const n=preference();return !!p&&!!n&&p.key===n.key&&p.tier===n.tier&&p.protocol===n.protocol&&p.origin===n.origin}
  function makeSession(r){return r.tier==='trial'?{...initialSession(r),trial:true,projectionKey:JSON.stringify(r.trialProjection??null)}:initialSession(r)}
  async function resume(){
   const pref=preference();if(!pref||active||job||session)return state;if(!settled())return pause('not-applied','binding-unconfirmed',state.detail);
@@ -7930,10 +8104,29 @@ function createC6ConsentUI({prepare,bound,port,paint,settled=()=>true,preference
   }catch{}
   if(!valid()){if(revision===id&&job===pending){job=null;return pause('cancelled','binding-changed')}return state}job=null;
   if(!a?.ok||!b?.ok||b.tier!==pref.tier||b.protocol!==pref.protocol||!sameReceipt(a,b))return pause('not-applied',b?.reason||a?.reason||'binding-unconfirmed',state.detail);
-  session=makeSession(b);return attach(b,id,pref.tier==='trial')
+  session={...makeSession(b),origin:pref.origin??null};return attach(b,id,pref.tier==='trial'&&pref.origin!=='new-chat-default')
+ }
+ // A positive host creation receipt, not a checkbox acknowledgement.
+ async function startNew(proof){
+  if(!newChatAllowed(proof)||preference()||active||job||session||!settled()||state.phase==='ready')return state;
+  const id=++revision,pending={id};job=pending;lastReceipt=null;publish('checking');
+  const valid=()=>revision===id&&job===pending&&!preference()&&newChatAllowed(proof)&&settled();
+  let a=null,b=null,opts={strictOnly:true};try{
+   a=await prepareBounded(opts);
+   if(valid()&&!a?.ok&&a?.reason==='source-unconfirmed'){opts={trialContinuous:true};a=await prepareBounded(opts)}
+   const eligible=r=>r?.ok&&(r.tier==='strict'||r.tier==='trial'&&r.protocol==='jsonpatch'&&r.trialContinuation===true)&&bound(r)&&newChatAllowed(proof,r);
+   if(valid()&&eligible(a)&&await wait(300)&&valid())b=await prepareBounded(opts);
+   if(valid()&&eligible(a)&&eligible(b)&&sameReceipt(a,b)){
+    job=null;session={...makeSession(b),origin:'new-chat-default'};
+    remember({tier:b.tier,protocol:b.protocol,origin:'new-chat-default'});
+    return attach(b,id,false);
+   }
+  }catch{}
+  if(revision!==id||job!==pending)return state;
+  job=null;return publish('unavailable',b?.reason||a?.reason||'new-chat-unconfirmed');
  }
  function invalidate(){const had=!!(job||active||lastReceipt||session||state.phase!=='idle');revision++;job=null;lastReceipt=null;stopSession();clearHandle();return had||preference()?pause('cancelled','binding-changed'):state}
- function cancel(){revision++;job=null;lastReceipt=null;const saved=remember(null)!==false;stopSession();clearHandle();return publish('cancelled',saved?'user-cancelled':'preference-save-failed')}
+ function cancel(){try{onCancel()}catch{}lastObservation=null;revision++;job=null;lastReceipt=null;const saved=remember(null)!==false;stopSession();clearHandle();return publish('cancelled',saved?'user-cancelled':'preference-save-failed')}
  function sameReceipt(a,b){return !!a&&!!b&&a.sourceRevision===b.sourceRevision&&a.localDigest===b.localDigest&&a.protocol===b.protocol&&(a.tier??'strict')===(b.tier??'strict')&&(a.sourceKind??'separate')===(b.sourceKind??'separate')&&a.binding?.preset===b.binding?.preset&&JSON.stringify(a.trialProjection??null)===JSON.stringify(b.trialProjection??null)&&bound(a)&&bound(b)}
  function sameSession(r,s){const b=r?.binding;return !!s&&!!b&&b.cardRef===s.cardRef&&b.card===s.card&&b.chat===s.chat&&b.model===s.model&&b.preset===s.preset&&b.scope===s.scope&&r.sourceRevision===s.sourceRevision&&r.protocol===s.protocol&&(s.trial===true?r.tier==='trial'&&!r.sourceKind&&JSON.stringify(r.trialProjection??null)===s.projectionKey&&(!s.priorDigest||r.priorDigest===s.priorDigest&&r.localDigest===s.nextDigest&&b.swipe===s.nextSwipe):r.tier==='strict'&&(r.sourceKind??'separate')===s.sourceKind)&&b.floor===s.nextFloor&&bound(r);}
  function initialSession(r){const b=r.binding;return {cardRef:b.cardRef,card:b.card,chat:b.chat,model:b.model,preset:b.preset,scope:b.scope,sourceRevision:r.sourceRevision,protocol:r.protocol,sourceKind:r.sourceKind??'separate',nextFloor:b.floor,rounds:0}}
@@ -7959,11 +8152,13 @@ function createC6ConsentUI({prepare,bound,port,paint,settled=()=>true,preference
   return attach(fresh,id,unknownAccepted);
  }
  function attach(fresh,id,unknownAccepted=false){
-  if(revision!==id||active||!fresh?.ok||!bound(fresh)||session&&!sameSession(fresh,session)||fresh.tier==='trial'&&(unknownAccepted!==true||!!session&&session.trial!==true)){return pause('not-applied','binding')}
+  const policy=!!session&&session.origin==='new-chat-default'&&preference()?.origin==='new-chat-default';
+  if(revision!==id||active||!fresh?.ok||!bound(fresh)||session&&!sameSession(fresh,session)||fresh.tier==='trial'&&((unknownAccepted!==true&&!policy)||!!session&&session.trial!==true)){return pause('not-applied','binding')}
   const p=port();if(!p||p.available?.()!==true||typeof p.arm!=='function'){lastReceipt=null;return unavailable(p)}
-  const floor=fresh.binding.floor,tier=fresh.tier??'strict',freshProtocol=fresh.protocol,freshRevision=fresh.sourceRevision,token={id,cancel:null};active=token;lastReceipt=null;publish('confirming');
+  const floor=fresh.binding.floor,receiptChat=fresh.binding.chat,receiptCard=fresh.binding.card,tier=fresh.tier??'strict',freshProtocol=fresh.protocol,freshRevision=fresh.sourceRevision,token={id,cancel:null};active=token;lastReceipt=null;publish('confirming');
   const report=(event)=>{if(active!==token||revision!==id)return;const q=event?.phase;if(q==='armed'||q==='applying'||q==='previewing')return publish(q);if(!['applied','not-applied','unknown','cancelled'].includes(q))return;
     const statuses=['present','not-found','unknown'],detail={tier,gate:statuses.includes(event.gate)?event.gate:'unknown',source:statuses.includes(event.source)?event.source:'unknown',state:['visible-match','visible-different','unknown','not-found'].includes(event.state)?event.state:'unknown',...(['missing-block','empty-array','commands-present','unknown'].includes(event.output)?{output:event.output}:{})};
+    if(q==='applied'&&detail.gate==='present'&&detail.output){try{const identity=observe();if(identity&&identity.chat===receiptChat&&identity.card===receiptCard&&identity.floor===floor+2&&identity.m&&typeof identity.raw==='string')lastObservation={identity,detail:{gate:detail.gate,output:detail.output}}}catch{}}
     active=null;try{token.cancel?.()}catch{}
     if(session&&q==='applied'&&detail.gate==='present'&&(session.trial===true?detail.source==='unknown'&&['native-verified','snapshot-only'].includes(event.trialReceipt?.basis)&&event.trialReceipt?.protocol===freshProtocol&&event.trialReceipt?.sourceRevision===freshRevision&&event.trialReceipt?.floor===floor+2&&/^[a-f0-9]{64}$/.test(event.trialReceipt?.rawDigest)&&/^[a-f0-9]{64}$/.test(event.trialReceipt?.stateDigest)&&Number.isSafeInteger(event.trialReceipt?.swipe):detail.source==='present')&&(session.trial===true?detail.state!=='visible-different':detail.state==='visible-match')){
      session.rounds=Math.min(Number.MAX_SAFE_INTEGER,session.rounds+1);session.lastOutput=detail.output??null;session.lastGate=detail.gate;session.nextFloor=floor+2;if(session.trial===true){session.priorDigest=event.trialReceipt.rawDigest;session.nextDigest=event.trialReceipt.stateDigest;session.nextSwipe=event.trialReceipt.swipe;}publish('checking',null,detail);
@@ -7971,7 +8166,7 @@ function createC6ConsentUI({prepare,bound,port,paint,settled=()=>true,preference
     }
     return pause(q,reason(event)||(session?'session-paused':null),detail);
   };
-  let handle;try{handle=p.arm(fresh,{explicit:true,scope:'one-next-normal-turn-current-card',riskAccepted:true,sourceRevision:fresh.sourceRevision,tier,unknownSourceAccepted:tier==='trial'&&unknownAccepted===true,protocolAcknowledged:tier==='trial'&&unknownAccepted===true,protocol:fresh.protocol,session:!!session&&!session.trial,...(session?.trial===true?{trialContinuation:true}:{}),idleMs:session?null:120000},report)}catch{}
+  let handle;try{handle=p.arm(fresh,{...(policy?{origin:'new-chat-default'}:{explicit:true,riskAccepted:true}),scope:'one-next-normal-turn-current-card',sourceRevision:fresh.sourceRevision,tier,unknownSourceAccepted:!policy&&tier==='trial'&&unknownAccepted===true,protocolAcknowledged:!policy&&tier==='trial'&&unknownAccepted===true,protocol:fresh.protocol,session:!!session&&!session.trial,...(session?.trial===true?{trialContinuation:true}:{}),idleMs:session?null:120000},report)}catch{}
   fresh=null;if(!handle||typeof handle.cancel!=='function'){if(active===token){active=null;return pause('not-applied','host-arm-failed')}return state}
   if(active!==token||revision!==id){try{handle.cancel()}catch{}return state}token.cancel=()=>handle.cancel();return state;
  }
@@ -7991,7 +8186,7 @@ function createC6ConsentUI({prepare,bound,port,paint,settled=()=>true,preference
   if(revision===id&&session===s){job=null;pause('not-applied','session-paused',detail)}
  }
  function dispose(){return invalidate()}
- return Object.freeze({open,arm,resume,cancel,invalidate,dispose,status:()=>state});
+ return Object.freeze({open,arm,resume,startNew,cancel,invalidate,dispose,status:()=>state});
 }
 // c6-budget-host.js
 // Explicit one-turn native OpenAI relative prompt experiment. No default hooks,
@@ -8097,12 +8292,15 @@ const C6BudgetHost=(()=>{
  function uiPort(deps){
   if(!deps||typeof deps.scope!=='function'||typeof deps.canonical!=='function'||typeof deps.baseOK!=='function')return null;
   function arm(receipt,consent,report){
-   if(current||!receipt?.ok||!consent?.explicit||consent.riskAccepted!==true||consent.scope!=='one-next-normal-turn-current-card'||receipt.sourceRevision!==consent.sourceRevision||typeof report!=='function'||!available())return null;
-   const trial=receipt.tier==='trial',trialContinuation=consent.trialContinuation===true;if(trialContinuation&&(!trial||receipt.trialContinuation!==true||receipt.protocol!=='jsonpatch'||consent.session===true))return null;if(trial&&(consent.tier!=='trial'||consent.unknownSourceAccepted!==true||consent.protocolAcknowledged!==true||consent.protocol!==receipt.protocol))return null;if(!trial&&consent.tier==='trial')return null;if(trial&&(receipt.sourceKind||consent.session===true)||consent.session===true&&receipt.tier!=='strict')return null;
+   // Default new-chat reminder is a separately bound policy, never synthetic manual consent.
+   const policy=consent?.origin==='new-chat-default'&&consent.explicit!==true&&consent.riskAccepted!==true&&typeof deps.automaticPolicy==='function'&&deps.automaticPolicy(receipt)===true;
+   const manual=consent?.explicit===true&&consent.riskAccepted===true&&consent.origin!=='new-chat-default';
+   if(current||!receipt?.ok||(!manual&&!policy)||consent.scope!=='one-next-normal-turn-current-card'||receipt.sourceRevision!==consent.sourceRevision||typeof report!=='function'||!available())return null;
+   const trial=receipt.tier==='trial',trialContinuation=consent.trialContinuation===true;if(trialContinuation&&(!trial||receipt.trialContinuation!==true||receipt.protocol!=='jsonpatch'||consent.session===true))return null;if(trial&&(consent.tier!=='trial'||(!policy&&(consent.unknownSourceAccepted!==true||consent.protocolAcknowledged!==true))||consent.protocol!==receipt.protocol))return null;if(policy&&(consent.protocol!==receipt.protocol||!trial&&consent.session!==true||trial&&!trialContinuation))return null;if(!trial&&consent.tier==='trial')return null;if(trial&&(receipt.sourceKind||consent.session===true)||consent.session===true&&receipt.tier!=='strict')return null;
    const a={trial,receipt,b:receipt.binding,report,phase:'preparing',offs:[],timer:null,prepTimer:null,prepResolve:null,preparing:isTauriHost()?null:{cohorts:[],orphanUsed:false,last:C6PreArmClock(),events:0},core:null,slot:null,mode:null,modeOff:null,click:null,button:null,intent:null,tail:null,source:null,expected:null,knownPreset:null,budget:null,result:null,used:false,after:false,wia:false,mixedWia:null,mixedReceipt:null,ended:false,preview:null,nativeReceipt:null,trialTimer:null,activeProjectionSeen:false};
    const alive=()=>current===a&&a.phase!=='closed';
    function binding(stage){
-    try{const c=ctx(),b=a.b,m=c.chat[b.floor];if(!alive()||dead||rootDoc.hidden||testing||writing||undoBusy||inRequest||editing()||!hostAllowed()||!Reader.single(c)||Reader.mode(c)==='off'||c.mainApi!=='openai'||mvu()?.isDuringExtraAnalysis?.()||deps.scope()!==b.scope||c.characters?.[c.characterId]!==b.cardRef||String(b.cardRef?.avatar??'')!==b.card||chatKey(c)!==b.chat||modelKey(c)!==b.model||m!==b.prior||!deps.baseOK(m)||vars(m)!==b.vars||swipe(m)!==b.swipe||cap(c)!==a.budget)return false;
+    try{const c=ctx(),b=a.b,m=c.chat[b.floor];if(!alive()||dead||rootDoc.hidden||testing||writing||undoBusy||inRequest||editing()||!hostAllowed()||!Reader.single(c)||Reader.mode(c)==='off'||policy&&deps.automaticPolicy(a.receipt)!==true||c.mainApi!=='openai'||mvu()?.isDuringExtraAnalysis?.()||deps.scope()!==b.scope||c.characters?.[c.characterId]!==b.cardRef||String(b.cardRef?.avatar??'')!==b.card||chatKey(c)!==b.chat||modelKey(c)!==b.model||m!==b.prior||!deps.baseOK(m)||vars(m)!==b.vars||swipe(m)!==b.swipe||cap(c)!==a.budget)return false;
      if(stage==='base')return c.chat.length===b.floor+1&&!hostGenerating(c);
      if(stage==='start')return c.chat.length===b.floor+1||stageTail(c);
      if(stage==='terminal')return c.chat.length===b.floor+3&&stageTail(c,true)&&!c.chat.at(-1)?.is_user&&!c.chat.at(-1)?.is_system&&!toolMessage(c.chat.at(-1))&&candidateAligned(c.chat.at(-1))&&!apiFault(c.chat.at(-1).mes)&&typeof c.chat.at(-1).mes==='string'&&!!c.chat.at(-1).mes.trim()&&!streamAborted(c);
@@ -8386,7 +8584,7 @@ const ContextDiagnostic=(()=>{
  const card=c=>c.characters?.[c.characterId];
  const user=m=>!!m&&m.is_user===true&&!m.is_system&&!toolMessage(m)&&candidateAligned(m);
  const baseOK=m=>!!m&&!m.is_user&&!m.is_system&&!toolMessage(m)&&candidateAligned(m)&&hasData(vars(m))&&!apiFault(m.mes)&&!Object.hasOwn(m,'tt_swipe_cold');
- function eligible(c){return !dead&&!rootDoc.hidden&&!testing&&!writing&&!undoBusy&&!inRequest&&!editing()&&Reader.single(c)&&!mvu()?.isDuringExtraAnalysis?.()&&c.mainApi==='openai'&&hostAllowed()}
+ function eligible(c){return mvuScopeCurrent(c)&&!dead&&!rootDoc.hidden&&!testing&&!writing&&!undoBusy&&!inRequest&&!editing()&&Reader.single(c)&&!mvu()?.isDuringExtraAnalysis?.()&&c.mainApi==='openai'&&hostAllowed()}
  function unplug(){if(off){const stop=off;off=null;try{stop()}catch{}}}
  function display(status,data=null){
   result=data?{status,...data}:{status};
@@ -8396,11 +8594,11 @@ const ContextDiagnostic=(()=>{
   if(data){host.dataset.contextDiagnosticState=data.state??'not-checked';host.dataset.contextDiagnosticRulePresent=String(data.rules?.present??0);host.dataset.contextDiagnosticRuleMissing=String(data.rules?.missing??0);host.dataset.contextDiagnosticRuleUnverified=String((data.rules?.unverified??0)+(data.sourceUnverified??0));host.dataset.contextDiagnosticSubmission='not-independently-confirmed';}
   if(page==='contextDiagnostic')paint();
  }
- function reset(clear=true,keepAuto=false){if(!keepAuto){autoScope++;autoUI?.invalidate();autoView=null;autoPreferTrial=false}if(!armed&&!turn&&!result&&!off&&!evidence&&!stageObserver&&!stageResult)return;stageClear();unplug();armed=null;turn=null;evidence=null;if(clear){result=null;for(const k of keys)if(Object.hasOwn(host.dataset,k))delete host.dataset[k];if(page==='contextDiagnostic')paint()}}
+ function reset(clear=true,keepAuto=false){if(!keepAuto){clearNewChat();newChatChange=null;autoScope++;autoUI?.invalidate();autoView=null;autoPreferTrial=false}if(!armed&&!turn&&!result&&!off&&!evidence&&!stageObserver&&!stageResult)return;stageClear();unplug();armed=null;turn=null;evidence=null;if(clear){result=null;for(const k of keys)if(Object.hasOwn(host.dataset,k))delete host.dataset[k];if(page==='contextDiagnostic')paint()}}
  function panelClosed(){
   // Closing the UI must not discard a requested passive diagnostic or its result.
   // Scope changes/stop/dispose still go through reset and invalidate both paths.
-  if(!["armed","previewing","applying","confirming","applied","not-applied","unknown"].includes(autoUI?.status()?.phase)&&!autoUI?.status()?.session){autoScope++;autoUI?.invalidate();autoView=null;autoPreferTrial=false}
+  if(!newChatCandidate&&!["armed","previewing","applying","confirming","applied","not-applied","unknown"].includes(autoUI?.status()?.phase)&&!autoUI?.status()?.session){autoScope++;autoUI?.invalidate();autoView=null;autoPreferTrial=false}
  }
  function unchecked(){stageClear();unplug();armed=null;turn=null;evidence=null;display('unchecked')}
  function setup(){el('contextDiagnostic').onclick=open;window.parent.addEventListener('storage',continuousStorageChanged)}
@@ -8422,11 +8620,88 @@ const ContextDiagnostic=(()=>{
  // native budget adapter. This research UI has no such adapter installed.
  let autoUI=null,autoView=null,autoScope=0,autoPreferTrial=false,autoWakeTimer=null,wakeStamp=null,warmKey=null,warmUntil=0,warmAttempts=0;
  const continuousMemory=new Map(),continuousOverrides=new Map();
+ // Newness comes only from the host's positive CHAT_CREATED after CHAT_CHANGED.
+ // Both supported hosts emit it for an actually synthesized initial greeting,
+ // not merely when returning to an existing greeting-only conversation.
+ let newChatChange=null,newChatCandidate=null,newChatTimer=null;
+ const newChatConsumed=new Set(),newChatSeenStorage='mvu.guard.new-chat-seen.v1';
+ function newChatSeen(){
+  try{const raw=window.parent.localStorage.getItem(newChatSeenStorage);if(!raw||raw.length>262144)return [];const value=JSON.parse(raw);return Array.isArray(value)?value.filter(x=>typeof x==='string'&&x.length<=2048).slice(-128):[]}catch{return []}
+ }
+ function rememberNewChatSeen(key){
+  // Only qualified MVU automatic sessions get a durable marker. Ordinary or
+  // unknown cards do not write anything, and the list is bounded.
+  try{if(typeof key!=='string'||key.length>2048)return;const value=newChatSeen().filter(x=>x!==key);value.push(key);window.parent.localStorage.setItem(newChatSeenStorage,JSON.stringify(value.slice(-128)))}catch{}
+ }
+ function clearNewChat(){newChatCandidate=null;if(newChatTimer!==null)clearTimeout(newChatTimer);newChatTimer=null}
+ function noteChatChanged(){
+  const c=ctx(),key=autoPrefKey(),m=c.chat?.[0];
+  newChatChange=key&&c.chat?.length===1&&m&&!m.is_user&&!m.is_system&&!toolMessage(m)&&typeof m.mes==='string'&&!!m.mes.trim()?{key,card:card(c),avatar:String(card(c)?.avatar??''),m,sid:swipe(m),scope:autoScope,at:Date.now()}:null;
+ }
+ function newChatAllowed(proof,r=null){
+  try{const c=ctx();return !!proof&&proof===newChatCandidate&&!dead&&!rootDoc.hidden&&!testing&&!writing&&!undoBusy&&!inRequest&&!editing()&&hostAllowed()&&Reader.single(c)&&Reader.mode(c)==='smart'&&enabled&&watchCard&&!hostGenerating(c)&&!!proof.card&&card(c)===proof.card&&String(card(c)?.avatar??'')===proof.avatar&&autoPrefKey()===proof.key&&autoScope===proof.scope&&Date.now()<proof.until&&c.chat?.length===1&&c.chat[0]===proof.m&&swipe(proof.m)===proof.sid&&!autoPreference()&&(!r||r.binding?.floor===0&&autoLive(r))}catch{return false}
+ }
+ function noteChatCreated(){
+  const claim=newChatChange;newChatChange=null;
+  if(!claim||Date.now()-claim.at>15000||newChatCandidate)return;
+  const c=ctx(),key=autoPrefKey();if(!key||claim.key!==key||claim.card!==card(c)||String(card(c)?.avatar??'')!==claim.avatar||claim.scope!==autoScope||c.chat?.length!==1||c.chat[0]!==claim.m||swipe(claim.m)!==claim.sid||newChatConsumed.has(key)||autoPreference())return;
+  // The in-page marker prevents a duplicate event from reviving Stop; the
+  // durable bounded list is written only once qualification actually succeeds.
+  if(newChatSeen().includes(key))return;
+  newChatConsumed.add(key);if(newChatConsumed.size>256)newChatConsumed.delete(newChatConsumed.values().next().value);
+  const t={...claim,until:Date.now()+35000};newChatCandidate=t;
+  if(!newChatAllowed(t)){clearNewChat();return}newChatWake();
+ }
+ // ST 1.19.0 and TT 2.5.1 finish native doNewChat with a character
+ // save/reload after CHAT_CREATED. CHARACTER_EDITED replaces the card
+ // object and normally invalidates our authorization. Keep only a
+ // not-yet-qualified creation token through that exact, same-chat edit.
+ function sameNewChatRefresh(t,ev,afterReset=false){
+  try{const c=ctx(),current=card(c),detail=ev?.detail;return !!t&&t.refreshed!==true&&!dead&&!rootDoc.hidden&&!testing&&!writing&&!undoBusy&&!inRequest&&!editing()&&hostAllowed()&&Reader.single(c)&&Reader.mode(c)==='smart'&&enabled&&watchCard&&!hostGenerating(c)&&!autoPreference()&&autoScope===t.scope+(afterReset?1:0)&&autoPrefKey()===t.key&&!!t.avatar&&String(current?.avatar??'')===t.avatar&&detail?.character===current&&detail.id!=null&&String(detail.id)===String(c.characterId)&&c.chat?.length===1&&c.chat[0]===t.m&&swipe(t.m)===t.sid&&Date.now()-t.at<=15000&&Date.now()<t.until}catch{return false}
+ }
+ function captureNewChatRefresh(ev){const t=newChatCandidate;return sameNewChatRefresh(t,ev)?t:null}
+ function restoreNewChatRefresh(t,ev){
+  if(newChatCandidate||!sameNewChatRefresh(t,ev,true))return;
+  // New object identity prevents an obsolete startNew promise's finally()
+  // from clearing this token. All old receipts/sessions were invalidated.
+  const next={...t,card:card(ctx()),scope:autoScope,refreshed:true};newChatCandidate=next;
+  if(!newChatAllowed(next)){clearNewChat();return}newChatWake();
+ }
+ function newChatWake(){
+  const t=newChatCandidate;if(!newChatAllowed(t)){clearNewChat();return}
+  // Keep the native creation witness, but don't poll an ordinary/unknown
+  // card. A later MVU initialization event/profile refresh may prove it.
+  if(!mvuScopeCurrent(ctx())&&!mvuCardSignal(ctx()))return;
+  if(newChatTimer!==null)clearTimeout(newChatTimer);
+  newChatTimer=setTimeout(()=>{
+   newChatTimer=null;if(!newChatAllowed(t)){clearNewChat();return}
+   const status=autoUI?.status()?.phase;
+   if(['ready','armed','confirming','applying','previewing'].includes(status)){clearNewChat();return}
+   if(status==='checking'||Reader.waiting||mvu()?.isDuringExtraAnalysis?.()||typeof mvu()?.parseMessage!=='function'||!baseOK(t.m)||el('contextDiagnostic')?.hidden!==false){newChatWake();return}
+   const u=ensureAutoUI();const completed=state=>{
+    if(newChatCandidate!==t)return;
+    // Initial greeting snapshots and native source bindings may settle between
+    // the two qualification reads. Retry only temporary uncertainties, on the
+    // same positive native creation witness, within its original 35s limit.
+    if(newChatAllowed(t)&&state?.phase==='unavailable'&&['new-chat-unconfirmed','binding-unconfirmed','binding-changed','state-unconfirmed','prepare-timeout','host-adapter-not-connected'].includes(state.reason)&&(t.attempts??0)<3){
+     t.attempts=(t.attempts??0)+1;newChatWake();return;
+    }
+    clearNewChat()
+   };
+   void Promise.resolve(u.startNew(t)).then(completed,()=>completed(null));
+  },750);
+ }
+ function cancelNewChat(){clearNewChat();newChatChange=null}
+
  function autoPrefKey(){try{const c=ctx();return !dead&&Reader.single(c)&&card(c)?.avatar&&typeof c.getCurrentChatId()==='string'&&c.getCurrentChatId().trim()? 'mvu.guard.continuous.v1:'+encodeURIComponent(chatKey(c)):null}catch{return null}}
- function autoPreference(){const key=autoPrefKey();if(!key)return null;let value=continuousMemory.get(key);if(continuousOverrides.has(key))value=continuousOverrides.get(key);else try{value=JSON.parse(window.parent.localStorage.getItem(key)||'null');continuousMemory.set(key,value)}catch{}return value&&['strict','trial'].includes(value.tier)&&['jsonpatch','legacy-set'].includes(value.protocol)&&!(value.tier==='trial'&&value.protocol!=='jsonpatch')?{key,tier:value.tier,protocol:value.protocol}:null}
- function rememberContinuous(value){const key=autoPrefKey();if(!key)return false;continuousMemory.set(key,value);try{if(value)window.parent.localStorage.setItem(key,JSON.stringify(value));else window.parent.localStorage.removeItem(key);continuousOverrides.delete(key);return true}catch{continuousOverrides.set(key,value);return false}}
- function ensureAutoUI(){if(!autoUI)autoUI=createC6ConsentUI({prepare:autoPrepare,bound:autoLive,port:autoPort,paint:autoPaint,settled:()=>!hostGenerating(ctx())&&!mvu()?.isDuringExtraAnalysis?.()&&!Reader.waiting,preference:autoPreference,remember:rememberContinuous,onPause:()=>autoWake()});return autoUI}
+ function autoPreference(){const key=autoPrefKey();if(!key)return null;let value=continuousMemory.get(key);if(continuousOverrides.has(key))value=continuousOverrides.get(key);else try{value=JSON.parse(window.parent.localStorage.getItem(key)||'null');continuousMemory.set(key,value)}catch{}return value&&['strict','trial'].includes(value.tier)&&['jsonpatch','legacy-set'].includes(value.protocol)&&!(value.tier==='trial'&&value.protocol!=='jsonpatch')?{key,tier:value.tier,protocol:value.protocol,...(value.origin==='new-chat-default'?{origin:value.origin}:{})}:null}
+ function rememberContinuous(value){const key=autoPrefKey();if(!key)return false;if(value?.origin==='new-chat-default')rememberNewChatSeen(key);continuousMemory.set(key,value);try{if(value)window.parent.localStorage.setItem(key,JSON.stringify(value));else window.parent.localStorage.removeItem(key);continuousOverrides.delete(key);return true}catch{continuousOverrides.set(key,value);return false}}
+ // A display receipt is valid only for the currently selected assistant reply.
+ function autoObservation(){try{const c=ctx(),floor=c.chat.length-1,m=c.chat[floor];return mvuScopeCurrent(c)&&Reader.single(c)&&floor>0&&m&&!m.is_user&&!m.is_system&&!toolMessage(m)&&candidateAligned(m)&&typeof m.mes==='string'?{chat:chatKey(c),card:String(card(c)?.avatar??''),floor,m,swipe:swipe(m),raw:m.mes}:null}catch{return null}}
+ function ensureAutoUI(){if(!autoUI)autoUI=createC6ConsentUI({prepare:autoPrepare,bound:autoLive,port:autoPort,paint:autoPaint,settled:()=>!hostGenerating(ctx())&&!mvu()?.isDuringExtraAnalysis?.()&&!Reader.waiting,preference:autoPreference,remember:rememberContinuous,onPause:()=>autoWake(),newChatAllowed,onCancel:cancelNewChat,observe:autoObservation});return autoUI}
  function autoWake(force=false){
+  if(newChatCandidate&&(mvuScopeCurrent(ctx())||mvuCardSignal(ctx())))newChatWake();
+  if(!mvuScopeCurrent(ctx()))return;
   const pref=autoPreference();if(dead||rootDoc.hidden||!pref)return;
   const key=pref.key+'|'+autoScope;
   if(force||warmKey!==key){wakeStamp=null;warmKey=key;warmUntil=Date.now()+35000;warmAttempts=0;}
@@ -8450,12 +8725,12 @@ const ContextDiagnostic=(()=>{
   },750);
  }
  function continuousStorageChanged(e){if(e.key===autoPrefKey()){wakeStamp=null;autoScope++;autoUI?.invalidate();autoWake(true)}}
- function disposeAuto(){window.parent.removeEventListener('storage',continuousStorageChanged);if(autoWakeTimer!==null)clearTimeout(autoWakeTimer);autoWakeTimer=null;autoUI?.dispose();}
- const autoReasons={'guard-disabled':'此设备或本卡守护暂时关闭；重新开启后继续。','prepare-timeout':'规则或宿主准备超时，本轮未加入提醒。','preference-save-failed':'已在本页面停止；浏览器存储不可写，重启后请核对开关。','worldbook-limit':'本卡世界书超过 512 条的本地核验上限，增强暂停；请勿删除原卡世界书来绕过。','session-stopped':'持续核对已停止。','session-paused':'持续模式仍开启；本轮暂停，待条件恢复重新核验。',mode:'原生 MVU 更新方式并非已确认的随 AI 输出，未增加约束。','binding-unconfirmed':'当前卡或选中的变量记录尚未核实。','binding-changed':'卡片、预设或选中的变量记录已变化，请重新核验。','host-adapter-not-connected':'本机自动接线尚未就绪；仍可使用上方只读核对。','source-unconfirmed':'尚未核实本卡明确的原更新规则、协议或安全模板；并不表示这张卡没有更新规则。','state-unconfirmed':'本卡当前变量或状态模板尚未核实。','mode-unconfirmed':'本卡实际 MVU 更新模式并非随 AI 输出或尚未核实。','budget':'本轮预算未确认或空间不足，未增加约束。','source':'本轮原规则活动或来源未确认，未增加约束。','binding':'本轮卡片或生成绑定未确认，未增加约束。','user-cancelled':'已取消，不会在下一轮增加约束。','host-arm-failed':'本机接线没有确认启用。'};
- function autoPort(){try{return typeof C6BudgetHost!=='undefined'?C6BudgetHost.uiPort({scope:()=>autoScope,canonical:snapshotCanonical,baseOK}):null}catch{return null}}
- function autoLive(r){try{const c=ctx(),b=r?.binding,m=b?.prior;return !!b&&!dead&&!rootDoc.hidden&&!testing&&!writing&&!undoBusy&&!inRequest&&!editing()&&Reader.single(c)&&Reader.mode(c)!=='off'&&typeof mvu()?.parseMessage==='function'&&el('contextDiagnostic')?.hidden===false&&hostAllowed()&&c.mainApi==='openai'&&!hostGenerating(c)&&b.scope===autoScope&&b.cardRef===card(c)&&b.card===String(card(c)?.avatar??'')&&b.chat===chatKey(c)&&b.model===modelKey(c)&&b.floor===c.chat.length-1&&c.chat.at(-1)===m&&baseOK(m)&&b.swipe===swipe(m)&&b.vars===vars(m)}catch{return false}}
+ function disposeAuto(){cancelNewChat();window.parent.removeEventListener('storage',continuousStorageChanged);if(autoWakeTimer!==null)clearTimeout(autoWakeTimer);autoWakeTimer=null;autoUI?.dispose();}
+ const autoReasons={'new-chat-unconfirmed':'新聊天未能确认规则、协议或初始状态，原生聊天不受影响；可手动开启。','guard-disabled':'此设备或本卡守护暂时关闭；重新开启后继续。','prepare-timeout':'规则或宿主准备超时，本轮未加入提醒。','preference-save-failed':'已在本页面停止；浏览器存储不可写，重启后请核对开关。','worldbook-limit':'本卡世界书超过 512 条的本地核验上限，增强暂停；请勿删除原卡世界书来绕过。','session-stopped':'持续核对已停止。','session-paused':'持续模式仍开启；本轮暂停，待条件恢复重新核验。',mode:'原生 MVU 更新方式并非已确认的随 AI 输出，未增加约束。','binding-unconfirmed':'当前卡或选中的变量记录尚未核实。','binding-changed':'卡片、预设或选中的变量记录已变化，请重新核验。','host-adapter-not-connected':'本机自动接线尚未就绪；仍可使用上方只读核对。','source-unconfirmed':'尚未核实本卡明确的原更新规则、协议或安全模板；并不表示这张卡没有更新规则。','state-unconfirmed':'本卡当前变量或状态模板尚未核实。','mode-unconfirmed':'本卡实际 MVU 更新模式并非随 AI 输出或尚未核实。','budget':'本轮预算未确认或空间不足，未增加约束。','source':'本轮原规则活动或来源未确认，未增加约束。','binding':'本轮卡片或生成绑定未确认，未增加约束。','user-cancelled':'已取消，不会在下一轮增加约束。','host-arm-failed':'本机接线没有确认启用。'};
+ function autoPort(){try{return typeof C6BudgetHost!=='undefined'?C6BudgetHost.uiPort({scope:()=>autoScope,canonical:snapshotCanonical,baseOK,automaticPolicy:r=>{const p=autoPreference();return !!p&&p.origin==='new-chat-default'&&p.tier===r?.tier&&p.protocol===r?.protocol&&p.key===autoPrefKey()&&Reader.mode(ctx())==='smart'&&enabled&&watchCard}}):null}catch{return null}}
+ function autoLive(r){try{const c=ctx(),b=r?.binding,m=b?.prior;return !!b&&mvuScopeCurrent(c)&&!dead&&!rootDoc.hidden&&!testing&&!writing&&!undoBusy&&!inRequest&&!editing()&&Reader.single(c)&&Reader.mode(c)!=='off'&&typeof mvu()?.parseMessage==='function'&&el('contextDiagnostic')?.hidden===false&&hostAllowed()&&c.mainApi==='openai'&&!hostGenerating(c)&&b.scope===autoScope&&b.cardRef===card(c)&&b.card===String(card(c)?.avatar??'')&&b.chat===chatKey(c)&&b.model===modelKey(c)&&b.floor===c.chat.length-1&&c.chat.at(-1)===m&&baseOK(m)&&b.swipe===swipe(m)&&b.vars===vars(m)}catch{return false}}
  async function autoPrepare({strictOnly=false,trialContinuous=false}={}){
-  const c=ctx(),m=c.chat.at(-1),b={cardRef:card(c),card:String(card(c)?.avatar??''),chat:chatKey(c),model:modelKey(c),preset:null,prior:m,vars:vars(m),swipe:swipe(m),floor:c.chat.length-1,scope:autoScope};const fail=reason=>({ok:false,reason});if(Reader.mode(c)==='off')return fail('guard-disabled');if(!b.card||!autoLive({binding:b}))return fail('binding-unconfirmed');
+  const c=ctx(),m=c.chat.at(-1),b={cardRef:card(c),card:String(card(c)?.avatar??''),chat:chatKey(c),model:modelKey(c),preset:null,prior:m,vars:vars(m),swipe:swipe(m),floor:c.chat.length-1,scope:autoScope};const fail=reason=>({ok:false,reason});if(Reader.mode(c)==='off'||autoPreference()?.origin==='new-chat-default'&&(Reader.mode(c)!=='smart'||!enabled||!watchCard))return fail('guard-disabled');if(!b.card||!autoLive({binding:b}))return fail('binding-unconfirmed');
   const th=window.TavernHelper;if(!th||!['getLoadedPresetName','getCharWorldbookNames','getWorldbook'].every(k=>typeof th[k]==='function'))return fail('source-unconfirmed');
   try{const data=snapshotCanonical(b.vars.stat_data,true);const leaf=x=>x===null||typeof x!=='object'||Object.values(x).some(leaf);if(!leaf(JSON.parse(data)))return fail('state-unconfirmed');const localDigest=await FinalContextCheck.hash(data);if(!autoLive({binding:b}))return fail('binding-changed');const preset=await th.getLoadedPresetName();if(typeof preset!=='string'||!autoLive({binding:b}))return fail('binding-changed');b.preset=preset;
    const attached=await th.getCharWorldbookNames('current');if(!autoLive({binding:b})||typeof attached?.primary!=='string')return fail('source-unconfirmed');const book=await th.getWorldbook(attached.primary);if(!autoLive({binding:b}))return fail('binding-changed');if(Array.isArray(book)&&book.length>512)return fail('worldbook-limit');if(!C6FollowAIAllowed(ctx(),book))return fail('mode-unconfirmed');const plan=await C6QualifiedSource.plan(book,attached);if(!autoLive({binding:b}))return fail('binding-changed');const recipe=plan?.recipe??null;
@@ -8471,6 +8746,7 @@ const ContextDiagnostic=(()=>{
  }
  function autoPaint(s){
   const phase=s.phase,ready=phase==='ready',pending=['armed','previewing','applying','confirming','checking'].includes(phase);
+  host.dataset.enhancementOrigin=s.origin||'';
   enhancementBadge(phase,s.session,s.lastOutput??s.detail?.output,s.reason,s.lastGate??s.detail?.gate);
   const v=autoView;if(!v||el('contextDiagnosticAutoGate')!==v.box||page!=='contextDiagnostic')return;
   v.box.dataset.phase=phase;v.label.hidden=!ready;v.button.hidden=!ready;v.warning.hidden=!ready;v.goPlay.hidden=phase!=='armed';
@@ -8478,8 +8754,9 @@ const ContextDiagnostic=(()=>{
   const trial=ready&&s.detail?.tier==='trial';v.extra.hidden=!trial;v.extraRisk.disabled=!trial;if(!trial)v.extraRisk.checked=false;v.extraText.textContent=trial?'原规则尚未完全核实，我同意保守试用。':'';v.button.disabled=!ready||!v.risk.checked||trial&&!v.extraRisk.checked;const trialContinuous=trial&&s.detail?.protocol==='jsonpatch';v.session.hidden=!ready||trial&&!trialContinuous;v.session.disabled=!ready||!v.risk.checked||trial&&(!trialContinuous||!v.extraRisk.checked);v.session.textContent=trial||s.trialSession?'\u672c\u804a\u5929\u6301\u7eed\u8bd5\u7528\uff08\u539f\u89c4\u5219\u672a\u6838\u5b9e\uff09':'\u672c\u804a\u5929\u6301\u7eed\u4fdd\u5b88\u6838\u5bf9\uff08\u5b9e\u9a8c\uff09';v.risk.disabled=!ready;v.cancel.hidden=!(pending||s.session);v.retry.hidden=!['cancelled','unavailable','applied','not-applied','unknown','paused'].includes(phase);if(!ready)v.risk.checked=false;
   let text=phase==='checking'?'正在核验本卡资格。':phase==='ready'?(trial?'本机随 AI 输出及原协议线索已核对；原规则未核实，本轮试用仍需正常发送与预算确认。':'已具备本地预核验条件；本轮仍需确认实际原规则活动及预算。'):phase==='confirming'?'正在复核本卡与选中变量。':phase==='armed'?(s.session?'本聊天持续保守核对已启用；持续至手动关闭；暂不能核验时仅暂停本轮。关闭面板后正常发送。':'已启用。关闭面板后正常发送一轮；未发送可回来取消。仅下一轮有效。'):phase==='previewing'?'正在等待酒馆预览完成；期间不会添加约束。':phase==='applying'?'正在核对当前生成；仍可能不增加约束。':phase==='applied'?'本轮观察到增加约束；不代表变量更新成功或原规则完整。':phase==='not-applied'?'本轮没有确认增加约束。':phase==='unknown'?'本轮实验结果未确认。':phase==='cancelled'?'已取消。':phase==='paused'?'持续模式仍开启 · 暂停核验，条件恢复后继续。':'仅可只读核对。';
   if(s.trialSession)text='\u672c\u804a\u5929\u6301\u7eed\u4fdd\u5b88\u8bd5\u7528\uff1a\u539f\u89c4\u5219\u4ecd\u672a\u6838\u5b9e\uff0c每轮重新核验；漏更只提示，不会单独停止。状态或卡片绑定不可靠时暂停。 '+text;if(s.reason&&autoReasons[s.reason])text+=' '+autoReasons[s.reason];if(s.detail&&phase!=='ready'){const show=x=>x==='present'||x==='visible-match'?'已观察到':x==='not-found'?'未找到':x==='visible-different'?'可见值不一致':'未确认';text+=' 本轮提交前可核对：约束 '+show(s.detail.gate)+'；原规则 '+show(s.detail.source)+'；当前状态 '+show(s.detail.state)+'。实际模型接收未证。';if(s.detail.gate==='present'&&(s.detail.source!=='present'||s.detail.state!=='visible-match'))text+=' 约束已观察到，但原规则或当前状态缺失或未确认，不能保证更新。';}const output=s.lastOutput??s.detail?.output;if(output==='missing-block')text+=' 本轮已选回复未找到更新段；不能据此认定变量无需变化。';else if(output==='empty-array')text+=' 上一轮包含合法空更新数组（不代表剧情无变化）。';else if(output==='commands-present')text+=' 上一轮包含变量指令；实际结算需另核对。';else if(output==='unknown')text+=' 上一轮更新段未能核对；不代表没有变化。';v.status.textContent=phase==='armed'?(s.session?'已开启 · 本聊天持续增强'+(output==='missing-block'?' · 上轮未见更新段':''):'已启用。关闭面板后正常发送一轮'):phase==='ready'?(trial?'可保守试用（原规则未完全核实）':'可开启增强'):phase==='applied'?'本轮已加入增强约束'+(output==='missing-block'?' · 未见更新段':output==='empty-array'?' · 空更新段':''):phase==='not-applied'?'本轮没有确认增加约束':phase==='unknown'?'本轮结果未确认':phase==='unavailable'?'暂无法开启：'+(autoReasons[s.reason]||'资格尚未核实'):text;
+  if(s.origin==='new-chat-default'){text='新聊天自动开启的仅是随 AI 输出提醒；不授权直接修改存档，不增加模型请求。 '+text;if(phase==='armed')v.status.textContent='自动开启 · 本聊天持续增强';}
   if(s.reason==='session-stopped')v.status.textContent+=' · 持续已停止';if(autoPrefKey()&&continuousOverrides.has(autoPrefKey()))text+=' 本机存储不可写；当前页面的选择有效，重启后请重新核对。';
-  v.detail.hidden=!(s.reason||s.detail&&phase!=='ready'||s.trialSession);
+  v.detail.hidden=!(s.reason||s.detail&&phase!=='ready'||s.trialSession||s.origin==='new-chat-default');
   v.detailText.textContent=text;
   if(phase==='armed')v.detail.open=false;
 
@@ -8493,6 +8770,7 @@ const ContextDiagnostic=(()=>{
   queueMicrotask(()=>{if(el('contextDiagnosticAutoGate')===area&&page==='contextDiagnostic')void autoUI.open()});
  }
  function open(){
+  if(!mvuScopeCurrent(ctx()))return;
   go('contextDiagnostic');const box=rootDoc.createElement('div'),intro=rootDoc.createElement('p'),b=rootDoc.createElement('button'),status=rootDoc.createElement('p');
   intro.textContent='';
   b.id='contextDiagnosticArm';b.type='button';b.textContent='检查下一轮规则';b.onclick=request;
@@ -8518,7 +8796,7 @@ const ContextDiagnostic=(()=>{
   status.textContent=t;
  }
  function request(){
-  if(armed||turn)return;
+  if(!mvuScopeCurrent(ctx())||armed||turn)return;
   const c=ctx(),i=c.chat.length-1,m=c.chat[i];
   if(!eligible(c)||hostGenerating(c)||!baseOK(m)||!card(c)){display('unchecked');return}
   armed={card:card(c),key:chatKey(c),model:modelKey(c),i,m,sid:swipe(m),vars:vars(m)};display('armed');stageSetup(armed);
@@ -8657,7 +8935,7 @@ const ContextDiagnostic=(()=>{
   return frozen;
  }
  function ended(){if(turn)unchecked();autoWake(true)}
- return {setup,open,request,start,arm,ended,reset,panelClosed,hasTerminalReceipt,preference:autoPreference,wake:autoWake,disposeAuto,active:()=>!!turn,pending:()=>!!(armed||turn),evidenceFor};
+ return {setup,open,request,start,arm,ended,reset,panelClosed,noteChatChanged,noteChatCreated,cancelNewChat,captureNewChatRefresh,restoreNewChatRefresh,hasTerminalReceipt,preference:autoPreference,wake:autoWake,disposeAuto,active:()=>!!turn,pending:()=>!!(armed||turn),evidenceFor};
 })();
 // selftest.js
 // Exercise the production verifier, MVU, storage and undo on one dedicated
@@ -8755,7 +9033,7 @@ function observeHostTurn(c=ctx()){
   // If a compatible host omitted START, an existing refresh/open operation
   // that sees a real busy signal establishes a passive barrier. No listener
   // or polling is required, and no previous prompt authorization is revived.
-  if(testing||inRequest||!Reader.single(c)||Reader.mode(c)==='off')return;
+  if(testing||inRequest||!mvuScopeCurrent(c)||!Reader.single(c)||Reader.mode(c)==='off')return;
   if(!turnGate(c)&&hostGenerating(c)){
     turnState=newTurn(c,'passive',stableSelection?.key===chatKey(c)?stableSelection:identity(c));
   }else if(turnGate(c)&&turnState.type==='passive'&&turnState.hostSeen&&!turnState.receipt&&!hostGenerating(c)&&turnState.phase==='waiting'){
@@ -8783,7 +9061,7 @@ function invalidate(nextTurn,keepContext=false){
   pending=null; generation=null;
   // On settings changes/reopen during generation keep a passive barrier. Do
   // not carry prompt/write authorization into a new epoch or conversation.
-  turnState=nextTurn===undefined?(hostGenerating(c)?newTurn(c,'passive',old?.key===chatKey(c)?old.before:identity(c)):null):nextTurn;
+  turnState=nextTurn===undefined?(mvuScopeCurrent(c)&&hostGenerating(c)?newTurn(c,'passive',old?.key===chatKey(c)?old.before:identity(c)):null):nextTurn;
   if(turnState)turnState.rev=epoch;
   else stableSelection=identity(c);
   nativeStats=null;
@@ -8812,7 +9090,7 @@ function streamAborted(c){
 }
 function passiveFinish(t,n=t.settleAttempts||0){
   const c=ctx();
-  if(!liveTurn(t,c)||dead||rootDoc.hidden||pending||flight)return;
+  if(!mvuScopeCurrent(c)||!liveTurn(t,c)||dead||rootDoc.hidden||pending||flight)return;
   if(hostGenerating(c)||mvu()?.isDuringExtraAnalysis?.()){
     if(t.ended&&n<5){t.settleAttempts=n+1;clearTimeout(t.timer);t.timer=setTimeout(()=>passiveFinish(t),800);}
     else if(t.ended){t.phase='unconfirmed';generation=null;refreshUI();}
@@ -8876,7 +9154,7 @@ function canonical(text){
 function noteCommands(data,commands,body){
   // A native/monitor MVU may finish after MESSAGE_RECEIVED. Record only the
   // current receipt identity so its existing bounded settlement can release.
-  const live=ctx(),tail=live.chat.at(-1),t=turnGate(live)?turnState:null;
+  const live=ctx();if(!mvuScopeCurrent(live))return;const tail=live.chat.at(-1),t=turnGate(live)?turnState:null;
   if(t&&tail&&!tail.is_user&&!tail.is_system&&!toolMessage(tail)&&Array.isArray(commands)&&body&&canonical(tail.mes)===canonical(body))
     t.seen={m:tail,sid:swipe(tail),body:canonical(body)};
   if(auditing())return;
@@ -8971,7 +9249,7 @@ function start(type,options,dry){
   if(page!=='home')go('home');
   // When the player has disabled the device or card, do not establish a
   // receipt barrier for an intentionally unobserved generation.
-  if(!Reader.single(ctx())||Reader.mode(ctx())==='off'){invalidate(null);return;}
+  if(!mvuScopeCurrent(ctx())||!Reader.single(ctx())||Reader.mode(ctx())==='off'){invalidate(null);return;}
   invalidate(newTurn(ctx(),type),true);
   ContextDiagnostic.start(type,options,dry);
   const t=turnState;
@@ -8989,6 +9267,7 @@ function start(type,options,dry){
   refreshUI();
 }
 async function prepare(data,dry) {
+  if(!mvuScopeCurrent(ctx()))return;
   if(ContextDiagnostic.active())await ContextDiagnostic.arm(data,dry);
   const a=generation;
   if(ttReadOnlyHost()||!hostAllowed()||dry || !a || a.armed || !Array.isArray(data?.prompt) || !data.prompt.length || !enabled || testing)return;
@@ -9028,7 +9307,7 @@ function boot() {
     return;
   }
   stableSelection=identity(ctx());
-  if(hostGenerating())turnState=newTurn(ctx(),'passive',stableSelection);
+  if(mvuScopeCurrent(ctx())&&hostGenerating())turnState=newTurn(ctx(),'passive',stableSelection);
   setupPanel();
   const e=tavern_events;
   const listen=(name,fn,last=false)=>{
@@ -9047,27 +9326,34 @@ function boot() {
     timer=setTimeout(()=>updateMode().catch(()=>{}),750);
   }
   for(const change of [e.PRESET_CHANGED,e.OAI_PRESET_CHANGED_AFTER,e.WORLDINFO_UPDATED,e.CHARACTER_EDITED,e.MAIN_API_CHANGED,e.CHATCOMPLETION_MODEL_CHANGED]){
-    listen(change,()=>{if(typeof RuleArchiveHost!=='undefined')RuleArchiveHost.invalidate();
+    listen(change,detail=>{if(typeof RuleArchiveHost!=='undefined')RuleArchiveHost.invalidate();
       if(testing||writing)return;
+      // Both native hosts save/reload the new character after CHAT_CREATED.
+      // Preserve only the still-pending creation witness, never authorization.
+      const fresh=change===e.CHARACTER_EDITED?ContextDiagnostic.captureNewChatRefresh(detail):null;
+      if(change===e.CHARACTER_EDITED||change===e.WORLDINFO_UPDATED)hideMvuUI();
       if(page!=='home')go('home');
       if(turnGate())invalidate(turnState);else invalidate();
+      if(fresh)ContextDiagnostic.restoreNewChatRefresh(fresh,detail);
       deferredMode();
     });
   }
   listen(e.CHAT_CHANGED,()=>{if(typeof RuleArchiveHost!=='undefined')RuleArchiveHost.invalidate();
     if(typeof TTDevice!=='undefined'&&isTauriHost())TTDevice.noteChatChanged();
-    Reader.reminder('');Desk.profileChanged(null);invalidate();
+    hideMvuUI();Reader.reminder('');Desk.profileChanged(null);invalidate(null);
     nativeStats=null;monitorKey=null;legacyKey=null;readOnlyKey=null;auditOnlyKey=null;
     el('story').hidden=true;el('story').textContent='';
     go('home');
     if(!testing) say('仅守护启用后的新回复');
-    deferredMode();
+    ContextDiagnostic.noteChatChanged();deferredMode();
   });
-  if(e.CHAT_LOADED)listen(e.CHAT_LOADED,()=>{void confirmReloadedQuarantine(ctx());ContextDiagnostic.wake(true)});
+  if(e.CHAT_CREATED)listen(e.CHAT_CREATED,()=>ContextDiagnostic.noteChatCreated());
+  if(e.CHAT_LOADED)listen(e.CHAT_LOADED,()=>{if(mvuScopeCurrent(ctx())||mvuCardSignal(ctx()))void confirmReloadedQuarantine(ctx());ContextDiagnostic.wake(true);deferredMode();});
   if(e.ONLINE_STATUS_CHANGED)listen(e.ONLINE_STATUS_CHANGED,()=>ContextDiagnostic.wake(true));
   listen(e.GENERATION_STARTED,start);
   listen(e.GENERATE_AFTER_DATA,prepare,true);
   listen(e.MESSAGE_RECEIVED,(id,type)=>{
+    if(!mvuScopeCurrent(ctx())){if(mvuCardSignal(ctx()))deferredMode();return;}
     if(testing||inRequest||!receivedType(type)||!Reader.single(ctx())||Reader.mode(ctx())==='off')return;
     if(page!=='home')go('home');
     const c=ctx(),m=c.chat[id];
@@ -9103,6 +9389,7 @@ function boot() {
   listen('mag_variable_initialized',variableReady);
   listen('mag_variable_initiailized',variableReady);
   listen(e.GENERATION_ENDED,()=>{
+    if(!mvuScopeCurrent(ctx())){deferredMode();return;}
     ContextDiagnostic.ended();
     if(testing||inRequest)return;
     if(!Reader.single(ctx())||Reader.mode(ctx())==='off'){if(turnState)invalidate(null);deferredMode();return;}
@@ -9113,7 +9400,7 @@ function boot() {
   });
   listen(e.GENERATION_STOPPED,()=>{
     if(testing||inRequest)return;
-    if(!Reader.single(ctx())||Reader.mode(ctx())==='off'){invalidate(null);deferredMode();return;}
+    if(!mvuScopeCurrent(ctx())||!Reader.single(ctx())||Reader.mode(ctx())==='off'){invalidate(null);deferredMode();return;}
     const c=ctx(),t=turnGate(c)?turnState:newTurn(c,'passive',stableSelection||identity(c));
     if(page!=='home')go('home');
     t.phase='stopped';invalidate(t);
@@ -9131,13 +9418,15 @@ function boot() {
     deferredMode();
   });
   listen(e.MESSAGE_SENT,()=>{
+    // Do not activate a missed new-chat default after an actual player send.
+    ContextDiagnostic.cancelNewChat();
     if(page!=='home')go('home');
     if(pending||flight)invalidate();
     else {if(!turnGate()&&!hostGenerating())stableSelection=identity(ctx());refreshUI();}
   });
   function background(){
     const c=ctx(),t=turnGate(c)?turnState:null;
-    if(!Reader.single(c)||Reader.mode(c)==='off'){if(t)invalidate(null);if(!rootDoc.hidden)deferredMode();return;}
+    if(!mvuScopeCurrent(c)||!Reader.single(c)||Reader.mode(c)==='off'){if(t)invalidate(null);if(!rootDoc.hidden)deferredMode();return;}
     if(rootDoc.hidden){
       if(page!=='home')go('home');
       if(t||pending||flight||generation||hostGenerating(c)){
@@ -9164,7 +9453,7 @@ function boot() {
     if(dead)return;window.removeEventListener('pagehide',disposeNative);
     dead=true;ContextDiagnostic.disposeAuto();if(typeof RuleArchiveHost!=='undefined')RuleArchiveHost.invalidate();invalidate();clearTimeout(timer);
     for(const off of detach.splice(0))try{off();}catch{};
-    Desk.dispose();drag?.dispose();composerEntry?.remove();rootDoc.removeEventListener('visibilitychange',background);host.remove();
+    Desk.dispose();drag?.dispose();removeComposerDock();rootDoc.removeEventListener('visibilitychange',background);host.remove();
   };
   window.addEventListener('pagehide',disposeNative,{once:true});
   deferredMode();

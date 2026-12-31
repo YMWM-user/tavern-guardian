@@ -61,7 +61,7 @@ function settingsUI(){
   const title=make('summary',null,'酒馆守护 · 原生 '+GUARD_VERSION);
   const desc=make('p','mg-native-desc','独立前端扩展，与旧版脚本二选一。不会自动修复、保存或请求模型。');
   const actions=make('div','mg-native-actions');
-  const open=make('button','menu_button','打开守护');open.type='button';open.addEventListener('click',openPanel);
+  const open=make('button','menu_button','打开守护');open.id='mvu-guard-native-open';open.type='button';open.hidden=true;open.addEventListener('click',openPanel);
   const label=make('label','checkbox_label');const check=document.createElement('input');check.type='checkbox';check.checked=getSettings().paused;check.addEventListener('change',()=>{
    saveSetting('paused',check.checked);
    if(check.checked){stop();announce('已暂停。');}else start();
@@ -77,10 +77,11 @@ function settingsUI(){
 function addMenu(){
  const menu=document.getElementById('extensionsMenu');if(!menu||menuNode)return;
  if(document.getElementById(ENTRY_ID))return;
- const btn=make('button','list-group-item flex-container interactable','酒馆守护（原生）');btn.type='button';btn.id=ENTRY_ID;btn.setAttribute('aria-label','打开酒馆守护原生扩展');
+ const btn=make('button','list-group-item flex-container interactable','酒馆守护（原生）');btn.type='button';btn.id=ENTRY_ID;btn.hidden=true;btn.setAttribute('aria-label','打开酒馆守护原生扩展');
  btn.addEventListener('click',openPanel);menu.append(btn);menuNode=btn;
 }
 function stop(){
+  if(menuNode)menuNode.hidden=true;const open=settingsNode?.querySelector('#mvu-guard-native-open');if(open)open.hidden=true;
   const guard=instance;instance=null;
   try{guard?.dispose();}finally{owner=null;}
 }
@@ -98,7 +99,7 @@ function start(){
     return true;
   }catch(e){console.error('Guard startup failed',e.name,e.message);announce('启动失败，请检查扩展环境后刷新。');return false;}
 }
-function openPanel(){if(start())instance.open();}
+function openPanel(){if(start()&&owner?.dataset.mvuGuardScope==='mvu')instance.open();}
 export function activate(){
   if(active)return;
   active=true;settingsUI();addMenu();start();

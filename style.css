@@ -6,6 +6,7 @@
 #mvu-guard-native-settings .mg-native-actions{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;align-items:center}
 #mvu-guard-native-settings button{min-height:44px}
 #mvu-guard-native-entry{display:flex;gap:.5em;align-items:center;width:100%;text-align:left;min-height:44px;cursor:pointer;font:inherit;color:inherit}
+#mvu-guard-native-entry[hidden],#mvu-guard-native-open[hidden]{display:none!important}
 #mvu-guard-native-entry:focus-visible,#mvu-guard-native-settings button:focus-visible{outline:2px solid #77d8bf;outline-offset:2px}
 
 /* A real composer row, not a fixed overlay. Only the extension owns this element. */
@@ -16,3 +17,10 @@
 #mvu-guard-composer-entry:focus-visible{outline:2px solid #86e8ca;outline-offset:2px}
 
 #mvu-guard-composer-entry[data-dock="tools"]{flex:0 0 auto;margin:0;padding:3px 8px;min-height:30px;font-size:12px;border-radius:8px;align-self:center}
+
+
+/* TT's native composer wraps full-width tool rows before order-25 input. */
+#mvu-guard-composer-dock{display:flex;align-items:center;justify-content:center;flex:0 0 100%;width:100%;max-width:100%;min-width:0;order:1;box-sizing:border-box;padding:3px 0;gap:5px}
+#mvu-guard-composer-dock[hidden],#mvu-guard-composer-dock:empty{display:none!important}
+#mvu-guard-composer-entry[data-dock="tt-native"]{flex:0 0 auto;margin:0;padding:3px 8px;min-height:30px;font-size:12px;border-radius:8px}
+#mvu-guard-composer-entry[data-dock="tools"],#mvu-guard-composer-entry[data-dock="tt-native"]{max-width:100%;overflow:hidden;text-overflow:ellipsis}
