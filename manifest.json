@@ -1,5 +1,5 @@
 {
-  "display_name": "酒馆守护 · 0.3.15 RC",
+  "display_name": "酒馆守护 · 0.4.0 RC · 综合加固版",
   "loading_order": 150,
   "requires": [],
   "optional": [],
@@ -7,7 +7,7 @@
   "js": "index.js",
   "css": "style.css",
   "author": "酒馆守护助手项目",
-  "version": "0.3.15",
+  "version": "0.4.0",
   "hooks": {
     "activate": "activate",
     "disable": "deactivate",
