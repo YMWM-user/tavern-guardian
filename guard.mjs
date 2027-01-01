@@ -2,7 +2,7 @@ import {reviewFindings} from './evidence.mjs';
 export const GUARD_VERSION="0.4.0";
 export function mountGuard({menu,allowed:hostAllowed}){
 const VERSION=GUARD_VERSION;
-const PANEL="<style>:host{all:initial;position:fixed;right:max(10px,env(safe-area-inset-right));top:clamp(8px,78vh,calc(100vh - 110px));top:clamp(8px,78dvh,calc(100dvh - 110px));z-index:9998;--ui:\"Noto Sans SC\",\"PingFang SC\",\"Microsoft YaHei UI\",\"Microsoft YaHei\",\"MiSans\",\"HarmonyOS Sans SC\",\"Noto Sans CJK SC\",system-ui,sans-serif;--book:\"Noto Serif SC\",\"Songti SC\",\"Source Han Serif SC\",\"Noto Serif CJK SC\",\"STSong\",serif;font:14px/1.55 var(--ui);color:#f2f6fa;--muted:#acb9c7;--mint:#86e8ca;--signal:var(--mint);--bg:#141c26;--line:#ffffff17;color-scheme:dark;letter-spacing:normal;-webkit-text-size-adjust:100%;font-variant-numeric:tabular-nums}\r\n:host([data-tone=\"warn\"]){--signal:#ffd08b}:host([data-tone=\"busy\"]),:host([data-tone=\"idle\"]){--signal:#acd4ff}\r\n:host([hidden]),[hidden]{display:none!important}*{box-sizing:border-box}\r\nbutton,input,textarea{font:inherit;color:inherit;cursor:pointer;margin:0;touch-action:manipulation}\r\nbutton{padding:0;border:0;background:none;transition:background-color .15s,color .15s}\r\nbutton:disabled{opacity:.55;cursor:default}button:focus-visible,textarea:focus-visible,input:not([type=text]):focus-visible{outline:2px solid var(--mint);outline-offset:2px}\r\nbutton:active:enabled{background-color:#ffffff12}\r\nsvg:not(.scape){display:block;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;width:21px;height:21px;flex-shrink:0;pointer-events:none}\r\n#open{display:flex;align-items:center;gap:8px;min-height:40px;border:1px solid #ffffff25;border-radius:28px;padding:8px 15px;font-weight:700;font-size:13px;background:#141c26f7;box-shadow:0 5px 18px #0004;letter-spacing:.05em;white-space:nowrap}\r\ni{border-radius:50%;width:8px;height:8px;background:var(--signal);box-shadow:0 0 9px var(--signal)}\r\n#sheet{width:min(378px,calc(100vw - 24px));max-height:min(86vh,666px);max-height:min(86dvh,666px);overflow:auto;overscroll-behavior:contain;position:fixed;right:max(12px,env(safe-area-inset-right));top:50vh;top:50dvh;transform:translateY(-50%);touch-action:pan-y;border:1px solid #ffffff25;background:var(--bg);border-radius:23px;box-shadow:0 14px 55px #0006,0 2px 8px #0003;padding:0 16px 16px;text-align:left;scrollbar-width:thin;scrollbar-color:#455264 transparent;overflow-wrap:anywhere}\r\n#grip,#open{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}\r\n#grip:active,#open:active{cursor:grabbing}\r\n#grip{position:sticky;top:0;z-index:1;background:var(--bg);display:flex;align-items:center;height:61px;gap:9px;padding:0 2px}\r\n#back:not([hidden])+#mark{display:none}\r\n#grip #mark{color:var(--mint);width:24px;height:24px}\r\nh2{font-size:18px;line-height:1.35;font-weight:650;margin:0}\r\n#dismiss,#back{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;color:var(--muted)}\r\n#dismiss{margin:0 -9px 0 auto}#back{margin:0 -6px 0 -11px}\r\n.sky{position:relative;isolation:isolate;overflow:hidden;border:1px solid #defbff1f;border-radius:16px;background:#163638}\r\n.scape{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-2}\r\n.headline strong{font-weight:650}\r\n.headline svg{color:var(--signal);width:23px;height:23px}\r\n.headline circle{fill:currentColor;stroke:none}\r\n.headline path{stroke:#133334;stroke-width:2.5}\r\n#attention,#idleTick,:host(:not([data-tone=\"ok\"])) #okTick{display:none}\r\n:host([data-tone=\"warn\"]) #attention,:host([data-tone=\"busy\"]) #idleTick,:host([data-tone=\"idle\"]) #idleTick{display:block}\r\n#apiDiagnostic,#explanation,#differences{font-size:13px;line-height:1.6;white-space:pre-line;padding:12px 13px;margin-top:10px;border-radius:12px;background:#ffffff08;color:#d3dee8}\r\n#differences,:host([data-tone=\"warn\"]) #explanation{background:#efac4512;color:#ffda9d}\r\n.switch{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;min-height:39px;margin:11px 4px 0}\r\n#toggleLabel,b{font-size:15px;font-weight:600;line-height:1.5}\r\ninput:not([type=text]){appearance:none;-webkit-appearance:none;flex-shrink:0;width:42px;height:24px;background:#475568;border-radius:20px;padding:3px;border:none}\r\ninput:not([type=text]):before{content:\"\";display:block;background:#f5fbff;width:18px;height:18px;border-radius:50%;transition:transform .16s}\r\ninput:not([type=text]):checked{background:var(--mint)}input:not([type=text]):checked:before{background:#143b36;transform:translateX(18px)}\r\np,.row small{font-size:13px;line-height:1.55;color:var(--muted);margin:0}\r\n#explain{margin:0 4px 17px;text-wrap:pretty}\r\n.menu,#statRows,.group{background:#1c2734;border:1px solid #ffffff0c;border-radius:15px;overflow:hidden}\r\n.row{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:13px 12px;position:relative;min-height:69px}\r\n.row+.row:before{content:'';height:1px;position:absolute;right:14px;top:0;left:58px;background:var(--line)}\r\n.icon{color:#86e8ca;background:#73d7bd13;border-radius:11px;width:36px;height:36px;display:grid;place-items:center;flex-shrink:0}\r\n#export .icon{color:#b6bcff;background:#aba4ff19}\r\n.row .arr{width:16px;height:16px;color:#91a2b6;margin-left:auto}\r\n.row small{display:block;font-size:12.5px;margin-top:2px}\r\n.minor,.primary{min-height:42px;border-radius:11px;display:flex;align-items:center;gap:7px;justify-content:center;width:100%;font-weight:600}\r\n.minor{border:1px solid #ffffff2b;color:var(--mint);margin-top:10px}\r\n.primary{background:var(--mint);color:#0b3330;margin-top:14px}\r\n#intro{margin:0 2px 14px}\r\n#privacy,#copied,.note{font-size:13px;margin:12px 2px 0;line-height:1.6;color:var(--muted);white-space:pre-line}\r\n#copied{color:var(--mint)}\r\n#results h3{margin:0 0 9px;font-size:16px;font-weight:600;color:var(--mint)}\r\n#results h3.warning{color:#ffcd87}\r\n#results .issue{color:#ffdaa1;white-space:pre-line;background:#ffbe630d;border-radius:12px;padding:11px 13px;font-size:13px;line-height:1.65;margin-top:10px}\r\n.pair{display:flex;align-items:baseline;justify-content:space-between;gap:15px;padding:11px 1px;margin:0 14px;color:#c9d4de;font-size:13px}\r\n.pair+.pair{border-top:1px solid var(--line)}\r\n.pair strong{font-weight:600;color:white;font-size:14px;text-align:right}\r\ntextarea{width:100%;font:12px/1.6 monospace;border:1px solid var(--line);overflow-wrap:anywhere;border-radius:8px;background:#101721;padding:10px;margin-top:10px;cursor:text}\r\n@media(hover:hover){button:hover:enabled{background-color:#ffffff08}#dismiss:hover,#back:hover{color:white}.primary:hover:enabled{background-color:#9cf5d9}#open:hover{background-color:#223144}}\r\n@media(max-width:370px){#sheet{padding:0 11px 11px}.row{gap:9px;padding:12px 9px}.row small{font-size:12px}.message{padding-left:13px}.headline{font-size:19px}.sky:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#132a3650,transparent);z-index:-1}}\r\n@media(max-height:530px){#sheet{max-height:91vh}#grip{height:50px}}\r\n@media(prefers-reduced-motion:reduce){input:not([type=text]):before,button{transition:none}}\r\n\r\n.tools2,.fixhead,.editor,.editval{display:flex;align-items:center;justify-content:space-between;gap:10px}\r\n.tools2 button,.editor button,.fixhead button{min-height:40px;padding:6px 12px;background:#253446;color:#cae1ef;border-radius:11px;font-size:13px;flex-shrink:0}\r\n.tools2 button{flex:1;margin-top:12px;font-weight:600}\r\n#desk h3{font-size:15px;margin:16px 0 4px}\r\n#desk button{cursor:pointer}#desk .guide{margin:4px 2px 12px;color:#c2d1db}\r\n#desk .primary,.editor,.aid{margin-top:14px}.aid{border-top:1px solid var(--line);padding-top:12px}\r\n.fixrow{padding:12px 14px;background:#1d2b3a;border-radius:15px;margin:10px 0}\r\n.fixhead{font-size:13px}.fixhead button{min-height:35px;padding:4px 10px;color:#f2c287}\r\n.fixhead label,.risk{display:flex;align-items:center;gap:9px;cursor:pointer}\r\n#desk input[type=checkbox]{appearance:auto;-webkit-appearance:checkbox;width:19px;height:19px;border-radius:5px;accent-color:var(--mint);padding:0}\r\n#desk input[type=checkbox]:before{display:none}#desk b{font-size:14px}\r\n#desk input[type=text],#desk select{appearance:auto;display:block;border:1px solid #ffffff28;background:#111b25;color:#eef6ff;border-radius:9px;padding:9px;font:inherit;width:100%;min-width:0;max-width:100%;min-height:40px;cursor:auto;user-select:text}\r\n#desk .editval{margin-top:9px;font-size:13px;color:#bdcdda}.editval input,.editval select{flex:1}\r\n#desk .tag{display:block;margin:14px 0;font-size:13px;color:#c4d9e3}#desk .tag input{margin-top:6px}\r\n#desk pre{white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-height:24vh;background:#0e1720;padding:12px;border-radius:12px;font:inherit;font-size:13px;line-height:1.65;color:#cedde5;user-select:text}\r\n#deskNotice,.risk{margin-top:10px;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.55;background:#4c3928;color:#ffd48c}\r\n.fixrow p{margin-top:4px}\r\n\r\n.vm-top,.vm-head,.vm-nav{display:flex;align-items:center;justify-content:space-between;gap:8px}\r\n.vm-top{margin:0 2px 12px;color:var(--mint)}\r\n.vm-top span,.vm-head small{font-size:12px;color:var(--muted);flex:none}\r\n.vm-note,#vmError{color:#ffd08b;font-size:13px;margin-bottom:10px}\r\n.vm-nav{gap:4px;margin:10px 0;padding:3px;border-radius:12px;background:#0e161f}\r\n.vm-nav button{flex:1;border-radius:9px;font-size:13px;min-height:36px;color:#aebed0}\r\n.vm-nav [aria-pressed=true]{color:var(--mint);background:#203f42;font-weight:650}\r\n#desk #vmSearch:focus,#desk #vmValue:focus{outline:1px solid var(--mint)}\r\n#desk #vmGroup{font-size:13px;background:#1b2836;border-color:transparent}\r\n.vm-section{margin-top:13px;background:#1b2734;border-radius:16px;overflow:hidden}\r\n.vm-head{padding:12px 14px;background:#223242;color:#cde0f1}\r\n.vm-item{display:grid;grid-template-columns:minmax(60px,1fr) minmax(0,1.5fr) auto;align-items:center;width:100%;min-height:47px;padding:10px 13px;gap:9px;text-align:left;font-size:13px;color:#bccbd8}\r\n.vm-item+.vm-item{border-top:1px solid var(--line)}\r\n.vm-item strong{color:#f0f6fc;text-align:right;font-weight:500;overflow-wrap:anywhere}\r\n.vm-item small{font-size:12px;color:#a2b2c4}\r\n.vm-item small:last-child{line-height:1.2}\r\n.vm-item[data-draft=true]{background:#203b3d}\r\n.vm-item[data-draft=true] :is(strong,small){color:var(--mint)}\r\n.vm-item:not([data-draft=true]) small:only-of-type{font-size:12px}\r\n.vm-bar{position:sticky;bottom:-16px;background:linear-gradient(transparent,var(--bg) 22%);padding:1px 0 15px}\r\n.vm-detail{border-radius:16px;background:#1d2b3a;padding:16px;user-select:text}\r\n.vm-detail strong{display:block;font-size:19px;color:var(--mint)}\r\n.vm-detail small{display:block;color:var(--muted);margin:12px 0 3px}\r\n.vm-detail div{white-space:pre-wrap;max-height:32vh;overflow:auto}\r\n#desk #vmValue{font-size:16px}\r\n\r\n#desk .tag-entry{display:flex;align-items:stretch;gap:6px;margin-top:6px}\r\n#desk .tag-entry input{flex:1;margin:0}\r\n.tag-toggle{width:44px;flex:none;background:#253446;border-radius:9px;color:var(--mint);font-size:18px}\r\n.tag-list{border:1px solid var(--line);border-radius:10px;padding:8px;margin-top:5px;max-height:25vh;overflow:auto;background:#182431}\r\n.tag-choice{display:flex;align-items:center;gap:10px;min-height:36px}\r\n.tag-choice input:disabled+span{opacity:.55}\r\n#desk .tag-choice input{margin:0}\r\n#desk details{margin:10px 0;color:#c4d9e3;font-size:13px}\r\n#desk details summary{cursor:pointer;min-height:36px;line-height:36px}\r\n.analysis-fields{max-height:20vh;overflow:auto;padding:6px;background:#111b25}\r\n\r\n\r\n/* Shared controls */\r\n:host{--bg:#111923;--surface:#192633;--surface-top:#223342;--line:#9ab6c51f;--muted:#b1bfcd;--mint:#8de9ce;--amber:#ffd092;color:#eef5f8}\r\n#sheet{width:min(394px,calc(100vw - 24px));border-color:#9cb1c737;border-radius:24px;box-shadow:0 12px 36px #0006;padding:0 16px 16px}\r\n#back,#dismiss{width:44px;height:44px;flex:none;border-radius:12px}\r\n#open{min-height:44px;border-color:#8de9ce42;background:#14222d;color:#dffbf3;box-shadow:0 4px 14px #0004}\r\n.tools2{gap:8px;align-items:stretch}\r\n.tools2 button{flex:1 1 0;min-height:44px;min-width:0;overflow-wrap:anywhere;margin-top:11px;border:1px solid #8de9ce38;border-radius:12px;background:#1c2d37;color:#d5f3ec}\r\n.control-card{margin-top:12px;border:1px solid var(--line);border-radius:14px;background:#182531;padding:8px 12px}\r\n.control-card .switch{margin:0;min-height:44px}\r\n.control-card #explain{margin:1px 0 5px}\r\n.control-card #toggleLabel{font-size:14px}\r\n.section-label{display:flex;align-items:center;gap:8px;color:#b3c4d1;font-size:12px;line-height:1.4;font-weight:650;letter-spacing:.05em;margin:14px 1px 7px}\r\n.section-label:after{content:\"\";height:1px;background:var(--line);flex:1}\r\n.menu,#statRows,.group{background:var(--surface);border:1px solid var(--line);border-radius:14px}\r\n.row{min-height:65px;padding:12px;gap:10px}\r\n.row small{color:#b1c2cf}\r\n.icon{border:1px solid #8de9ce26;border-radius:10px;background:#1f3940}\r\n#export .icon{border-color:#b6bcff29;background:#282f46}\r\n.minor,.primary{min-height:44px;padding:9px 12px;border-radius:11px;line-height:1.35;text-align:center}\r\n.minor{border-color:#8daec544;background:#192835;color:#c2e7de}\r\n.primary{background:#8de9ce;color:#0b302b;border:1px solid #a6f3de;font-weight:700}\r\n#confirmAI{background:#f3c58c;color:#3b2919;border-color:#ffd6a2}\r\n.risk+#applyFix{background:#f3c58c;color:#3b2919;border-color:#ffd6a2}\r\n#vmDrop{color:#ffd092;border-color:#c9955c62}\r\n#restoreIgnored{color:#eac78e;border-color:#be985e52}\r\n#desk .guide{color:#c7d5df;line-height:1.6;margin:3px 1px 11px}\r\n#desk .tag{display:block;margin:13px 0;font-size:13px;color:#d7e4ec}\r\n#desk .tag>label{font-weight:650}\r\n#desk input[type=text],#desk select{min-height:44px;border-color:#a4b9c93b;background:#101b25;border-radius:11px;padding:10px 11px;color:#f0f6fa}\r\n#desk input[type=text]{cursor:text}\r\n#desk input[type=text]::placeholder{color:#91a3b4;opacity:1}\r\n#desk .scope-state{display:flex;align-items:flex-start;gap:8px;margin:10px 0 12px;padding:10px;background:#172932;border:1px solid #8de9ce2c;border-radius:12px;line-height:1.5;color:#cfe2e6}\r\n.scope-pill{flex:none;display:inline-block;border-radius:99px;padding:4px 8px;line-height:1.2;font-weight:650;font-size:11.5px;white-space:nowrap}\r\n.scope-pill.auto{color:#a6f1dc;background:#203e40;border:1px solid #8de9ce42}\r\n.scope-pill.custom{color:#ffdda8;background:#453627;border:1px solid #d7a96c52}\r\n#scopeMode>span:last-child{min-width:0;overflow-wrap:anywhere}\r\n#scopeSources{border-left:2px solid #6ba99a;padding:5px 9px;margin:2px 0 12px;color:#c2d5de}\r\n#range{border-top:1px solid var(--line);padding-top:9px;margin:12px 0 6px;color:#d0e7e2;font-weight:600}\r\n#desk pre{background:#0d1821;border:1px solid #8fa9bd25;border-radius:11px;margin:6px 0 10px;padding:12px;line-height:1.65;color:#e0eaf0}\r\n#desk .tag-entry{gap:7px}\r\n.tag-toggle{width:44px;min-height:44px;background:#223641;border:1px solid #8de9ce37;border-radius:11px;color:#a3f0db}\r\n.tag-toggle[aria-expanded=true]{background:#25464a;border-color:#8de9ce7a}\r\n.tag-list{border-color:#8de9ce25;border-radius:12px;background:#1a2b36;padding:8px 10px}\r\n.tag-list>p{padding-bottom:6px;border-bottom:1px solid var(--line)}\r\n.tag-choice{min-height:44px;padding:3px 0;color:#d2e1e9}\r\n#desk input[type=checkbox]{width:21px;height:21px}\r\n#desk details{border:1px solid var(--line);border-radius:11px;padding:0 10px;background:#172530;color:#d4e3e8}\r\n#desk details summary{min-height:44px;line-height:1.45;padding:12px 2px;cursor:pointer}\r\n#desk details p{padding-bottom:6px}\r\n.fixrow{padding:11px 13px;border:1px solid #a8bfce25;border-radius:14px;background:#1a2936}\r\n.fixhead{min-height:44px;gap:9px}\r\n.fixhead label{min-width:0;min-height:44px;flex:1;overflow-wrap:anywhere}\r\n.fixhead b{overflow-wrap:anywhere}\r\n.fixhead button{min-width:44px;min-height:44px;background:#243341;border:1px solid #bca17b2b;color:#f5cb92}\r\n#desk .editval{min-height:44px;align-items:center}\r\n.fixrow p{color:#c4d3df}\r\n.aid{border:1px solid var(--line);background:#182731;border-radius:13px;padding:11px 12px}\r\n.aid p{color:#c2d2dd}\r\n.analysis-info,.analysis-risk{padding:12px;border:1px solid var(--line);border-radius:13px;background:#192a35;margin:5px 0 11px}\r\n.analysis-info .section-label,.analysis-risk .section-label{margin:0 0 8px}\r\n.analysis-info .guide{margin-bottom:9px}\r\n.analysis-info details{margin:6px 0 0;background:#121f2a}\r\n.analysis-risk{background:#322a23;border-color:#daa86549;color:#f7d6a8}\r\n.analysis-risk p,.analysis-risk .section-label{color:#f0d2aa}\r\n.analysis-risk .section-label:after{background:#daa86539}\r\n.analysis-fields{max-height:20vh;background:#121f2a;padding:7px 8px;border-top:1px solid var(--line)}\r\n#deskNotice,.risk{background:#362b22;border:1px solid #daa15d63;color:#ffdbac}\r\n.risk{min-height:44px}\r\n.vm-top{margin:4px 1px 11px;gap:8px;color:#d4f5eb}\r\n.vm-top b{min-width:0;overflow-wrap:anywhere}\r\n.vm-top span{padding:4px 8px;color:#b8d8d5;border-radius:99px;background:#213640;border:1px solid #8de9ce29}\r\n.vm-nav{border:1px solid var(--line);background:#131f29;gap:3px;padding:3px}\r\n.vm-nav button{min-height:44px;min-width:0;padding:3px;overflow-wrap:anywhere;font-size:12.5px}\r\n.vm-nav [aria-pressed=true]{color:#b5f8e4;background:#244448;border:1px solid #8de9ce56}\r\n#desk #vmGroup{background:#192c37;border-color:#a4b9c934}\r\n.vm-section{border:1px solid var(--line);border-radius:14px;background:#192733}\r\n.vm-head{padding:11px 13px;background:#223441;border-bottom:1px solid #9bbdcb1d;color:#d3e2eb}\r\n.vm-head b{min-width:0;overflow-wrap:anywhere}\r\n.vm-head small{color:#a9bdcb}\r\n.vm-item{min-height:47px;padding:10px 13px;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) auto}\r\n.vm-item>span{min-width:0;overflow-wrap:anywhere}\r\n.vm-item small:last-child{color:#a9c4d2}\r\n.vm-item[data-draft=true]{background:#203a3e}\r\n.vm-item[data-draft=true] small:last-child{padding:3px 5px;border-radius:99px;background:#2a5050;color:#b1f4e1}\r\n.vm-detail{border:1px solid #8de9ce2a;background:#1a2b36;border-radius:14px}\r\n.vm-bar{bottom:-16px;background:var(--bg);padding:4px 0 14px}\r\n:where(button,input,select,textarea,summary):focus-visible{outline:2px solid #a2f0da!important;outline-offset:2px}\r\nbutton,input:not([type=text]):before{transition:none}\r\n@media(hover:hover){\r\n .minor:hover:enabled,.tag-toggle:hover:enabled{background:#253d46;border-color:#8de9ce70}\r\n .primary:hover:enabled{background:#a6f1dc}\r\n #confirmAI:hover:enabled,.risk+#applyFix:hover:enabled{background:#ffdbaa}\r\n .row:hover:enabled,.vm-item:hover:enabled{background:#20323f}\r\n}\r\n@media(max-width:370px){\r\n #sheet{padding:0 11px 11px}\r\n #grip{height:59px;margin-bottom:7px}\r\n .row{padding:10px 9px}\r\n .tools2 button{padding:7px 7px;font-size:12px;line-height:1.3}\r\n .vm-nav{gap:2px}\r\n .vm-nav button{font-size:12px}\r\n #desk .scope-state{padding:9px;gap:6px}\r\n .scope-pill{padding:4px 6px;font-size:11px}\r\n .vm-item{gap:6px;padding:9px 10px}\r\n .vm-bar{bottom:-11px;padding-bottom:10px}\r\n}\r\n@media(max-height:530px){#grip{height:54px}}\r\n\r\n.control-card .float-setting{margin-top:5px;padding-top:4px;border-top:1px solid var(--line)}\r\n.control-card .float-setting span{font-size:14px;font-weight:650}\r\n#floatExplain{margin:1px 0 5px}\r\n#open[data-compact=true]{position:fixed!important;left:auto!important;right:0!important;top:clamp(8px,70vh,calc(100vh - 52px))!important;top:clamp(8px,70dvh,calc(100dvh - 52px))!important;bottom:auto!important;transform:none!important;box-sizing:border-box;width:44px;height:44px;min-height:44px;padding:3px 2px;gap:2px;flex-direction:column;justify-content:center;border-radius:12px 0 0 12px;font-size:10px;letter-spacing:0;cursor:pointer}\r\n#open[data-compact=true] i{width:6px;height:6px}\r\n\r\n#options{display:grid;place-items:center;margin-left:auto;min-width:44px;min-height:44px;color:#b1bfcd}\r\n#grip #options:not([hidden])+#dismiss{margin-left:-7px}\r\n#policy{padding:10px 14px;margin-top:10px}\r\n#policy label,.check-type{display:flex;min-height:48px;align-items:center;justify-content:space-between;gap:8px}\r\n#policy select,#minChars{font:inherit;max-width:58%;min-height:44px;border:1px solid #455562;color:#e4f4fa;background:#111e2a;border-radius:10px;padding:0 9px}\r\n#copyNote,#modeHint,.check-type+p{font-size:13px;color:var(--muted);margin:6px 0}\r\n:host([data-hard=true]) #quality{color:#ffbdb8;border-color:#d6898059;background:#392429}\r\n:host([data-hard=true]) #open i{background:#ff827a}\r\n#quality[data-quiet=true]{color:#bacbdb;background:#192835;border-color:#8daec544}\r\n#readerText,.evidence{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.8;user-select:text;cursor:text}\r\n.evidence{font-size:13px;color:#cbd7de}\r\n#desk .check-type input[type=checkbox]{width:20px;height:20px;accent-color:var(--mint)}\r\n#sheet .actionlink{min-height:44px;width:100%;color:var(--mint)}\r\n#open{min-height:44px}\r\n\r\n#desk #diag{color:#c3d6e2;font-size:13px;line-height:1.65;margin:0 1px 12px}\r\n#desk .readerChecks{padding:4px 14px 9px;margin-bottom:12px}\r\n.readerChecks .check-type+.check-type{border-top:1px solid var(--line)}\r\n#desk .readerChecks+p,#desk #resetTypes+p{margin:16px 1px 4px;color:var(--muted);font-size:13px}\r\n#modeHint:empty{display:none}\r\n\r\n/* A single horizon, followed by actions and a quieter navigation list. */\r\n:host{--shore:#112d3c;--bg:#0f1925;--line:#a9c9ed22;--signal:#8df2d2}\r\n:host([data-tone=idle]),:host([data-tone=busy]){--signal:#b6d5ff}\r\n:host([data-tone=warn]){--shore:#352930;--signal:#ffd08b}\r\n:host([data-hard=true]){--signal:#ffaaa1}\r\n#sheet{padding:0 16px 14px;border-color:#a1c4ed36;box-shadow:0 20px 56px #040c1b66,0 2px 4px #09111b44;line-break:strict}\r\n#grip{height:61px;gap:7px;margin:0 -1px 3px;border:none}\r\n#grip h2{min-width:0;font-size:17px;letter-spacing:.025em;font-weight:650}\r\n#grip #mark{width:23px;height:23px}\r\n#version{font-size:11.5px;color:#a4b6cb;line-height:1.4;margin-top:3px}\r\n#options,#dismiss,#back{border-radius:50%;color:#b2c3d8}\r\n#options svg,#dismiss svg{width:20px;height:20px}\r\n#grip #options:not([hidden])+#dismiss{margin-left:-10px}\r\n.sky{border-radius:17px;border:1px solid #c7f4ff28;background:linear-gradient(90deg,var(--shore) 28%,#172d49);box-shadow:inset 0 1px #d3eaff06}\r\n.scape{top:auto;bottom:0;left:auto;right:0;height:auto;width:100%;max-height:100%;mask-image:linear-gradient(transparent,#000 13%)}\r\n.message{min-height:clamp(112px,36vw,144px);padding:16px 0 16px 18px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;width:66%;text-shadow:0 1px 4px #06192966}\r\n#floor{font-size:12px;line-height:1.5;font-weight:500;letter-spacing:.035em;color:#c3d8e5}\r\n.headline{display:flex;align-items:center;gap:7px;font-size:clamp(18px,5.35vw,22px);line-height:1.36;letter-spacing:.01em;margin:6px 0}\r\n.headline strong{font-weight:670;text-wrap:balance}\r\n.headline svg{height:1em;width:1em}\r\n#context{font-size:13px;color:#d1e4ec;line-height:1.6;text-wrap:balance}\r\n#readTools{gap:10px;margin:13px 0 0}\r\n#readTools button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;margin:0;font-size:14px;font-weight:600;border-radius:13px}\r\n#readTools svg,#copyFull svg{width:18px;height:18px}\r\n#readBody{background:#8de9ce;color:#0b302b;border-color:transparent}\r\n#copyBody{background:#203044;color:#e1edf7;border-color:#a9cdf026}\r\n.routes{background:#182634;border-radius:15px;border:1px solid var(--line);margin-top:13px;overflow:hidden}\r\n.route{display:flex;align-items:center;gap:10px;width:100%;position:relative;min-height:50px;padding:7px 14px;color:#e0ebf5;cursor:pointer;font-weight:510;text-align:left;font-size:14px;list-style:none}\r\n.route::-webkit-details-marker{display:none}\r\n.route>svg{width:19px;height:19px;color:#a6c1d9}\r\n#manager svg{color:#8de9ce}\r\n.route small{min-width:0;max-width:41%;margin-left:auto;color:#b1c5da;font-size:12px;font-weight:425;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\r\n.route:after,#quality:after,#fix:after{content:\"\";flex:none;width:7px;height:7px;margin:0 2px 0 auto;border:solid currentColor;border-width:1.6px 1.6px 0 0;transform:rotate(45deg)}\r\n.route:after{color:#8ba4bd}\r\n.route small:empty{display:none}\r\n#tags:after,#more summary:after{margin-left:1px}\r\n.route:not([hidden])~#tags:before,.route:not([hidden])~#more summary:before{content:\"\";position:absolute;height:1px;top:0;left:42px;right:14px;background:var(--line)}\r\n#more summary:after{transform:rotate(135deg) translate(-1px,1px)}\r\n#more[open] summary:after{transform:rotate(-45deg) translate(-1px,1px)}\r\n#more[open]{padding:0 11px 12px;background:#141f2d}\r\n#more[open] summary{padding-inline:3px}\r\n#more[open] summary:before{left:-11px;right:-11px}\r\n#more .control-card{margin-top:0}\r\n#more .menu:has(>button:not([hidden])){margin-top:8px}\r\n#more .menu:not(:has(>button:not([hidden]))){display:none}\r\n#policy select,#minChars{padding:0 10px;font-size:14px}\r\n#policy label+label{margin-top:4px}\r\n#modeSummary{color:#a1e7d4}\r\n#quality,#fix{display:flex;align-items:center;min-height:50px;width:100%;margin-top:11px;padding:11px 16px;background:#ffd49b;color:#3b2815;font-weight:650;font-size:14px;border-radius:13px;line-height:1.45;text-align:left}\r\n#quality:not([data-quiet=true]):has(~#fix:not([hidden])){background:#362d26;color:#ffda9d}\r\n#home #differences:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 14px;background:#232a34;color:#c2cfdf}\r\n#differences span{min-width:0}\r\n#differences b{color:#e6eef8;margin-left:4px}\r\n#differences span:last-child b{color:#ffda9d}\r\n#copyNote{color:var(--mint);text-align:center}\r\n#desk .guide{line-height:1.75}\r\n#desk .evidence{color:#d1dfec;font-size:14px;line-height:1.8;margin-top:8px}\r\n#desk .fixrow{padding:14px}\r\n#desk .fixrow>b{font-weight:650;color:#ffda9d;font-size:16px}\r\n#desk .fixrow .tools2 button{margin-top:14px}\r\n#desk .fixrow [data-once]{color:var(--mint);background:#203c42}\r\n#desk .fixrow [data-mute]{color:#c2d2e1;background:#233342}\r\n#desk .check-type input[type=checkbox]{appearance:none;-webkit-appearance:none;background:#42596b;border-radius:20px;padding:3px;width:38px;height:22px}\r\n#desk .check-type input:before{display:block;width:16px;height:16px}\r\n#desk .check-type input:checked{background:var(--mint)}\r\n#desk .check-type input:checked:before{transform:translateX(16px)}\r\n#desk .check-type{font-weight:480}\r\n.readingBar{display:flex;align-items:center;gap:3px;margin:0 0 9px}\r\n.readingBar span{font-size:13px;color:#b7c8db;margin-right:auto}\r\n.readingBar button{height:44px;min-width:44px;color:#d4e6ef;font-weight:550;background:#1a2a39;border-radius:9px}\r\n#face{font-size:13px;min-width:50px}\r\n#readerText{font:450 17px/1.84 var(--book);letter-spacing:.025em;color:#eff3eb;background:#172736;border:1px solid var(--line);padding:16px 17px;border-radius:15px;max-height:min(49vh,390px);overflow:auto;scrollbar-width:thin;cursor:text}\r\n#readerText[data-face=sans]{font-family:var(--ui);font-weight:400;line-height:1.78}\r\n#desk #excerpt{font:450 15px/1.85 var(--book)}\r\n#desk #copyFull,#desk #copyRescue{min-height:48px}\r\n#desk #rescueText{white-space:pre-wrap;overflow-wrap:anywhere;max-height:min(44vh,390px);overflow:auto;margin:9px 0;padding:14px 15px;line-height:1.8;user-select:text;cursor:text;border:1px solid var(--line);border-radius:13px;background:#172736;color:#eff3eb;font-family:var(--book)}\r\n#desk #rescueStatus{font-size:13px;line-height:1.6;color:#a7e6d7;margin:10px 1px}\r\n#desk #rescueSummary{font-size:13px;line-height:1.6;color:var(--muted);margin:8px 1px}\r\n#desk .vm-item{font-size:14px}\r\n#sheet :is(button,summary):focus-visible{outline-offset:-3px}\r\n@media(hover:hover){.route:hover,.readingBar button:hover:enabled{background:#2c4154}#readBody:hover{background:#a6f1dc}#copyBody:hover{background:#2b3d52}}\r\n@media(max-width:365px){\r\n #sheet{padding:0 11px 11px}\r\n #grip{height:55px;gap:5px}\r\n .message{padding:12px 0 12px 12px;width:68%}\r\n .headline{font-size:18px;gap:5px}\r\n #context,#floor{font-size:12px}\r\n #readTools button,.route{font-size:13.5px}\r\n #readerText{padding:12px}\r\n .readingBar span{font-size:12px}\r\n}\r\n\r\n#minChars{width:100px;max-width:50%;font:16px var(--ui);font-variant-numeric:tabular-nums}\r\n#minChars:before{display:none}\r\n#fix:not([hidden])~#readTools #readBody,#quality:not([hidden],[data-quiet=true])~#readTools #readBody{background:#20363c;color:#a4ebd6;border-color:#8de9ce30}\r\n#desk #vmSearch,#desk input[type=text],#desk select{font-size:16px}\r\n\r\n#apiDiagnostic:not([hidden]){background:#efac4512;color:#ffda9d;overflow-wrap:anywhere;}\r\n\r\n.diagnostic-notebook{display:flex;flex-direction:column;gap:9px;min-width:0}.diagnostic-notebook .group,.diagnostic-notebook .control-card{min-width:0;display:flex;flex-direction:column;gap:7px}.diagnostic-notebook textarea,.diagnostic-notebook select{max-width:100%;box-sizing:border-box;font:inherit;overflow-wrap:anywhere}.diagnostic-notebook button{min-height:44px;white-space:normal}.journal-readable{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;max-width:100%;margin:0}.diagnostic-notebook details{max-width:100%;overflow:hidden}.diagnostic-notebook summary{cursor:pointer;padding:8px 0}\r\n\r\n\r\n/* Player-first UI: a status, common actions, then optional tools. */\r\n.home-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}\r\n.card-pill{font-size:12px;line-height:1.45;color:#c6dfeb;background:#1e3140;border:1px solid #a9c9ed28;border-radius:10px;padding:7px 9px;min-width:0}\r\n.help-link{flex:none;min-height:44px;padding:5px 9px;color:var(--mint);font-weight:650;border-radius:9px;font-size:13px}\r\n.message{min-height:104px;width:72%;padding-top:13px;padding-bottom:13px}\r\n.task-title{font-size:13px;line-height:1.5;font-weight:650;color:#b6cddd;margin:17px 0 6px;letter-spacing:.01em}\r\n.task-group:has(> .routes > button[hidden]):not(:has(> .routes > button:not([hidden]))),.daily-routes:not(:has(>button:not([hidden]))){display:none}\r\n.task-routes{margin-top:5px}\r\n.task-route{min-height:64px;gap:11px;padding:10px 13px}\r\n.task-route+ .task-route:before,.task-route:not([hidden])~#more summary:before{content:\"\";position:absolute;height:1px;top:0;left:44px;right:13px;background:var(--line)}\r\n.task-route>span:nth-child(2){min-width:0;flex:1}\r\n.task-route b{display:block;font-size:14px}\r\n.task-route small{display:block;max-width:none;margin:2px 0 0;white-space:normal;overflow:visible;line-height:1.55;font-size:12px;color:#b7c8d6}\r\n.task-icon{display:grid;place-items:center;flex:none;width:30px;height:30px;background:#23404a;border:1px solid #75d9be33;border-radius:9px;color:#a8f1dc;font-size:18px;font-weight:600}\r\n#nativeCheck{font-size:13px;font-weight:550;background:#172635;color:#c1d6e7}\r\n#help h3{margin:0 0 7px;font-size:16px;color:#e5f4f0}\r\n#help .help-intro{background:#1a3039;border:1px solid #8de9ce30;border-radius:14px;padding:15px}\r\n#help p{line-height:1.7;font-size:13px;color:#c6d5e0}\r\n.help-steps{list-style:none;padding:0;margin:13px 0;counter-reset:guide}\r\n.help-steps li{position:relative;counter-increment:guide;margin:0;padding:12px 10px 12px 40px;border-bottom:1px solid var(--line)}\r\n.help-steps li:before{content:counter(guide);position:absolute;left:3px;top:12px;border-radius:50%;background:#24434a;color:var(--mint);width:27px;height:27px;display:grid;place-items:center;font-weight:700}\r\n.help-steps strong{display:block;color:#e6f2f8;margin-bottom:3px}\r\n#help details{border:1px solid var(--line);border-radius:11px;background:#172530;margin:8px 0;padding:0 11px}\r\n#help details summary{min-height:44px;padding:12px 0;cursor:pointer;font-weight:550;font-size:13px;line-height:1.5}\r\n#help details p{padding:0 0 12px}\r\n#contextDiagnosticAutoGate{margin-top:12px;padding:13px;background:#1a3039;border:1px solid #8de9ce32;border-radius:14px;min-width:0}\r\n#contextDiagnosticAutoGate p{line-height:1.65;margin:8px 0}\r\n#contextDiagnosticAutoGate label{display:flex;align-items:flex-start;gap:8px;margin:12px 0;line-height:1.6;font-size:13px;color:#d6e7ef}\r\n#contextDiagnosticAutoGate label input{flex:none;margin-top:3px}\r\n#contextDiagnosticAutoGate button:not([hidden]){width:100%;min-height:44px;padding:9px 10px;border-radius:10px;border:1px solid #8de9ce46;background:#233b45;color:#def9f3;white-space:normal;margin-top:7px}\r\n#contextDiagnosticAutoGate #contextDiagnosticAutoArm:enabled,#contextDiagnosticAutoGate #contextDiagnosticAutoSession:enabled{background:#8de9ce;color:#0b302b;font-weight:650}\r\n#contextDiagnosticAutoStatus{font-size:13px;color:#b4dece;overflow-wrap:anywhere}\r\n#contextDiagnosticArm{min-height:44px;border:1px solid #8de9ce46;border-radius:10px;display:block;width:100%;margin:9px 0;padding:7px 10px;color:#d5eee8}\r\n#contextDiagnosticResult{margin:9px 0 12px;line-height:1.65;overflow-wrap:anywhere}\r\n@media(max-width:365px){.task-route{padding:8px 10px}.task-route b{font-size:13px}.home-meta{gap:5px}.card-pill{padding:6px}.message{width:76%}}\r\n\r\n#home #nativeCheck{background:transparent;border-color:transparent;min-height:44px;color:#b5c9db;margin-top:9px;text-align:center}#home #nativeCheck:focus-visible{outline-offset:-2px}\r\n\r\n/* Compact, action-first mobile UI. Keep actual warnings, not repeated explanations. */\r\n.sky{background:#192d39;min-height:0}\r\n.sky .scape{display:none}\r\n.sky:after{display:none}\r\n.sky .message{width:100%;min-height:0;padding:10px 12px}\r\n.sky .headline strong{font-size:18px;line-height:1.4}\r\n#home #context{font-size:12px;line-height:1.5}\r\n#home .task-title{margin:12px 0 4px}\r\n#home .task-route{min-height:46px;padding:7px 11px}\r\n#home .task-route small{display:none}\r\n#home .task-icon{width:27px;height:27px}\r\n#enhancementBanner{display:flex;align-items:center;justify-content:space-between;min-height:44px;width:100%;text-align:left;border:1px solid #8de9ce55;background:#203b3e;color:#a6f3d8;border-radius:11px;padding:7px 11px;margin-bottom:8px;font-weight:650}\r\n:host([data-enhancement=\"not-applied\"]) #enhancementBanner,:host([data-enhancement=\"unknown\"]) #enhancementBanner{color:#ffda9d;border-color:#ffd08b55;background:#3b2d24}\r\n#contextDiagnosticAutoGate{margin-top:3px;padding:13px}\r\n#contextDiagnosticAutoStatus{font-size:16px;font-weight:700;line-height:1.45;color:#e8f5f2;margin:0 0 10px}\r\n#contextDiagnosticAutoGate[data-phase=\"armed\"] #contextDiagnosticAutoStatus{color:#86e8ca}\r\n#contextDiagnosticAutoGate #contextDiagnosticGoPlay{background:#86e8ca;color:#0b302b;font-weight:700}\r\n#contextDiagnosticAutoGate details{margin-top:9px}\r\n#contextDiagnosticAutoGate details summary{cursor:pointer;color:#bdd1db;min-height:36px;padding:8px 0}\r\n#contextDiagnosticAutoGate details p{font-size:12px;color:#b6c8d3}\r\n#contextDiagnosticAutoGate label{margin:10px 0}\r\n.step-progress{color:var(--mint)!important;font-weight:650;margin:4px 0 10px}\r\n.help-nav{display:flex;gap:9px;align-items:center;margin-top:10px}\r\n.help-nav button{flex:1;margin-top:0}\r\n#help .help-intro{min-height:140px}\r\n\r\n#enhancementBanner .enhance-main{display:flex;flex-direction:column;gap:4px;min-width:0}#enhancementHint{font-size:.82em;line-height:1.45;font-weight:400;color:#c3d3dd;white-space:normal}#enhancementBanner[data-active=\"false\"]{border-color:#7f9bad55;background:#192b3a;color:#e3edf5}#repairPermission{margin:5px 3px 9px;font-size:12px;line-height:1.5;color:#a9bfcf}#helpText{line-height:1.65;white-space:normal}</style><button type=\"button\" id=\"open\" aria-label=\"打开酒馆守护\" aria-expanded=\"false\"><i></i>守护</button>\r\n<section id=\"sheet\" hidden aria-label=\"酒馆守护\" lang=\"zh-CN\">\r\n  <header id=\"grip\" title=\"拖动移动，双击复位\">\r\n    <button id=\"back\" aria-label=\"返回首页\" hidden><svg viewBox=\"0 0 24 24\"><path d=\"m14.5 5-7 7 7 7\"/></svg></button>\r\n    <svg id=\"mark\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 2.2 21 6v5c0 5.4-4 9-9 11-5-2-9-5.6-9-11V6Z\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M12 5.8Q12.8 10.7 17 11q-4.2.6-5 5.4Q11.2 11.6 7 11q4.2-.4 5-5.2\"/></svg>\r\n    <h2 id=\"title\">酒馆守护</h2><small id=\"version\">原生 0.4.0 RC</small>\r\n    <button id=\"options\" aria-label=\"守护设置\" title=\"守护设置\"><svg viewBox=\"0 0 24 24\"><path d=\"M3 7h4m4 0h10M3 17h10m4 0h4\"/><circle cx=\"9\" cy=\"7\" r=\"2.4\"/><circle cx=\"15\" cy=\"17\" r=\"2.4\"/></svg></button>\r\n    <button id=\"dismiss\" aria-label=\"收起\"><svg viewBox=\"0 0 24 24\"><path d=\"M6 6l12 12M6 18 18 6\"/></svg></button>\r\n  </header>\r\n  <div id=\"home\">\r\n    <div class=\"home-meta\"><p id=\"cardType\" class=\"card-pill\">自动识别中</p><button id=\"helpOpen\" class=\"help-link\">使用教程</button></div>\r\n    <button id=\"enhancementBanner\" hidden type=\"button\" aria-live=\"polite\"><span class=\"enhance-main\"><span id=\"enhancementLabel\"></span><small id=\"enhancementHint\"></small></span><span aria-hidden=\"true\">›</span></button>\r\n    <div class=\"sky\" role=\"status\" aria-live=\"polite\">\r\n      <svg class=\"scape\" viewBox=\"0 0 360 144\" preserveAspectRatio=\"xMaxYMax meet\" aria-hidden=\"true\">\n <defs>\n  <linearGradient id=\"night\" x2=\"0\" y2=\"1\">\n   <stop stop-color=\"#172d49\"/><stop offset=\".47\" stop-color=\"#336383\"/><stop offset=\".78\" stop-color=\"#72b7ae\"/><stop offset=\"1\" stop-color=\"#152e42\"/>\n  </linearGradient>\n  <radialGradient id=\"halo\"><stop stop-color=\"#ffefd3\" stop-opacity=\".72\"/><stop offset=\"1\" stop-color=\"#8bd7dc\" stop-opacity=\"0\"/></radialGradient>\n  <linearGradient id=\"fade\"><stop stop-color=\"var(--shore)\"/><stop offset=\".41\" stop-color=\"var(--shore)\" stop-opacity=\".99\"/><stop offset=\".62\" stop-color=\"var(--shore)\" stop-opacity=\".60\"/><stop offset=\".81\" stop-color=\"var(--shore)\" stop-opacity=\"0\"/></linearGradient>\n  <linearGradient id=\"lake\" x2=\"0\" y2=\"1\"><stop stop-color=\"#519399\"/><stop offset=\"1\" stop-color=\"#11263a\"/></linearGradient>\n  <path id=\"pine\" d=\"M0 0l4 13-2-1 5 10-3-1 5 9-8-1v5h-2v-5l-8 1 5-9-3 1 5-10-2 2z\"/>\n  <path id=\"star\" d=\"M0-4l.8 3L4 0 .8.9 0 4-.8 1-4 0l3.2-.9z\"/>\n  <path id=\"window\" d=\"M0 0h2v4H0zm3 0h2v4H3zM0 5h2v4H0zm3 0h2v4H3z\"/>\n </defs>\n <path fill=\"url(#night)\" d=\"M0 0h360v144H0z\"/>\n <path fill=\"#71e0ca\" opacity=\".12\" d=\"M156 2h120q-10 19-38 22t-50 24q7-18 25-23T237 3zM244 48q6-14 37-21t45-28h42q-12 13-56 23t-68 26\"/>\n <circle cx=\"286\" cy=\"37\" r=\"65\" fill=\"url(#halo)\"/>\n <circle cx=\"286\" cy=\"37\" r=\"17.5\" fill=\"#fff6d9\"/>\n <g fill=\"#e0ffff\"><use href=\"#star\" x=\"236\" y=\"25\"/><use href=\"#star\" x=\"330\" y=\"17\"/><use href=\"#star\" x=\"188\" y=\"52\"/>\n <path d=\"M211 13h1v1h-1zm29 37h1v1h-1zm60-34h1v1h-1zm14 32h2v1h-2zm15-18h1v1h-1zm-63-17h1v1h-1zm-79 1h2v2h-2zm-19 18h1v1h-1zm47 9h2v1h-2zm39-3h1v1h-1zm91 14h1v1h-1zm-7-46h1v1h-1zm-107 4h1v1h-1z\"/>\n </g>\n <path fill=\"#e4fffe\" opacity=\".24\" d=\"M223 55l28-3 8 1 8-2 32 4zm70-12 28-4 16 3 22 1z\"/>\n <path fill=\"#41728a\" d=\"M140 78l63-27 14 13 10-2 33 17 20-11 7 4 36-18 37 20v36H140z\"/>\n <path fill=\"#2c546b\" d=\"M148 89l60-19 28 9 18-7 32 13 37-24 37 1v54H148z\"/>\n <path fill=\"#122f43\" d=\"M117 103q44-36 106-14l41 12 96-7v26H117z\"/>\n <path fill=\"url(#lake)\" d=\"M147 106h213v38H147z\"/>\n <g fill=\"#16384a\"><use href=\"#pine\" transform=\"translate(244 78) scale(.85)\"/><use href=\"#pine\" transform=\"translate(234 63) scale(1.4)\"/><use href=\"#pine\" x=\"259\" y=\"78\"/><use href=\"#pine\" transform=\"translate(338 59) scale(1.7)\"/></g>\n <path fill=\"#102437\" d=\"M260 106l18-5 82-5v13h-99z\"/>\n <path fill=\"#193044\" d=\"M280 102V85l13-18h26l11 18v18z\"/>\n <path fill=\"#523a36\" d=\"M280 102V85l13-18 12 17v18z\"/>\n <path fill=\"#0e1d30\" d=\"M275 87l17-23h27l15 22h-29l-13-17-12 18zm38-16V59h5v12z\"/>\n <path fill=\"none\" stroke=\"#89b5bc\" stroke-width=\"1.4\" d=\"M275 86l17-22h27l14 20\"/>\n <path fill=\"none\" stroke=\"#c6dfdb\" opacity=\".44\" stroke-linecap=\"round\" stroke-width=\"2\" d=\"M316 55q0-6-6-6t-5-4\"/>\n <circle cx=\"293\" cy=\"92\" r=\"32\" fill=\"url(#halo)\" opacity=\".36\"/>\n <g fill=\"#ffce80\"><use href=\"#window\" x=\"284\" y=\"89\"/><use href=\"#window\" x=\"297\" y=\"89\"/><use href=\"#window\" x=\"309\" y=\"89\"/><use href=\"#window\" x=\"320\" y=\"89\"/><path d=\"M291 79h4v5h-4zm0 12h4v11h-4z\"/></g>\n <path fill=\"#ffdc97\" opacity=\".74\" d=\"M278 109h28l-5 1h-23zm7 4h11l-2 1h-12zm8 3h8v1h-8zm-5 4h9v1h-9zm29-10h11v1h-11zm-9 4h12v1h-12zm-15 11h6v1h-6z\"/>\n <path fill=\"#88bec8\" opacity=\".7\" d=\"M197 112h48v1h-48zm55 5h22v1h-22zm-28 7h37v1h-37zm39 7h20v1h-20zm-7 7h12v1h-12z\"/>\n <g fill=\"#0b1c2b\"><use href=\"#pine\" transform=\"translate(350 29) scale(2.65)\"/><use href=\"#pine\" transform=\"translate(330 82) scale(1.4)\"/><use href=\"#pine\" transform=\"translate(220 81) scale(1.35)\"/><path d=\"M360 144h-90l33-12 36-15 21-25zm-232 0V98l88 17 29 14-33 5 29 10z\"/></g>\n <path fill=\"url(#fade)\" d=\"M0 0h360v144H0z\"/>\n</svg>\r\n      <div class=\"message\">\r\n        <div id=\"floor\">MVU</div>\r\n        <div class=\"headline\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"11\"/><path id=\"okTick\" d=\"m7 12 3.5 3.5 6.5-7\"/><path id=\"attention\" d=\"M12 6.7v6.2m0 4v.1\"/><path id=\"idleTick\" d=\"M12 6.5V12l4 2\"/></svg><strong id=\"outcome\">准备就绪</strong></div>\r\n        <div id=\"context\"></div>\r\n      </div>\r\n    </div>\r\n    <p id=\"repairPermission\" hidden></p><div id=\"explanation\" hidden></div>\r\n    <div id=\"apiDiagnostic\" role=\"status\" hidden></div>\r\n    <div id=\"story\" hidden></div><div id=\"differences\" hidden></div>\r\n    <div id=\"last\" hidden>准备就绪</div><div id=\"mode\" hidden></div>\r\n    <button id=\"fix\" hidden>修正本轮</button>\r\n    <button id=\"restoreIgnored\" class=\"minor\" hidden>恢复提醒</button>\r\n    <button id=\"undo\" class=\"minor\" hidden disabled>撤销最近一次修正</button>\r\n    <div id=\"readTools\" class=\"tools2\" hidden><button id=\"readBody\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14\"/></svg>查看正文</button><button id=\"copyBody\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M10 8h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2ZM15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1\"/></svg>复制正文</button></div>\r\n    <p id=\"copyNote\" role=\"status\" hidden></p>\r\n    <div class=\"routes daily-routes\">\r\n      <button class=\"route\" id=\"rescueBody\" hidden><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 5h18v12H9l-5 4v-4H3zM7 9h10m-10 4h6\"/></svg>回复救援<small>干净正文预览</small></button>\r\n      <button class=\"route\" id=\"manager\" hidden><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5\"/></svg>变量管理</button>\r\n      <button class=\"route\" id=\"tags\" hidden><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M8 4H5a1 1 0 0 0-1 1v3m12-4h3a1 1 0 0 1 1 1v3M4 16v3a1 1 0 0 0 1 1h3m8 0h3a1 1 0 0 0 1-1v-3M8 10h8m-8 4h5\"/></svg>正文范围<small id=\"tagSummary\"></small></button>\r\n      </div>\r\n    <button class=\"minor\" id=\"nativeCheck\">重新检查当前回复</button>\r\n    <button class=\"minor\" id=\"diagnosticAlert\" hidden>记录这次故障（仅本机）</button>\r\n    <div class=\"section-label task-title\">故障与设置</div>\r\n    <div class=\"routes task-routes\">\r\n      <button class=\"route task-route\" id=\"diagnosticJournal\"><span class=\"task-icon\" aria-hidden=\"true\">◷</span><span><b>故障记录与导出</b></span></button>\r\n      <details id=\"more\"><summary class=\"route\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm13 0v6m-3-3h6\"/></svg>高级设置与工具<small id=\"modeSummary\"></small></summary>\r\n    <div class=\"control-card\"><label class=\"switch\"><span id=\"toggleLabel\">自动检查新回复</span><input id=\"enabled\" role=\"switch\" type=\"checkbox\"></label>\r\n    <p id=\"explain\"></p><label class=\"switch float-setting\"><span>显示输入栏守护按钮</span><input id=\"floatVisible\" role=\"switch\" type=\"checkbox\" checked></label><p id=\"floatExplain\">关闭入口不影响检查。</p></div>\r\n    <div id=\"policy\" class=\"group\">\r\n      <label class=\"switch\"><span>此设备总开关</span><input id=\"deviceGuard\" role=\"switch\" type=\"checkbox\"></label>\r\n      <label class=\"switch\"><span>此卡检查开关</span><input id=\"cardGuard\" role=\"switch\" type=\"checkbox\"></label>\r\n      <p id=\"modeHint\" role=\"status\"></p>\r\n      <p class=\"guide\">如需撤销旧版本修正，先用旧版本处理并备份。升级不继承旧撤销记录，TT 写入需重新完成本机验证。</p>\r\n      <button class=\"minor\" id=\"legacyCheck\" hidden>恢复本卡通常检查</button>\r\n    </div>\r\n    \r\n    <section id=\"mvuTools\" class=\"task-group\" aria-label=\"MVU 变量工具\">\r\n      <h3 class=\"task-title\">变量工具</h3>\r\n      <div class=\"routes task-routes\">\r\n        <button class=\"route task-route\" id=\"contextDiagnostic\" hidden><span class=\"task-icon\" aria-hidden=\"true\">✦</span><span><b>随 AI 输出增强</b></span></button>\r\n        <button class=\"route task-route\" id=\"stateReview\"><span class=\"task-icon\" aria-hidden=\"true\">◎</span><span><b>检查当前变量</b></span></button><button class=\"route task-route\" id=\"ruleArchive\" hidden><span class=\"task-icon\" aria-hidden=\"true\">≡</span><span><b>本卡规则档案</b></span></button>\r\n      </div>\r\n    </section>\r\n    <button class=\"minor\" id=\"ttProof\" hidden>TT 修改权限与本机自检</button>\r\n    <div class=\"section-label\" id=\"localLabel\">MVU 工具</div>\r\n    <div class=\"menu\">\r\n        <button id=\"scan\" class=\"row\"><span class=\"icon\"><svg viewBox=\"0 0 24 24\"><path d=\"M3 10a9 9 0 1 1 1.2 7M3 4v6h6M12 7v5l3.5 2\"/></svg></span><span><b>检查历史回复</b><small>找出漏写变量或与剧情不符的楼层</small></span><svg class=\"arr\" viewBox=\"0 0 24 24\"><path d=\"m9 5 7 7-7 7\"/></svg></button>\r\n      <button id=\"self\" class=\"row\" hidden><span class=\"icon\"><svg viewBox=\"0 0 24 24\"><path d=\"M9 3h6m-5 0v6L4 19q-1 2 2 2h12q3 0 2-2L14 9V3M8 14h8\"/></svg></span><span><b>一键自检</b><small>用模拟回复测试补救和撤销，不调用 AI</small></span><svg class=\"arr\" viewBox=\"0 0 24 24\"><path d=\"m9 5 7 7-7 7\"/></svg></button>\r\n    </div>\r\n      </details>\r\n    </div>\r\n  </div>\r\n  <section id=\"help\" class=\"help-page\" hidden aria-label=\"使用说明\">\r\n    <p id=\"helpProgress\" class=\"step-progress\" aria-live=\"polite\"></p>\r\n    <div class=\"help-intro\"><h3 id=\"helpTitle\"></h3><p id=\"helpText\"></p><button id=\"helpAction\" type=\"button\" class=\"primary\" hidden></button></div>\r\n    <div class=\"help-nav\"><button id=\"helpPrev\" type=\"button\" class=\"minor\">上一步</button><button id=\"helpNext\" type=\"button\" class=\"primary\">下一步</button></div>\r\n  </section>\r\n  <div id=\"desk\" hidden><div id=\"deskContent\"></div><p id=\"deskNotice\" role=\"status\" hidden></p></div>\r\n  <div id=\"detail\" hidden>\r\n    <p id=\"intro\"></p>\r\n    <div id=\"results\" hidden></div>\r\n\r\n  </div>\r\n</section>";
+const PANEL="<style>:host{all:initial;position:fixed;right:max(10px,env(safe-area-inset-right));top:clamp(8px,78vh,calc(100vh - 110px));top:clamp(8px,78dvh,calc(100dvh - 110px));z-index:9998;--ui:\"Noto Sans SC\",\"PingFang SC\",\"Microsoft YaHei UI\",\"Microsoft YaHei\",\"MiSans\",\"HarmonyOS Sans SC\",\"Noto Sans CJK SC\",system-ui,sans-serif;--book:\"Noto Serif SC\",\"Songti SC\",\"Source Han Serif SC\",\"Noto Serif CJK SC\",\"STSong\",serif;font:14px/1.55 var(--ui);color:#f2f6fa;--muted:#acb9c7;--mint:#86e8ca;--signal:var(--mint);--bg:#141c26;--line:#ffffff17;color-scheme:dark;letter-spacing:normal;-webkit-text-size-adjust:100%;font-variant-numeric:tabular-nums}\r\n:host([data-tone=\"warn\"]){--signal:#ffd08b}:host([data-tone=\"busy\"]),:host([data-tone=\"idle\"]){--signal:#acd4ff}\r\n:host([hidden]),[hidden]{display:none!important}*{box-sizing:border-box}\r\nbutton,input,textarea{font:inherit;color:inherit;cursor:pointer;margin:0;touch-action:manipulation}\r\nbutton{padding:0;border:0;background:none;transition:background-color .15s,color .15s}\r\nbutton:disabled{opacity:.55;cursor:default}button:focus-visible,textarea:focus-visible,input:not([type=text]):focus-visible{outline:2px solid var(--mint);outline-offset:2px}\r\nbutton:active:enabled{background-color:#ffffff12}\r\nsvg:not(.scape){display:block;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;width:21px;height:21px;flex-shrink:0;pointer-events:none}\r\n#open{display:flex;align-items:center;gap:8px;min-height:40px;border:1px solid #ffffff25;border-radius:28px;padding:8px 15px;font-weight:700;font-size:13px;background:#141c26f7;box-shadow:0 5px 18px #0004;letter-spacing:.05em;white-space:nowrap}\r\ni{border-radius:50%;width:8px;height:8px;background:var(--signal);box-shadow:0 0 9px var(--signal)}\r\n#sheet{width:min(378px,calc(100vw - 24px));max-height:min(86vh,666px);max-height:min(86dvh,666px);overflow:auto;overscroll-behavior:contain;position:fixed;right:max(12px,env(safe-area-inset-right));top:50vh;top:50dvh;transform:translateY(-50%);touch-action:pan-y;border:1px solid #ffffff25;background:var(--bg);border-radius:23px;box-shadow:0 14px 55px #0006,0 2px 8px #0003;padding:0 16px 16px;text-align:left;scrollbar-width:thin;scrollbar-color:#455264 transparent;overflow-wrap:anywhere}\r\n#grip,#open{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}\r\n#grip:active,#open:active{cursor:grabbing}\r\n#grip{position:sticky;top:0;z-index:1;background:var(--bg);display:flex;align-items:center;height:61px;gap:9px;padding:0 2px}\r\n#back:not([hidden])+#mark{display:none}\r\n#grip #mark{color:var(--mint);width:24px;height:24px}\r\nh2{font-size:18px;line-height:1.35;font-weight:650;margin:0}\r\n#dismiss,#back{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;color:var(--muted)}\r\n#dismiss{margin:0 -9px 0 auto}#back{margin:0 -6px 0 -11px}\r\n.sky{position:relative;isolation:isolate;overflow:hidden;border:1px solid #defbff1f;border-radius:16px;background:#163638}\r\n.scape{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-2}\r\n.headline strong{font-weight:650}\r\n.headline svg{color:var(--signal);width:23px;height:23px}\r\n.headline circle{fill:currentColor;stroke:none}\r\n.headline path{stroke:#133334;stroke-width:2.5}\r\n#attention,#idleTick,:host(:not([data-tone=\"ok\"])) #okTick{display:none}\r\n:host([data-tone=\"warn\"]) #attention,:host([data-tone=\"busy\"]) #idleTick,:host([data-tone=\"idle\"]) #idleTick{display:block}\r\n#apiDiagnostic,#explanation,#differences{font-size:13px;line-height:1.6;white-space:pre-line;padding:12px 13px;margin-top:10px;border-radius:12px;background:#ffffff08;color:#d3dee8}\r\n#differences,:host([data-tone=\"warn\"]) #explanation{background:#efac4512;color:#ffda9d}\r\n.switch{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;min-height:39px;margin:11px 4px 0}\r\n#toggleLabel,b{font-size:15px;font-weight:600;line-height:1.5}\r\ninput:not([type=text]){appearance:none;-webkit-appearance:none;flex-shrink:0;width:42px;height:24px;background:#475568;border-radius:20px;padding:3px;border:none}\r\ninput:not([type=text]):before{content:\"\";display:block;background:#f5fbff;width:18px;height:18px;border-radius:50%;transition:transform .16s}\r\ninput:not([type=text]):checked{background:var(--mint)}input:not([type=text]):checked:before{background:#143b36;transform:translateX(18px)}\r\np,.row small{font-size:13px;line-height:1.55;color:var(--muted);margin:0}\r\n#explain{margin:0 4px 17px;text-wrap:pretty}\r\n.menu,#statRows,.group{background:#1c2734;border:1px solid #ffffff0c;border-radius:15px;overflow:hidden}\r\n.row{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:13px 12px;position:relative;min-height:69px}\r\n.row+.row:before{content:'';height:1px;position:absolute;right:14px;top:0;left:58px;background:var(--line)}\r\n.icon{color:#86e8ca;background:#73d7bd13;border-radius:11px;width:36px;height:36px;display:grid;place-items:center;flex-shrink:0}\r\n#export .icon{color:#b6bcff;background:#aba4ff19}\r\n.row .arr{width:16px;height:16px;color:#91a2b6;margin-left:auto}\r\n.row small{display:block;font-size:12.5px;margin-top:2px}\r\n.minor,.primary{min-height:42px;border-radius:11px;display:flex;align-items:center;gap:7px;justify-content:center;width:100%;font-weight:600}\r\n.minor{border:1px solid #ffffff2b;color:var(--mint);margin-top:10px}\r\n.primary{background:var(--mint);color:#0b3330;margin-top:14px}\r\n#intro{margin:0 2px 14px}\r\n#privacy,#copied,.note{font-size:13px;margin:12px 2px 0;line-height:1.6;color:var(--muted);white-space:pre-line}\r\n#copied{color:var(--mint)}\r\n#results h3{margin:0 0 9px;font-size:16px;font-weight:600;color:var(--mint)}\r\n#results h3.warning{color:#ffcd87}\r\n#results .issue{color:#ffdaa1;white-space:pre-line;background:#ffbe630d;border-radius:12px;padding:11px 13px;font-size:13px;line-height:1.65;margin-top:10px}\r\n.pair{display:flex;align-items:baseline;justify-content:space-between;gap:15px;padding:11px 1px;margin:0 14px;color:#c9d4de;font-size:13px}\r\n.pair+.pair{border-top:1px solid var(--line)}\r\n.pair strong{font-weight:600;color:white;font-size:14px;text-align:right}\r\ntextarea{width:100%;font:12px/1.6 monospace;border:1px solid var(--line);overflow-wrap:anywhere;border-radius:8px;background:#101721;padding:10px;margin-top:10px;cursor:text}\r\n@media(hover:hover){button:hover:enabled{background-color:#ffffff08}#dismiss:hover,#back:hover{color:white}.primary:hover:enabled{background-color:#9cf5d9}#open:hover{background-color:#223144}}\r\n@media(max-width:370px){#sheet{padding:0 11px 11px}.row{gap:9px;padding:12px 9px}.row small{font-size:12px}.message{padding-left:13px}.headline{font-size:19px}.sky:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#132a3650,transparent);z-index:-1}}\r\n@media(max-height:530px){#sheet{max-height:91vh}#grip{height:50px}}\r\n@media(prefers-reduced-motion:reduce){input:not([type=text]):before,button{transition:none}}\r\n\r\n.tools2,.fixhead,.editor,.editval{display:flex;align-items:center;justify-content:space-between;gap:10px}\r\n.tools2 button,.editor button,.fixhead button{min-height:40px;padding:6px 12px;background:#253446;color:#cae1ef;border-radius:11px;font-size:13px;flex-shrink:0}\r\n.tools2 button{flex:1;margin-top:12px;font-weight:600}\r\n#desk h3{font-size:15px;margin:16px 0 4px}\r\n#desk button{cursor:pointer}#desk .guide{margin:4px 2px 12px;color:#c2d1db}\r\n#desk .primary,.editor,.aid{margin-top:14px}.aid{border-top:1px solid var(--line);padding-top:12px}\r\n.fixrow{padding:12px 14px;background:#1d2b3a;border-radius:15px;margin:10px 0}\r\n.fixhead{font-size:13px}.fixhead button{min-height:35px;padding:4px 10px;color:#f2c287}\r\n.fixhead label,.risk{display:flex;align-items:center;gap:9px;cursor:pointer}\r\n#desk input[type=checkbox]{appearance:auto;-webkit-appearance:checkbox;width:19px;height:19px;border-radius:5px;accent-color:var(--mint);padding:0}\r\n#desk input[type=checkbox]:before{display:none}#desk b{font-size:14px}\r\n#desk input[type=text],#desk select{appearance:auto;display:block;border:1px solid #ffffff28;background:#111b25;color:#eef6ff;border-radius:9px;padding:9px;font:inherit;width:100%;min-width:0;max-width:100%;min-height:40px;cursor:auto;user-select:text}\r\n#desk .editval{margin-top:9px;font-size:13px;color:#bdcdda}.editval input,.editval select{flex:1}\r\n#desk .tag{display:block;margin:14px 0;font-size:13px;color:#c4d9e3}#desk .tag input{margin-top:6px}\r\n#desk pre{white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-height:24vh;background:#0e1720;padding:12px;border-radius:12px;font:inherit;font-size:13px;line-height:1.65;color:#cedde5;user-select:text}\r\n#deskNotice,.risk{margin-top:10px;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.55;background:#4c3928;color:#ffd48c}\r\n.fixrow p{margin-top:4px}\r\n\r\n.vm-top,.vm-head,.vm-nav{display:flex;align-items:center;justify-content:space-between;gap:8px}\r\n.vm-top{margin:0 2px 12px;color:var(--mint)}\r\n.vm-top span,.vm-head small{font-size:12px;color:var(--muted);flex:none}\r\n.vm-note,#vmError{color:#ffd08b;font-size:13px;margin-bottom:10px}\r\n.vm-nav{gap:4px;margin:10px 0;padding:3px;border-radius:12px;background:#0e161f}\r\n.vm-nav button{flex:1;border-radius:9px;font-size:13px;min-height:36px;color:#aebed0}\r\n.vm-nav [aria-pressed=true]{color:var(--mint);background:#203f42;font-weight:650}\r\n#desk #vmSearch:focus,#desk #vmValue:focus{outline:1px solid var(--mint)}\r\n#desk #vmGroup{font-size:13px;background:#1b2836;border-color:transparent}\r\n.vm-section{margin-top:13px;background:#1b2734;border-radius:16px;overflow:hidden}\r\n.vm-head{padding:12px 14px;background:#223242;color:#cde0f1}\r\n.vm-item{display:grid;grid-template-columns:minmax(60px,1fr) minmax(0,1.5fr) auto;align-items:center;width:100%;min-height:47px;padding:10px 13px;gap:9px;text-align:left;font-size:13px;color:#bccbd8}\r\n.vm-item+.vm-item{border-top:1px solid var(--line)}\r\n.vm-item strong{color:#f0f6fc;text-align:right;font-weight:500;overflow-wrap:anywhere}\r\n.vm-item small{font-size:12px;color:#a2b2c4}\r\n.vm-item small:last-child{line-height:1.2}\r\n.vm-item[data-draft=true]{background:#203b3d}\r\n.vm-item[data-draft=true] :is(strong,small){color:var(--mint)}\r\n.vm-item:not([data-draft=true]) small:only-of-type{font-size:12px}\r\n.vm-bar{position:sticky;bottom:-16px;background:linear-gradient(transparent,var(--bg) 22%);padding:1px 0 15px}\r\n.vm-detail{border-radius:16px;background:#1d2b3a;padding:16px;user-select:text}\r\n.vm-detail strong{display:block;font-size:19px;color:var(--mint)}\r\n.vm-detail small{display:block;color:var(--muted);margin:12px 0 3px}\r\n.vm-detail div{white-space:pre-wrap;max-height:32vh;overflow:auto}\r\n#desk #vmValue{font-size:16px}\r\n\r\n#desk .tag-entry{display:flex;align-items:stretch;gap:6px;margin-top:6px}\r\n#desk .tag-entry input{flex:1;margin:0}\r\n.tag-toggle{width:44px;flex:none;background:#253446;border-radius:9px;color:var(--mint);font-size:18px}\r\n.tag-list{border:1px solid var(--line);border-radius:10px;padding:8px;margin-top:5px;max-height:25vh;overflow:auto;background:#182431}\r\n.tag-choice{display:flex;align-items:center;gap:10px;min-height:36px}\r\n.tag-choice input:disabled+span{opacity:.55}\r\n#desk .tag-choice input{margin:0}\r\n#desk details{margin:10px 0;color:#c4d9e3;font-size:13px}\r\n#desk details summary{cursor:pointer;min-height:36px;line-height:36px}\r\n.analysis-fields{max-height:20vh;overflow:auto;padding:6px;background:#111b25}\r\n\r\n\r\n \r\n:host{--bg:#111923;--surface:#192633;--surface-top:#223342;--line:#9ab6c51f;--muted:#b1bfcd;--mint:#8de9ce;--amber:#ffd092;color:#eef5f8}\r\n#sheet{width:min(394px,calc(100vw - 24px));border-color:#9cb1c737;border-radius:24px;box-shadow:0 12px 36px #0006;padding:0 16px 16px}\r\n#back,#dismiss{width:44px;height:44px;flex:none;border-radius:12px}\r\n#open{min-height:44px;border-color:#8de9ce42;background:#14222d;color:#dffbf3;box-shadow:0 4px 14px #0004}\r\n.tools2{gap:8px;align-items:stretch}\r\n.tools2 button{flex:1 1 0;min-height:44px;min-width:0;overflow-wrap:anywhere;margin-top:11px;border:1px solid #8de9ce38;border-radius:12px;background:#1c2d37;color:#d5f3ec}\r\n.control-card{margin-top:12px;border:1px solid var(--line);border-radius:14px;background:#182531;padding:8px 12px}\r\n.control-card .switch{margin:0;min-height:44px}\r\n.control-card #explain{margin:1px 0 5px}\r\n.control-card #toggleLabel{font-size:14px}\r\n.section-label{display:flex;align-items:center;gap:8px;color:#b3c4d1;font-size:12px;line-height:1.4;font-weight:650;letter-spacing:.05em;margin:14px 1px 7px}\r\n.section-label:after{content:\"\";height:1px;background:var(--line);flex:1}\r\n.menu,#statRows,.group{background:var(--surface);border:1px solid var(--line);border-radius:14px}\r\n.row{min-height:65px;padding:12px;gap:10px}\r\n.row small{color:#b1c2cf}\r\n.icon{border:1px solid #8de9ce26;border-radius:10px;background:#1f3940}\r\n#export .icon{border-color:#b6bcff29;background:#282f46}\r\n.minor,.primary{min-height:44px;padding:9px 12px;border-radius:11px;line-height:1.35;text-align:center}\r\n.minor{border-color:#8daec544;background:#192835;color:#c2e7de}\r\n.primary{background:#8de9ce;color:#0b302b;border:1px solid #a6f3de;font-weight:700}\r\n#confirmAI{background:#f3c58c;color:#3b2919;border-color:#ffd6a2}\r\n.risk+#applyFix{background:#f3c58c;color:#3b2919;border-color:#ffd6a2}\r\n#vmDrop{color:#ffd092;border-color:#c9955c62}\r\n#restoreIgnored{color:#eac78e;border-color:#be985e52}\r\n#desk .guide{color:#c7d5df;line-height:1.6;margin:3px 1px 11px}\r\n#desk .tag{display:block;margin:13px 0;font-size:13px;color:#d7e4ec}\r\n#desk .tag>label{font-weight:650}\r\n#desk input[type=text],#desk select{min-height:44px;border-color:#a4b9c93b;background:#101b25;border-radius:11px;padding:10px 11px;color:#f0f6fa}\r\n#desk input[type=text]{cursor:text}\r\n#desk input[type=text]::placeholder{color:#91a3b4;opacity:1}\r\n#desk .scope-state{display:flex;align-items:flex-start;gap:8px;margin:10px 0 12px;padding:10px;background:#172932;border:1px solid #8de9ce2c;border-radius:12px;line-height:1.5;color:#cfe2e6}\r\n.scope-pill{flex:none;display:inline-block;border-radius:99px;padding:4px 8px;line-height:1.2;font-weight:650;font-size:11.5px;white-space:nowrap}\r\n.scope-pill.auto{color:#a6f1dc;background:#203e40;border:1px solid #8de9ce42}\r\n.scope-pill.custom{color:#ffdda8;background:#453627;border:1px solid #d7a96c52}\r\n#scopeMode>span:last-child{min-width:0;overflow-wrap:anywhere}\r\n#scopeSources{border-left:2px solid #6ba99a;padding:5px 9px;margin:2px 0 12px;color:#c2d5de}\r\n#range{border-top:1px solid var(--line);padding-top:9px;margin:12px 0 6px;color:#d0e7e2;font-weight:600}\r\n#desk pre{background:#0d1821;border:1px solid #8fa9bd25;border-radius:11px;margin:6px 0 10px;padding:12px;line-height:1.65;color:#e0eaf0}\r\n#desk .tag-entry{gap:7px}\r\n.tag-toggle{width:44px;min-height:44px;background:#223641;border:1px solid #8de9ce37;border-radius:11px;color:#a3f0db}\r\n.tag-toggle[aria-expanded=true]{background:#25464a;border-color:#8de9ce7a}\r\n.tag-list{border-color:#8de9ce25;border-radius:12px;background:#1a2b36;padding:8px 10px}\r\n.tag-list>p{padding-bottom:6px;border-bottom:1px solid var(--line)}\r\n.tag-choice{min-height:44px;padding:3px 0;color:#d2e1e9}\r\n#desk input[type=checkbox]{width:21px;height:21px}\r\n#desk details{border:1px solid var(--line);border-radius:11px;padding:0 10px;background:#172530;color:#d4e3e8}\r\n#desk details summary{min-height:44px;line-height:1.45;padding:12px 2px;cursor:pointer}\r\n#desk details p{padding-bottom:6px}\r\n.fixrow{padding:11px 13px;border:1px solid #a8bfce25;border-radius:14px;background:#1a2936}\r\n.fixhead{min-height:44px;gap:9px}\r\n.fixhead label{min-width:0;min-height:44px;flex:1;overflow-wrap:anywhere}\r\n.fixhead b{overflow-wrap:anywhere}\r\n.fixhead button{min-width:44px;min-height:44px;background:#243341;border:1px solid #bca17b2b;color:#f5cb92}\r\n#desk .editval{min-height:44px;align-items:center}\r\n.fixrow p{color:#c4d3df}\r\n.aid{border:1px solid var(--line);background:#182731;border-radius:13px;padding:11px 12px}\r\n.aid p{color:#c2d2dd}\r\n.analysis-info,.analysis-risk{padding:12px;border:1px solid var(--line);border-radius:13px;background:#192a35;margin:5px 0 11px}\r\n.analysis-info .section-label,.analysis-risk .section-label{margin:0 0 8px}\r\n.analysis-info .guide{margin-bottom:9px}\r\n.analysis-info details{margin:6px 0 0;background:#121f2a}\r\n.analysis-risk{background:#322a23;border-color:#daa86549;color:#f7d6a8}\r\n.analysis-risk p,.analysis-risk .section-label{color:#f0d2aa}\r\n.analysis-risk .section-label:after{background:#daa86539}\r\n.analysis-fields{max-height:20vh;background:#121f2a;padding:7px 8px;border-top:1px solid var(--line)}\r\n#deskNotice,.risk{background:#362b22;border:1px solid #daa15d63;color:#ffdbac}\r\n.risk{min-height:44px}\r\n.vm-top{margin:4px 1px 11px;gap:8px;color:#d4f5eb}\r\n.vm-top b{min-width:0;overflow-wrap:anywhere}\r\n.vm-top span{padding:4px 8px;color:#b8d8d5;border-radius:99px;background:#213640;border:1px solid #8de9ce29}\r\n.vm-nav{border:1px solid var(--line);background:#131f29;gap:3px;padding:3px}\r\n.vm-nav button{min-height:44px;min-width:0;padding:3px;overflow-wrap:anywhere;font-size:12.5px}\r\n.vm-nav [aria-pressed=true]{color:#b5f8e4;background:#244448;border:1px solid #8de9ce56}\r\n#desk #vmGroup{background:#192c37;border-color:#a4b9c934}\r\n.vm-section{border:1px solid var(--line);border-radius:14px;background:#192733}\r\n.vm-head{padding:11px 13px;background:#223441;border-bottom:1px solid #9bbdcb1d;color:#d3e2eb}\r\n.vm-head b{min-width:0;overflow-wrap:anywhere}\r\n.vm-head small{color:#a9bdcb}\r\n.vm-item{min-height:47px;padding:10px 13px;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) auto}\r\n.vm-item>span{min-width:0;overflow-wrap:anywhere}\r\n.vm-item small:last-child{color:#a9c4d2}\r\n.vm-item[data-draft=true]{background:#203a3e}\r\n.vm-item[data-draft=true] small:last-child{padding:3px 5px;border-radius:99px;background:#2a5050;color:#b1f4e1}\r\n.vm-detail{border:1px solid #8de9ce2a;background:#1a2b36;border-radius:14px}\r\n.vm-bar{bottom:-16px;background:var(--bg);padding:4px 0 14px}\r\n:where(button,input,select,textarea,summary):focus-visible{outline:2px solid #a2f0da!important;outline-offset:2px}\r\nbutton,input:not([type=text]):before{transition:none}\r\n@media(hover:hover){\r\n .minor:hover:enabled,.tag-toggle:hover:enabled{background:#253d46;border-color:#8de9ce70}\r\n .primary:hover:enabled{background:#a6f1dc}\r\n #confirmAI:hover:enabled,.risk+#applyFix:hover:enabled{background:#ffdbaa}\r\n .row:hover:enabled,.vm-item:hover:enabled{background:#20323f}\r\n}\r\n@media(max-width:370px){\r\n #sheet{padding:0 11px 11px}\r\n #grip{height:59px;margin-bottom:7px}\r\n .row{padding:10px 9px}\r\n .tools2 button{padding:7px 7px;font-size:12px;line-height:1.3}\r\n .vm-nav{gap:2px}\r\n .vm-nav button{font-size:12px}\r\n #desk .scope-state{padding:9px;gap:6px}\r\n .scope-pill{padding:4px 6px;font-size:11px}\r\n .vm-item{gap:6px;padding:9px 10px}\r\n .vm-bar{bottom:-11px;padding-bottom:10px}\r\n}\r\n@media(max-height:530px){#grip{height:54px}}\r\n\r\n.control-card .float-setting{margin-top:5px;padding-top:4px;border-top:1px solid var(--line)}\r\n.control-card .float-setting span{font-size:14px;font-weight:650}\r\n#floatExplain{margin:1px 0 5px}\r\n#open[data-compact=true]{position:fixed!important;left:auto!important;right:0!important;top:clamp(8px,70vh,calc(100vh - 52px))!important;top:clamp(8px,70dvh,calc(100dvh - 52px))!important;bottom:auto!important;transform:none!important;box-sizing:border-box;width:44px;height:44px;min-height:44px;padding:3px 2px;gap:2px;flex-direction:column;justify-content:center;border-radius:12px 0 0 12px;font-size:10px;letter-spacing:0;cursor:pointer}\r\n#open[data-compact=true] i{width:6px;height:6px}\r\n\r\n#options{display:grid;place-items:center;margin-left:auto;min-width:44px;min-height:44px;color:#b1bfcd}\r\n#grip #options:not([hidden])+#dismiss{margin-left:-7px}\r\n#policy{padding:10px 14px;margin-top:10px}\r\n#policy label,.check-type{display:flex;min-height:48px;align-items:center;justify-content:space-between;gap:8px}\r\n#policy select,#minChars{font:inherit;max-width:58%;min-height:44px;border:1px solid #455562;color:#e4f4fa;background:#111e2a;border-radius:10px;padding:0 9px}\r\n#copyNote,#modeHint,.check-type+p{font-size:13px;color:var(--muted);margin:6px 0}\r\n:host([data-hard=true]) #quality{color:#ffbdb8;border-color:#d6898059;background:#392429}\r\n:host([data-hard=true]) #open i{background:#ff827a}\r\n#quality[data-quiet=true]{color:#bacbdb;background:#192835;border-color:#8daec544}\r\n#readerText,.evidence{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.8;user-select:text;cursor:text}\r\n.evidence{font-size:13px;color:#cbd7de}\r\n#desk .check-type input[type=checkbox]{width:20px;height:20px;accent-color:var(--mint)}\r\n#sheet .actionlink{min-height:44px;width:100%;color:var(--mint)}\r\n#open{min-height:44px}\r\n\r\n#desk #diag{color:#c3d6e2;font-size:13px;line-height:1.65;margin:0 1px 12px}\r\n#desk .readerChecks{padding:4px 14px 9px;margin-bottom:12px}\r\n.readerChecks .check-type+.check-type{border-top:1px solid var(--line)}\r\n#desk .readerChecks+p,#desk #resetTypes+p{margin:16px 1px 4px;color:var(--muted);font-size:13px}\r\n#modeHint:empty{display:none}\r\n\r\n \r\n:host{--shore:#112d3c;--bg:#0f1925;--line:#a9c9ed22;--signal:#8df2d2}\r\n:host([data-tone=idle]),:host([data-tone=busy]){--signal:#b6d5ff}\r\n:host([data-tone=warn]){--shore:#352930;--signal:#ffd08b}\r\n:host([data-hard=true]){--signal:#ffaaa1}\r\n#sheet{padding:0 16px 14px;border-color:#a1c4ed36;box-shadow:0 20px 56px #040c1b66,0 2px 4px #09111b44;line-break:strict}\r\n#grip{height:61px;gap:7px;margin:0 -1px 3px;border:none}\r\n#grip h2{min-width:0;font-size:17px;letter-spacing:.025em;font-weight:650}\r\n#grip #mark{width:23px;height:23px}\r\n#version{font-size:11.5px;color:#a4b6cb;line-height:1.4;margin-top:3px}\r\n#options,#dismiss,#back{border-radius:50%;color:#b2c3d8}\r\n#options svg,#dismiss svg{width:20px;height:20px}\r\n#grip #options:not([hidden])+#dismiss{margin-left:-10px}\r\n.sky{border-radius:17px;border:1px solid #c7f4ff28;background:linear-gradient(90deg,var(--shore) 28%,#172d49);box-shadow:inset 0 1px #d3eaff06}\r\n.scape{top:auto;bottom:0;left:auto;right:0;height:auto;width:100%;max-height:100%;mask-image:linear-gradient(transparent,#000 13%)}\r\n.message{min-height:clamp(112px,36vw,144px);padding:16px 0 16px 18px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;width:66%;text-shadow:0 1px 4px #06192966}\r\n#floor{font-size:12px;line-height:1.5;font-weight:500;letter-spacing:.035em;color:#c3d8e5}\r\n.headline{display:flex;align-items:center;gap:7px;font-size:clamp(18px,5.35vw,22px);line-height:1.36;letter-spacing:.01em;margin:6px 0}\r\n.headline strong{font-weight:670;text-wrap:balance}\r\n.headline svg{height:1em;width:1em}\r\n#context{font-size:13px;color:#d1e4ec;line-height:1.6;text-wrap:balance}\r\n#readTools{gap:10px;margin:13px 0 0}\r\n#readTools button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;margin:0;font-size:14px;font-weight:600;border-radius:13px}\r\n#readTools svg,#copyFull svg{width:18px;height:18px}\r\n#readBody{background:#8de9ce;color:#0b302b;border-color:transparent}\r\n#copyBody{background:#203044;color:#e1edf7;border-color:#a9cdf026}\r\n.routes{background:#182634;border-radius:15px;border:1px solid var(--line);margin-top:13px;overflow:hidden}\r\n.route{display:flex;align-items:center;gap:10px;width:100%;position:relative;min-height:50px;padding:7px 14px;color:#e0ebf5;cursor:pointer;font-weight:510;text-align:left;font-size:14px;list-style:none}\r\n.route::-webkit-details-marker{display:none}\r\n.route>svg{width:19px;height:19px;color:#a6c1d9}\r\n#manager svg{color:#8de9ce}\r\n.route small{min-width:0;max-width:41%;margin-left:auto;color:#b1c5da;font-size:12px;font-weight:425;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\r\n.route:after,#quality:after,#fix:after{content:\"\";flex:none;width:7px;height:7px;margin:0 2px 0 auto;border:solid currentColor;border-width:1.6px 1.6px 0 0;transform:rotate(45deg)}\r\n.route:after{color:#8ba4bd}\r\n.route small:empty{display:none}\r\n#tags:after,#more summary:after{margin-left:1px}\r\n.route:not([hidden])~#tags:before,.route:not([hidden])~#more summary:before{content:\"\";position:absolute;height:1px;top:0;left:42px;right:14px;background:var(--line)}\r\n#more summary:after{transform:rotate(135deg) translate(-1px,1px)}\r\n#more[open] summary:after{transform:rotate(-45deg) translate(-1px,1px)}\r\n#more[open]{padding:0 11px 12px;background:#141f2d}\r\n#more[open] summary{padding-inline:3px}\r\n#more[open] summary:before{left:-11px;right:-11px}\r\n#more .control-card{margin-top:0}\r\n#more .menu:has(>button:not([hidden])){margin-top:8px}\r\n#more .menu:not(:has(>button:not([hidden]))){display:none}\r\n#policy select,#minChars{padding:0 10px;font-size:14px}\r\n#policy label+label{margin-top:4px}\r\n#modeSummary{color:#a1e7d4}\r\n#quality,#fix{display:flex;align-items:center;min-height:50px;width:100%;margin-top:11px;padding:11px 16px;background:#ffd49b;color:#3b2815;font-weight:650;font-size:14px;border-radius:13px;line-height:1.45;text-align:left}\r\n#quality:not([data-quiet=true]):has(~#fix:not([hidden])){background:#362d26;color:#ffda9d}\r\n#home #differences:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 14px;background:#232a34;color:#c2cfdf}\r\n#differences span{min-width:0}\r\n#differences b{color:#e6eef8;margin-left:4px}\r\n#differences span:last-child b{color:#ffda9d}\r\n#copyNote{color:var(--mint);text-align:center}\r\n#desk .guide{line-height:1.75}\r\n#desk .evidence{color:#d1dfec;font-size:14px;line-height:1.8;margin-top:8px}\r\n#desk .fixrow{padding:14px}\r\n#desk .fixrow>b{font-weight:650;color:#ffda9d;font-size:16px}\r\n#desk .fixrow .tools2 button{margin-top:14px}\r\n#desk .fixrow [data-once]{color:var(--mint);background:#203c42}\r\n#desk .fixrow [data-mute]{color:#c2d2e1;background:#233342}\r\n#desk .check-type input[type=checkbox]{appearance:none;-webkit-appearance:none;background:#42596b;border-radius:20px;padding:3px;width:38px;height:22px}\r\n#desk .check-type input:before{display:block;width:16px;height:16px}\r\n#desk .check-type input:checked{background:var(--mint)}\r\n#desk .check-type input:checked:before{transform:translateX(16px)}\r\n#desk .check-type{font-weight:480}\r\n.readingBar{display:flex;align-items:center;gap:3px;margin:0 0 9px}\r\n.readingBar span{font-size:13px;color:#b7c8db;margin-right:auto}\r\n.readingBar button{height:44px;min-width:44px;color:#d4e6ef;font-weight:550;background:#1a2a39;border-radius:9px}\r\n#face{font-size:13px;min-width:50px}\r\n#readerText{font:450 17px/1.84 var(--book);letter-spacing:.025em;color:#eff3eb;background:#172736;border:1px solid var(--line);padding:16px 17px;border-radius:15px;max-height:min(49vh,390px);overflow:auto;scrollbar-width:thin;cursor:text}\r\n#readerText[data-face=sans]{font-family:var(--ui);font-weight:400;line-height:1.78}\r\n#desk #excerpt{font:450 15px/1.85 var(--book)}\r\n#desk #copyFull,#desk #copyRescue{min-height:48px}\r\n#desk #rescueText{white-space:pre-wrap;overflow-wrap:anywhere;max-height:min(44vh,390px);overflow:auto;margin:9px 0;padding:14px 15px;line-height:1.8;user-select:text;cursor:text;border:1px solid var(--line);border-radius:13px;background:#172736;color:#eff3eb;font-family:var(--book)}\r\n#desk #rescueStatus{font-size:13px;line-height:1.6;color:#a7e6d7;margin:10px 1px}\r\n#desk #rescueSummary{font-size:13px;line-height:1.6;color:var(--muted);margin:8px 1px}\r\n#desk .vm-item{font-size:14px}\r\n#sheet :is(button,summary):focus-visible{outline-offset:-3px}\r\n@media(hover:hover){.route:hover,.readingBar button:hover:enabled{background:#2c4154}#readBody:hover{background:#a6f1dc}#copyBody:hover{background:#2b3d52}}\r\n@media(max-width:365px){\r\n #sheet{padding:0 11px 11px}\r\n #grip{height:55px;gap:5px}\r\n .message{padding:12px 0 12px 12px;width:68%}\r\n .headline{font-size:18px;gap:5px}\r\n #context,#floor{font-size:12px}\r\n #readTools button,.route{font-size:13.5px}\r\n #readerText{padding:12px}\r\n .readingBar span{font-size:12px}\r\n}\r\n\r\n#minChars{width:100px;max-width:50%;font:16px var(--ui);font-variant-numeric:tabular-nums}\r\n#minChars:before{display:none}\r\n#fix:not([hidden])~#readTools #readBody,#quality:not([hidden],[data-quiet=true])~#readTools #readBody{background:#20363c;color:#a4ebd6;border-color:#8de9ce30}\r\n#desk #vmSearch,#desk input[type=text],#desk select{font-size:16px}\r\n\r\n#apiDiagnostic:not([hidden]){background:#efac4512;color:#ffda9d;overflow-wrap:anywhere;}\r\n\r\n.diagnostic-notebook{display:flex;flex-direction:column;gap:9px;min-width:0}.diagnostic-notebook .group,.diagnostic-notebook .control-card{min-width:0;display:flex;flex-direction:column;gap:7px}.diagnostic-notebook textarea,.diagnostic-notebook select{max-width:100%;box-sizing:border-box;font:inherit;overflow-wrap:anywhere}.diagnostic-notebook button{min-height:44px;white-space:normal}.journal-readable{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;max-width:100%;margin:0}.diagnostic-notebook details{max-width:100%;overflow:hidden}.diagnostic-notebook summary{cursor:pointer;padding:8px 0}\r\n\r\n\r\n \r\n.home-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}\r\n.card-pill{font-size:12px;line-height:1.45;color:#c6dfeb;background:#1e3140;border:1px solid #a9c9ed28;border-radius:10px;padding:7px 9px;min-width:0}\r\n.help-link{flex:none;min-height:44px;padding:5px 9px;color:var(--mint);font-weight:650;border-radius:9px;font-size:13px}\r\n.message{min-height:104px;width:72%;padding-top:13px;padding-bottom:13px}\r\n.task-title{font-size:13px;line-height:1.5;font-weight:650;color:#b6cddd;margin:17px 0 6px;letter-spacing:.01em}\r\n.task-group:has(> .routes > button[hidden]):not(:has(> .routes > button:not([hidden]))),.daily-routes:not(:has(>button:not([hidden]))){display:none}\r\n.task-routes{margin-top:5px}\r\n.task-route{min-height:64px;gap:11px;padding:10px 13px}\r\n.task-route+ .task-route:before,.task-route:not([hidden])~#more summary:before{content:\"\";position:absolute;height:1px;top:0;left:44px;right:13px;background:var(--line)}\r\n.task-route>span:nth-child(2){min-width:0;flex:1}\r\n.task-route b{display:block;font-size:14px}\r\n.task-route small{display:block;max-width:none;margin:2px 0 0;white-space:normal;overflow:visible;line-height:1.55;font-size:12px;color:#b7c8d6}\r\n.task-icon{display:grid;place-items:center;flex:none;width:30px;height:30px;background:#23404a;border:1px solid #75d9be33;border-radius:9px;color:#a8f1dc;font-size:18px;font-weight:600}\r\n#nativeCheck{font-size:13px;font-weight:550;background:#172635;color:#c1d6e7}\r\n#help h3{margin:0 0 7px;font-size:16px;color:#e5f4f0}\r\n#help .help-intro{background:#1a3039;border:1px solid #8de9ce30;border-radius:14px;padding:15px}\r\n#help p{line-height:1.7;font-size:13px;color:#c6d5e0}\r\n.help-steps{list-style:none;padding:0;margin:13px 0;counter-reset:guide}\r\n.help-steps li{position:relative;counter-increment:guide;margin:0;padding:12px 10px 12px 40px;border-bottom:1px solid var(--line)}\r\n.help-steps li:before{content:counter(guide);position:absolute;left:3px;top:12px;border-radius:50%;background:#24434a;color:var(--mint);width:27px;height:27px;display:grid;place-items:center;font-weight:700}\r\n.help-steps strong{display:block;color:#e6f2f8;margin-bottom:3px}\r\n#help details{border:1px solid var(--line);border-radius:11px;background:#172530;margin:8px 0;padding:0 11px}\r\n#help details summary{min-height:44px;padding:12px 0;cursor:pointer;font-weight:550;font-size:13px;line-height:1.5}\r\n#help details p{padding:0 0 12px}\r\n#contextDiagnosticAutoGate{margin-top:12px;padding:13px;background:#1a3039;border:1px solid #8de9ce32;border-radius:14px;min-width:0}\r\n#contextDiagnosticAutoGate p{line-height:1.65;margin:8px 0}\r\n#contextDiagnosticAutoGate label{display:flex;align-items:flex-start;gap:8px;margin:12px 0;line-height:1.6;font-size:13px;color:#d6e7ef}\r\n#contextDiagnosticAutoGate label input{flex:none;margin-top:3px}\r\n#contextDiagnosticAutoGate button:not([hidden]){width:100%;min-height:44px;padding:9px 10px;border-radius:10px;border:1px solid #8de9ce46;background:#233b45;color:#def9f3;white-space:normal;margin-top:7px}\r\n#contextDiagnosticAutoGate #contextDiagnosticAutoArm:enabled,#contextDiagnosticAutoGate #contextDiagnosticAutoSession:enabled{background:#8de9ce;color:#0b302b;font-weight:650}\r\n#contextDiagnosticAutoStatus{font-size:13px;color:#b4dece;overflow-wrap:anywhere}\r\n#contextDiagnosticArm{min-height:44px;border:1px solid #8de9ce46;border-radius:10px;display:block;width:100%;margin:9px 0;padding:7px 10px;color:#d5eee8}\r\n#contextDiagnosticResult{margin:9px 0 12px;line-height:1.65;overflow-wrap:anywhere}\r\n@media(max-width:365px){.task-route{padding:8px 10px}.task-route b{font-size:13px}.home-meta{gap:5px}.card-pill{padding:6px}.message{width:76%}}\r\n\r\n#home #nativeCheck{background:transparent;border-color:transparent;min-height:44px;color:#b5c9db;margin-top:9px;text-align:center}#home #nativeCheck:focus-visible{outline-offset:-2px}\r\n\r\n \r\n.sky{background:#192d39;min-height:0}\r\n.sky .scape{display:none}\r\n.sky:after{display:none}\r\n.sky .message{width:100%;min-height:0;padding:10px 12px}\r\n.sky .headline strong{font-size:18px;line-height:1.4}\r\n#home #context{font-size:12px;line-height:1.5}\r\n#home .task-title{margin:12px 0 4px}\r\n#home .task-route{min-height:46px;padding:7px 11px}\r\n#home .task-route small{display:none}\r\n#home .task-icon{width:27px;height:27px}\r\n#enhancementBanner{display:flex;align-items:center;justify-content:space-between;min-height:44px;width:100%;text-align:left;border:1px solid #8de9ce55;background:#203b3e;color:#a6f3d8;border-radius:11px;padding:7px 11px;margin-bottom:8px;font-weight:650}\r\n:host([data-enhancement=\"not-applied\"]) #enhancementBanner,:host([data-enhancement=\"unknown\"]) #enhancementBanner{color:#ffda9d;border-color:#ffd08b55;background:#3b2d24}\r\n#contextDiagnosticAutoGate{margin-top:3px;padding:13px}\r\n#contextDiagnosticAutoStatus{font-size:16px;font-weight:700;line-height:1.45;color:#e8f5f2;margin:0 0 10px}\r\n#contextDiagnosticAutoGate[data-phase=\"armed\"] #contextDiagnosticAutoStatus{color:#86e8ca}\r\n#contextDiagnosticAutoGate #contextDiagnosticGoPlay{background:#86e8ca;color:#0b302b;font-weight:700}\r\n#contextDiagnosticAutoGate details{margin-top:9px}\r\n#contextDiagnosticAutoGate details summary{cursor:pointer;color:#bdd1db;min-height:36px;padding:8px 0}\r\n#contextDiagnosticAutoGate details p{font-size:12px;color:#b6c8d3}\r\n#contextDiagnosticAutoGate label{margin:10px 0}\r\n.step-progress{color:var(--mint)!important;font-weight:650;margin:4px 0 10px}\r\n.help-nav{display:flex;gap:9px;align-items:center;margin-top:10px}\r\n.help-nav button{flex:1;margin-top:0}\r\n#help .help-intro{min-height:140px}\r\n\r\n#enhancementBanner .enhance-main{display:flex;flex-direction:column;gap:4px;min-width:0}#enhancementHint{font-size:.82em;line-height:1.45;font-weight:400;color:#c3d3dd;white-space:normal}#enhancementBanner[data-active=\"false\"]{border-color:#7f9bad55;background:#192b3a;color:#e3edf5}#repairPermission{margin:5px 3px 9px;font-size:12px;line-height:1.5;color:#a9bfcf}#helpText{line-height:1.65;white-space:normal}</style><button type=\"button\" id=\"open\" aria-label=\"打开酒馆守护\" aria-expanded=\"false\"><i></i>守护</button>\r\n<section id=\"sheet\" hidden aria-label=\"酒馆守护\" lang=\"zh-CN\">\r\n  <header id=\"grip\" title=\"拖动移动，双击复位\">\r\n    <button id=\"back\" aria-label=\"返回首页\" hidden><svg viewBox=\"0 0 24 24\"><path d=\"m14.5 5-7 7 7 7\"/></svg></button>\r\n    <svg id=\"mark\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 2.2 21 6v5c0 5.4-4 9-9 11-5-2-9-5.6-9-11V6Z\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M12 5.8Q12.8 10.7 17 11q-4.2.6-5 5.4Q11.2 11.6 7 11q4.2-.4 5-5.2\"/></svg>\r\n    <h2 id=\"title\">酒馆守护</h2><small id=\"version\">初始测试版</small>\r\n    <button id=\"options\" aria-label=\"守护设置\" title=\"守护设置\"><svg viewBox=\"0 0 24 24\"><path d=\"M3 7h4m4 0h10M3 17h10m4 0h4\"/><circle cx=\"9\" cy=\"7\" r=\"2.4\"/><circle cx=\"15\" cy=\"17\" r=\"2.4\"/></svg></button>\r\n    <button id=\"dismiss\" aria-label=\"收起\"><svg viewBox=\"0 0 24 24\"><path d=\"M6 6l12 12M6 18 18 6\"/></svg></button>\r\n  </header>\r\n  <div id=\"home\">\r\n    <div class=\"home-meta\"><p id=\"cardType\" class=\"card-pill\">自动识别中</p><button id=\"helpOpen\" class=\"help-link\">使用教程</button></div>\r\n    <button id=\"enhancementBanner\" hidden type=\"button\" aria-live=\"polite\"><span class=\"enhance-main\"><span id=\"enhancementLabel\"></span><small id=\"enhancementHint\"></small></span><span aria-hidden=\"true\">›</span></button>\r\n    <div class=\"sky\" role=\"status\" aria-live=\"polite\">\r\n      <svg class=\"scape\" viewBox=\"0 0 360 144\" preserveAspectRatio=\"xMaxYMax meet\" aria-hidden=\"true\">\n <defs>\n  <linearGradient id=\"night\" x2=\"0\" y2=\"1\">\n   <stop stop-color=\"#172d49\"/><stop offset=\".47\" stop-color=\"#336383\"/><stop offset=\".78\" stop-color=\"#72b7ae\"/><stop offset=\"1\" stop-color=\"#152e42\"/>\n  </linearGradient>\n  <radialGradient id=\"halo\"><stop stop-color=\"#ffefd3\" stop-opacity=\".72\"/><stop offset=\"1\" stop-color=\"#8bd7dc\" stop-opacity=\"0\"/></radialGradient>\n  <linearGradient id=\"fade\"><stop stop-color=\"var(--shore)\"/><stop offset=\".41\" stop-color=\"var(--shore)\" stop-opacity=\".99\"/><stop offset=\".62\" stop-color=\"var(--shore)\" stop-opacity=\".60\"/><stop offset=\".81\" stop-color=\"var(--shore)\" stop-opacity=\"0\"/></linearGradient>\n  <linearGradient id=\"lake\" x2=\"0\" y2=\"1\"><stop stop-color=\"#519399\"/><stop offset=\"1\" stop-color=\"#11263a\"/></linearGradient>\n  <path id=\"pine\" d=\"M0 0l4 13-2-1 5 10-3-1 5 9-8-1v5h-2v-5l-8 1 5-9-3 1 5-10-2 2z\"/>\n  <path id=\"star\" d=\"M0-4l.8 3L4 0 .8.9 0 4-.8 1-4 0l3.2-.9z\"/>\n  <path id=\"window\" d=\"M0 0h2v4H0zm3 0h2v4H3zM0 5h2v4H0zm3 0h2v4H3z\"/>\n </defs>\n <path fill=\"url(#night)\" d=\"M0 0h360v144H0z\"/>\n <path fill=\"#71e0ca\" opacity=\".12\" d=\"M156 2h120q-10 19-38 22t-50 24q7-18 25-23T237 3zM244 48q6-14 37-21t45-28h42q-12 13-56 23t-68 26\"/>\n <circle cx=\"286\" cy=\"37\" r=\"65\" fill=\"url(#halo)\"/>\n <circle cx=\"286\" cy=\"37\" r=\"17.5\" fill=\"#fff6d9\"/>\n <g fill=\"#e0ffff\"><use href=\"#star\" x=\"236\" y=\"25\"/><use href=\"#star\" x=\"330\" y=\"17\"/><use href=\"#star\" x=\"188\" y=\"52\"/>\n <path d=\"M211 13h1v1h-1zm29 37h1v1h-1zm60-34h1v1h-1zm14 32h2v1h-2zm15-18h1v1h-1zm-63-17h1v1h-1zm-79 1h2v2h-2zm-19 18h1v1h-1zm47 9h2v1h-2zm39-3h1v1h-1zm91 14h1v1h-1zm-7-46h1v1h-1zm-107 4h1v1h-1z\"/>\n </g>\n <path fill=\"#e4fffe\" opacity=\".24\" d=\"M223 55l28-3 8 1 8-2 32 4zm70-12 28-4 16 3 22 1z\"/>\n <path fill=\"#41728a\" d=\"M140 78l63-27 14 13 10-2 33 17 20-11 7 4 36-18 37 20v36H140z\"/>\n <path fill=\"#2c546b\" d=\"M148 89l60-19 28 9 18-7 32 13 37-24 37 1v54H148z\"/>\n <path fill=\"#122f43\" d=\"M117 103q44-36 106-14l41 12 96-7v26H117z\"/>\n <path fill=\"url(#lake)\" d=\"M147 106h213v38H147z\"/>\n <g fill=\"#16384a\"><use href=\"#pine\" transform=\"translate(244 78) scale(.85)\"/><use href=\"#pine\" transform=\"translate(234 63) scale(1.4)\"/><use href=\"#pine\" x=\"259\" y=\"78\"/><use href=\"#pine\" transform=\"translate(338 59) scale(1.7)\"/></g>\n <path fill=\"#102437\" d=\"M260 106l18-5 82-5v13h-99z\"/>\n <path fill=\"#193044\" d=\"M280 102V85l13-18h26l11 18v18z\"/>\n <path fill=\"#523a36\" d=\"M280 102V85l13-18 12 17v18z\"/>\n <path fill=\"#0e1d30\" d=\"M275 87l17-23h27l15 22h-29l-13-17-12 18zm38-16V59h5v12z\"/>\n <path fill=\"none\" stroke=\"#89b5bc\" stroke-width=\"1.4\" d=\"M275 86l17-22h27l14 20\"/>\n <path fill=\"none\" stroke=\"#c6dfdb\" opacity=\".44\" stroke-linecap=\"round\" stroke-width=\"2\" d=\"M316 55q0-6-6-6t-5-4\"/>\n <circle cx=\"293\" cy=\"92\" r=\"32\" fill=\"url(#halo)\" opacity=\".36\"/>\n <g fill=\"#ffce80\"><use href=\"#window\" x=\"284\" y=\"89\"/><use href=\"#window\" x=\"297\" y=\"89\"/><use href=\"#window\" x=\"309\" y=\"89\"/><use href=\"#window\" x=\"320\" y=\"89\"/><path d=\"M291 79h4v5h-4zm0 12h4v11h-4z\"/></g>\n <path fill=\"#ffdc97\" opacity=\".74\" d=\"M278 109h28l-5 1h-23zm7 4h11l-2 1h-12zm8 3h8v1h-8zm-5 4h9v1h-9zm29-10h11v1h-11zm-9 4h12v1h-12zm-15 11h6v1h-6z\"/>\n <path fill=\"#88bec8\" opacity=\".7\" d=\"M197 112h48v1h-48zm55 5h22v1h-22zm-28 7h37v1h-37zm39 7h20v1h-20zm-7 7h12v1h-12z\"/>\n <g fill=\"#0b1c2b\"><use href=\"#pine\" transform=\"translate(350 29) scale(2.65)\"/><use href=\"#pine\" transform=\"translate(330 82) scale(1.4)\"/><use href=\"#pine\" transform=\"translate(220 81) scale(1.35)\"/><path d=\"M360 144h-90l33-12 36-15 21-25zm-232 0V98l88 17 29 14-33 5 29 10z\"/></g>\n <path fill=\"url(#fade)\" d=\"M0 0h360v144H0z\"/>\n</svg>\r\n      <div class=\"message\">\r\n        <div id=\"floor\">MVU</div>\r\n        <div class=\"headline\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"11\"/><path id=\"okTick\" d=\"m7 12 3.5 3.5 6.5-7\"/><path id=\"attention\" d=\"M12 6.7v6.2m0 4v.1\"/><path id=\"idleTick\" d=\"M12 6.5V12l4 2\"/></svg><strong id=\"outcome\">准备就绪</strong></div>\r\n        <div id=\"context\"></div>\r\n      </div>\r\n    </div>\r\n    <p id=\"repairPermission\" hidden></p><div id=\"explanation\" hidden></div>\r\n    <div id=\"apiDiagnostic\" role=\"status\" hidden></div>\r\n    <div id=\"story\" hidden></div><div id=\"differences\" hidden></div>\r\n    <div id=\"last\" hidden>准备就绪</div><div id=\"mode\" hidden></div>\r\n    <button id=\"fix\" hidden>修正本轮</button>\r\n    <button id=\"restoreIgnored\" class=\"minor\" hidden>恢复提醒</button>\r\n    <button id=\"undo\" class=\"minor\" hidden disabled>撤销最近一次修正</button>\r\n    <div id=\"readTools\" class=\"tools2\" hidden><button id=\"readBody\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14\"/></svg>查看正文</button><button id=\"copyBody\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M10 8h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2ZM15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1\"/></svg>复制正文</button></div>\r\n    <p id=\"copyNote\" role=\"status\" hidden></p>\r\n    <div class=\"routes daily-routes\">\r\n      <button class=\"route\" id=\"rescueBody\" hidden><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 5h18v12H9l-5 4v-4H3zM7 9h10m-10 4h6\"/></svg>回复救援<small>干净正文预览</small></button>\r\n      <button class=\"route\" id=\"manager\" hidden><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5\"/></svg>变量管理</button>\r\n      <button class=\"route\" id=\"tags\" hidden><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M8 4H5a1 1 0 0 0-1 1v3m12-4h3a1 1 0 0 1 1 1v3M4 16v3a1 1 0 0 0 1 1h3m8 0h3a1 1 0 0 0 1-1v-3M8 10h8m-8 4h5\"/></svg>正文范围<small id=\"tagSummary\"></small></button>\r\n      </div>\r\n    <button class=\"minor\" id=\"nativeCheck\">重新检查当前回复</button>\r\n    <button class=\"minor\" id=\"diagnosticAlert\" hidden>记录这次故障（仅本机）</button>\r\n    <div class=\"section-label task-title\">故障与设置</div>\r\n    <div class=\"routes task-routes\">\r\n      <button class=\"route task-route\" id=\"diagnosticJournal\"><span class=\"task-icon\" aria-hidden=\"true\">◷</span><span><b>故障记录与导出</b></span></button>\r\n      <details id=\"more\"><summary class=\"route\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm13 0v6m-3-3h6\"/></svg>高级设置与工具<small id=\"modeSummary\"></small></summary>\r\n    <div class=\"control-card\"><label class=\"switch\"><span id=\"toggleLabel\">自动检查新回复</span><input id=\"enabled\" role=\"switch\" type=\"checkbox\"></label>\r\n    <p id=\"explain\"></p><label class=\"switch float-setting\"><span>显示输入栏守护按钮</span><input id=\"floatVisible\" role=\"switch\" type=\"checkbox\" checked></label><p id=\"floatExplain\">关闭入口不影响检查。</p></div>\r\n    <div id=\"policy\" class=\"group\">\r\n      <label class=\"switch\"><span>此设备总开关</span><input id=\"deviceGuard\" role=\"switch\" type=\"checkbox\"></label>\r\n      <label class=\"switch\"><span>此卡检查开关</span><input id=\"cardGuard\" role=\"switch\" type=\"checkbox\"></label>\r\n      <p id=\"modeHint\" role=\"status\"></p>\r\n      <p class=\"guide\">如需撤销旧版本修正，先用旧版本处理并备份。升级不继承旧撤销记录，TT 写入需重新完成本机验证。</p>\r\n      <button class=\"minor\" id=\"legacyCheck\" hidden>恢复本卡通常检查</button>\r\n    </div>\r\n    \r\n    <section id=\"mvuTools\" class=\"task-group\" aria-label=\"MVU 变量工具\">\r\n      <h3 class=\"task-title\">变量工具</h3>\r\n      <div class=\"routes task-routes\">\r\n        <button class=\"route task-route\" id=\"contextDiagnostic\" hidden><span class=\"task-icon\" aria-hidden=\"true\">✦</span><span><b>随 AI 输出增强</b></span></button>\r\n        <button class=\"route task-route\" id=\"stateReview\"><span class=\"task-icon\" aria-hidden=\"true\">◎</span><span><b>检查当前变量</b></span></button><button class=\"route task-route\" id=\"ruleArchive\" hidden><span class=\"task-icon\" aria-hidden=\"true\">≡</span><span><b>本卡规则档案</b></span></button>\r\n      </div>\r\n    </section>\r\n    <button class=\"minor\" id=\"ttProof\" hidden>TT 修改权限与本机自检</button>\r\n    <div class=\"section-label\" id=\"localLabel\">MVU 工具</div>\r\n    <div class=\"menu\">\r\n        <button id=\"scan\" class=\"row\"><span class=\"icon\"><svg viewBox=\"0 0 24 24\"><path d=\"M3 10a9 9 0 1 1 1.2 7M3 4v6h6M12 7v5l3.5 2\"/></svg></span><span><b>检查历史回复</b><small>找出漏写变量或与剧情不符的楼层</small></span><svg class=\"arr\" viewBox=\"0 0 24 24\"><path d=\"m9 5 7 7-7 7\"/></svg></button>\r\n      <button id=\"self\" class=\"row\" hidden><span class=\"icon\"><svg viewBox=\"0 0 24 24\"><path d=\"M9 3h6m-5 0v6L4 19q-1 2 2 2h12q3 0 2-2L14 9V3M8 14h8\"/></svg></span><span><b>一键自检</b><small>用模拟回复测试补救和撤销，不调用 AI</small></span><svg class=\"arr\" viewBox=\"0 0 24 24\"><path d=\"m9 5 7 7-7 7\"/></svg></button>\r\n    </div>\r\n      </details>\r\n    </div>\r\n  </div>\r\n  <section id=\"help\" class=\"help-page\" hidden aria-label=\"使用说明\">\r\n    <p id=\"helpProgress\" class=\"step-progress\" aria-live=\"polite\"></p>\r\n    <div class=\"help-intro\"><h3 id=\"helpTitle\"></h3><p id=\"helpText\"></p><button id=\"helpAction\" type=\"button\" class=\"primary\" hidden></button></div>\r\n    <div class=\"help-nav\"><button id=\"helpPrev\" type=\"button\" class=\"minor\">上一步</button><button id=\"helpNext\" type=\"button\" class=\"primary\">下一步</button></div>\r\n  </section>\r\n  <div id=\"desk\" hidden><div id=\"deskContent\"></div><p id=\"deskNotice\" role=\"status\" hidden></p></div>\r\n  <div id=\"detail\" hidden>\r\n    <p id=\"intro\"></p>\r\n    <div id=\"results\" hidden></div>\r\n\r\n  </div>\r\n</section>";
 const TT_WRITE_TRIAL=false;
 const TT_SELFTEST_CARD={"spec":"chara_card_v2","spec_version":"2.0","name":"MVU自检卡","description":"仅用于 酒馆守护助手的隔离测试。","personality":"","scenario":"","mes_example":"","first_mes":"欢迎使用 MVU 自检卡。初始值为 10 枚金币，地点为大厅。\n\n请先导入本卡世界书，允许本卡的酒馆助手脚本和局部正则，再打开「酒馆守护」点击「一键自检」。\n\n自检会写入这份专用测试聊天，无需发送消息或连接模型。手动发消息仍可能调用当前模型。\n\n<StatusPlaceHolderImpl/>","data":{"name":"MVU自检卡","description":"仅用于 酒馆守护助手的隔离测试。","personality":"","scenario":"","mes_example":"","first_mes":"欢迎使用 MVU 自检卡。初始值为 10 枚金币，地点为大厅。\n\n请先导入本卡世界书，允许本卡的酒馆助手脚本和局部正则，再打开「酒馆守护」点击「一键自检」。\n\n自检会写入这份专用测试聊天，无需发送消息或连接模型。手动发消息仍可能调用当前模型。\n\n<StatusPlaceHolderImpl/>","creator":"酒馆守护助手","character_version":"1.0.0","tags":["MVU","自检"],"creator_notes":"专用于新建测试聊天。先启用酒馆助手并导入全局酒馆守护脚本。首次加载固定版本的 MVU 依赖需要联网。","system_prompt":"","post_history_instructions":"","alternate_greetings":[],"character_book":{"name":"MVU自检卡","description":"隔离自检专用变量与规则","extensions":{},"entries":[{"id":0,"name":"[initvar]自检初值","keys":[],"secondary_keys":[],"comment":"[initvar]自检初值","content":"{\"金币\":10,\"地点\":\"大厅\"}","constant":false,"enabled":false,"selective":false,"case_sensitive":false,"insertion_order":100,"position":"after_char","extensions":{"position":4,"depth":0,"role":0,"display_index":0,"probability":100,"useProbability":true,"exclude_recursion":true,"prevent_recursion":true}},{"id":1,"name":"[config_override]","keys":[],"secondary_keys":[],"comment":"[config_override]","content":"{\"更新方式\":\"随AI输出\",\"额外模型解析配置\":{\"启用自动请求\":false},\"兼容性\":{\"更新到聊天变量\":true}}","constant":false,"enabled":false,"selective":false,"case_sensitive":false,"insertion_order":101,"position":"after_char","extensions":{"position":4,"depth":0,"role":0,"display_index":1,"probability":100,"useProbability":true,"exclude_recursion":true,"prevent_recursion":true}},{"id":2,"name":"[mvu_update]变量更新规则","keys":[],"secondary_keys":[],"comment":"[mvu_update]变量更新规则","content":"金币为非负整数，地点为字符串。仅按本轮明确发生的收支、余额或移动更新相应字段。结算后使用 replace 设置最终值。不要新增其他字段。","constant":true,"enabled":true,"selective":false,"case_sensitive":false,"insertion_order":102,"position":"after_char","extensions":{"position":4,"depth":0,"role":0,"display_index":2,"probability":100,"useProbability":true,"exclude_recursion":true,"prevent_recursion":true}},{"id":3,"name":"[mvu_update]变量输出格式","keys":[],"secondary_keys":[],"comment":"[mvu_update]变量输出格式","content":"回复末尾用一个 <UpdateVariable><JSONPatch>...</JSONPatch></UpdateVariable> 块输出严格 JSON 数组。只用 /金币、/地点 两条路径，无变化用 []。","constant":true,"enabled":true,"selective":false,"case_sensitive":false,"insertion_order":103,"position":"after_char","extensions":{"position":4,"depth":0,"role":0,"display_index":3,"probability":100,"useProbability":true,"exclude_recursion":true,"prevent_recursion":true}},{"id":4,"name":"变量列表","keys":[],"secondary_keys":[],"comment":"变量列表","content":"<status_current_variables>\n{{format_message_variable::stat_data}}\n</status_current_variables>","constant":true,"enabled":true,"selective":false,"case_sensitive":false,"insertion_order":104,"position":"after_char","extensions":{"position":4,"depth":0,"role":0,"display_index":4,"probability":100,"useProbability":true,"exclude_recursion":true,"prevent_recursion":true}}]},"extensions":{"world":"MVU自检卡","mvu_guard_fixture":"v1","tavern_helper":{"scripts":[{"type":"script","enabled":true,"name":"MVU 变量框架（自检卡）","id":"2164caeb-30c5-48bd-b028-a03cbbcc9df0","content":"import 'https://testingcf.jsdelivr.net/gh/MagicalAstrogy/MagVarUpdate@61010dab47bc3a08a1b626320bf7fc8c9573eca4/artifact/bundle.js';","info":"本卡的变量框架来自 MagicalAstrogy/MagVarUpdate，固定版本 61010dab47bc3a08a1b626320bf7fc8c9573eca4。首次加载需联网。","button":{"enabled":true,"buttons":[]},"data":{},"export_with":{"button":true,"data":true}}],"variables":{}},"regex_scripts":[{"id":"72ff4f13-1ab3-4ec6-a1d2-97fdf593e141","scriptName":"自检 · 隐藏更新块","findRegex":"/<UpdateVariable>[\\s\\S]*?<\\/UpdateVariable>/gi","replaceString":"","trimStrings":[],"placement":[2],"disabled":false,"markdownOnly":true,"promptOnly":true,"runOnEdit":true,"substituteRegex":0,"minDepth":null,"maxDepth":null},{"id":"72ff4f13-1ab3-4ec6-a1d2-97fdf593e142","scriptName":"自检 · 不发送占位符","findRegex":"/<StatusPlaceHolderImpl\\s*\\/>/gi","replaceString":"","trimStrings":[],"placement":[2],"disabled":false,"markdownOnly":false,"promptOnly":true,"runOnEdit":true,"substituteRegex":0,"minDepth":null,"maxDepth":null},{"id":"72ff4f13-1ab3-4ec6-a1d2-97fdf593e143","scriptName":"自检 · 只读楼层状态","findRegex":"/<StatusPlaceHolderImpl\\s*\\/>/gi","replaceString":"\n\n```html\n<!doctype html><html lang=\"zh-CN\"><head><meta charset=\"utf-8\">\n<style>*{box-sizing:border-box}body{margin:0;font:14px/1.55 system-ui,sans-serif;color:#d7e7ed;background:transparent}section{display:flex;gap:18px;flex-wrap:wrap;background:#162831;border:1px solid #37505c;border-radius:10px;padding:10px 14px}b{margin-left:7px;color:#8de5c1}</style></head>\n<body><section><span>金币<b id=\"coins\">—</b></span><span>地点<b id=\"place\">—</b></span></section>\n<script>function refresh(){\n  const d = getVariables({type:\"message\",message_id:getCurrentMessageId()}).stat_data;\n  if(!d) return;\n  document.getElementById(\"coins\").textContent = String(d.金币 ?? \"—\");\n  document.getElementById(\"place\").textContent = String(d.地点 ?? \"—\");\n}\nrefresh(); setTimeout(refresh,700); setTimeout(refresh,2200);</script></body></html>\n```\n","trimStrings":[],"placement":[2],"disabled":false,"markdownOnly":true,"promptOnly":false,"runOnEdit":true,"substituteRegex":0,"minDepth":null,"maxDepth":null}]}}};
 // bridge.js
@@ -25,10 +25,10 @@ const getWorldbook=callHelper('getWorldbook');
 const createChatMessages=callHelper('createChatMessages');
 let disposeNative=()=>{};
 // fault.js
-// Original conservative API-text diagnostics; no network, mutation, or retry.
-// detect(): only bounded whole host error, preserving existing skip semantics.
-// inspect(): optional diagnosis for a strong suffix or raw structured error;
-// never route an inspect-only result to the existing full-message skip gates.
+ 
+ 
+ 
+ 
 const Fault=(()=>{
   'use strict';
   const MAX=8192, PAYLOAD_MAX=6144, PREVIEW_MAX=320;
@@ -61,8 +61,8 @@ const Fault=(()=>{
     conflicting:['错误证据不一致','同段错误包含互相冲突的分类或状态。宿主可能包装了上游错误，不能据此确定根因。','在酒馆原始错误和供应商后台核对内外层状态与机器错误码，不要根据单一数字更改设置。']
   };
   const statusCode={400:'bad_request',401:'auth',402:'payment',403:'forbidden',404:'not_found',408:'timeout',413:'payload_too_large',422:'validation',429:'rate_limit',500:'server',502:'gateway',503:'unavailable',504:'timeout',529:'overloaded'};
-  // Map only exact machine-code names from public error families. Shared spellings
-  // are intentionally labelled as protocol families, never definitive providers.
+   
+   
   const codes={
     context_length_exceeded:['context_length','OpenAI 兼容'], context_window_exceeded:['context_length','OpenAI 兼容'],
     model_context_window_exceeded:['context_length','OpenAI 兼容'],invalid_api_key:['auth','OpenAI 兼容'],
@@ -108,8 +108,8 @@ const Fault=(()=>{
       .replace(/\b(?:secret|token|key|credential|password|request_id|trace_id)[_-][a-z0-9_-]{4,}\b/gi,'[标识已隐藏]')
       .replace(/\b(?=[a-z0-9_/-]{16,}\b)(?=[a-z0-9_/-]*[\d_/-])[a-z0-9_/-]+\b/gi,'[长标识已隐藏]')
       .replace(/\b(?:model|group|request id|trace id|endpoint|organization|project)\s+["']?[\w.:/-]+["']?/gi,'[标识已隐藏]');
-    // Free-form error bodies are untrusted: when a secret cue remains without a
-    // recognized replacement, omit preview entirely. Do not preview JSON dumps.
+     
+     
     if(/(?:密钥|密码|口令|令牌|凭据|授权)/.test(x)||/[{}<>]|(?:credential|password|cookie|authorization|secret|api[_ -]?key|token)\b(?!\s*(?:[:=]\s*)?\[已隐藏\])/i.test(x)||
        /(?:^|\s)(?:C:|D:|\/home\/|\/Users\/|\\\\)[^\s]+/i.test(x))return null;
     return x.length>PREVIEW_MAX?x.slice(0,PREVIEW_MAX)+'…':x||null;
@@ -133,8 +133,8 @@ const Fault=(()=>{
     try{
       const j=JSON.parse(s);
       if(!isRecord(j)||['choices','content','candidates','text','messages','prompt'].some(k=>Object.prototype.hasOwnProperty.call(j,k)))return null;
-      // A top-level error object/string, or exact RPC-style error, is a
-      // structured text signal. Do not recursively scan arbitrary nested data.
+       
+       
       const e=isRecord(j.error)?j.error:typeof j.error==='string'?{message:j.error}:null;
       if(!e)return null;
       const message=typeof e.message==='string'?e.message.trim():null;
@@ -168,8 +168,8 @@ const Fault=(()=>{
     if(mach){const k=mach[1].toLowerCase();if(Object.prototype.hasOwnProperty.call(codes,k))out.push(codes[k]);}
     const labeled=/(?:^|[;,\s]\b)(?:code|type|status)\s*[:=]\s*["']?([a-z][a-z\d_.-]{1,79})["']?(?:$|[;,\s])/gi;
     for(const m of s.matchAll(labeled)){let k=m[1].toLowerCase();if(Object.prototype.hasOwnProperty.call(codes,k))out.push(codes[k]);}
-    // Exact provider error-code tokens anywhere in the already strong
-    // envelope, not generic words such as "internal" or "safety".
+     
+     
     const specific=/\b(context_length_exceeded|context_window_exceeded|model_context_window_exceeded|invalid_api_key|authentication_error|insufficient_quota|billing_hard_limit_reached|insufficient_balance|insufficient_credits|rate_limit_exceeded|rate_limit_error|overloaded_error|RESOURCE_EXHAUSTED|DEADLINE_EXCEEDED|UNAUTHENTICATED|PERMISSION_DENIED|INVALID_ARGUMENT|FAILED_PRECONDITION|content_policy_violation|content_filter|empty_response)\b/g;
     for(const m of s.matchAll(specific)){let k=m[0].toLowerCase();if(Object.prototype.hasOwnProperty.call(codes,k))out.push(codes[k]);}
     if(/^(?:No available channel for model .+ under group \S|No available channel for (?:the )?(?:requested )?model)/i.test(s))out.push(['channel_unavailable','路由或中转层']);
@@ -195,7 +195,7 @@ const Fault=(()=>{
     return h?{status:Number(h[1]),body:(h[2]||'').trim()}:null;
   }
   function networkPayload(s){
-    // TT appends an optional exact advisory and endpoint, not narrative.
+     
     const parts=s.split(/\r?\n\s*\r?\n/);
     if(parts.length>3)return null;
     if(!parts.slice(1).every((p,i)=>i===0?/^Check your network, VPN, proxy, or custom endpoint address, then try again\.$/i.test(p)||/^请检查网络连接、VPN、代理或自定义接口地址，然后重试。$/.test(p)||/^(?:Endpoint|请求地址)\s*[:：]\s*[^\r\n]+$/i.test(p):/^(?:Endpoint|请求地址)\s*[:：]\s*[^\r\n]+$/i.test(p)))return null;
@@ -214,16 +214,16 @@ const Fault=(()=>{
     }
     let j=null;
     if(/^\s*\{/.test(s)){j=takeJson(s)||geminiTerminal(s);if(!j)return null;}
-    // Disallow arbitrary markup even under a marker. JSON parser errors may
-    // contain only the literal opening angle token; recognizable HTML above.
+     
+     
     if(!j&&/[<>]/.test(s)&&!/^(?:SyntaxError:\s*)?Unexpected token ['"]?</i.test(s))return null;
     if(!j&&/^\s*[#>*-]\s/.test(s))return null;
     const msg=j?j.message||'':s;
     const pairs=[...(j?j.explicit:[]),...textual(msg)];
     let cats=unique(pairs.map(p=>p[0]));
     if(j&&j.genericType&&cats.some(x=>x!=='bad_request'&&x!=='server'))cats=cats.filter(x=>x!=='bad_request'&&x!=='server');
-    // Specific code dominates a generic type. But payment/quota vs rate-limit
-    // evidence explicitly conflicting never yields a single causal assertion.
+     
+     
     const explicitQuota=cats.includes('quota')||cats.includes('payment');
     const ambiguousResourceExhausted=/\bRESOURCE_EXHAUSTED\b/i.test(msg)||(j&&j.explicit.some(p=>p[0]==='rate_limit'&&p[1]==='Google RPC 兼容'));
     const unambiguousRate=/\b(?:rate_limit_exceeded|rate_limit_error|rate limit (?:reached|exceeded)|too many requests|requests per minute limit|tokens per minute limit)\b/i.test(msg)||(j&&j.explicit.some(p=>p[0]==='rate_limit'&&p[1]!=='Google RPC 兼容'));
@@ -232,9 +232,9 @@ const Fault=(()=>{
     let source=unique(pairs.map(p=>p[1])).slice(0,3).join(' / ')||'HTTP/API 错误格式';
     const inner=j&&j.innerStatus;
     if(!code){if(httpStatus||inner)code=statusCode[inner||httpStatus]||'unknown';else if(j&&j.machinePresent)code='unknown';else if(permitUnknown&&w)code='unknown';else return null;}
-    // A non-specific 400 accompanying a named context/validation error is
-    // expected. Similarly 429 can mean quota or rate. Outer proxy 5xx may
-    // wrap a 4xx category, so report disagreement without assuming source.
+     
+     
+     
     const allowed={bad_request:[400,412],context_length:[400,413,422],auth:[401,403],payment:[402,429],quota:[400,402,429],forbidden:[403],not_found:[404],timeout:[408,504],payload_too_large:[413],validation:[400,422],rate_limit:[429],server:[500],gateway:[502],unavailable:[503],channel_unavailable:[503],overloaded:[429,503,529],safety:[400,403,422],empty:[400,500,502],connection:[502,503,504],stream_interrupted:[500,502,503,504],cancelled:[408],json:[400,422,500,502],unknown:[],conflicting:[]};
     if(code!=='unknown'&&code!=='conflicting'&&((httpStatus&&allowed[code]&&!allowed[code].includes(httpStatus))||(inner&&allowed[code]&&!allowed[code].includes(inner))))code='conflicting';
     if(httpStatus&&inner&&httpStatus!==inner){code='conflicting';}
@@ -254,20 +254,20 @@ const Fault=(()=>{
     const t=normalized(raw);if(!t)return null;
     const m=marker.exec(t);if(!m)return null;
     const p=t.slice(m[0].length).trim();
-    // Multiple envelopes can mean multiple messages or arbitrary quoted text.
+     
     if((p.match(/^\[(?:API 错误|API Error)\]\s*$/gim)||[]).length)return null;
     const x=classify(p,true);return x?result(x,'whole'):null;
   }
   function inspect(raw){
     const d=detect(raw);if(d)return d;
     const t=normalized(raw);if(!t||dangerous.test(t))return null;
-    // A raw JSON error is compatible with a debugging example. Diagnose as a
-    // text fragment only, without declaring the whole message a host error.
+     
+     
     if(/^\s*\{/.test(t)){const j=takeJson(t);if(j&&(j.machinePresent||j.innerStatus)){const x=classify(t,false);return x?result(x,'structured-text'):null;}}
     const found=[...t.matchAll(markerLine)];
     if(found.length!==1||found[0].index===0)return null;
     const at=found[0].index, prefix=t.slice(0,at).trim(), suffix=t.slice(at);
-    // Never treat fenced/quoted or tagged material as a host error envelope.
+     
     const simpleStory=/^<(game|story|narrative)>([^<>]+)<\/\1>$/i.test(prefix);
     if(!prefix||(!simpleStory&&/[<>]|\x60{3}/.test(prefix))||/^[ \t]*>|^[ \t]*["']\s*\[/m.test(prefix)||/(?:^|\n)\s*(?:示例|例如|例子|错误码示例|Sample|Example|For example|Code example)\s*[:：]?\s*$/i.test(prefix))return null;
     const m=marker.exec(suffix);if(!m)return null;
@@ -277,7 +277,7 @@ const Fault=(()=>{
   return Object.freeze({detect,inspect});
 })();
 // core.js
-// Pure logic shared by the packaged Tavern Helper script and the offline replay tests.
+ 
 const Core = (() => {
   'use strict';
   const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
@@ -292,8 +292,8 @@ const Core = (() => {
   const embedded = /(?:\{\{|\$\{|<%|%>|<\/?[a-z!]|&lt;|javascript\s*:|(?:^|[\n|])\s*\/(?:setvar|addvar|setglobalvar|addglobalvar|run|exec|send|trigger)\b)/i;
   const hidden = /(?:\x60{3}|(?:^|\n)\s*~{3}|<!--|<%|\{\{|(?:&lt;|<)\s*\/?\s*(?:think(?:ing)?|reasoning|tool_call|tool_response|script|pre|code)\b)/i;
   const limit = 128 * 1024;
-  // The manager, semantic checker, and model whitelist share the same exclusions.
-  // This rule applies to path segments, not merely the final field name.
+   
+   
   const credentialField=k=>{
     if(typeof k!=='string')return false;
     if(/(?:^|[_-])(?:access[_-]?token|refresh[_-]?token|auth(?:entication|orization)?[_-]?token|client[_-]?secret|client[_-]?token|user[_-]?password|api[_-]?key|private[_-]?key|token|password|secret|credential)s?(?:$|[_-])|密码|凭据|密钥/i.test(k)||/^(?:认证令牌|访问令牌|刷新令牌|授权令牌|登录令牌)$/.test(k))return true;
@@ -303,9 +303,9 @@ const Core = (() => {
   const privateField=k=>typeof k!=='string'||/^[_$]/.test(k)||
     /^(?:prototype|constructor|schema(?:version)?|catalogVersion|revision|metadata|system|internal|flags?|剧情导航|剧情记忆|系统设置|激活开关|内部数据|暗线档案|自动事件|结算记录|元数据|系统|系统变量|内部|待办|计数器|事件队列|任务进度|脚本)$/i.test(k)||
     /计数器|内部状态|剧情推进|自动结算|待推进/.test(k)||credentialField(k);
-  // Reject obvious credential-bearing text before the user can confirm a model
-  // request. This cannot recognize an arbitrary secret, so still show the actual
-  // outbound payload and never log/echo a blocked value.
+   
+   
+   
   function credentialText(text){
     if(typeof text!=='string')return false;
     if(/-----BEGIN (?:[A-Z ]+ )?PRIVATE KEY-----|\b(?:sk-proj-|sk-|gh[pousr]_|xox[baprs]-|AIza)[A-Za-z\d_-]{16,}\b|\bBearer\s+[A-Za-z\d._~-]{12,}/i.test(text))return true;
@@ -315,10 +315,10 @@ const Core = (() => {
 
   const auxiliaryNames=new Set('think think_nya thinking analysis reasoning cot reflection details summary recap options option choices choice comment notes note history script style statusbar status code pre scratchpad memory 思考 摘要 总结 选项'.split(' '));
   const markup=()=>/<\s*(\/?)\s*([\p{L}][\p{L}\d_.:-]{0,49})(?:\s+[^<>]{0,500}?)?\s*(\/?)>/gu;
-  // Cleaning is permitted only for independently complete, known auxiliary
-  // elements and fences. Inside a known excluded outer block arbitrary literal
-  // examples need not be valid HTML, but crossed KNOWN exclusions are ambiguous.
-  // No code execution, macro substitution, or modification to original message.
+   
+   
+   
+   
   function auxiliaryView(text){
     if(typeof text!=='string'||text.length>1024*1024||/<%|%>|\{\{|\}\}/.test(text))return null;
     let input=text;
@@ -359,8 +359,8 @@ const Core = (() => {
     return hiddenStack.length||outer.length||/<\s*\/?[\p{L}!]/u.test(rest)?null:out+rest;
   }
 
-  // Verify the opening update block is genuinely top-level, independently of
-  // patch syntax. Shared with the legacy reader; never execute or expand markup.
+   
+   
   function directiveVisible(text){
     if(typeof text!=='string'||text.length>1024*1024||/<%|%>|\{\{|\}\}/.test(text))return false;
     const marker=/<UpdateVariable\s*>/i.exec(text);
@@ -381,8 +381,8 @@ const Core = (() => {
     return keys.length === Object.keys(b).length && keys.every(k => own(b, k) && equals(a[k], b[k]));
   }
 
-  // JSON.parse alone silently keeps the last duplicate key. Check decoded key
-  // tokens as well, so e.g. "path" and "\u0070ath" cannot disagree.
+   
+   
   function readArray(raw) {
     if (raw.length > limit) return null;
     try {
@@ -411,8 +411,8 @@ const Core = (() => {
     if (legacy.test(text)) return special.test(text) ? uncertain : {kind: 'legacy'};
     if (!special.test(text)) return {kind: 'missing'};
 
-    // Match exact delimiters. Leave variant/crossed tags and bare command
-    // blocks for MVU or a human, even if they look repairable.
+     
+     
     const start = text.indexOf('<UpdateVariable>');
     const end = text.indexOf('</UpdateVariable>');
     if (start < 0 || end < start || (start && /[\\\x60]/.test(text[start - 1]))) return uncertain;
@@ -529,7 +529,7 @@ const Core = (() => {
         if (op.op === 'move') {
           const src = locate(expected, op.from);
           const dst = locate(expected, dest, true);
-          // Array moves differ between MVU builds. Never infer index shifts.
+           
           if (Array.isArray(src.parent) || Array.isArray(dst.parent) || dest.startsWith(op.from + '/'))
             fail('无法安全移动字段');
           checkValue(src.parent[src.key]);
@@ -569,19 +569,19 @@ const SLOT = 'mvuGuardNativeV2';
 const FIXTURE = 'MVU自检卡';
 const ctx = () => SillyTavern.getContext();
 const mvu = () => window.parent.Mvu;
-// TT 2.5.1 FrontendHostContract identifies the native frontend with
-// __TAURI_RUNNING__ and a frozen __TAURITAVERN_HOST__ identity. Keep legacy
-// markers too. Any positive/partial Tauri identity is read-only, regardless of
-// the reported ST compatibility version. Inspect only the current/parent host.
-// A positive marker alone still does not authorize any operation.
+ 
+ 
+ 
+ 
+ 
 function isTauriHost(root=typeof window==='object'?window:null){
   const marked=r=>!!r&&(r.__TAURI_RUNNING__===true||r.__TAURITAVERN_HOST__!=null||
     !!(r.__TAURITAVERN__||r.__TAURITAVERN_MAIN_READY__||r.__TAURI__||r.__TAURI_INTERNALS__));
   try{return marked(root)||!!(root?.parent&&root.parent!==root&&marked(root.parent));}
   catch{return true;}
 }
-// Only documented official TT identity is eligible for richer *local* checking.
-// Older/partial marks stay read-only without attempting the TH bridge.
+ 
+ 
 function ttIdentity(){
   try{
     const r=window.parent, h=r.__TAURITAVERN_HOST__;
@@ -595,8 +595,8 @@ async function ttVersion(){
   const h=ttIdentity(),host=window.parent.__TAURITAVERN__;
   if(!h)return false;
   if(ttVersionCache?.h===h&&ttVersionCache?.host===host)return ttVersionCache.result;
-  // Version route is a native same-origin compatibility contract, not
-  // TH's ST-compatible package version. One lightweight read per host.
+   
+   
   const result=(async()=>{try{
     const response=await fetch('/version',{cache:'no-store',credentials:'same-origin',redirect:'error'});
     if(!response.ok)return false;
@@ -617,8 +617,8 @@ async function ttBridge(){
     return h===ttIdentity()&&th===window.TavernHelper&&st==='1.19.1'&&helper==='4.13.2';
   }catch{return false;}
 }
-// The laboratory-only transaction path is not a user-facing opt-in. Only
-// an audited/real-tested build may graduate beyond this switch.
+ 
+ 
 function ttWriteTrial(){
   try{
     if(!ttIdentity())return false;
@@ -631,18 +631,18 @@ const wait = ms => new Promise(resolve => setTimeout(resolve,ms));
 const object = o => !!o && typeof o === 'object' && !Array.isArray(o);
 const swipe = m => m?.swipe_id ?? 0;
 const vars = m => m?.variables?.[swipe(m)] ?? {};
-// Tool calls are host auxiliary records, not ordinary AI narrative. A malformed
-// nonempty tool field must not be interpreted as a conventional reply either.
+ 
+ 
 function toolMessage(m){
   const nonempty=v=>Array.isArray(v)?v.length>0:v!==undefined&&v!==null&&v!==''&&v!==false&&v!==0;
   const extra=m?.extra;
-  // TT 2.5.1 ChatPayload §4 uses first-class top-level tool_calls and
-  // role=tool; ST compatibility records may still use extra.tool_calls.
+   
+   
   return m?.role==='tool'||nonempty(m?.tool_call_id)||nonempty(m?.tool_calls)||nonempty(m?.tool_invocations)||nonempty(extra?.tool_calls)||nonempty(extra?.tool_invocations);
 }
-// Legacy unswiped messages may omit both swipes and swipe_id; resolved index 0
-// with at most one variable snapshot is retained. A missing candidate list
-// cannot prove which text belongs to a nonzero index or multiple saved variants.
+ 
+ 
+ 
 function candidateAligned(m) {
   if(!m||!Number.isInteger(swipe(m))||swipe(m)<0)return false;
   if(m.swipes===undefined){
@@ -650,8 +650,8 @@ function candidateAligned(m) {
     const v=m.variables;
     if(v==null)return true;
     if(Array.isArray(v))return v.length<=1;
-    // The older serialized representation may be a JSON object keyed by
-    // candidate index. Only an actual own index zero (or no snapshot) is safe.
+     
+     
     if(!object(v)||Object.prototype.toString.call(v)!=='[object Object]')return false;
     const keys=Reflect.ownKeys(v);
     return keys.length===1&&keys[0]==='0'||keys.length===0&&!('0' in v);
@@ -659,8 +659,8 @@ function candidateAligned(m) {
   return Array.isArray(m.swipes)&&swipe(m)<m.swipes.length&&typeof m.mes==='string'&&m.swipes[swipe(m)]===m.mes;
 }
 const hasData = v => object(v?.stat_data) && v?.schema!=null;
-// An official TT view of the selected last snapshot is useful even without
-// TH. This is deliberately a read-only local viewer, not a writable profile.
+ 
+ 
 function ttInspectVariables(c){
   const m=c?.chat?.at(-1);
   return !!(ttIdentity()&&m&&!m.is_user&&!m.is_system&&!toolMessage(m)&&candidateAligned(m)&&hasData(vars(m))&&
@@ -669,8 +669,8 @@ function ttInspectVariables(c){
 }
 const chatKey = c => JSON.stringify([c.groupId,c.characters?.[c.characterId]?.avatar??c.characterId,c.getCurrentChatId()]);
 const currentCard = c => c.characters?.[c.characterId]?.data;
-// This is ONLY positive MVU identification for entry visibility. Neither
-// scripts, worldbook markers nor stale snapshots authorize model/write work.
+ 
+ 
 function mvuCardSignal(c){
   try{
     const card=c?.characters?.[c.characterId],data=card?.data;
@@ -679,8 +679,8 @@ function mvuCardSignal(c){
       const m=c.chat[i];
       if(m&&!m.is_user&&!m.is_system&&!toolMessage(m)&&candidateAligned(m)&&hasData(vars(m)))return true;
     }
-    // Only the actual selected character's installed script metadata: never
-    // global/preset script state or a character name/loose textual mention.
+     
+     
     let n=0,bytes=0;
     const script=rows=>{
       if(!Array.isArray(rows)||rows.length>256)return false;
@@ -692,8 +692,8 @@ function mvuCardSignal(c){
       return false;
     };
     if(script(data?.extensions?.tavern_helper?.scripts))return true;
-    // Embedded original card worldbook: require independent native
-    // initialization and protocol evidence, not arbitrary state descriptions.
+     
+     
     const entries=data?.character_book?.entries;
     if(!Array.isArray(entries)||entries.length>512)return false;
     let init=false,protocol=false,total=0;
@@ -708,8 +708,8 @@ function mvuCardSignal(c){
     return false;
   }catch{return false}
 }
-// Only bind after checking the actual current single-character chat; a
-// positive signal is not cached across card edits/chat replacement/loading.
+ 
+ 
 let mvuScope=null;
 function mvuScopeCurrent(c=ctx()){
   try{return !!mvuScope&&mvuScope.key===chatKey(c)&&mvuScope.card===c.characters?.[c.characterId]&&mvuScope.first===c.chat?.[0]&&mvuScope.chat===c.chat&&(c.groupId==null||c.groupId==='');}catch{return false}
@@ -718,9 +718,9 @@ function bindMvuScope(c){mvuScope={key:chatKey(c),card:c.characters?.[c.characte
 function clearMvuScope(){mvuScope=null;}
 
 const isTest = c => currentCard(c)?.extensions?.mvu_guard_fixture === 'v1' && c.name2 === FIXTURE;
-// A name/marker alone is not the dedicated proof fixture. Only the project's
-// reviewed synthetic self-test (or the isolated extended synthetic fixture)
-// fits these normalized rule signatures and sole pinned MVU script.
+ 
+ 
+ 
 const TT_FIXTURE_IMPORT="import 'https://testingcf.jsdelivr.net/gh/MagicalAstrogy/MagVarUpdate@61010dab47bc3a08a1b626320bf7fc8c9573eca4/artifact/bundle.js';";
 const TT_FIXTURE_BOOKS=new Set(['39308e43f199d9613f5bf5b74c5a5dde60865c97c062d5820ea957a4a44b489e','41ced2ade44769c59521bb724163aa52cb0b4e5626f150b1f4d6c86bd8efc567']);
 async function ttTrustedFixture(live,book,scripts){
@@ -773,8 +773,8 @@ function settings(c, entries) {
   return {mode: override.更新方式 ?? global.更新方式,
     mirror: local.value ?? fallback.value ?? false};
 }
-// This is NOT a template evaluator. Accept only literal role words in demonstrably prose
-// rule lines; anything ambiguous (format/code, path/key, quote, other macros) remains read-only.
+ 
+ 
 function plainRoleWords(text){
   if(!/\{\{|<%/.test(text))return text;
   if(/<%|%>|\x60{3}|~~~|<\/?(?:UpdateVariable|JSONPatch|script|code|pre)\b|\b(?:eval|Function|import)\s*\(|\bfunction\s+\w*\s*\(|=>/i.test(text))return null;
@@ -784,13 +784,13 @@ function plainRoleWords(text){
     const roles=[...line.matchAll(/\{\{(?:user|char)\}\}/g)];
     if(!roles.length)return null;
     const clean=line.replace(/\{\{user\}\}/g,'玩家').replace(/\{\{char\}\}/g,'当前角色');
-    // Delimiters, JSON/YAML keys, quoted examples, explicit path/command words and
-    // concatenation cannot be safely distinguished from a dynamic variable name.
+     
+     
     if(/[{}\[\]<>/\\="'\x60$|:+*%_：“”‘’「」『』【】（）()]/u.test(clean)||
        /\b(?:json\s*patch|json\s*pointer|path|key|pointer|identifier|macro|template|concat(?:enate)?|eval|function|return|script|property|(?:variable|field)\s+name)\b|变量名|变量路径|字段路径|字段名|属性名|键名|键值|作为键|路径|标识符|拼接|宏函数|模板函数|更新指令|命令格式|命名|作为.{0,10}键|用作.{0,10}键|作为.{0,10}字段|代入|替换|构造.{0,10}变量|拼成|名称|名字|\bname\b/i.test(clean))return null;
     if(/(?:\{\{(?:user|char)\}\}\s*-\s*\p{L}|\p{L}\s*-\s*\{\{(?:user|char)\}\})/u.test(line))return null;
     const prose=line.replace(/\{\{(?:user|char)\}\}/g,'');
-    // Require substantial surrounding natural language and a sentence marker.
+     
     if(([...prose.matchAll(/\p{Script=Han}/gu)].length<6&&
        [...prose.matchAll(/\b[A-Za-z]{2,}\b/g)].length<4)||!/[。！？；，、.!?,;]/u.test(prose))return null;
     for(let i=0;i<roles.length;i++){
@@ -814,7 +814,7 @@ function cardRules(entries,legacy=false) {
   const parts = selected.map(e=>{
     const value=e.content.replace(/<status_current_variables?>[\s\S]*?<\/status_current_variables?>/gi,'').trimEnd();
     if(!/\{\{|<%/.test(value))return value;
-    // Format entries can define operand/path syntax, so never normalize their macros.
+     
     return format.includes(e)?null:plainRoleWords(value);
   });
   if(parts.some(x=>x===null))return '';
@@ -838,7 +838,7 @@ async function profile() {
   const tt=isTauriHost(),ttPlan=supported=>({ttPlan:true,ttWrite:ttWriteTrial(),ttAnalyze:supported===true});
   const ttAudit=label=>({...skip(label),auditOnly:true});
   if(tt){
-    // No TH invocation for ordinary cards or unknown/legacy host identities.
+     
     const id=c.chat.length-1,m=c.chat[id];
     const known=!!(candidateAligned(m)&&hasData(vars(m)))||!!adjacent(c,id)||!!previous(c,c.chat.length,12);
     if(!aligned(c))return {...skip('TT · 候选尚未确认 · 只读'),...(known?{auditOnly:true}:{})};
@@ -870,9 +870,9 @@ async function profile() {
     const rules = cardRules(book,legacy);
     const supported=live.mainApi==='openai' && typeof live.generateRawData==='function' && typeof live.extractMessageFromData==='function';
     if(tt){
-      // Unlike ST, never promote unknown/dynamic/legacy-incomplete TT rules
-      // to planning based on a projection. Success means complete local facts,
-      // not proof of persistence or permission to invoke card code.
+       
+       
+       
       if(scriptRisk(scripts)||!rules||!ready(live))return ttAudit('TT · 规则或相邻快照未确认 · 只读');
       if(!ttIdentity()||!candidateAligned(live.chat.at(-1)))return ttAudit('TT · 候选尚未确认 · 只读');
       const ttFixtureVerified=await ttTrustedFixture(live,book,scripts);
@@ -891,7 +891,7 @@ async function profile() {
   } catch {return tt?ttAudit('TT · 无法核对世界书或脚本权限 · 只读'):skip('无法核对世界书或脚本权限 · 只读');}
 }
 // state-review.js
-// On-demand, bounded local review. No card scripts, schema callbacks, writes or model requests.
+ 
 const StateReview=(()=>{
  const own=(x,k)=>Object.getOwnPropertyDescriptor(x,k);
  const badKey=k=>['__proto__','prototype','constructor'].includes(k);
@@ -944,10 +944,10 @@ const StateReview=(()=>{
    if(++nodes>16000||d>24){unknown++;return;}
    if(!isRecord(s)||!supported.has(s.type)){unknown++;return;}
    const actual=kind(v),want=s.type;
-   // Only compare unambiguous types declared on a field already present. Never infer
-   // required fields, dynamic keys, value/description wrappers, enum/range or Zod semantics.
+    
+    
    if((want==='integer'?Number.isInteger(v):want===actual)===false){
-    // Native MVU can pair values with description text. Do not misclassify that representation.
+     
     if(Array.isArray(v)&&v.length===2&&typeof v[1]==='string'&&want!=='array'){unknown++;return;}
     checked++;total++;if(issues.length<20&&!p.some(secret))issues.push({path:p.map(x=>String(x).replace(/[\u0000-\u001f\u007f]/g,'?').slice(0,80)).join(' › '),expected:want,actual});return;
    }
@@ -957,7 +957,7 @@ const StateReview=(()=>{
     for(const k of Object.keys(v)){if(secret(k)){unknown++;continue;}if(Object.hasOwn(s.properties,k))visit(v[k],s.properties[k],[...p,k],d+1);else unknown++;}
     for(const k of Object.keys(s.properties))if(!Object.hasOwn(v,k))unknown++;
    }else if(want==='array'){
-    // Arrays may have dynamic elements or tuple semantics; only inspect a single explicit item shape.
+     
     const items=isRecord(s.items)?s.items:null,nativeItems=isRecord(s.elementType)?s.elementType:null;
     if(items&&nativeItems&&JSON.stringify(items)!==JSON.stringify(nativeItems)){unknown++;return;}
     const item=items||nativeItems;
@@ -980,9 +980,9 @@ const StateReview=(()=>{
   });
  }
 
- // The model is a suggestion source, never a write authority. Conflicting
- // values for one allowed path are excluded entirely, rather than accepting
- // whichever appeared first. Identical duplicates yield exactly one suggestion.
+  
+  
+  
  function selectSuggestions(ops,fields,valid,credential){
   const allowed=new Map(fields.map(f=>['/'+f.parts.join('/'),f])),group=new Map(),conflicts=new Set();let rejected=0,unchanged=0;
   for(const op of ops){
@@ -1001,16 +1001,16 @@ const StateReview=(()=>{
   const x=items.find(i=>i.path===f.path);
   if(!x){items.push({path:f.path,target:v,source:'AI 建议，请核对',selected:false});return false;}
   if(x.target!==undefined&&!equals(x.target,v)){
-   // Keep the local value visible, but disable its checkbox until the person
-   // explicitly reviews the two competing proposals.
+    
+    
    x.source+=' · 本机建议 '+fmt(x.target)+'；AI 建议 '+fmt(v)+'；两者不一致，请核对后手动选定';
    x.selected=false;return true;
   }
   x.source+=' · AI 建议 '+fmt(v);if(x.target===undefined){x.target=v;x.selected=false;}return false;
  }
  function reviewMode(shape){return ({complete:'已输出可解析更新段；对照已保存的当前值，不重复计算已应用变化',empty:'已输出空更新段；核对剧情是否确实无变化',missing:'未发现更新段；依据明确剧情推导漏更',close:'更新段疑似未闭合；仅核对可证明的漏更',legacy:'旧式指令；对照本轮前值与当前值，避免重复计算'})[shape?.kind]||'更新段状态未确认；不推测指令是否执行';}
- // A local receipt for the selected reply. Never promote these observations to
- // edit suggestions or send them as part of a model request.
+  
+  
  function compare(chat,id,row,review){
   if(id<1||id!==chat.length-1||row.id!==id||row.risk||row.readOnly||row.snapshot!=='both'||
      review.source!=='native-match'||!['match','review','empty','missing'].includes(row.kind))return;
@@ -1022,7 +1022,7 @@ const StateReview=(()=>{
   const shape=Manual.inspect(m.mes);
   if(!legacy&&!['complete','empty','missing'].includes(shape.kind))return;
   const ops=shape.ops||[];
-  // Never present a list index, move or implicit collection edit as a scalar.
+   
   if(ops.some(o=>!['replace','delta'].includes(o.op)))return;
   const sim=ops.length?Core.validate(ops,a.value):null;
   if(sim&&!sim.ok)return;
@@ -1044,10 +1044,10 @@ const StateReview=(()=>{
   rows.sort((x,y)=>rank[x.kind]-rank[y.kind]);
   return {total:rows.length,rows:rows.slice(0,12)};
  }
- // Follow only continuous selected snapshots, never use a historical candidate as
- // authoritative truth. Absolute replacements restart the chain; independent edits,
- // unsupported operations, missing snapshots and auxiliary commands break it.
- // The hypothetical value is evidence for review, never a repair/write target.
+  
+  
+  
+  
  function history(chat,id,review){
   try{
    if(review?.source!=='native-match'||id!==chat.length-1||id<1)return;
@@ -1087,7 +1087,7 @@ const StateReview=(()=>{
     for(const op of ops){
      const group=byPointer.get(op.path)||[];group.push(op);byPointer.set(op.path,group);
     }
-    // Reject indirect/ancestor updates instead of tracing only a subset of their effects.
+     
     const known=new Set([...old.values()].filter(f=>!f.wrapped&&!f.list&&f.path.length<=100&&!f.parts.some(k=>secret(k)||Core.credentialText(k))).map(f=>f.pointer));
     if(ops.some(o=>!known.has(o.path))){stop();continue;}
     checked++;
@@ -1105,12 +1105,12 @@ const StateReview=(()=>{
     for(const [path,f] of old){
      const g=now.get(path),e=exp.get(path),group=byPointer.get(f.pointer);
      if(!group||!safe(f)||!safe(g)||!safe(e)||e.v===g.v)continue;
-     // A new direct discrepancy supersedes any old counterfactual for that field.
+      
      pending.set(path,{path,origin:i,last:i,before:f.v,expected:e.v,actual:g.v,hypothetical:e.v,deltas:0});
     }
    }
-   // Current-turn differences already appear in compare; only carried earlier
-   // differences are surfaced here. Report historical risk without asserting it persists.
+    
+    
    const carried=[...pending.values()].filter(r=>r.origin<id&&r.last===id);
    return {checked,breaks,total:carried.length,rows:carried.slice(0,12),risks:risks.filter(r=>r.floor<id).slice(-6)};
   }catch{return undefined;}
@@ -1125,9 +1125,9 @@ const StateReview=(()=>{
    return history(c.chat,id,inspect(data,native,'native'));
   }catch{return undefined;}
  }
- // Native MVU may infer/rewrite its own schema from the malformed result,
- // so compare the exact original list operation with the adjacent old declaration.
- // This records the earlier schema as evidence, NOT authority to flatten a tuple.
+  
+  
+  
  function listDrift(chat,id,row,review){
   try{
    if(review?.source!=='native-match'||id<1||id!==chat.length-1||row?.risk!=='wrapped'||
@@ -1176,7 +1176,7 @@ const StateReview=(()=>{
  }
  return {compare,showComparison,history,historyForContext,showHistory,listDrift,showListDrift,inspect,priorFields,reviewMode,bounded,selectSuggestions,mergeSuggestion};
 })();
-// The review is an explicit local button, not a per-turn background job.
+ 
 function openStateReview(){
  const c=ctx(),id=(c.chat?.length??0)-1,m=c.chat?.[id];
  if(!mvuScopeCurrent(c)||!Reader.single(c)||Reader.mode(c)==='off')return;
@@ -1201,8 +1201,8 @@ function openStateReview(){
   review.status==='mismatch'?'请勿据此修改变量。':review.status==='unavailable'?'当前变量快照不可读或超出安全检查范围。':'未能确认可读取的结构规则（包括部分 Zod 或自定义规则）。';
  say(`第 ${id} 楼 · 候选 ${sid+1}。${sourceText}${detail}${review.unknown?' '+review.unknown+' 处结构未覆盖。':''} 这不是剧情正确或完整卡片规则通过的证明。`);
  const labels={object:'对象',array:'列表',number:'数字',integer:'整数',string:'文字',boolean:'开关',null:'空值'};
- // A manual semantic audit uses the existing one-request preview and repair gate.
- // It does not acquire permission merely because local inspection succeeded.
+  
+  
  const row=Monitor.inspect(now.chat,id);
  StateReview.showComparison(el('stateReviewFindings'),StateReview.compare(now.chat,id,row,review));
  StateReview.showHistory(el('stateReviewFindings'),StateReview.history(now.chat,id,review));
@@ -1324,8 +1324,8 @@ const AuxCommandContract=(()=>{
  return {split,plan,single,nativeCommand};
 })();
 // list-native-correction.js
-// Local repair only for a proven native whole-list replacement miswrite.
-// Never set strictSet globally: independent wrapped fields retain semantics.
+ 
+ 
 const ListNativeCorrection=(()=>{
  const own=(x,k)=>{const d=x&&typeof x==='object'?Object.getOwnPropertyDescriptor(x,k):null;return d&&Object.hasOwn(d,'value')?d.value:undefined;};
  const pathParts=p=>typeof p==='string'&&p.startsWith('/')&&p.length<=160?p.slice(1).split('/'):null;
@@ -1342,8 +1342,8 @@ const ListNativeCorrection=(()=>{
    const d=Object.getOwnPropertyDescriptor(v,k);if(!d||!Object.hasOwn(d,'value')||!d.enumerable)return null;o[k]=d.value;
   }const b=StateReview.bounded(o);return b.ok?b.value:null;
  }
- // Read a small, closed grammar. Never search arbitrary prose for a granting
- // substring. Unknown context invalidates the entire declaration set.
+  
+  
  const pathToken=/^(?:\/[\p{L}\p{N}_-]+(?:\/[\p{L}\p{N}_-]+)*|[\p{L}\p{N}_-]+(?:\.[\p{L}\p{N}_-]+)*)$/u;
  function parseRules(rules){
   if(typeof rules!=='string'||!rules||rules.length>20000||/[\p{Cf}\u2028\u2029\x00-\x08\x0b\x0c\x0e-\x1f]|\{\{|<%/u.test(rules))return null;
@@ -1363,14 +1363,14 @@ const ListNativeCorrection=(()=>{
    if(!raw.trim())continue;
    if(/^\s|\r/.test(raw)||raw.length>4096)return null;
    const line=raw.trimEnd();
-   // Protocol examples may describe JSON syntax only, never grant authority.
+    
    const fmt=/^(?:The JSONPatch protocol example is )?<UpdateVariable>\s*<JSONPatch>([^<>]*)<\/JSONPatch>\s*<\/UpdateVariable>\.?$/.exec(line);
    if(fmt){
     if(++formats>1)return null;
     try{const ops=JSON.parse(fmt[1]);if(!Array.isArray(ops)||ops.some(o=>!o||!['replace','delta'].includes(o.op)||typeof o.path!=='string'||!o.path.startsWith('/')||!Object.hasOwn(o,'value')||Object.keys(o).length!==3))return null;}catch{return null;}
     continue;
    }
-   // Older author cards declare a whole roster in a list of field clauses.
+    
    if(/^Variable update rules?: /i.test(line)){
     const clauses=line.replace(/^Variable update rules?: /i,'').replace(/\.$/,'').split(/,\s*/);
     for(const clause of clauses){
@@ -1442,8 +1442,8 @@ const ListNativeCorrection=(()=>{
     changes.push({...a,value:[...f.target]},{...b,value:f.rightLog},{...c,value:f.rightLog});affected++;
    }
    if(!affected||!Core.equals(simulated,actual))return 0;
-   // All writes to preflighted own fields of detached native event data.
-   // No disk/API write. Native reconciliation and save follow.
+    
+    
    let applied=0;
    try{
     for(const x of changes){Object.defineProperty(x.parent,x.k,{...x.d,value:x.value});applied++;}
@@ -1456,8 +1456,8 @@ const ListNativeCorrection=(()=>{
   }catch{return 0;}
  }
  const hasDeclaration=rules=>!!parseRules(rules)?.paths.size;
- // cardRules() is a display/model projection. Re-read the unmodified entry
- // boundaries for mutation authority, including titles and eligibility.
+  
+  
  function sourceRules(book){
   if(!Array.isArray(book)||book.length>4096)return null;
   const chunks=[],other=[],ids=[];
@@ -1483,7 +1483,7 @@ const ListNativeCorrection=(()=>{
   }
   const text=chunks.join('\n'),proof=parseRules(text);
   if(!proof||!proof.hidden&&!proof.paths.size)return null;
-  // Require the declaration and format to be present in the original text.
+   
   if(!/<UpdateVariable>\s*<JSONPatch>/.test(text))return null;
   const rest=other.join('\n').normalize('NFKC').toLowerCase();
   if(proof.hidden&&/think_nya|<think>|思考区|推理区|hidden commands|reasoning block/.test(rest))return null;
@@ -1505,9 +1505,9 @@ const ListNativeCorrection=(()=>{
  return {bindsLists,sourceRules,parseRules,declared,hasDeclaration,prepare,apply,clean};
 })();
 // precommit-guard.js
-// Explicit opt-in for native same-turn corrections. No outbound model, raw reply,
-// global schema flag or direct file writes. Exact parsed hidden commands may be
-// removed; proven malformed list fields may be corrected in the native event data.
+ 
+ 
+ 
 const PrecommitGuard=(()=>{
  let armed=null,continuous=null,active=null,receipt=null,serial=0;
  const ruleProof=s=>ListNativeCorrection.parseRules(s)?.hidden===true;
@@ -1584,7 +1584,7 @@ const PrecommitGuard=(()=>{
    }
    if(!sameCard(c,a)||Date.now()>=a.expires||c.chat[a.idx]!==a.m||!roleOK(a.m)||swipe(a.m)!==a.sid||a.m.mes!==a.raw||
       c.chat.length>a.idx+2||!Core.equals(a.stat,stripInternal(vars(a.m).stat_data))||!pinned(c))return;
-   // The host need not await us. An unverified or superseded turn has no grant.
+    
    const proof=await authority(c,a.name);
    if(ticket!==serial)return;
    if(c.chat.length>a.idx+2||!proof||proof.binding!==a.binding||!stillBound(a,ctx())||!liveTurn(t,ctx())||!pinned(ctx())){clear();return;}
@@ -1593,8 +1593,8 @@ const PrecommitGuard=(()=>{
  }
  function onCommands(data,commands,raw){
   const a=active;if(!a)return;
-  // Consume on the first matching native parse for this actual new AI reply;
-  // detached parses, stale-swipes, user/tool/system messages never qualify.
+   
+   
   try{
    const c=ctx(),m=c.chat.at(-1),id=c.chat.length-1,prior=c.chat[id-1];
    if(!stillBound(a,c)||!liveTurn(a.t,c)||a.t.phase==='stopped'||streamAborted(c)||!roleOK(m)||id!==a.idx+2||c.chat[a.idx]!==a.m||
@@ -1615,7 +1615,7 @@ const PrecommitGuard=(()=>{
     Array.prototype.splice.call(commands,0,plan.remove);
    }
    receipt={key:a.key,card:a.card,chat:a.chat,api:a.api,grant:a,prior,priorSid:swipe(prior),priorRaw:prior.mes,t:a.t,m,id,sid:swipe(m),raw:canonical(raw),data,expected:simulation.expected,count:plan.remove,listPlan,lists:0,ended:false};
-  }catch{/* fail closed; never synthesize commands */}
+  }catch{ }
  }
  function onEnded(data,previous){
   const r=receipt;if(!r||r.data!==data)return;
@@ -1651,16 +1651,16 @@ const PrecommitGuard=(()=>{
  return {ruleProof,pinned,clear,arm,begin,onCommands,onEnded,result,mount};
 })();
 // zod-review.js
-// Read only the declarative subset of the active TavernHelper Zod 4 registry.
-// Never invoke Zod parse/safeParse, getters, defaults, transforms or refinements.
+ 
+ 
 const ZodReview=(()=>{
  const data=(o,k)=>{if(!o||(typeof o!=='object'&&typeof o!=='function'))return;const d=Object.getOwnPropertyDescriptor(o,k);return d&&Object.hasOwn(d,'value')?d.value:undefined;};
  const record=o=>o!==null&&typeof o==='object'&&!Array.isArray(o);
  const privateKey=k=>typeof k!=='string'||k.length>160||Core.privateField(k)||['__proto__','constructor','prototype'].includes(k);
  const definition=z=>data(data(z,'_zod'),'def');
  const kind=z=>data(definition(z),'type');
- // Zod 4.6.7 core $ZodObject stores the uncalled lazy getter's own raw shape.
- // If a future version uses another layout, do not invoke its getter.
+  
+  
  function shape(d){const a=Object.getOwnPropertyDescriptor(d,'shape');return a&&Object.hasOwn(a,'value')?a.value:a?.get?data(a.get,'raw'):undefined;}
  function sequence(a,max){if(!Array.isArray(a)||a.length>max)return null;const out=[];for(let i=0;i<a.length;i++){const d=Object.getOwnPropertyDescriptor(a,String(i));if(!d||!Object.hasOwn(d,'value'))return null;out.push(d.value);}return out;}
  const finite=v=>typeof v==='number'&&Number.isFinite(v);
@@ -1681,7 +1681,7 @@ const ZodReview=(()=>{
     if(['string','array'].includes(t)&&['min_length','max_length','length_equals'].includes(k)&&Number.isSafeInteger(n)&&n>=0){list.push({k,v:n});continue;}
     skipped=true;
    }
-   // Unrecognized checks may transform the value. Do not assert a numeric/length constraint whose ordering is unknown.
+    
    return {unknown:skipped,list:skipped?[]:list};
   }
   function node(z,depth){
@@ -1711,7 +1711,7 @@ const ZodReview=(()=>{
     if(t==='tuple'){
      const items=sequence(data(d,'items'),128);if(!items)return unknown();const rest=data(d,'rest');return {...base,items:items.map(v=>node(v,depth+1)),rest:rest?node(rest,depth+1):null};
     }
-    // Pipes/transform, custom effects, union, lazy, catch and coercion are unresolved.
+     
     return unknown();
    }finally{active.delete(z);}
   }
@@ -1770,7 +1770,7 @@ const ZodReview=(()=>{
  function preflight(compiled,before,after,ops){
   const old=validate(compiled,before),next=validate(compiled,after),keys=new Set(old.issues.map(x=>JSON.stringify([x.parts,x.code,x.detail])));
   const paths=(ops||[]).map(opParts).filter(Boolean);const blocked=next.issues.filter(x=>!keys.has(JSON.stringify([x.parts,x.code,x.detail]))||paths.some(p=>samePath(p,x.parts)||samePath(x.parts,p)));
-  // No speculative permission from unknown/omitted data. A bounded definitive regression is a veto.
+   
   return {old,next,blocked:blocked.length>0||next.overflow&&next.total>old.total,blockedCount:blocked.length,first:blocked[0]??null};
  }
  function active(c,stored,native){
@@ -1778,8 +1778,8 @@ const ZodReview=(()=>{
    if(data(stored,'schema')!=='没有用别管这个'||data(native,'schema')!=='没有用别管这个'||StateReview.inspect(stored,native,'native').source!=='native-match')return null;
    if(window.TavernHelper?.getTavernHelperVersion?.()!=='4.13.2')return null;
    const avatar=c.characters?.[c.characterId]?.avatar;if(typeof avatar!=='string'||!avatar)return null;
-   // TavernHelper 4.13.2 registry resets message schemas on character switch.
-   // Its shallow ref exposes a registered schema; never use a different card's store.
+    
+    
    const pinia=rootDoc.getElementById('tavern_helper')?.__vue_app__?.config?.globalProperties?.$pinia;
    const char=pinia?._s?.get('character_setttings'),store=pinia?._s?.get('variable_schemas');
    if(!char||char.avatar!==avatar||!store)return null;
@@ -1797,8 +1797,8 @@ const ZodReview=(()=>{
  return {compile,validate,preflight,active,capture,sameBinding};
 })();
 // patch-conflict.js
-// Compare only explicit operation paths against current in-memory state. Non-target changes
-// are distinguished from overlaps, but this does NOT rebase or grant a write permit.
+ 
+ 
 const PatchConflict=(()=>{
  const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
  const parts=p=>typeof p==='string'&&p.startsWith('/')&&!/~(?![01])/.test(p)?p.slice(1).split('/').map(x=>x.replace(/~1/g,'/').replace(/~0/g,'~')):null;
@@ -1823,8 +1823,8 @@ const PatchConflict=(()=>{
  return {inspect};
 })();
 // dynamic-edits.js
-// Explicit, bounded dynamic editing of declared Zod collections. No inferred business
-// operations, no wholesale object deletion, no auto-model or automatic writes.
+ 
+ 
 const DynamicEdits=(()=>{
  const obj=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
  const own=(v,k)=>v!==null&&typeof v==='object'&&Object.hasOwn(v,k);
@@ -1934,10 +1934,10 @@ function modelKey(c) {
   return JSON.stringify([c.mainApi,c.chatCompletionSettings?.chat_completion_source,c.getChatCompletionModel?.(),c.chatCompletionSettings?.custom_url]);
 }
 const rootDoc=window.parent.document;
-// ST 1.19.0: deactivateSendButtons sets body.dataset.generating and shows
-// #mes_stop; activateSendButtons emits ENDED from hideStopButton before clearing
-// the body flag. Non-streaming has no streamingProcessor. Use these read-only
-// signals together, never button color or a generic selector.
+ 
+ 
+ 
+ 
 function hostGenerating(c=ctx()){
   try{if(typeof builtin!=='undefined'&&typeof builtin.duringGenerating==='function'&&builtin.duringGenerating()===true)return true;}catch{}
   const stream=c?.streamingProcessor;
@@ -1949,7 +1949,7 @@ function hostGenerating(c=ctx()){
     const style=window.parent.getComputedStyle?.(stop)||stop.style;
     if(!style||!style.display||style.display==='none'||style.visibility==='hidden'||style.visibility==='collapse')return false;
     if(typeof stop.getClientRects==='function')return stop.getClientRects().length>0;
-    return style.display==='flex'; // The verified host's inline display value.
+    return style.display==='flex';  
   }catch{return false;}
 }
 function turnWaiting(c=ctx()){
@@ -2002,8 +2002,8 @@ async function gate(task) {
     && current.name===task.p.name,'配置或规则已变，未写入');
   return locked(task);
 }
-// The host's saveChat may resolve even if a write times out or is refused.
-// A consistent current message is evidence of an in-memory application only.
+ 
+ 
 let writing=false, undoBusy=false, lastWrite=null;
 function writeStatus(c){
   const r=lastWrite;
@@ -2018,8 +2018,8 @@ function undoRecord(c) {
      !Number.isInteger(a.id)||a.id<1||!Number.isInteger(a.sid)||a.sid<0||
      typeof b.text!=='string'||a.id!==b.id||a.sid!==b.sid||a.key!==b.key||
      !!a.mirror!==!!b.mirror||!candidateAligned(c.chat[a.id-1])||toolMessage(c.chat[a.id-1])||!sameTarget(c,a)) return null;
-  // A chat mirror may legitimately omit optional schema/display fields on older
-  // hosts, but its value tree must be present and match the corresponding floor.
+   
+   
   const validMirror=s=>s.mirror==null||(object(s.mirror)&&object(s.mirror.stat_data)&&Core.equals(s.mirror.stat_data,s.fields.stat_data));
   if(!validMirror(b)||!validMirror(a))return null;
   if(rec.manual===2)return Manual.verify(rec)?rec:null;
@@ -2134,8 +2134,8 @@ async function runTask(task) {
   check(p.legacy?Monitor.parse(text):Core.inspect(text).kind==='complete','更新块无法安全合并');
   const conflicts=Story.compare(before.text,base.stat_data,prediction.expected);
   check(!conflicts.length,'补丁与正文有疑点，未写入。请核对 '+conflicts.map(h=>h.path).join('、'));
-  // MVU.parseMessage invokes card listeners: call it only once on a verified
-  // standard card, with only the new patch and a detached pre-turn snapshot.
+   
+   
   const data=await task.api.parseMessage(patch,copy(base));
   check(hasData(data) && Core.equals(data.stat_data,prediction.expected),'MVU 与预期结果不一致，未写入');
   check(!Core.equals(data.stat_data,base.stat_data),'补丁没有有效变化，未覆盖');
@@ -2146,17 +2146,17 @@ async function runTask(task) {
   return local?['local','已补齐闭合标签并核对变量']:['recovered','已补回更新块并核对变量'];
 }
 // transaction.js
-// Native persistence: same-origin, fixed destination, complete serialized state.
-// Never call saveChatConditional(), whose awaited current-chat capture can race
-// a selection change. No model calls, force overwrite, or automatic retries.
+ 
+ 
+ 
 const uncertainMessages=new WeakSet();
-// A full-chat write may complete late; same-valued row replacement, swipe
-// changes, or appending a floor cannot authorize another write.
+ 
+ 
 const uncertainByKey=new Map(),UNCERTAIN_LIMIT=128;
 function quarantineKey(address){
-  // The remote ST server may reside on Windows even when this browser does
-  // not. Case-fold and NFC solely as a conservative collision guard, not proof that
-  // two differently spelled addresses actually refer to the same file.
+   
+   
+   
   return JSON.stringify([address.avatar_url.normalize("NFC").toUpperCase(),address.file_name.normalize("NFC").toUpperCase()]);
 }
 function isQuarantined(c,m=c?.chat?.at(-1)){
@@ -2164,14 +2164,14 @@ function isQuarantined(c,m=c?.chat?.at(-1)){
 }
 function quarantine(key,message,meta,address,target){
   uncertainMessages.add(message);
-  // WeakMap alone cannot retain identity across a same-valued reload. Refuse
-  // all new writes before dispatch once this bounded table is full.
+   
+   
   if(!uncertainByKey.has(key)&&uncertainByKey.size>=UNCERTAIN_LIMIT)return;
   uncertainByKey.set(key,{meta:new WeakRef(meta),message:new WeakRef(message),address:copy(address),identity:target?.id??null});
 }
-// CHAT_LOADED is a positive host load event; CHAT_CHANGED is also emitted
-// after failed loads. Require new metadata and independent persisted receipt.
-// No read on an ordinary chat load. Incomplete TT cold history stays blocked.
+ 
+ 
+ 
 async function confirmReloadedQuarantine(c){
   if(!uncertainByKey.size||writing||dead)return false;
   let key,hold,meta,rev,original;
@@ -2179,8 +2179,8 @@ async function confirmReloadedQuarantine(c){
     key=quarantineKey(destination(c));hold=uncertainByKey.get(key);
     if(!hold||hold.meta.deref()===c.chatMetadata||hold.message.deref()===c.chat.at(-1))return false;
     meta=c.chatMetadata;rev=epoch;
-    // Do not clear an original hold by reading a different spelling on
-    // a case-sensitive server. Reopen the exact original address to recover.
+     
+     
     if(!Core.equals(destination(c),hold.address))return false;
     const alive=()=>!dead&&!writing&&rev===epoch&&uncertainByKey.get(key)===hold&&ctx().chatMetadata===meta&&Core.equals(destination(ctx()),hold.address);
     await nativeHost(true);
@@ -2215,9 +2215,9 @@ async function checksum(value){
   const bytes=await crypto.subtle.digest('SHA-256',input);
   return Array.from(new Uint8Array(bytes),n=>n.toString(16).padStart(2,'0')).join('');
 }
-// Compare exactly what ST serializes; do not normalize any enumerable plugin,
-// media, swipe_info or metadata keys away. Non-enumerable native media wrappers
-// and undefined values are omitted by JSON serialization exactly as in ST.
+ 
+ 
+ 
 function boundedTree(data){
   let n=0;const stack=[[data,0]];
   while(stack.length){const [v,d]=stack.pop();check(++n<=TREE_NODES&&d<=TREE_DEPTH,'聊天结构过深或过大，暂不修改');
@@ -2228,9 +2228,9 @@ function serialize(value){
   let text;try{text=JSON.stringify(value);}catch{check(false,'聊天数据不能安全序列化，暂不修改');}
   check(typeof text==='string'&&text.length<=CHAT_LIMIT,'聊天存档过大，暂不修改');return text;
 }
-// Inspect own enumerable data descriptors before invoking JSON.stringify.
-// ST's compatibility image/file wrappers are nonenumerable and are never
-// read. Unknown serialized accessors and custom toJSON hooks are not run.
+ 
+ 
+ 
 function sourceCheck(data){
   const stack=[[data,0]];let count=0,chars=0;
   while(stack.length){const [v,depth]=stack.pop();if(!v||typeof v!=='object')continue;
@@ -2245,9 +2245,9 @@ function sourceCheck(data){
       check(Object.hasOwn(d,'value')&&(typeof d.value!=='function'||nativeDate&&o!==v&&Object.getOwnPropertyDescriptor(proto,'toJSON')?.value===d.value&&/\[native code\]/.test(Function.prototype.toString.call(d.value))),'聊天含自定义序列化，暂不修改');break;
     }
     let keys=Object.keys(v);
-    // JSON.stringify serializes array indices even if nonenumerable or
-    // inherited. Reject callbacks before JSON serialization; holes without
-    // inherited values retain the host's normal null serialization.
+     
+     
+     
     if(Array.isArray(v)){
       check(v.length+count+stack.length<=TREE_NODES,'聊天结构过大，暂不修改');
       const all=new Set(keys);
@@ -2277,10 +2277,10 @@ function storedMatches(rows,state,header){
   return storedRowsValid(rows)&&rows.length===state.chat.length+1&&Core.equals(rows[0].chat_metadata,state.metadata)&&
     (!header||Core.equals(rows[0],header))&&state.chat.every((row,i)=>Core.equals(row,rows[i+1]));
 }
-// ST 1.19.0 authors-note.js:271-297 materializes exactly these nullish
-// defaults in memory during chat load, even if the file had no such keys.
-// Only an absent disk key and an exact current typed host default is equivalent;
-// a present disk value (including null) is never ignored or rewritten.
+ 
+ 
+ 
+ 
 function authorDefaults(c){
   const n=c?.extensionSettings?.note;if(!object(n))return {};
   const values={note_prompt:n.default??'',note_interval:n.defaultInterval??1,note_position:n.defaultPosition??1,
@@ -2291,16 +2291,16 @@ function diskBaseline(rows,state,defaults,tt=false){
   if(!storedRowsValid(rows))return null;
   const metadata=copy(state.metadata),diskMetadata=rows[0].chat_metadata;
   for(const [k,v] of Object.entries(defaults))if(!Object.hasOwn(diskMetadata,k)&&Object.hasOwn(metadata,k)&&Core.equals(metadata[k],v))delete metadata[k];
-  // TT official persistedChatMetadata removes this ephemeral context
-  // field from its save-copy; never discard it if disk actually contains it.
+   
+   
   if(tt){if(Object.hasOwn(diskMetadata,'lastInContextMessageId'))return null;delete metadata.lastInContextMessageId;}
   const candidate={chat:state.chat,metadata};return storedMatches(rows,candidate)?candidate:null;
 }
-// TT cold sources refer to the original Rust-held source, not whichever
-// file happens to now occupy the same path. Hydrate only an isolated copy via
-// the official function, not the live history or values from the fresh disk.
-// An explicit transaction may do bounded extra reads; automatic checking never
-// calls this. Every restored row must then match the fresh full disk snapshot.
+ 
+ 
+ 
+ 
+ 
 async function ttHydratedOriginal(original,hydrate){
   const marked=original.chat.flatMap((r,i)=>Object.hasOwn(r,'tt_swipe_cold')?[i]:[]);
   if(!marked.length)return original;
@@ -2327,16 +2327,16 @@ async function ttHydratedOriginal(original,hydrate){
   serialize(chat);
   return {...original,chat};
 }
-// The persisted header is not wholly represented by getContext(). Preserve
-// every existing non-metadata header key rather than rebuilding it from an
-// assumed schema. Compare it in the final readback as well.
+ 
+ 
+ 
 function destination(c){
   const ch=c.characters?.[c.characterId];
   const file=s=>typeof s==='string'&&s.length>0&&s.length<=240&&s!=='..'&&s!=='.'&&!/[\uD800-\uDFFF]/u.test(s)&&!/[\\/\x00-\x1f\x80-\x9f<>:"|?*]/.test(s);
   check(Reader.single(c)&&file(ch?.avatar)&&file(ch?.chat)&&!ch.chat.toLowerCase().endsWith('.jsonl')&&ch.chat===c.getCurrentChatId()&&typeof ch.name==='string'&&ch.name.length>0,'无法确认单人聊天文件');
-  // Native ST strips the first ".png" from the avatar directory and
-  // sanitizes/truncates file_name+".jsonl" to 255 UTF-8 bytes. Reject
-  // uncertain aliases instead of guessing a cross-platform filesystem path.
+   
+   
+   
   const dir=ch.avatar.endsWith('.png')?ch.avatar.slice(0,-4):'';
   const reserved=s=>/^(?:CON|PRN|AUX|NUL|COM[0-9¹²³]|LPT[0-9¹²³])(?:\.|$)/i.test(s)||/~[0-9]+(?:\.|$)/i.test(s);
   check(dir&&file(dir)&&!dir.includes('.png')&&!/[. ]$/.test(dir)&&!reserved(dir)&&!reserved(ch.chat)&&
@@ -2344,9 +2344,9 @@ function destination(c){
     '聊天保存地址存在文件系统别名或截断风险，暂不修改');
   return {ch_name:ch.name,file_name:ch.chat,avatar_url:ch.avatar};
 }
-// A TT full payload may preserve externally authored JSON tokens that JS
-// would round/coalesce or normalize. Only whitespace outside JSON strings
-// may disappear; reject rather than losing a duplicate key or a long number.
+ 
+ 
+ 
 function ttExactJson(input,data){
   let compact='',quoted=false,escape=false;
   for(const ch of input){
@@ -2376,8 +2376,8 @@ async function readStored(c,address){
   return rows;
 }
 async function postStored(c,payload){
-  // Exact same documented ST endpoint/body and force:false. Keep the entire
-  // serialized immutable body fixed before yielding, including the address.
+   
+   
   try{
     const response=await fetch('/api/chats/save',{method:'POST',headers:c.getRequestHeaders(),credentials:'same-origin',body:payload,
       cache:'no-store',redirect:'error',signal:AbortSignal.timeout(30000)});
@@ -2386,9 +2386,9 @@ async function postStored(c,payload){
   }catch{return {responded:false,ok:false,rejected:false};}
 }
 async function nativeSaveState(proofRead=false){
-  // TT 2.5.1 has a shared first-party queue; its public saveChat() captures
-  // current chat at callback time, so never call it recursively or use it
-  // for a fixed-address extension transaction. This route is lab-only.
+   
+   
+   
   const st=await import('/script.js');
   check(typeof st.isChatSaving==='boolean'&&typeof st.cancelDebouncedChatSave==='function','无法确认宿主保存状态，仅支持只读');
   if(!isTauriHost())return st;
@@ -2412,15 +2412,15 @@ function validForward(rec,before,after){
   if(!object(rec)||rec.version!==VERSION||!sameJSON(rec.before,before)||!sameJSON(rec.after,after)||!hasData(before.fields)||!hasData(after.fields))return false;
   if(rec.manual===2)return Manual.verify(rec);
   if(rec.manual===3)return DynamicEdits.verify(rec);
-  // Only the isolated self-test uses this legacy automatic-plan record shape.
+   
   const original=Core.inspect(before.text),repair=Core.inspect(after.text);
   if(repair.kind!=='complete')return rec.legacy===true&&Legacy.verify(before,after);
   if(original.kind==='close'?original.fixed!==after.text:original.kind!=='missing'||appendBlock(before.text,block(repair.ops))!==after.text)return false;
   const predicted=Core.validate(repair.ops,before.fields.stat_data);return predicted.ok&&Core.equals(predicted.expected,after.fields.stat_data);
 }
 async function applySnapshot(c,s,backup,before=backup?.before,authorize=()=>{}){
-  // The experimental adapter remains compile-disabled in the distributed
-  // candidate; only an explicitly built isolation bundle reaches the TT queue.
+   
+   
   const tt=isTauriHost();
   const allowedHost=()=>tt?ttWriteTrial():!isTauriHost();
   check(allowedHost(),'TauriTavern 当前为只读及本地草案，未写入或撤销');
@@ -2459,9 +2459,9 @@ async function applySnapshot(c,s,backup,before=backup?.before,authorize=()=>{}){
     check(saveState.isChatSaving===false,'原生酒馆正在保存，请等待完成后再操作');verifyBefore();
     if(tt){
       check(allowedHost()&&typeof saveState.enqueueChatSave==='function'&&typeof saveState.cancelDebouncedMetadataSave==='function','未确认 TT 统一保存队列');
-      // Enqueue synchronously while the host was idle. Once inside, the
-      // documented busy flag must be true for our own task; subsequent
-      // cooperating native saves run only after this callback returns.
+       
+       
+       
       return await saveState.enqueueChatSave(()=>execute(saveState));
     }
     return await execute(saveState);
@@ -2470,12 +2470,12 @@ async function applySnapshot(c,s,backup,before=backup?.before,authorize=()=>{}){
     const queueState=()=>tt?saveState.isChatSaving===true:saveState.isChatSaving===false;
     check(queueState(),'原生酒馆保存队列状态未确认');verifyBefore();
     const originalDisk=tt?await ttHydratedOriginal(original,saveState.hydrateMessageSwipes):original;
-    // An unmarked null swipe is not an identified cold slot. Refuse any
-    // remaining incomplete history rather than serializing it as empty text.
+     
+     
     if(tt)check(originalDisk.chat.every(r=>(!Array.isArray(r.swipes)||r.swipes.every(x=>typeof x==='string'))&&(!Array.isArray(r.swipe_info)||r.swipe_info.every(object))),
       'TT 候选尚未完整加载，未修改');
-    // New records intentionally hash every persisted field of the previous
-    // floor. Old 0.2.0 partial-digest records are not silently reauthorized.
+     
+     
     const prior=await checksum(originalDisk.chat[s.id-1]);let record=null;
     if(backup){record=copy(backup);delete record.digest;record.prior=prior;record.digest=await checksum(record);}
     else{const {digest,...oldRecord}=slot;check(digest===await checksum(oldRecord)&&prior===slot.prior,'撤销记录或上一楼已变化');}
@@ -2492,18 +2492,18 @@ async function applySnapshot(c,s,backup,before=backup?.before,authorize=()=>{}){
     }
     const expectedRules=copy(ruleState(p));
     verifyBefore();check(queueState(),'原生酒馆保存队列状态未确认');
-    // The only pre-read is deliberately the final awaited operation before
-    // user authorization, synchronous identity checks, and dispatch.
+     
+     
     const [disk,freshRules,stableId]=await Promise.all([readStored(c,address).catch(()=>null),profile().catch(()=>null),tt?target.handle.stableId().catch(()=>null):null]);
     if(tt)check(stableId===target.id&&disk?.[0]?.chat_metadata?.integrity===target.id,'TT 存档聊天身份或地址已变化，未写入');
     check(disk,'无法预先读取聊天存档，未写入');
     check(freshRules&&sameJSON(ruleState(freshRules),expectedRules),'提交前卡片规则已变化，未写入');
     const diskState=diskBaseline(disk,originalDisk,defaults,tt);
     check(diskState,'完整聊天与存档不一致，未写入。请先等待酒馆保存或重新打开聊天核对。');
-    // When the device proof is being established, validate the complete
-    // disk digest, actual selected fixture, record and proof stage. The hash
-    // awaits WebCrypto; immediately re-read the immutable original state
-    // afterward so an intervening cooperative change cannot be overwritten.
+     
+     
+     
+     
     const proofGated=tt&&typeof TT_WRITE_TRIAL!=='undefined'&&TT_WRITE_TRIAL!==true;
     const establishing=proofGated&&TTDevice.isProofTransaction(ctx());
     if(establishing){
@@ -2515,8 +2515,8 @@ async function applySnapshot(c,s,backup,before=backup?.before,authorize=()=>{}){
     if(dynamicRecord)check(ZodReview.sameBinding(dynamicBinding,ZodReview.capture(ctx(),before)),'提交前复杂变量规则变化，未修改或撤销');
     if(proofGated&&!establishing)check(TTDevice.authorizeNormal({riskConfirmed,backup,oldRecord:slot}),'TT 未完成当前设备/会话试用确认或本次风险确认');
     const data=merge(message.variables[sid],s.fields),mirror=s.mirror?merge(meta.variables,s.mirror):meta.variables;
-    // Build the new disk tree from the exact serialized original data; preserve
-    // all fields and other candidates. Retain every server header key as read.
+     
+     
     const next=copy({chat:originalDisk.chat,metadata:diskState.metadata}),m=next.chat[s.id],memoryMetadata=copy(original.metadata);
     m.mes=s.text;if(m.swipes)m.swipes[sid]=s.text;m.variables[sid]=copy(data);
     const memoryChat=tt?copy(original.chat):next.chat;
@@ -2528,15 +2528,15 @@ async function applySnapshot(c,s,backup,before=backup?.before,authorize=()=>{}){
     const header={...disk[0],chat_metadata:next.metadata},rows=[header,...next.chat];
     const payload=serialize({...address,chat:rows,force:false,...(tt?{commit_reason:'mutation'}:{})});boundedTree(rows);
     check(queueState()&&beforeCurrent(),'提交前聊天或宿主保存状态已变化，未写入');
-    // Only cancel after full disk equality: there is no unsaved local content
-    // that this cancellation could discard. No await before the pinned POST.
+     
+     
     saveState.cancelDebouncedChatSave();
     if(tt)saveState.cancelDebouncedMetadataSave();
     check(queueState()&&beforeCurrent(),'提交前聊天或宿主保存状态已变化，未写入');
     const response=await postStored(c,payload);
     const readback=await readStored(c,address).catch(()=>null);
-    // A second independent TT readback must match the entire expected
-    // state, not just our value. Neither read is a cross-process CAS.
+     
+     
     const second=tt&&readback?await readStored(c,address).catch(()=>null):readback;
     if(tt&&second&&await target.handle.stableId().catch(()=>null)!==target.id)uncertain('TT 聊天存档身份变化，未在本地应用。');
     if(!readback||!storedMatches(readback,next,header)||!second||!storedMatches(second,next,header)){
@@ -2546,10 +2546,10 @@ async function applySnapshot(c,s,backup,before=backup?.before,authorize=()=>{}){
       }
       uncertain('保存结果不确定，未在本地应用修改。');
     }
-    // Never modify local memory before storage was read back, nor after a
-    // concurrent local edit, chat switch, setting change, or normal host save.
-    // A verified disk write is not authorization to apply a stale rule to
-    // current memory. Recheck rule identity after transport/readback.
+     
+     
+     
+     
     if(!beforeCurrent()||!queueState())uncertain('原聊天存档已回读，但当前聊天或宿主保存状态已变化；未修改本地候选。');
     const afterRules=await Promise.resolve().then(()=>profile()).catch(()=>null);
     if(!afterRules||!sameJSON(ruleState(afterRules),expectedRules))uncertain('原聊天存档已回读，但当前卡片规则已变化；未修改本地候选。');
@@ -2562,15 +2562,15 @@ async function applySnapshot(c,s,backup,before=backup?.before,authorize=()=>{}){
     }catch{uncertain('原聊天存档已回读，但本地更新无法完整确认；请暂停编辑。');}
     const status=record?'修改已保存':'撤销已保存';
     lastWrite={target:s,message,kind:record?'applied':'undone',text:status+'，已回读核对。原楼显示如未更新，请重开聊天'+(!response.ok?'（宿主返回异常）':'')};
-    // Only an actually verified storage operation on the dedicated fixture
-    // may advance a device proof. Pure planning, normal-card writes, and any
-    // uncertain/failed operation cannot create an authorization.
+     
+     
+     
     if(tt&&isTest(ctx())&&typeof TTDevice!=='undefined'){
       try{await TTDevice.recordVerified({before,s,record,oldRecord:slot,target,p,diskBefore:disk,readback,second,message});}
-      catch{/* Proof cannot advance on a failed proof write; storage result is still real. */}
+      catch{ }
     }
-    // No renderer, no forced write, no retry. Another device can still write
-    // later: ST 1.19.0 does not expose a server-side revision/CAS for this API.
+     
+     
     return lastWrite;
   };
   writing=true;lastWrite=null;
@@ -2582,9 +2582,9 @@ async function applySnapshot(c,s,backup,before=backup?.before,authorize=()=>{}){
 function ruleState(p){return [p.name,p.rules,p.legacy,p.monitor,p.mirror,p.mode,p.ok,p.auditOnly,...(p.ttPlan?[p.ttPlan,p.ttWrite,p.ttAnalyze]:[])];}
 function ruleHash(p){return checksum(ruleState(p));}
 // monitor.js
-// Inspect saved _.set calls as data only. Never execute model text or replay a
-// card's listeners. A command's result must match its own target, even when
-// other card scripts independently changed unrelated fields in the same turn.
+ 
+ 
+ 
 const Monitor=(()=>{
   const string=String.raw`(?:"(?:[^"\\\r\n]|\\.)*"|'(?:[^'\\\r\n]|\\.)*')`;
   const value='(?:'+string+'|true|false|null|-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?)';
@@ -2608,7 +2608,7 @@ const Monitor=(()=>{
     if(Array.isArray(root) && root.length===2 && typeof root[1]==='string')return root[0];
     return root;
   }
-  // parse() keeps its existing Map API; transient declared operands are attached only to the exact parse object.
+   
   const declaredOld=new WeakMap();
   function parse(text){
     if(!text || text.length>1024*1024)return null;
@@ -2617,7 +2617,7 @@ const Monitor=(()=>{
     if(typeof Core.directiveVisible==='function'&&!Core.directiveVisible(text))return null;
     const body=text.slice(matches[0].index+matches[0][0].length,matches[1].index)
       .replace(/^\s*<Analysis>(?:(?!<\/?Analysis>)[\s\S])*<\/Analysis>/i,'').trim();
-    // Removing markup inside an operand could silently change a path or value.
+     
     if(/<\/?Analysis>/i.test(body))return null;
     if(!body||/<(?:think|script|jsonpatch|code)|\x60{3}|\{\{|<%/i.test(body))return null;
     const ops=new Map(),priorOperands=new Map();
@@ -2636,23 +2636,23 @@ const Monitor=(()=>{
     if(priorOperands.size)declaredOld.set(ops,priorOperands);
     return ops;
   }
-  // Local old-operand discrepancy only. Not native failure, source-floor
-  // provenance, or a statement of narrative correctness. A wrapper is
-  // recognized here only for an explicitly established legacy profile.
+   
+   
+   
   function oldOperandMismatches(ops,old,now,legacyConfirmed=false){
     const entries=declaredOld.get(ops),paths=[];
     if(!entries||!legacyConfirmed)return paths;
     const clearPath=k=>typeof k==='string'&&k.length<=512&&k.split('.').length<=8&&k.split('.').every(x=>/^[\p{L}\d][\p{L}\d_-]{0,59}$/u.test(x)&&!Core.privateField(x));
-    // Unknown bracket, escape, or other path form can alias an otherwise
-    // ordinary target under the native evaluator; do not attribute old input.
+     
+     
     if([...ops.keys()].some(k=>!clearPath(k)))return paths;
     const scalar=v=>typeof v==='boolean'||typeof v==='number'&&Number.isSafeInteger(v)&&!Object.is(v,-0)||
       typeof v==='string'&&v.length<=256&&!Core.credentialText(v)&&!/[<>\x00-\x1f{}$\\\x60]|_\s*\./.test(v);
     function leaf(root,parts){
       for(let i=0;i<parts.length;i++){
         const k=parts[i];
-        // Lodash path coercion first prefers an existing literal dotted key.
-        // Decline even a nested suffix key rather than guess engine precedence.
+         
+         
         if(i<parts.length-1&&object(root)&&Object.hasOwn(root,parts.slice(i).join(".")))return null;
         if(!object(root)||!Object.hasOwn(root,k))return null;
         const d=Object.getOwnPropertyDescriptor(root,k);
@@ -2679,7 +2679,7 @@ const Monitor=(()=>{
     }
     return paths;
   }
-  // Read-only fallback. Never normalize a command, a path or a write preview.
+   
   function quotedThought(text){
     if(typeof text!=='string'||text.length>1024*1024||!text.includes('\x60'))return null;
     const part=/\s*<(think|think_nya|thinking|analysis|reasoning|cot|reflection)>[\s\S]*?(?:<!--<\/\1>-->|<\/\1>)/iy;
@@ -2691,13 +2691,13 @@ const Monitor=(()=>{
     if(clean.includes('\x60')||Core.auxiliaryView(clean)?.trim()!=='')return null;
     return clean+text.slice(head.length);
   }
-  // Secondary reader only. No fixed message, patch suggestions or write permissions.
-  // Prove the envelope independently from the array: adjacent JSON object closers
-  // are legal, but macro delimiters inside an operand are still forbidden.
+   
+   
+   
   function auditPatch(text){
     if(typeof text!=='string'||text.length>200000||!text.includes('<JSONPatch>')||
        /<%|%>|\{\{|\x60{3}|(?:^|\n)\s*~~~|\\\x60/.test(text))return;
-    // Only literal examples in fully delimited auxiliary sections can be ignored.
+     
     if((text.match(/<\s*\/?\w/g)||[]).length>512)return;
     const input=text.replace(/<(think_nya|thinking|think|comment|action_panel)>([\s\S]*?)<\/\1>/gi,
       (all,name,body)=>body.includes('\x60<UpdateVariable>\x60')&&
@@ -2718,7 +2718,7 @@ const Monitor=(()=>{
     }
     let pre=input.slice(0,a.index),post=input.slice(after(d));
     if(/_\s*\.\s*\w+\s*\(|<\s*\/?\s*(?:json[\s_-]*patch|update[\s_-]*variable)\b|["']op["']\s*:/i.test(pre+'\n'+post))return;
-    // Quoted examples stay inside their own complete auxiliary section.
+     
     const outside=s=>s.replace(/<(think_nya|thinking|think|comment|summary|options|analysis|reasoning|cot|reflection|think_fox~|action_panel|fox_selc)>([\s\S]*?)<\/\1>/gi,
       (all,name,body)=>{
         if(/<%|%>|\}\}|<\s*\/?\s*(?:script|pre|code|style)\b/i.test(body))return all;
@@ -2731,20 +2731,20 @@ const Monitor=(()=>{
             /[<>]/.test(example.replace(/<\/?(?:game|maintext|content|background|options?|comment|summary|details|action_panel|statusplaceholderimpl)\/?>/gi,''))?token:' ');
         }
         data=data.replace(/\x60[^\x60<>\r\n]+\x60/g,' ');
-        // Observed dangling final tick on the line before a closed cat thought.
+         
         if(tag==='think_nya')data=data.replace(/([^<>\s\x60])[ \t]*\x60[ \t]*\r?\n$/,'$1\n');
         if(data.includes('\x60'))return all;
         return '<'+(fox?'think':name)+'>'+data+'</'+(fox?'think':name)+'>';
       });
     pre=outside(pre);post=outside(post);
-    // A redundant final </game> is harmless only after an independently
-    // balanced game and auxiliary siblings. Never infer a missing close.
+     
+     
     if(/<\/game>\s*$/i.test(pre)&&/<game>/i.test(pre)){
       const short=pre.replace(/<\/game>\s*$/i,'');
       if(/<\/game>/i.test(short)&&Core.auxiliaryView(short)!==null)pre=short;
     }
-    // Option headings belong to the complete panel. Verify original tag
-    // boundaries before excluding them from the narrative-heading check.
+     
+     
     if(/<action_panel>/i.test(pre)&&Core.auxiliaryView(pre)!==null){
       pre=pre.replace(/<action_panel>([\s\S]*?)<\/action_panel>/gi,(all,inner)=>
         !/<\/?action_panel>/i.test(inner)&&Core.auxiliaryView(inner)!==null?' ':all);
@@ -2752,10 +2752,10 @@ const Monitor=(()=>{
     if(!Core.directiveVisible(pre+'<UpdateVariable></UpdateVariable>'+post))return;
     return {kind:ops.length?'complete':'empty',ops};
   }
-  // A saved first floor may be a card-owned greeting or one of its
-  // alternate greetings. It has no preceding variable snapshot. Only the
-  // selected candidate's actual generation timestamps establish generation;
-  // a different candidate's timestamps can never be borrowed.
+   
+   
+   
+   
   function opening(chat,id){
     if(id!==0||!Array.isArray(chat))return null;
     const m=chat[0];if(!m||m.is_user||m.is_system||toolMessage(m)||!candidateAligned(m)||typeof m.mes!=='string')return null;
@@ -2765,8 +2765,8 @@ const Monitor=(()=>{
     const calls=parse(m.mes),shape=Core.inspect(m.mes);
     return {kind:calls||['complete','empty'].includes(shape.kind)?'directive':'greeting',protocol:calls?'legacy':['complete','empty'].includes(shape.kind)?'jsonpatch':undefined,hasSnapshot:object(vars(m).stat_data)};
   }
-  // A matching patch verifies only what it contains. This extra check is
-  // display-only: no new Manual target, writable path or replay permission.
+   
+   
   function receiptGap(raw,scope,old,now){
     if(typeof Scope==='undefined'||typeof raw!=='string'||raw.length>32000||!/(?:到账|入账|收到|received|credited)/i.test(raw))return;
     const body=scope??Scope.read(raw,Scope.config());
@@ -2775,8 +2775,8 @@ const Monitor=(()=>{
     if(s.length>12000||/[“”「」『』"'？?]|如果|假如|传闻|假设|计划|预告|可能|预计|尚未|昨天|昨日|明天|此前|假设|举例|据说|听说|未到账|扣除|支付|花费|手续费|退款|撤销|冲正|转出|花掉|扣款|支出|退回|上轮|上次|上一轮|回忆|举例说明|\b(?:if|would|might|example|yesterday|spent|paid|reversed|fee)\b/i.test(s))return;
     const parts=s.split(/[。！!\n]|[.](?!\d)/u).map(x=>x.trim()).filter(x=>/到账|入账|收到|received|credited/i.test(x));
     if(parts.length!==1)return;
-    // Only a single, explicit receipt. Do not interpret an inventory count,
-    // another participant's money, or promised funds as the player's balance.
+     
+     
     const line=parts[0].replace(/^([1-9]\d{0,11})\s*两银子(?=(?:已经|已|实际)?(?:到账|入账)$)/u,'$1银两')
       .replace(/([1-9]\d{0,11})\s*两银子$/u,'$1银两');
     const prefix=/^(?:本轮|本次)?(?:你(?:的)?|玩家|主角)?(?:账户|钱包|余额|存款)?(?:实际|已经|已)?(?:到账|入账|收到)(?:了)?\s*/u.exec(line);
@@ -2807,8 +2807,8 @@ const Monitor=(()=>{
     if(!Number.isSafeInteger(before)||before<0||!Number.isSafeInteger(after)||after<0||!Number.isSafeInteger(before+amount)||after===before+amount)return;
     return after===before?{path,before,amount}:{path,before,amount,after};
   }
-  // Read-only second opinion. Accept a single explicit assignment and a unique
-  // unchanged scalar. Ambiguous names, hidden fields and collections abstain.
+   
+   
   function namedGap(raw,scope,old,now){
     if(typeof Scope==='undefined'||typeof raw!=='string'||raw.length>32000||!/(?:变为|改为|现在是|更新为)/.test(raw))return;
     const body=scope??Scope.read(raw,Scope.config());
@@ -2857,8 +2857,8 @@ const Monitor=(()=>{
     }
     return row;
   }
-  // Look at the original candidate before any projection. A command in a
-  // reasoning block may already have been executed by the native parser.
+   
+   
   function hiddenCommand(text){
     if(typeof text!=='string'||text.length>1048576)return false;
     const stack=[];
@@ -2878,8 +2878,8 @@ const Monitor=(()=>{
     }
     return false;
   }
-  // Only inspect validated pointers. A two-slot wrapper may also be intentional.
-  // Do not infer a schema, flatten a collection or expose values in diagnostics.
+   
+   
   function wrappedList(ops,old,expected,now){
     const at=(obj,parts)=>{
       for(const k of parts){
@@ -2907,8 +2907,8 @@ const Monitor=(()=>{
     if(fault){row.kind='fault';row.fault=fault;return row;}
     const start=opening(chat,id);
     if(start&&start.kind!=='generated'){row.kind=start.kind==='directive'?'initial-command':'initial';row.protocol=start.protocol;row.snapshot=start.hasSnapshot?'prior':'none';return row;}
-    // Inspect the actual selected command even when snapshots have been
-    // pruned. Protocol recognition is not the same as a verified write.
+     
+     
     const old=!toolMessage(prior)&&candidateAligned(prior)?vars(prior).stat_data:undefined,now=vars(m).stat_data;
     const priorOK=object(old),currentOK=object(now);
     const reliable=priorOK&&currentOK;
@@ -2924,7 +2924,7 @@ const Monitor=(()=>{
       const clean=(typeof Scope!=='undefined'&&Scope.thoughtView?.(text))||quotedThought(text);
       if(clean){
         visibleText=clean;
-        // A projected angle/tag/backtick view never confers write authority.
+         
         if(/_\s*\.\s*set\s*\(/.test(text)){
           ops=parse(clean);
           if(ops)row.readOnly=true;
@@ -2965,8 +2965,8 @@ const Monitor=(()=>{
       }else if(shape.kind==='legacy'||/_\s*\.\s*set\s*\(/.test(text)&&typeof Core.directiveVisible==='function'&&Core.directiveVisible(visibleText)){
         row.code='unconfirmed_legacy';
       }else{
-        // A complex surrounding narrative may prevent directive parsing.
-        // Distinguish literal absence from unknown format for presentation only.
+         
+         
         if(typeof text==='string'&&text.length<=200000&&text.trim()&&!/(?:update[\s_-]*variable|json[\s_-]*patch|variable[\s_-]*update|_\s*\.\s*\w+\s*\(|["']op["']\s*:)/i.test(text)){
           row.observedNoMarker=true;if(reliable)row.observedSnapshotSame=Core.equals(old,now);
         }
@@ -2993,8 +2993,8 @@ const Monitor=(()=>{
     return checkReceipt(row,m,prepared?.scope,old,now);
   }
   function latest(chat,limit=Infinity){
-    // Automatic UI needs only the latest AI reply, even if a user/system message is the tail.
-    // Historical totals remain a separate explicit operation.
+     
+     
     for(let i=chat.length-1;i>=Math.max(1,chat.length-limit);i--){
       const m=chat[i];if(!m||m.is_user||m.is_system||toolMessage(m)||!m.mes)continue;
       return inspect(chat,i);
@@ -3077,8 +3077,8 @@ const Monitor=(()=>{
   return {inspect,latest,scan,presentation,label,describe,parse,oldOperandMismatches,literal,command,opening};
 })();
 // legacy.js
-// Treat all model output as data. Construct each _.set from locally resolved
-// old values, never paste or run a model-provided script.
+ 
+ 
 const Legacy=(()=>{
   function compile(ops,stat){
     if(!object(stat)||!Array.isArray(ops)||!ops.length||ops.length>64)return null;
@@ -3116,26 +3116,26 @@ const Legacy=(()=>{
   return {compile,verify};
 })();
 // scope.js
-// Scope is local and conservative: labels, not narrative content, establish boundaries.
+ 
 const Scope=(()=>{
  const omit='think think_nya thinking analysis reasoning cot reflection details summary recap options option choices choice comment notes note history script style statusbar status statusplaceholderimpl updatevariable jsonpatch code pre scratchpad memory 思考 摘要 总结 选项'.split(' ');
  const known='game content story narrative novel maintext main_text plot 正文'.split(' ');
  const formatting='b strong i em u s del mark small sub sup p br hr'.split(' ');
  const names=s=>[...new Set(String(s||'').toLowerCase().split(/[,，、\s<>/]+/).filter(Boolean))];
  const valid=t=>/^[\p{L}][\p{L}\d_.:-]{0,49}$/u.test(t);
- // These are independent machine/auxiliary headings, not narrative words that
- // happen to contain "summary" etc. An unbounded heading cannot be safely split.
+  
+  
  const auxiliaryHeading=/(?:^|\n)\s*(?:(?:#{1,6}\s*)|(?:\*\*|__|【|\[))?(?:思维链|内部推理|分析过程|思考过程|思考|推理|分析|摘要|总结|回顾|选项|状态栏|chain of thought|internal reasoning|analysis|reasoning|thinking|summary|recap|choices|options|status)\s*(?:[:：]|\*\*|__|】|\]|$)/im;
  const safeEvidence=s=>typeof s==='string'&&!!s.trim()&&!auxiliaryHeading.test(s)&&!/(?:\{\{|\}\}|<%|%>|<!--|-->|(?:&(?:lt|#0*60|#x0*3c);\s*\/?\s*[\p{L}]))/iu.test(s);
- // The stricter plain-text presentation gate is shared by semantic/AI callers.
- // Keep safeEvidence separate: the original directive verifier deliberately
- // passes balanced markup, not extracted prose, to that lower-level function.
+  
+  
+  
  const presentationEvidence=s=>typeof s==='string'&&s.length<=200000&&safeEvidence(s)&&!(typeof Fault!=='undefined'&&Fault.detect(s))&&
    !/(?:^|\n)\s*(?:#{1,6}\s*|\*\*)?(?:思考过程|思维链|分析过程|内部推理|思考|推理|摘要|选项|状态栏|chain of thought|internal reasoning|analysis|reasoning|thinking|summary|choices|options)\s*(?:[：:]|\*\*|$)/im.test(s)&&
    !/<!--|-->|<%|%>|\{\{|\}\}|(?:&(?:lt|#0*60|#x0*3c);\s*\/?\s*[\p{L}])|<\s*\/?\s*[\p{L}][\p{L}\d_.:-]{0,49}(?:[\s/>]|$)|\x60{3}/iu.test(s);
- // Markdown block fences must match delimiter type and at least opener length.
- // Return null on ambiguous/incomplete fences, rather than extracting examples.
- // Preserve normal prose verbatim and avoid another split for typical replies.
+  
+  
+  
  function stripFences(text){
    if(typeof text!=='string')return null;
    if(!/^[ \t]{0,3}(?:\x60{3,}|~{3,})/m.test(text))return /\x60{3}/.test(text)?null:text;
@@ -3179,10 +3179,10 @@ const Scope=(()=>{
    }
    return n;
  };
- // A would-be closing delimiter inside a quoted literal (including a
- // malformed quoted attribute opener which tagRE cannot consume) is not
- // a structural closer. Track quotes only in already hidden regions;
- // normal narrative dialogue is not reinterpreted by this guard.
+  
+  
+  
+  
  const quotePairs=Object.freeze({'"':'"',"'":"'",'“':'”','‘':'’','「':'」','『':'』'});
  const hiddenQuoteStep=(q,inline,text)=>{
    for(const m of text.matchAll(/(?<!\\)\x60{1,2}(?!\x60)|['"“”‘’「」『』]/gu)){
@@ -3190,24 +3190,24 @@ const Scope=(()=>{
      if(k[0]==='\x60'){const n=k.length;if(!inline)inline=n;else if(inline===n)inline=0;continue;}
      if(inline||/(?:^|[^\\])(?:\\\\)*\\$/.test(text.slice(Math.max(0,i-64),i)))continue;
      if((k==="'"||k==='’')&&/[\p{L}\p{N}]/u.test(text[i-1]||'')&&/[\p{L}\p{N}]/u.test(text[i+1]||''))continue;
-     // A plural possessive followed by an actual word within the same
-     // segment is not an opening quotation. Never waive an apostrophe
-     // adjacent to a candidate tag or followed only by whitespace.
+      
+      
+      
      if(!q&&k==="'"&&/[\p{L}\p{N}]/u.test(text[i-1]||'')&&/^\s+[\p{L}\p{N}]/u.test(text.slice(i+1)))continue;
      if(q){if(k===q)q='';}else if(Object.hasOwn(quotePairs,k))q=quotePairs[k];
    }
    return q;
  };
  const danglingTag=text=>/<\s*\/?\s*[\p{L}][\p{L}\d_.:-]{0,49}[^<>\r\n]*$/u.test(text);
- // A nearby label alone is weak evidence. Require a direct declaration and paired tag,
- // reject illustrative, quoted history or negated contexts, and preserve conflicts.
+  
+  
  const bodyCue=/(?:正文|主文本|故事内容|main\s+(?:story|text)|narrative)\s*(?:(?:部分|内容|格式|标签|应|需|请|必须|只|使用|采用|输出|放在|放入|写在|包裹于|用|为|是|至|中|between|in|with|use|inside|wrapped\s+in)\s*){0,8}[:：=]?\s*$/i;
  const auxCue=/(?:思考|推理|分析|摘要|总结|回顾|选项|状态栏|辅助(?:信息|内容)?|变量|thinking|reasoning|summary|recap|options?|status|metadata)\s*(?:(?:部分|内容|格式|标签|应|需|请|必须|只|使用|采用|输出|放在|放入|写在|包裹于|用|为|是|中|between|in|with|use|inside|wrapped\s+in)\s*){0,8}[:：=]?\s*$/i;
  const illustrative=/示例|例子|例如|样例|示范|反例|举例|example|e\.g\.|旧格式|历史格式/i;
  const negate=/不要|禁止|不得|不应|无需|避免|不是|非正文|not\s+|never|avoid|do not/i;
- // A non-greedy global comment matcher can rescan the same unterminated suffix
- // for every '<!--'. Consume exactly the first following closing delimiter,
- // and preserve an unmatched tail verbatim (the reader subsequently rejects it).
+  
+  
+  
  function stripComments(text,replacement){
    let pos=0,start=text.indexOf('<!--'),parts=[];
    if(start<0)return text;
@@ -3225,15 +3225,15 @@ const Scope=(()=>{
    const tags=new Set(),positive=new Set(),aux=new Set(),negative=new Set();
    for(const original of texts){
      if(original.length>200000)continue;
-     // Prompt code fences and comments often contain examples, not instructions.
+      
      const text=stripComments(original.replace(/\x60{3}[\s\S]*?\x60{3}/g,' '),' ');
      const closed=new Set([...text.matchAll(tagRE())].filter(m=>m[1]).map(m=>m[2].toLowerCase()));
      for(const m of text.matchAll(tagRE())){
        const t=m[2].toLowerCase();tags.add(t);
        if(m[1]||m[3]||omit.includes(t)||!closed.has(t))continue;
        const prefix=text.slice(Math.max(0,m.index-120),m.index);
-       // A sentence is the maximum scope of the declaration. Newline alone is not a boundary
-       // when an explicit cue precedes a tag on the next line.
+        
+        
        const clause=prefix.split(/[。！？!?；;]/).at(-1);
        if(illustrative.test(clause))continue;
        if(negate.test(clause)){if(bodyCue.test(clause)||known.includes(t))negative.add(t);continue;}
@@ -3249,8 +3249,8 @@ const Scope=(()=>{
    let storage='',cfg={},texts=[];try{storage=key();}catch{}
    try{cfg=JSON.parse(window.parent.localStorage.getItem(storage))||{};}catch{}
    try{texts=(getPreset('in_use').prompts||[]).filter(p=>p?.enabled&&typeof p.content==='string').map(p=>p.content);}catch{}
-   // Compare exact enabled strings rather than trusting a preset name or object identity.
-   // Reparse declarations only on a genuine change, including same-name edits/enable toggles.
+    
+    
    if(!cached||cached.storage!==storage||texts.length!==cached.texts.length||texts.some((t,i)=>t!==cached.texts[i])){
      cached={storage,texts,...declarations(texts),serial:++serial};
    }
@@ -3262,12 +3262,12 @@ const Scope=(()=>{
  function candidates(raw,cfg={}){
    const found=[];
    if(typeof raw==='string'&&raw.length<=200000)for(const m of raw.matchAll(tagRE()))found.push(m[2].toLowerCase());
-   // Configurable candidates may include preset suggestions or saved names.
-   // They are never expected/required output tags, nor automatic observations.
+    
+    
    return [...new Set([...found,...(cfg.presetTags||[]),...(cfg.hint||[]),...(cfg.include||[]),...(cfg.exclude||[]),...known])].filter(valid);
  }
- // Read-only views only. Never add a closing delimiter or infer where an
- // unfinished thought ended. Require a separate, explicit story immediately after it.
+  
+  
  function thoughtView(raw){
    if(typeof raw!=='string'||raw.length>200000||typeof Core==='undefined'||
      !/^\s*<(?:think|think_nya|thinking|analysis|reasoning|cot|reflection)>/i.test(raw))return;
@@ -3284,18 +3284,18 @@ const Scope=(()=>{
    const root=/^\s*<([\p{L}_]+)(?:\s+[^<>]{0,500})?>/u.exec(rest);
    if(!root||!known.includes(root[1].toLowerCase()))return;
    if(/<\s*\/?\s*(?:updatevariable|jsonpatch|script|style|pre|code)\b|\x60\x60|\\\x60|~~~|<%|\{\{/i.test(head))return;
-   // A quoted example opener is data. Never erase a closing tag, command,
-   // or quoted span crossing markup. Check nesting after masking examples.
+    
+    
    const masked=head.replace(/\x60<(?:think|think_nya|thinking|analysis|reasoning|cot|reflection)>\x60/gi,' ');
    if(!extra&&masked===head)return;
    const clean=masked.replace(/\x60[^\x60<>\r\n]+\x60/g,' ');
    if(clean.includes('\x60')||Core.auxiliaryView(clean)?.trim()!=='')return;
    return clean+rest;
  }
- // Explicit whitelists use a bounded balanced stack, not the automatic
- // one-root heuristic. An excluded ancestor always wins over an included child.
- // New wrapper/nesting projections are presentation-only: do not treat them as
- // stronger evidence for MVU, model requests or transactional writes.
+  
+  
+  
+  
  function readExplicit(input,body,blocked,conflict,projected,commented,semanticBody){
    const skip=source=>({plain:'',source,skip:true,tags:[]});
    const named=k=>'<'+k+'>';
@@ -3308,8 +3308,8 @@ const Scope=(()=>{
    const suspicious=t=>/(?:&(?:lt|#0*60|#x0*3c);)\s*\/?\s*[\p{L}][\p{L}\d_.:-]{0,49}/iu.test(t)||
      /<\s*\/?\s*[\p{L}][\p{L}\d_.:-]{0,49}(?:\s|$)/u.test(t)||/<\/?[\p{L}][\p{L}\d_.:-]{0,49}[^<>\n]*$/u.test(t);
    const segment=t=>{
-     // Inline-code examples do not become markup. Across a tag boundary the
-     // backtick state is retained, including within excluded thought blocks.
+      
+      
      hiddenQuote=last()?.blocked?hiddenQuoteStep(hiddenQuote,inline,t):'';
      inline=inlineStep(inline,t);
      if(!inline&&suspicious(t)&&!last()?.blocked)malformed=true;
@@ -3320,12 +3320,12 @@ const Scope=(()=>{
      const prior=input.slice(pos,m.index);segment(prior);pos=m.index+m[0].length;
      const k=m[2].toLowerCase(),end=!!m[1],self=!!m[3],parent=last();
      const escaped=/(?:^|[^\\])(?:\\\\)*\\$/.test(prior);
-     // A literal or escaped tag in an already excluded block never closes it.
+      
      if(inline||escaped||hiddenQuote){if(parent?.blocked)continue;return skip('发现行内代码或转义标签 '+named(k)+'，请让正文标签独立成对出现');}
      if(parent?.blocked&&end&&danglingTag(prior))return skip('辅助区域中发现不完整标签或属性，不能确认结束边界');
-     // Excluded thought/auxiliary text is opaque, including literal examples
-     // of unrelated tags. Only nested excluded delimiters can extend/close
-     // that exclusion. Never consume a crossed hard exclusion as prose.
+      
+      
+      
      if(parent?.blocked&&!blocked.has(k)&&(!parent.selectedDepth||!semanticBody.has(k))){
 
        if(!end&&!self&&body.has(k))hiddenHits.add(parent.blockedBy);
@@ -3334,17 +3334,17 @@ const Scope=(()=>{
      if(malformed)return skip('发现转义、截断或不完整标签，请检查原回复的标签边界');
      if(commented.has(k)&&parent?.selectedDepth&&!parent?.blocked)return skip('正文中的注释标签 '+named(k)+' 用途未确认；请明确排除后重试');
      if(end&&self)return skip('标签 '+named(k)+' 同时作为结束与自闭合，边界不完整');
-     // tagRE cannot parse embedded angle brackets in attribute quotes. Refuse
-     // a truncated quoted attribute, rather than accidentally expose its tail.
+      
+      
      if(badAttributes(m[0]))return skip('标签 '+named(k)+' 的属性或引号未闭合');
      if(conflict.has(k)&&!parent?.blocked)return skip('预设对 '+named(k)+' 的声明冲突，请明确将其加入读取或额外排除');
      if(k==='br'||k==='hr'){
        if(end)return skip('格式标签 '+named(k)+' 不应有结束标签');
        if(parent?.visible)sep();continue;
      }
-     // Status placeholder is normally self-closing. A paired status block is
-     // genuinely excluded; accept a legacy terminal bare marker only at a
-     // proven boundary, never arbitrary text following a bare status opener.
+      
+      
+      
      if(barePlaceholder(k,end,self,input,pos,parent?.name)){if(!parent?.blocked)count(k);if(parent?.visible)sep();continue;}
      if(self){if(blocked.has(k)&&!parent?.blocked)count(k);if(parent?.visible)sep();continue;}
      if(end){
@@ -3415,22 +3415,22 @@ const Scope=(()=>{
    const projected=thoughtView(raw);
    let input=stripFences(projected??raw);
    if(input===null)return skip('代码块未闭合或边界不清，请检查正文范围');
-   // Some templates comment the delimiters independently. Removing both comments
-   // would expose their enclosed text in a plain reply. Unwrap only explicit hard exclusions.
+    
+    
    let ambiguousComment='';const commented=new Set();
    input=input.replace(/<!--\s*(<\s*(\/?)\s*([\p{L}][\p{L}\d_.:-]{0,49})(?:\s+[^<>]{0,500}?)?\s*>)\s*-->/gu,
      (all,tag,slash,name)=>{
        const k=name.toLowerCase();
        if(blocked.has(k))return tag;
-       // A hidden comment delimiter cannot establish a visible body.
+        
        if(body.has(k)){if(!ambiguousComment)ambiguousComment=k;return all;}
        commented.add(k);return tag;
      });input=stripComments(input,'\n');
    if(ambiguousComment)return skip('注释中的标签 <'+ambiguousComment+'> 无法可靠作为正文边界；若是辅助内容，请将它加入额外排除，勿读取注释隐藏区');
    if(input.includes('<!--'))return skip('注释未闭合，请检查正文范围');
-   // Unknown commented pairs remain hidden outside proven body ranges;
-   // unpaired or crossed comment delimiters still fail. This is shared by
-   // auto and explicit modes, rather than stricter only when selected.
+    
+    
+    
    for(const k of commented)blocked.add(k);
    if(inc.length)return readExplicit(input,body,blocked,conflict,projected,commented,new Set([...known,...hint,...inc]));
    let pos=0,root='',hidden='',depth=0,opaque='',opaqueDepth=0,roots=0;
@@ -3443,7 +3443,7 @@ const Scope=(()=>{
    const add=text=>{
      if(hidden||opaque)return;
      if(afterInner&&text.trim())mixed=true;
-     // Do not reinterpret escaped literal tags as structural boundaries or narrative facts.
+      
      if(/(?:&(?:lt|#0*60|#x0*3c);)\s*\/?\s*[\p{L}][\p{L}\d_.:-]{0,49}/iu.test(text))escapeIssue=true;
      if(/<\/?[\p{L}][\p{L}\d_.:-]{0,49}(?:\s|$)/u.test(text)||/<\/?[\p{L}][\p{L}\d_.:-]{0,49}[^<>\n]*$/u.test(text))truncated=true;
      if(root)chosen+=text;else fallback+=text;
@@ -3460,12 +3460,12 @@ const Scope=(()=>{
      if(end&&self)return skip('标签 '+named(k)+' 同时作为结束与自闭合，边界不完整');
      if(!hidden&&!opaque&&badAttributes(m[0]))return skip('标签 '+named(k)+' 的属性或引号未闭合');
      if(hidden){
-       // A literal tag example within the excluded thought must not extend
-       // its depth. A quoted closer must never expose the rest of the thought.
+        
+        
        if(k===hidden&&/^(?:think|think_nya|thinking|reasoning|analysis|reflection|cot)$/.test(k)&&
           /(?:^|[^\\\x60])\x60$/.test(preceding)&&/^\x60(?!\x60)/.test(input.slice(pos,pos+2)))continue;
-       // Do not release an excluded parent through an unclosed hard child.
-       // Ordinary unrecognised tag examples in thoughts remain opaque.
+        
+        
        if(!self&&!atomic(k)&&(k===hidden||blocked.has(k)||root&&body.has(k))){
          if(badAttributes(m[0]))return skip('排除标签 '+named(k)+' 的属性或引号未闭合');
          if(barePlaceholder(k,end,self,input,pos,omittedStack.at(-1)))continue;
@@ -3502,8 +3502,8 @@ const Scope=(()=>{
          afterInner=false;
          root='';chosen+='\n';
        }else{
-         // Only the observed two-wrapper layout, with one explicit inner
-         // narrative and no plain outer text. Other nested roots stay ambiguous.
+          
+          
          if(!inc.length&&!outer&&!afterInner&&!fmt.length&&roots===1&&
             ((root==='game'&&k==='maintext')||(root==='maintext'&&k==='game'))&&
             !input.slice(outerStart,m.index).trim()){
@@ -3520,9 +3520,9 @@ const Scope=(()=>{
        add(/^(?:p|br|hr)$/.test(k)?'\n':' ');
        continue;
      }
-     // A truly unknown region is never taken as narrative text. With a strong explicit
-     // sibling root it may be ignored, but an unknown region INSIDE a body can hide facts;
-     // reject rather than splice parts and create false conclusions.
+      
+      
+      
      if(end)return skip('未识别标签 '+named(k)+' 缺少开头，请配置正文范围');
      unknown.add(k);
      if(root||fmt.length)return skip('正文或排版结构内有未识别标签 '+named(k)+'，请在正文范围中明确排除或调整读取标签');
@@ -3546,10 +3546,10 @@ const Scope=(()=>{
      ...(projected?{recovered:true}:{}),
      ...(unknown.size?{note:'正文已识别：'+source+'。独立完整区域 '+unknownNames()+' 已排除，不参与剧情核对；无需为此调整正文范围。',independentUnknown:[...unknown]}:{})};
  }
- // A declaration is a classifier of observed tags, never a requirement to
- // produce a tag. No matching selection/unknown region is a safe refusal,
- // not evidence of broken markup. Only recognizable emitted delimiters
- // (including those named by the card/preset/user) can cause a tag fault.
+  
+  
+  
+  
  function classify(result,cfg={}){
    if(!result.skip)return result;
    const why=result.source||'';
@@ -3559,12 +3559,12 @@ const Scope=(()=>{
    const notice=why==='未找到完整正文'?'empty':broken&&(!tagged.length||tagged.some(k=>recognizable.has(k)))?'format':'unconfirmed';
    return {...result,notice};
  }
- // A complete independently delimited story before an optional auxiliary
- // suffix can still be read. A suffix with ambiguous quotes or incomplete
- // delimiters is isolated wholesale; never treat the prefix as semantic
- // evidence or expose any text from the suffix, even if its last token
- // resembles a closing delimiter. Do not salvage an unfinished body or
- // a hidden-prefix body, and never skip unrelated body tags to guess a range.
+  
+  
+  
+  
+  
+  
  function read(raw,cfg={}){
    const result=readCore(raw,cfg);
    const finish=()=>classify(result,cfg);
@@ -3575,10 +3575,10 @@ const Scope=(()=>{
      'comment','background','notes','note','history','think','think_nya','thinking','analysis','reasoning','cot','reflection','scratchpad','memory','思考',
      'statusbar','status',...(cfg.aux||[]),...(cfg.exclude||[])].filter(k=>!body.has(k)&&!['updatevariable','jsonpatch','script','style','code','pre','statusplaceholderimpl'].includes(k)));
    let previous=null,possible=null,fallback=null,sawBody=false;
-   // Prefer the independently delimited story immediately preceding an
-   // optional suffix. Some MVU cards put a complete variable block or
-   // placeholder first: only then consider a later proven prefix. Any
-   // later body token cancels the earlier candidate. Test one prefix only.
+    
+    
+    
+    
    for(const m of raw.matchAll(tagRE())){
      const k=m[2].toLowerCase();
      if(body.has(k)){possible=fallback=null;sawBody=!!m[1]&&!m[3];}
@@ -3594,17 +3594,17 @@ const Scope=(()=>{
    const candidate=possible||fallback;if(!candidate)return finish();
    const {previous:closer,first,afterNative}=candidate, before=closer.index+closer[0].length,after=first.index+first[0].length;
    const gap=raw.slice(before,first.index),suffix=raw.slice(after);
-   // Opening auxiliary must follow the proven body without loose prose.
-   // For an orphan closer, only bounded plain text may precede it; never
-   // reclassify fenced examples, markup, escaped tokens or hidden structure.
+    
+    
+    
    const safe=s=>!/[<>{}\\`]|~~~|&(?:lt|gt|#0*6[02]|#x0*3[ce]);|<!--|-->|<%|%>/iu.test(s);
    if(!safe(gap)||(!first[1]&&gap.trim())||(first[1]&&suffix.trim())||
       badAttributes(first[0]))return finish();
    const prefix=readCore(raw.slice(0,before),cfg);
    if(prefix.skip||prefix.presentationOnly||prefix.note||!prefix.tags.length||(!afterNative&&!prefix.tags.includes(closer[2].toLowerCase()))||!safeEvidence(prefix.plain))return finish();
-   // The source parser reported an actual problem. If the final optional
-   // delimiter is present, do not claim it is missing merely because a
-   // quotation or nested example made the stricter parser uncertain.
+    
+    
+    
    const firstName=first[2].toLowerCase();
    const closed=!first[1]&&[...suffix.matchAll(tagRE())].some(m=>m[1]&&m[2].toLowerCase()===firstName);
    const detail=first[1]?'末尾辅助区域只确认到结束标签':closed?'末尾辅助区域的边界未确认':'末尾辅助区域未见对应结束标签';
@@ -3614,12 +3614,12 @@ const Scope=(()=>{
  return {read,config,key,revision,names,valid,omit,candidates,safeEvidence,presentationEvidence,stripFences,thoughtView};
 })();
 // quality.js
-// Body projection only: no generic tag, length, repetition or truncation diagnostics.
+ 
 const Quality=(()=>{
- // Compatibility for legacy offline fault/projection tests. Not used for live monitoring.
+  
  function inspect(raw){const fault=typeof Fault!=='undefined'?Fault.detect(raw):null;return fault?{issues:[],length:0,fault}:{issues:[],length:0};}
- // View-only projection: input is already scoped. Never fall back to raw message text.
- // Categories are fixed labels, not arbitrary tag names or plugin data.
+  
+  
  function presentation(scope){
    if(scope?.fault||(typeof Fault!=='undefined'&&Fault.detect(scope?.plain)))
      return {ok:false,reason:'当前候选是 API 请求错误，没有可救援的剧情正文。'};
@@ -3650,8 +3650,8 @@ const Quality=(()=>{
  return {inspect,presentation,rescue};
 })();
 // story.js
-// Local evidence only. Never infer changes from a general mention or call a
-// model for a partial update. Exclude machine-generated state and commands.
+ 
+ 
 const ExplicitFacts408=(()=>{
  const container=/^(?:人物|人物列表|人物信息|人物档案|人物关系|人物名录|角色|角色列表|角色信息|角色名册|角色名录|NPCs?|characters?)$/i;
  const general=/^(?:世界|场景|全局|当前场景|状态|世界状态|资源|背包|钱包|财产|资产|物品|属性|基本信息|玩家|主角|user|player)$/i;
@@ -3761,14 +3761,14 @@ const ExplicitFacts408=(()=>{
      if(typeof f.k!=='string'||!f.path)continue;
      const {k,parents}=f,chain=parents.filter(x=>!container.test(x)),named=chain.filter(x=>!general.test(x));
      const uniqueBare=keyCount.get(k)===1;
-     // Keep full names, including unsupported scalars, for collision safety.
+      
      if(parents.length)add([...parents,k].join('的'),f);
      else if(uniqueBare)add(k,f);
      if(chain.length)add([...chain,k].join('的'),f);
      else if(uniqueBare&&(!parents.length||parents.every(x=>general.test(x))))add(k,f);
-     // A non-generic literal owner can drop only neutral intermediate groups,
-     // and only if it is the sole named owner in this path. Never drop a
-     // person's name when the field actually belongs to a nested item/actor.
+      
+      
+      
      const uniqueOwner=named.length===1&&ownerKeyCount.get(JSON.stringify([named[0],k]))===1;
      if(uniqueOwner){const actor=named[0];add(actor+'的'+k,f);add(actor+k,f);}
      if(!parents.length||parents.every(x=>general.test(x))){
@@ -3798,8 +3798,8 @@ const ExplicitFacts408=(()=>{
    function parse(clause,baseline=f=>f.prior){
      if(typeof clause!=='string'||clause.length>90||muted.test(clause)||/(?:吗|么|呢|吧)\s*$/.test(clause))return null;
      const text=clause.replace(/\s+/gu,''),out=[];
-     // At most 80 prefix positions rather than looping every field for each
-     // clause. No user-derived regex or fuzzy matching.
+      
+      
      for(const start of [0,...(/^(?:现在|目前|当前|此刻|本轮)/.test(text)?[2]:[])]){
        for(let i=start+1;i<Math.min(text.length,start+81);i++){
          const f=aliases.get(text.slice(start,i));if(!f)continue;
@@ -3844,40 +3844,40 @@ const Story=(()=>{
     }
     walk(now,old,[]);return budget<0?[]:list;
   }
-  // Reject the entire sentence before splitting on commas. Keep question marks
-  // and quotation scope across separators: reported/conditional speech is not an event.
+   
+   
   const speculative=/如果|假如|要是|假设|若是|倘若|可能|也许|应该|预计|计划|打算|准备|将会|将要|即将|希望|估计|本来|原本|之前|当时|昨天|昨日|明天|曾经|并未|不会|没有|尚未|还没|未能|不再|不是|并非|不曾|没能|想要|至少|至多|大约|好像|似乎|能否|是否|上限|听说|据说|据称|回忆|以为|猜测|想象|梦见|假装|建议|上次|不要|问道|反问|说道|表示|声称|说过|认为|担心|万一|假使|是不是|难道|莫非|不可能|^(?:若|倘)|(?:吗|么|呢|吧)\s*$/;
-  // A later clause is not automatically a final state. Retain explicit
-  // chronological cues and refuse independent contradictory reports.
+   
+   
   const sequence=/^(?:紧接着|紧随其后|转眼(?:间)?(?:就)?|(?:没|未)过多久(?:就|便)?|(?:几|一|两|数|\d{1,3})(?:秒钟?|分钟?|小时)(?:后|之后|以后)(?:就|便)?|随即|随后|然后|接着|之后|此后|后来|而后|最后|最终|片刻之后|片刻后|不久后|过了一会儿)/;
   const correction=/^(?:经核实|经确认|更正(?:后|一下)?|纠正(?:后|一下)?|修正(?:后|一下)?|其实|实际上|实际|事实上|原来)/;
   const conditional=/如果|假如|要是|假设|若是|倘若|可能|也许|应该|预计|计划|打算|准备|将会|将要|即将|希望|好像|似乎|听说|据说|据称|回忆|以为|猜测|想象|梦见|假装|建议|万一|假使|是否|难道|莫非|^(?:若|倘)/;
   const negative=/并未|并没有|没有|尚未|未能|不曾|不再|不是|并非|没能|不对|有误|搞错|看错|算错|说错|错误|撤回|不是真/;
   const genericRetraction=/^(?:刚才(?:那句|的数字|的数值|的说法)?(?:不对|有误|说错了|算错了)|不是这样|并非如此|不是真的|弄错了|搞错了|算错了|说错了|那是错的|这是错的)$/;
   const contrast=/^(?:但是|然而|不过|但|却|只是)/;
-  // These predicates revoke, but never assign, a previous nearby fact.
-  // The grammar is deliberately limited to explicit explanatory/revision
-  // statements, not arbitrary shorter narrative or model speculation.
+   
+   
+   
   const retractClass=/^(?:(?:刚才|方才|上面|前面|先前|前述|那|这|那个|这个|它)(?:的)?(?:说法|记录|数字|数值|显示|状态|时间|读数|变化|结果|数据)?(?:其实)?)*(?:(?:仅(?:仅)?|只(?:不过)?|不过)是|是)(?:一个?|一项|一段|个)?(?:示例|例子|演示(?:数据|值|数值)?|模拟(?:数据|值)?|假设(?:值|例子)?|临时(?:显示|读数|状态|值)|测试(?:数据|值)|占位(?:符|值|数据)|预览)(?:而已|罢了)?$/;
   const retractDisplay=/^(?:(?:刚才|方才|上面|前面|先前|前述|那个|这个|那|这)(?:的)?)?(?:显示|读数|仪表|仪表盘|表盘|钟表|时钟|钟|表|屏幕|面板|界面|状态栏|数字|数值|数据|记录|结算|结果)(?:显示|读取|计算)?(?:出现了?|发生了?|是|已经|刚才)?(?:错误|有误|不准|不正确|失灵|故障|坏了|失准|显示错了?|算错了?|读错了?|写错了?|误报|误读|作废|撤回|未生效|没有生效|并未生效)$/;
   const retractStable=/^(?:(?:而|但|不过)?(?:实际|真实|正式|最终|原有|真正)(?:的)?)(?:数值|值|状态|余额|记录|结算|数据|读数|时间|关系|心情|情绪)?(?:其实|仍然|依然|仍|并|根本|完全)?(?:没有(?:发生)?(?:任何)?(?:变化|改变|变动)|并未(?:发生)?(?:任何)?(?:变化|改变|变动)|未(?:发生)?(?:任何)?(?:变化|改变|变动)|没变|不变|保持(?:原状|原样|不变)|维持(?:原状|原样|不变))(?:了)?$/;
   function retractRecent(raw){
     const q=raw.trim().replace(/\s+/g,'').replace(contrast,''),s=q.replace(correction,'');
-    // Explicitly label a nearby displayed/example value as non-factual. This
-    // never invents a replacement and never makes a conditional assertion real.
+     
+     
     const example=/^(?:那|这|刚才|前述|上面)(?:个)?(?:数字|数值|说法|显示|记录|数据)?(?:仅仅是|只是|不过是|是)(?:[\p{L}]{1,10})?(?:用来|用于)(?:举例|示范|演示|测试)(?:的)?(?:数字|数值|数据|说法|值)?(?:而已)?$/u;
     const transient=/^(?:那|这|刚才|前述)(?:个)?(?:值|显示|内容)?(?:仅仅是|只是|不过是|是)(?:(?:游戏内|界面|面板|屏幕|仪表)(?:的)?)?(?:临时|暂时|暂态)(?:显示|读数|状态|数值|值|预览)$/;
     const displayWrong=/^(?:那|这|刚才|前述)(?:个)?(?:显示|读数|数字|数值|记录)?(?:是|的)?(?:显示错误|读取错误|显示有误|误显示|错误显示|显示不准|显示不准确|显示出错了|读错了)$/;
     const deny=/^(?:并未|并没有|没有|未|并没)(?:真的|实际|发生)?(?:增加|减少|上升|下降|恢复|扣除|改变|变化|变动|移动|离开)(?:了)?$/;
-    // Meta-statements explicitly identify the preceding display/data as a
-    // preview, unverified trial, mistaken readout, wrong owner, or retracted
-    // change. Block only an immediately adjacent fact, without assigning one.
+     
+     
+     
     const meta=/(?:(?:那|这|以上|前述|上面|刚才|刚刚|先前)(?:个|条|的)?(?:值|数|数字|数值|数据|结果|变化|状态|读数|显示|加成|记录)?|(?:读到|录入|输入|显示|记录)的)/.test(s)&&
       /试算|演示|预览|暂时(?:的)?(?:数字|值|显示|数据)|临时(?:的)?(?:数字|数值|显示|数据)|不(?:能|可)(?:当|视为)(?:真实|实际|正式)|(?:已经|已被|已)抵消|未(?:核实|同步|生效)|没(?:核实|同步|生效)|另一个角色的数据|其他角色的数据|停走的?钟|错误显示|显示错误/.test(s);
     const unconfirmed=/^(?:(?:实际|真实|最终|当前)(?:的)?)(?:余额|数值|值|状态|结果|记录|时间|地点)?(?:仍然|仍|尚|还)?(?:无法|不能|未能|没法)(?:确认|确定|核实)$/;
     return genericRetraction.test(s)||retractClass.test(s)||retractDisplay.test(s)||(retractStable.test(s)||retractStable.test(q))||example.test(s)||transient.test(s)||displayWrong.test(s)||meta||unconfirmed.test(q)||correction.test(q)&&deny.test(s);
   }
-  // Keep actual textual adjacency, not adjacency of filtered candidates.
+   
   const immediate=(a,b)=>!!a&&(a.sentence===b.sentence&&a.clause+1===b.clause||a.sentence+1===b.sentence&&b.clause<=1&&(b.clause===0||b.recent||b.ordered));
   const omittedNumber=new RegExp('^(?:你|我|他|她|它|玩家|主角)?(?:又|再|再次|却|也|接下来)?(?:已经|已)?(?:返还|退还|退回|退给|找回|补偿|补回|补发|花掉|花去|花费|支付|扣除|扣减|消耗|增加|减少|获得|赚回|赚到|拿到|恢复|损失|减去|加上)(?:了|给你)?('+num+')(?:枚|点|元|个|颗|份|级|次|张|块|把|件)?$');
   const omittedTotal=new RegExp('^(?:你|我|他|她|它|玩家|主角)?(?:现在|当前|此刻|实际|最终)?(?:只剩|仅剩|还剩|还剩下|剩下|共有|总共有|总计|一共|变为|恢复为|恢复到|降至|升至|为|是)('+num+')(?:枚|点|元|个|颗|份|级|次|张|块|把|件)?$');
@@ -3906,9 +3906,9 @@ const Story=(()=>{
         const sentence=plain.slice(start,m.index);
         const ignored=speculative.test(sentence)||/^(?:若|倘)/.test(sentence.trim());
         const report=/[?？]|(?:说|问|答|回答|写道|提到|读到|强调|声称)(?:道|过|到|着|了)?\s*[：:,，]/.test(sentence);
-        // Negative corrections are not affirmative facts. Preserve a narrow
-        // blocked marker only for retracting an earlier same-target claim.
-        // Questions, hypotheses, hearsay and quotations never retract facts.
+         
+         
+         
         const recentCertain=sentence.split(/[，,]/).some(retractRecent)&&!/如果|假如|要是|若是|倘若|可能|也许|应该|预计|计划|打算|准备|将会|将要|希望|好像|似乎|听说|据说|据称|回忆|以为|猜测|想象|梦见|假装|建议|万一|假使|是否|难道|莫非|^(?:若|倘)|(?:吗|么|呢|吧)\s*$/.test(sentence);
         if(!report&&(!ignored||recentCertain||negative.test(sentence)&&!conditional.test(sentence)&&!/(?:吗|么|呢|吧)\s*$/.test(sentence))){
           let clauseNo=0,pendingOrder=false;
@@ -3918,8 +3918,8 @@ const Story=(()=>{
             const contrasted=contrast.test(raw),body=raw.replace(contrast,'');
             const corrected=correction.test(body),content=body.replace(correction,'');
             const ordered=sequence.test(content)||pendingOrder||corrected,text=content.replace(sequence,'');
-            // Explicitly completed transaction followed by its literal result:
-            // carry sequence only to the adjacent clause, never infer amounts.
+             
+             
             const actionBoundary=/(?:之后|以后|完毕|完成后|结束后|结算后)$/.test(text)||/^(?:付完|支付完|归还完|结算完|清点完|完成结算)/.test(text)||
               ordered&&/^(?:归还|返还|退还|支付|扣除|消耗|清点|结算)/.test(text);
             pendingOrder=!!(!contrasted&&(ordered&&!text||actionBoundary));
@@ -3935,15 +3935,15 @@ const Story=(()=>{
   }
   function facts(plain){return orderedFacts(plain).filter(x=>!x.blocked).map(x=>x.raw);}
   function resolveFact(previous,target,ordered){
-    // An explicit later state may resolve an earlier conflict. An unrelated
-    // duplicate must not erase it. null means no proved unique final value.
+     
+     
     if(!previous||ordered)return {target};
     if(previous.target===target)return previous;
     return {target:null};
   }
-  // Shared presence/location evidence. Inherit an omitted actor only from
-  // an immediately preceding same-sentence unambiguous named action with
-  // an explicitly sequential, tightly delimited next presence predicate.
+   
+   
+   
   function sceneEvidence(plain,names){
     const refs=new Map(),where=new Map(),proof=new Map();
     if(!Scope.safeEvidence(plain))return {refs,where,proof};
@@ -3973,8 +3973,8 @@ const Story=(()=>{
         if(!text.startsWith(name))continue;
         const r=text.slice(name.length),p=presence(r);
         if(p===undefined)continue;
-        // A literal state "不再在场" is affirmative absence, whereas any
-        // other blocked statement cannot become an event.
+         
+         
         if(event.blocked&&r!=='不再在场')continue;
         actor=name;rest=r;ref=p;break;
       }
@@ -3997,9 +3997,9 @@ const Story=(()=>{
         if(last&&invalidatesRecent(last.event,event,last.domain)){
           unset(last.domain==='presence'?refs:where,last.actor,raw);last=null;continue;
         }
-        // A later unproved but potentially state-revising clause must not
-        // turn an earlier clear event into a stale recommendation. Do not
-        // guess any omitted/third-person actor or turn a negation into a fact.
+         
+         
+         
         const after=text.replace(/^(?:他|她|它|他们|她们|它们)/,'');
         const barePresence=presence(after)!==undefined||/^(?:又|重新|再次)?(?:返回|折返|回到|回了|离开|离去|退回|走回|重新进入)/.test(after);
         const bareMovement=!!after.replace(sequence,'').replace(recency,'').match(movement);
@@ -4008,8 +4008,8 @@ const Story=(()=>{
         for(const name of actors){
           if(!text.startsWith(name))continue;
           const r=text.slice(name.length),who=normalize(name);
-          // Exact known actor and same-state action/qualifier. Unknown actor
-          // references are never accepted as positive evidence.
+           
+           
           if(qualifying||negative.test(r)&&/离开|离场|回来|在场|返回|进来|到场/.test(r)){
             unset(refs,who,raw); named=true;
           }
@@ -4031,8 +4031,8 @@ const Story=(()=>{
     }
     return {refs,where,proof};
   }
-  // Most non-generic nested names denote owners. Require their literal mention,
-  // including single-owner saves; the absence of a second owner proves nothing.
+   
+   
   const people=/^(?:人物|人物列表|人物信息|人物档案|人物关系|角色|角色列表|角色信息|NPCs?|characters?)$/i;
   const shared=/^(?:世界|场景|全局|当前场景|状态|世界状态|资源|背包|钱包|财产|资产|物品|属性|基本信息|玩家|主角|user|player)$/i;
   function ownerOf(parents){
@@ -4066,9 +4066,9 @@ const Story=(()=>{
       if(hits.length>=4){if(!collect)break;if(wanted&&!wanted.has(path))continue;}
       if(!plain.includes(k)&&!(/^(当前)?(?:时间|时刻|地点|位置)$/.test(k)))continue;
       let observed=null,lastEvent=null,dependsOnAdjacent=false;
-      // Preserve dependency of the *resolved final* fact, not an earlier
-      // transient delta. A later explicit absolute establishes its own anchor;
-      // a sequenced delta from that local anchor does not need the adjacent floor.
+       
+       
+       
       const remember=(target,ordered,dependent)=>{
         const previous=observed,wasDependent=dependsOnAdjacent;
         observed=resolveFact(previous,target,ordered);
@@ -4117,8 +4117,8 @@ const Story=(()=>{
           if(m&&m[0]!==m[1]&&Number.isFinite(number(m[1])))target=number(m[1]);
           if(d&&Number.isFinite(prior)){
             const sign=/^(?:减少|扣除|扣减|消耗|损失|下降|降低|-)$/.test(d[1])?-1:1;
-            // Repeated unsequenced deltas may be the same report, not
-            // separate transactions. Do not calculate an exact final value.
+             
+             
             if(observed&&(!ordered||observed.target==null)){observed={target:null};continue;}
             const n=(observed?observed.target:prior)+sign*number(d[2]);
             if(Number.isFinite(n)){target=Number(n.toFixed(6));relativeFromAdjacent=observed?dependsOnAdjacent:true;}
@@ -4133,8 +4133,8 @@ const Story=(()=>{
           const x=tail.match(/^(?:为|是|[:：]|变为|转为)([\p{L}\d.\/-]{1,18})$/u);
           if(x)target=x[1];
         }
-        // Legacy direct text must not bypass the new literal value safety gate.
-        // Unknown custom calendars remain protocol-only; do not guess dates.
+         
+         
         if(typeof target==='string'){
           if(/日期/.test(k)){const a=ExplicitFacts408.day(prior),b=ExplicitFacts408.day(target);if(!a||!b||a.form!==b.form)target=undefined;}
           else if(/星期/.test(k)){const a=/^(周|星期)[一二三四五六日天]$/.exec(prior),b=/^(周|星期)[一二三四五六日天]$/.exec(target);if(!a||!b||a[1]!==b[1])target=undefined;}
@@ -4162,8 +4162,8 @@ const Story=(()=>{
     const m=chat[id],prior=chat[id-1];
     if(!id||!m||m.is_user||m.is_system||toolMessage(m)||toolMessage(prior))return [];
     if(!candidateAligned(m)||!candidateAligned(prior))return [];
-    // Projection-only/uncertain protocol rows may be compared to snapshots,
-    // but must never be reopened as storyline suggestions via history.
+     
+     
     const row=knownRow||(typeof Monitor!=='undefined'?Monitor.inspect(chat,id):null);
     if(row&&(row.readOnly||['unknown','nosnapshot','tool','fault'].includes(row.kind)))return [];
     return compare(m.mes,vars(prior).stat_data,vars(m).stat_data,coverage,config);
@@ -4185,7 +4185,7 @@ const Story=(()=>{
   return {facts,orderedFacts,sceneEvidence,compare,describe,history,at};
 })();
 // manual.js
-// Finite set of editable fields. Never replay the card's custom settlement hooks.
+ 
 const Manual=(()=>{
  const valid=k=>/^[\p{L}\d][\p{L}\d_-]{0,59}$/u.test(k)&&!/^(?:prototype|constructor|剧情推进|系统|系统变量|内部|待办|计数器|事件队列|任务进度|脚本|元数据|内部状态)$/.test(k);
  const safeSpecial=/^(?:当前)?(?:时间|日期|时刻|星期|天气|位置|所在地点|地点|在场|是否在场|在场人物|在场角色|在场名单|人物名单_在场|场景地点|场景)$/;
@@ -4213,8 +4213,8 @@ const Manual=(()=>{
        if(!valid(k)||/计数器|内部状态|剧情推进|自动结算|待推进/.test(k))continue;
        const parts=[...p,k],a=o[k],path=parts.join('.');
        if(object(a)){walk(a,parts);continue;}
-       // The vast majority of leaves are not a personal field. Do the cheap
-       // name predicate before the potentially wide sibling scan.
+        
+        
        const personalField=manager&&personal.test(k)&&person(o,p);
        if(special&&((!safeSpecial.test(k)&&!personalField)||parts.length>4))continue;
        const list=roster.test(k);
@@ -4272,8 +4272,8 @@ const Manual=(()=>{
  function inspect(text){
    const raw=Core.inspect(text);
    if(raw.kind!=='ambiguous'||typeof text!=='string'||text.length>200000)return raw;
-   // Never search the cleaned text for a new target. Check the unique original
-   // block, and project only the independently balanced harmless surrounding areas.
+    
+    
    const markers=[...text.matchAll(/<\/?UpdateVariable\s*>/gi)];
    if(!markers.length){
      if(/update[\s_-]*variable|json[\s_-]*patch|_\s*\.\s*\w+\s*\(/i.test(text))return raw;
@@ -4302,8 +4302,8 @@ const Manual=(()=>{
    if(typeof r!=='string')return false;
    let plain=Scope.stripFences(r);
    if(plain===null)return false;
-   // Do not interpret declarations inside fenced, commented or formatted
-   // examples. Only a literal standalone all-fields declaration can opt in.
+    
+    
    plain=plain.replace(/<!--[\s\S]*?-->/g,'\n').replace(/<UpdateVariable>[\s\S]*?<\/UpdateVariable>/g,'\n');
    if(/[<>]|\x60/.test(plain))return false;
    const lines=plain.split(/[\r\n。；;]+/u).map(line=>line.trim().replace(/^[-*]\s+/,''));
@@ -4312,8 +4312,8 @@ const Manual=(()=>{
  }
  function permittedWrapper(f,p,shape,calls){
    if(!f?.wrapped||f.list||declaredWrapper(p))return true;
-   // A standard two-element array is not automatically a value/description
-   // pair. An actual compatible, parsed command can explicitly identify index 0.
+    
+    
    return !calls&&['complete','close'].includes(shape.kind)&&shape.ops.some(o=>o.path===f.pointer&&['replace','delta'].includes(o.op));
  }
  function filterWrappers(map,p,shape,calls){
@@ -4326,15 +4326,15 @@ const Manual=(()=>{
    const pair=v=>Array.isArray(v)&&v.length===2&&v.every(x=>typeof x==='string');
    let old=prev;
    for(const k of f.parts){if(!object(old)||!Object.hasOwn(old,k)){old=undefined;break;}old=old[k];}
-   // Verified MVU can confuse a two-string roster with a value/description pair.
-   // Refuse this exact shape, not larger lists or an explicit nested list wrapper.
+    
+    
    return !f.wrapped&&pair(f.v)||pair(old);
  }
  function confirmedOldOperandProtocol(p){
-   // The existing rule declaration/profile is not a cryptographic or runtime
-   // proof. For this extra warning require one visible, fully parsed legacy
-   // three-argument example and reject quoted/fenced/commented/conflicting
-   // forms; do not expand the existing profile or manual write permissions.
+    
+    
+    
+    
    const r=p.rules;
    if(p.legacy!==true||typeof r!=='string'||r.length>20000||/<!--|-->|[\x60]|~~~|\{\{|<%|<\s*\/?\s*(?:JSONPatch|think|reasoning|script|code|pre)\b/i.test(r))return false;
    if(/(?:不要|禁止|不能|无需|不得|不使用|不采用|不是|非).{0,48}(?:_\.set|旧式|更新指令|变量更新)|(?:no|not|never|must not|do not|don't|without)\b[^\r\n]{0,48}(?:_\.set|legacy|updatevariable|update command)/i.test(r))return false;
@@ -4349,9 +4349,9 @@ const Manual=(()=>{
      const a=Monitor.command.exec(line);return !!a&&a[3]!==undefined;
    });
  }
- // Only relative derivations need an independently plausible adjacent schema.
- // This is a negative safety gate, not proof that the installed MVU actually
- // selected this floor. Never substitute an older floor for a repair target.
+  
+  
+  
  function adjacentRelativeBase(prior,current){
    try{
      if(!candidateAligned(prior)||!candidateAligned(current)||toolMessage(prior))return false;
@@ -4378,8 +4378,8 @@ const Manual=(()=>{
      return eq(a.value,b.value,0)?a.value:null;
    }catch{return false;}
  }
- // Exact same-pointer ordered replace provides its own absolute anchor.
- // Any ancestor/child or alternate-path overlap remains dependent/unknown.
+  
+  
  function relativeCommandDependency(ops,pointer){
    const paths=o=>[o.path,o.from,o.to].filter(x=>typeof x==='string');
    const overlaps=x=>x===pointer||x.startsWith(pointer+'/')||pointer.startsWith(x+'/');
@@ -4388,8 +4388,8 @@ const Manual=(()=>{
    if(related.some(o=>!['replace','delta'].includes(o.op)||o.path!==pointer||paths(o).length!==1))return true;
    return !related.some(o=>o.op==='replace');
  }
- // Matching schema shells alone are not evidence for a numeric scalar. Check
- // only the actual relative target and wrapper element against the validated pair.
+  
+  
  function relativeFieldSchema(schema,f){
    try{
      if(!schema||!f||typeof f.v!=='number'||typeof f.pointer!=='string')return false;
@@ -4408,17 +4408,17 @@ const Manual=(()=>{
    if(fault)return {issues:[],map:new Map(),scope:{plain:'',source:'本轮为 API 错误回复',skip:true,tags:[]},shape:{kind:'fault'},row:Monitor.inspect(chat,id),coverage:{count:0},story:[],fault};
    const stat=aligned?vars(m).stat_data:undefined,prev=!toolMessage(chat[id-1])&&candidateAligned(chat[id-1])?vars(chat[id-1]).stat_data:undefined;
    const map=fields(stat,p.monitor,false,p.legacy),rawScope=aligned?Scope.read(m.mes,cfg):{plain:'',skip:true,tags:[]},issues=[];
-   // Never forward a suspected unbounded
-   // reasoning block to the variable analyst or use it to infer story facts.
+    
+    
    const safeScope=!rawScope.skip&&Scope.presentationEvidence(rawScope.plain);
    const scope=!aligned?{plain:'',source:'当前候选与正文不一致，跳过剧情核对',skip:true,tags:[]}:rawScope.plain&&!safeScope?
      {plain:'',source:'存在未分隔的辅助内容，跳过剧情核对',skip:true,tags:[]}:rawScope;
    const shape=aligned?inspect(m.mes):{kind:'ambiguous'},calls=aligned?Monitor.parse(m.mes):null,row=Monitor.inspect(chat,id,{shape,calls,scope});
    if(protocolMismatch(p,shape,calls)||row.protocol==='legacy'&&p.legacy===false||row.protocol==='jsonpatch'&&p.legacy===true){row.readOnly=true;row.protocolMismatch=true;}
    const blockedWrappers=filterWrappers(map,p,shape,calls);
-   if(rawScope.presentationOnly||rawScope.plain&&!safeScope)row.readOnly=true; // recognized top-level command may still be reported, never used to write from mixed evidence
-   // Missing adjacent snapshots do not prevent reporting the recognized protocol
-   // or the safe text scope. They do prevent any corrective recommendation.
+   if(rawScope.presentationOnly||rawScope.plain&&!safeScope)row.readOnly=true;  
+    
+    
    const coverage={count:0};
    if(row.readOnly||!aligned||!object(prev)||!object(stat)||row.kind==='nosnapshot'||row.kind==='unknown')
      return {issues,map,scope,shape,row,coverage,story:[]};
@@ -4435,7 +4435,7 @@ const Manual=(()=>{
      issues.push({path,target:validate(f,target)?target:undefined,source});
    };
    const mismatchedOld=new Set(!row.readOnly&&confirmedOldOperandProtocol(p)&&
-     // Rule-source gate is additive for this warning; existing eligibility stays unchanged.
+      
      id===chat.length-1&&!m.is_user&&!m.is_system&&(m.role===undefined||m.role==="assistant")&&hasData(vars(m))&&hasData(vars(chat[id-1]))&&Core.equals(vars(m).schema,vars(chat[id-1]).schema)&&
      typeof Monitor.oldOperandMismatches==="function"&&calls?Monitor.oldOperandMismatches(calls,prev,stat,true):[]);
    if(calls&&object(prev)){
@@ -4451,12 +4451,12 @@ const Manual=(()=>{
      }
    }
    if(row.kind==='close')issues.push({path:'',source:'更新指令缺少结束标签',close:true});
-   // Equally strong narrative facts matching current storage are still evidence
-   // against an un-applied, contradictory instruction. Do not offer its value.
+    
+    
    const commandPaths=new Set(issues.filter(i=>i.path).map(i=>i.path));
    coverage.trackRelative=true;coverage.facts=[];coverage.ambiguous=[];coverage.factPaths=new Set([...commandPaths,...blockedWrappers]);
-   // Scene's independent evidence may be compared against matching Story facts
-   // even if the four ordinary storyline suggestions have already been filled.
+    
+    
    for(const f of map.values())if((typeof f.v==='boolean'||typeof f.v==='string')&&/在场$|位置|地点|场景$/.test(f.key))coverage.factPaths.add(f.path);
    let story=Story.compare(m.mes,prev,stat,coverage,cfg,scope).filter(h=>!blockedWrappers.has(h.path)&&!mismatchedOld.has(h.path));
    coverage.count-=coverage.facts.filter(h=>blockedWrappers.has(h.path)||mismatchedOld.has(h.path)).length;
@@ -4480,8 +4480,8 @@ const Manual=(()=>{
      else if(i.path&&i.target!==undefined&&coverage.ambiguous.includes(i.path)){i.target=undefined;i.source='正文最终状态或归属不确定，请手动选择';}
    }
    for(const path of coverage.relativePaths??[])markRelative(path);
-   // Once any relative path has a candidate, gate only these paths; an
-   // absolute unrelated command or direct user-chosen manager value is unchanged.
+    
+    
    if(relativePaths?.size){
      const schema=adjacentRelativeBase(chat[id-1],m),uncertain=new Set([...relativePaths].filter(path=>!relativeFieldSchema(schema,map.get(path))));
      const source='前一楼变量来源未确认，无法可靠计算增减后的值。请核对。';
@@ -4491,8 +4491,8 @@ const Manual=(()=>{
    }
    delete coverage.relativePaths;delete coverage.trackRelative;
    delete coverage.facts;delete coverage.factPaths;delete coverage.ambiguous;
-   // An omitted block alone is not a proven mistake. Offer the existing repair
-   // workflow only when there is also an actionable, grounded field discrepancy.
+    
+    
    if(shape.kind==='missing'&&issues.some(i=>i.path&&i.target!==undefined&&map.has(i.path)))
      issues.unshift({path:'',source:'本轮有明确剧情与变量差异，且未找到更新指令。'});
    for(const i of issues)i.code=JSON.stringify([i.path,i.source,i.target]);
@@ -4579,8 +4579,8 @@ const Manual=(()=>{
          }else part[k]={};
          part=part[k];
        }
-       // Custom card display/delta projections may have a different tree from
-       // stat_data. Do not replace an existing array/object or flat ancestor.
+        
+        
        if(blocked||Object.hasOwn(part,f.key)&&part[f.key]!==null&&typeof part[f.key]==='object'){
          retainedDisplay.add(slot);continue;
        }
@@ -4594,9 +4594,9 @@ const Manual=(()=>{
    if(!before.mirror)return {mirror:null,retained:[]};
    const old=before.fields,mirror=copy(before.mirror),retained=[];
    check(object(mirror.stat_data)&&Core.equals(mirror.stat_data,old.stat_data),'聊天镜像与楼层变量值不同，已停止修改');
-   // A separately declared schema might carry constraints not verified by the
-   // current floor parser. Missing optional metadata is legitimate; an explicit
-   // conflicting schema is not safe to replace or silently validate against.
+    
+    
+    
    check(!Object.hasOwn(mirror,'schema')||Core.equals(mirror.schema,old.schema),'聊天镜像规则与楼层规则不同，无法安全同步；已停止修改');
    mirror.stat_data=copy(fields.stat_data);
    for(const key of ['initialized_lorebooks','schema','display_data','delta_data']){
@@ -4617,10 +4617,10 @@ const Manual=(()=>{
  return {person,people,bounds,inspect,fields,findings:(...args)=>reviewFindings(findings(...args)),plan,mirrorPart,ambiguousRoster,validate,verify,fmt,scene};
 })();
 // tt-proof-state.js
-// Device-local TT 2.5.1 permission proof. Pure state machine: the coordinator
-// must obtain verified full disk digests, authenticated host/fixture identity,
-// real load events, verified receipts, and explicit UI consent. This module
-// does not touch the host, chat, provider, or model and is not an auth sandbox.
+ 
+ 
+ 
+ 
 const TT_PROOF_KEY='mvuGuardNativeProof024.v1';
 function createTTProof({storage,key=TT_PROOF_KEY,documentNonce,makeNonce}={}){
 const SCHEMA=1, stages=['armed','saved','repairReopened','undone','ready','enabled'];
@@ -4709,8 +4709,8 @@ const safe=x=>isObj(x)&&x.runtimeSafe===true;
     catch{return deny('remove-not-confirmed');}
   }
   function start(x){
-    // After explicit successful disable, a new proof may be started in this
-    // same UI session. Corrupt/unclear persisted state requires disable first.
+     
+     
     if(revoked){
       try{if(instanceNonce&&storage?.getItem(key)===null)revoked=false;}catch{}
     }
@@ -4734,9 +4734,9 @@ const safe=x=>isObj(x)&&x.runtimeSafe===true;
     const b=current(x,s0.stage),s=b?.state;
     if(!s||x.reopenObserved!==true||x.selectedVerified!==true||!refOK(x.target.messageRef))return deny('reopen-rejected');
     const isRepair=s.stage==='saved',priorNonce=isRepair?s.savedNonce:s.undoneNonce;
-    // A mere reread or repaint is NOT a reopen. In the same instance, the
-    // loaded message identity must actually be replaced after a real load event.
-    // Across real app reloads, the nonce is minted by the module, never from UI.
+     
+     
+     
     if(instanceNonce===priorNonce&&(localProof!==s.proofId||!refOK(localRef)||localRef===x.target.messageRef))return deny('missing-real-reopen');
     if(x.diskDigest!==(isRepair?s.repaired:s.initial)||x.recordDigest!==(isRepair?s.recordDigest:null))return deny('reopen-digest-mismatch');
     const n=isRepair?{...s,stage:'repairReopened',repairOpenNonce:instanceNonce}:{...s,stage:'ready',readyNonce:instanceNonce};
@@ -4764,9 +4764,9 @@ const safe=x=>isObj(x)&&x.runtimeSafe===true;
   function writeAllowed(x){
     const s=read(x?.env);
     if(!s||!safe(x)||x.manual!==true||!['repair','undo'].includes(x.operation))return false;
-    // Ordinary card rule hashes and all real transaction invariants are checked
-    // independently by the existing coordinator at every write/await boundary.
-    // This branch grants device permission only, never validates card contents.
+     
+     
+     
     if(s.stage==='enabled'&&s.acknowledged===true)return sessionReady(x.env)&&x.riskConfirmed===true;
     if(!eq(targetSummary(x.target),s.target)||!refOK(x.target.messageRef)||localProof!==s.proofId||localRef!==x.target.messageRef)return false;
     return s.stage==='armed'&&s.armedNonce===instanceNonce&&x.operation==='repair'&&x.beforeDigest===s.initial
@@ -4775,9 +4775,9 @@ const safe=x=>isObj(x)&&x.runtimeSafe===true;
   return Object.freeze({start,read,recordRepair,checkReopened,recordUndo,enable,disable,writeAllowed,acknowledgeSession,sessionReady,revokeSession});
 }
 // tt-proof-ui.js
-// Actual host-verified, device-local permission UI. No proof is obtained from
-// UI booleans alone: transaction receipts and an independent reopened disk
-// read are passed to the pure state machine after exact host/identity checks.
+ 
+ 
+ 
 const TTDevice=(()=>{
   let machine=null,documentNonce=null,changes=0,lastChange=-1,proofRef=null,busy=false,actionEpoch=0;
   const unavailable={writeAllowed:()=>false,isProofTransaction:()=>false,noteChatChanged:()=>{},show:()=>{},recordVerified:async()=>{},authorizeProof:async()=>false,authorizeNormal:()=>false};
@@ -4801,7 +4801,7 @@ const TTDevice=(()=>{
   }
   function writeAllowed(c=ctx()){return !!env()&&(sessionOK()||localFixtureGate(c));}
   function isProofTransaction(c=ctx()){return !sessionOK()&&localFixtureGate(c);}
-  const ruleDigest=async p=>checksum([p.name,p.rules,p.legacy,p.monitor,p.mirror,p.mode,p.ok,p.auditOnly]); // permission never part of card rules
+  const ruleDigest=async p=>checksum([p.name,p.rules,p.legacy,p.monitor,p.mirror,p.mode,p.ok,p.auditOnly]);  
   const fullDigest=async data=>{
     const sorted=JSON.stringify(data,(_k,v)=>object(v)?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v);
     check(typeof sorted==='string'&&sorted.length<=CHAT_LIMIT,'TT 自检存档过大');
@@ -4811,7 +4811,7 @@ const TTDevice=(()=>{
   async function targetData(target,profile,id,sid,message){
     return {fixtureValidated:fixture(ctx())&&profile.ttFixtureVerified===true,chatHash:await checksum([target.ref,target.id]),ruleHash:await ruleDigest(profile),id,sid,messageRef:message};
   }
-  // Independent explicit proof read, never a poll and no mutation or model.
+   
   async function evidence(){
     const c=ctx(),id=c.chat.length-1,m=c.chat[id],sid=swipe(m),rev=epoch,key=chatKey(c),scope=Scope.revision(),counter=changes;
     check(fixture(c)&&id>0&&Reader.single(c)&&writableTurn(c)&&!editing()&&!rootDoc.hidden&&!writing&&!undoBusy&&!Desk.busy&&candidateAligned(m)&&!!adjacent(c,id)&&hasData(vars(m)),'请在专用无害自检卡的稳定末楼验证');
@@ -4837,8 +4837,8 @@ const TTDevice=(()=>{
   }
   async function recordVerified({before,s,record,oldRecord,target,p,diskBefore,readback,second,message}){
     if(sessionOK()||!localFixtureGate(ctx()))return;
-    // Only reached with actual TT same-origin successful full double-read
-    // comparison and the exact memory application already verified.
+     
+     
     const t=await targetData(target,p,s.id,s.sid,message);
     const beforeDigest=await fullDigest(diskBefore),reads=await Promise.all([fullDigest(readback),fullDigest(second)]);
     const common={env:env(),runtimeSafe:true,target:t,beforeDigest,afterDigest:reads[0],verifiedCommit:true,readbackDigests:reads};
@@ -4880,15 +4880,15 @@ const TTDevice=(()=>{
       };
       const list=await post('/api/worldinfo/list',{});if(!list.ok)throw Error('world list');const names=await list.json();
       if(!Array.isArray(names)||names.some(x=>[typeof x==='string'?x:x?.file_id,x?.name].some(n=>typeof n==='string'&&n.toLowerCase()===world.toLowerCase()))||!valid()||!Array.isArray(ctx().characters)||existingFixture(ctx()))throw Error('collision');
-      // Create a new unique worldbook using the native JSON editing contract.
-      // No File, FormData, OS cache staging or arbitrary path is used.
+       
+       
       fixtureImportAttempted=true;worldAttempted=true;
       const saved=await post('/api/worldinfo/edit',{name:world,data:converted});if(!saved.ok)throw Error('world create');
       const read=await post('/api/worldinfo/get',{name:world});if(!read.ok)throw Error('world read');const readData=await read.json();
       if(JSON.stringify(readData.entries)!==JSON.stringify(converted.entries)||!TT_FIXTURE_BOOKS.has(await checksum(normalized(readData)))||!valid())throw Error('world verify');
       if(!Array.isArray(ctx().characters)||existingFixture(ctx()))throw Error('character list changed');
-      // Native create with default avatar, not import or replace; the worldbook
-      // binding is explicit, and creation cannot reuse a caller-specified filename.
+       
+       
       cardAttempted=true;
       const response=await post('/api/characters/create',{json_data:card,data:card.data,ch_name:card.data.name,world,extensions:{...card.data.extensions,world}});
       if(!response.ok)throw Error('character create');const avatar=(await response.text()).trim();
@@ -4906,8 +4906,8 @@ const TTDevice=(()=>{
 
   async function downloadFixture(e){
     if(e?.isTrusted!==true||page!=='ttproof')return;
-    // Windows TT even stages Blob downloads in the system cache directory.
-    // Do not start that path; the primary JSON creation never uploads a file.
+     
+     
     if(env()?.platform==='windows'){
       const n=el('ttFixtureNotice'),value=JSON.stringify(TT_SELFTEST_CARD,null,2);
       try{await window.parent.navigator.clipboard.writeText(value);if(page==='ttproof'&&n?.isConnected)n.textContent='已复制自检卡 JSON；未下载或导入文件。';}
@@ -4963,7 +4963,7 @@ const TTDevice=(()=>{
   return {writeAllowed,isProofTransaction,authorizeProof,authorizeNormal,noteChatChanged,recordVerified,show};
 })();
 // drag.js
-// Both pointer capture and the viewport live in the parent (ST or TT) document.
+ 
 function installDrag(){
   const win=window.parent, sheet=el('sheet'), open=el('open');
   if(!open.addEventListener || !win.addEventListener)return {layout(){},watchEntry(){},dispose(){}};
@@ -4986,23 +4986,23 @@ function installDrag(){
     const node=sheet.hidden?open:sheet;
     if(node.hidden||node===open&&open.dataset.compact==='true')return;
     const r=node.getBoundingClientRect();
-    // v1.1.0 used two separate top-left corners. Prefer a moved button.
+     
     if(!valid(saved.center)){
       const old=valid(saved.button)?open:valid(saved.panel)?sheet:null;
       if(!old || old.hidden)return;
       const point=old===open?saved.button:saved.panel;
       saved={center:{x:point.x+r.width/2,y:point.y+r.height/2}};save();
     }
-    // Keep the same anchor across open/close. Fitting a large panel to
-    // the viewport must never overwrite the original button position.
+     
+     
     place(node,{x:saved.center.x-r.width/2,y:saved.center.y-r.height/2});
   }
   function init(grip,node){
     let start, suppress=false,timer;
     grip.addEventListener('pointerdown',e=>{
       if(node===open&&open.dataset.compact==='true')return;
-      // Keep header controls as normal click targets. Capturing the pointer
-      // on the title bar for an embedded button retargets its mouse click.
+       
+       
       if(e.button!==0 || e.isPrimary===false || node===sheet&&e.target.closest?.('button'))return;
       const r=node.getBoundingClientRect();
       start={id:e.pointerId,x:e.clientX,y:e.clientY,left:r.left,top:r.top,moved:false};
@@ -5042,9 +5042,9 @@ function installDrag(){
   let watched=null,watchedParent=null,watchedForm=null;
     const rowSelector='#catgod-oracle-qr-button,#catgod-oracle-qrbar,#qr--bar,.qr--buttons';
     const rowObserver=typeof win.MutationObserver==='function'?new win.MutationObserver(records=>{if(records.some(r=>r.type==='attributes'?(!r.target.matches?.('#mvu-guard-composer-entry,#mvu-guard-composer-dock,#send_textarea')&&(r.target.matches?.(rowSelector)||r.target!==watchedForm&&!!r.target.querySelector?.('#catgod-oracle-qr-button'))):[...r.addedNodes,...r.removedNodes].some(n=>n.nodeType===1&&(n.matches?.(rowSelector)||n.querySelector?.(rowSelector)))))layout()}):null;
-  // Reuse the existing geometry observer. Only while float is off and the independent
-  // toolbar physically exists, observe its ancestor chain shallowly for disappearing/
-  // hiding or replacing that entry. No polling, whole-document subtree, or chat traversal.
+   
+   
+   
   const entryObserver=typeof win.MutationObserver==='function'?new win.MutationObserver(layout):null;
   function watchEntry(node){
     const form=rootDoc.getElementById('send_form');if(form!==watchedForm){rowObserver?.disconnect();watchedForm=form;if(form)rowObserver?.observe(form,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden','style','aria-hidden']});}
@@ -5079,7 +5079,7 @@ let readOnlyKey=null,legacyKey=null,auditOnlyKey=null;
 let showFloatingButton=prefs.composerEntry!==false,toolbarBound=false,composerEntry=null,composerDock=null;
 const isToolTail=(c=ctx())=>typeof toolMessage==='function'&&toolMessage(c.chat.at(-1));
 const autoLegacy=()=>legacyKey!==null&&legacyKey===chatKey(ctx());
-// Associate transient UI results with one current reply, not only its floor number.
+ 
 let resultIdentity=null;
 function identity(c){
   const id=c.chat.length-1,m=c.chat[id];
@@ -5116,8 +5116,8 @@ function toolbarEntry(){return menu;}
 function reachableToolbar(b){
   if(!b||!b.isConnected||b.hidden||b.getAttribute('aria-disabled')==='true'||b.hasAttribute('disabled'))return false;
   const win=window.parent;
-  // Without the existing geometry observer and a scoped DOM safety observer,
-  // never take away the fallback entry (older or differently implemented hosts).
+   
+   
   if(typeof win.ResizeObserver!=='function'||typeof win.MutationObserver!=='function')return false;
   try{
     const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,v=win.visualViewport;
@@ -5126,8 +5126,8 @@ function reachableToolbar(b){
       const style=win.getComputedStyle(n);
       if(n.hidden||n.getAttribute('aria-hidden')==='true'||style.display==='none'||style.visibility==='hidden'||Number(style.opacity)===0||style.pointerEvents==='none')return false;
     }
-    // The open guard sheet may itself cover the toolbar; check the real hit point again
-    // when closing. The visible sheet remains an available entry meanwhile.
+     
+     
     if(el('sheet').hidden){
       const at=rootDoc.elementFromPoint(x,y);
       if(!at||!(at===b||b.contains(at)))return false;
@@ -5145,15 +5145,15 @@ function toolRowForComposer(form,inputRow,row,cat=null){
     for(let n=row;n&&n!==form;n=n.parentElement){
       const st=win.getComputedStyle(n);
       if(n.hidden||n.getAttribute('aria-hidden')==='true'||st.display==='none'||st.visibility==='hidden'||Number(st.opacity)===0||st.pointerEvents==='none')return false;
-      // Do not strand a new button at the invisible end of an already
-      // horizontally clipped/scrolled third-party tool strip.
+       
+       
       if(/^(?:auto|scroll|hidden|clip)$/.test(st.overflowX)&&n.clientWidth>0&&(n.scrollWidth>n.clientWidth+2||Math.abs(n.scrollLeft)>2))return false;
     }
     if(r.height>0&&input.height>0&&r.bottom>input.top+2)return false;
     if(cat){const c=cat.getBoundingClientRect();if(cat.hidden||c.width<1||c.height<1||c.bottom>input.top+2)return false;}
     const st=win.getComputedStyle(row),children=[...row.children].filter(n=>n!==composerEntry&&!n.hidden&&win.getComputedStyle(n).display!=='none'&&win.getComputedStyle(n).position!=='absolute');
     if(st.flexWrap==='nowrap'&&r.width>0&&children.length&&st.display!=='contents'){
-      // Widths of the other actual controls only, not a guess from their labels.
+       
       const occupied=children.reduce((sum,n)=>sum+n.getBoundingClientRect().width,0);
       const gap=parseFloat(st.columnGap)||0,needed=Math.max(96,composerEntry?.getBoundingClientRect().width||0);
       if(occupied+gap*children.length+needed>r.width+2)return false;
@@ -5168,8 +5168,8 @@ function dockButton(){
     composerEntry=rootDoc.createElement('button');composerEntry.id='mvu-guard-composer-entry';composerEntry.type='button';
     composerEntry.setAttribute('aria-label','打开酒馆守护');composerEntry.addEventListener('click',()=>show(el('sheet').hidden));
   }
-  // TT 2.5.1's native #nonQRFormItems is a direct flex child at order 25.
-  // Derive the direct child even if the host wraps the textarea differently.
+   
+   
   let inputRow=input;while(inputRow.parentElement&&inputRow.parentElement!==form)inputRow=inputRow.parentElement;
   const cat=rootDoc.getElementById('catgod-oracle-qr-button'),catRow=cat?.parentElement,qr=rootDoc.getElementById('qr--bar');
   const qrRow=qr&&form.contains(qr)?qr.querySelector(':scope > .qr--buttons')||qr:null;
@@ -5183,9 +5183,9 @@ function dockButton(){
     }else if(composerEntry.parentElement!==row){if(hostTT())row.prepend(composerEntry);else row.append(composerEntry);}
     composerDock?.remove();composerDock=null;
   }else if(hostTT()&&inputRow.parentElement===form){
-    // TT must keep its fallback inside the native composer, not as an
-    // external sibling or overlay. This row uses the same native flex order
-    // as Quick Reply and owns no third-party elements.
+     
+     
+     
     if(!composerDock){composerDock=rootDoc.createElement('div');composerDock.id='mvu-guard-composer-dock';composerDock.setAttribute('data-swipe-ignore','true');}
     composerEntry.dataset.dock='tt-native';
     if(composerEntry.parentElement!==composerDock)composerDock.append(composerEntry);
@@ -5197,7 +5197,7 @@ function dockButton(){
   return composerEntry;
 }
 function enhancementBadge(phase='idle',session=false,output=null,reason=null,gate=null){
-  // Only controller state, not an inference from the current floor.
+   
   const label=phase==='armed'?(session?(host.dataset.enhancementOrigin==='new-chat-default'?'自动开启 · 本聊天':'增强已开启 · 本聊天'):'增强已开启 · 下一轮'):
     phase==='confirming'?'正在开启增强':phase==='previewing'||phase==='applying'?'增强 · 本轮核验中':
     phase==='paused'&&session?'持续增强 · 暂停核验':phase==='checking'&&session?'增强 · 正在准备下一轮':phase==='applied'?'增强 · 本轮已加入约束':
@@ -5305,14 +5305,14 @@ function readCard(){
   if((!watching()&&!audit)||!Reader.awake(ctx()))return;
   const c=ctx(),id=c.chat.length-1,m=c.chat[id];
   if(turnWaiting(c)||isToolTail(c)||apiFault(m?.mes)){nativeStats=null;refreshUI();return;}
-  // The automatic status is about the tail's currently selected AI reply.
+   
   const row=id>0&&m&&!m.is_user&&!m.is_system&&m.mes&&!Reader.waiting&&!pending&&!generation&&(!audit||!flight&&!writing)?
     (!isToolTail(c)?
       (audit?Monitor.inspect(c.chat,id):Desk.latestRow()||Monitor.inspect(c.chat,id)):null):null;
   const history=!el('sheet').hidden&&row&&watchCard?StateReview.historyForContext(c):null;
   nativeStats={last:row,identity:identity(c),audit,carried:history?.total||0};
   if(audit){
-    // Audit mode is a neutral read-only capability, not a repair or semantic judge.
+     
     el('story').textContent='';el('last').textContent='';statusTone='idle';
     refreshUI();return;
   }
@@ -5339,15 +5339,15 @@ async function updateMode(){
   const c=ctx(),ticket=++modeRequest,rev=epoch,card=currentCard(c),key=chatKey(c),ref=c.characters?.[c.characterId],first=c.chat?.[0],chat=c.chat;
   if(!mvuScopeCurrent(c)&&!mvuCardSignal(c)){hideMvuUI();return;}
   if(turnWaiting()&&!testing){if(mvuScopeCurrent(c)&&turnGate()&&adoptFault())return;refreshUI();return;}
-  // Identification is independent of the device/card pause and hidden
-  // entry. Still show a positively identified MVU card when paused, so
-  // the player can reopen and resume it; retain original write safeguards.
+   
+   
+   
   let p=Reader.mode(c)==='off'?{key,auditOnly:true,label:'MVU 卡已识别 · 守护暂停'}:await profile();
   const live=ctx();
   if(dead||ticket!==modeRequest||rev!==epoch||card!==currentCard(live)||p.key!==chatKey(live)||key!==chatKey(live)||ref!==live.characters?.[live.characterId]||first!==live.chat?.[0]||chat!==live.chat||turnWaiting()&&!testing)return;
   if(!mvuScopeCurrent(live)&&!mvuCardSignal(live)){hideMvuUI();return;}
   bindMvuScope(live);host.dataset.mvuGuardScope='mvu';
-  // A card signal with no snapshot or qualified profile remains read-only.
+   
   if(p.plain||p.hide)p={...p,plain:false,hide:false,ok:false,auditOnly:true,label:'已识别 MVU 卡；当前变量记录尚未确认 · 只读'};
   renderMode(p);
   host.hidden=p.hide===true && el('sheet').hidden;
@@ -5444,8 +5444,8 @@ function setupPanel(){
   refreshUI();
 }
 // view.js
-// Keep private floor details in the local history view. The statistics view
-// is built solely from the anonymous counters returned by report().
+ 
+ 
 let page='home', statusTone='idle',helpIndex=0,helpReturn=false;
 function helpSteps(){
   return [
@@ -5626,11 +5626,11 @@ function historyView(){
   body.innerHTML=parts.join('');
 }
 // manager.js
-// Disposable view over the selected MVU snapshot. All writes go through Desk.
+ 
 const Manager=(()=>{
  const player=/^(?:user|玩家|主角|本人|主人公|player|用户)$/i;
  const world=/^(?:世界|世界信息|世界状态|环境|全局|全局数据表|场景|时间|天气|地点|日期|world)$/i;
- const maxNodes=3500,maxDepth=9; // Match Manual.fields' supported editable path depth.
+ const maxNodes=3500,maxDepth=9;  
  function index(stat,map){
    const buckets=new Map(),rows=[],seenFields=new Set(),fields=[];
    let budget=maxNodes,limited=false;
@@ -5639,16 +5639,16 @@ const Manager=(()=>{
      if(fields.length>=maxNodes){limited=true;break;}
      if(Array.isArray(f?.parts)&&f.parts.length>0&&f.parts.length<=maxDepth&&!f.parts.some(Core.privateField))fields.push(f);
    }
-   // Keep a place for every already validated editable field, even if a huge
-   // read-only branch would otherwise consume the small display budget first.
+    
+    
    let readOnlyRoom=maxNodes-fields.length;
    const exactField=parts=>{
      const f=map.get(parts.join('.'));
      return f?.parts?.length===parts.length&&parts.every((k,i)=>f.parts[i]===k)?f:undefined;
    };
    function add(parts,value,group,field){
-     // Do not expose known credential strings even under innocuous field
-     // names in the newly available read-only TT snapshot view.
+      
+      
      if(typeof value==='string'&&Core.credentialText(value)||Array.isArray(value)&&value.some(v=>typeof v==='string'&&Core.credentialText(v)))return;
      if(field){
        if(seenFields.has(field))return;
@@ -5683,7 +5683,7 @@ const Manager=(()=>{
    }
    function visit(v,parts,group){
      if(--budget<0||parts.length>maxDepth){limited=true;return;}
-     if(Core.privateField(parts.at(-1)))return; // Never display or descend into private paths.
+     if(Core.privateField(parts.at(-1)))return;  
      group=selectGroup(v,parts,group);
      const branch=object(v)||Array.isArray(v);
      const f=exactField(parts);
@@ -5702,9 +5702,9 @@ const Manager=(()=>{
      if(Core.privateField(key)){budget--;continue;}
      visit(stat[key],[key]);
    }
-   // Manual.fields already bounded and validated the writable map. Recover
-   // its omitted entries by exact, short paths instead of traversing the
-   // rest of an unbounded read-only array/tree.
+    
+    
+    
    for(const f of fields){
      if(seenFields.has(f))continue;
      let v=stat,group=null,ok=true;
@@ -5846,8 +5846,8 @@ const Desk=(()=>{
  function canAnalyze(c=ctx()){return canPlan(c)&&(!isTauriHost()||profileNow?.ttAnalyze===true&&!!ttIdentity()&&c.mainApi==='openai'&&typeof c.generateRawData==='function'&&typeof c.extractMessageFromData==='function');}
  function current(force=false){
    const c=ctx(),p=profileNow,id=c.chat.length-1,m=c.chat[id];
-   // Even a pruned current/previous variable snapshot can explain whether a
-   // command was recognized. It must not enable a corrective session.
+    
+    
    if(dead||testing||waiting(c)||!Reader.awake(c)||!p||p.auditOnly||(!p.ok&&!p.monitor)||p.key!==chatKey(c)||id<1||!candidateAligned(m)||m.is_user||m.is_system||toolMessage(m)||!m.mes)return null;
    const idKey=stamp(c,id),cfg=Scope.config(),comb=Scope.revision(cfg);
    if(!force&&observed?.key===idKey&&observed.m===m&&observed.raw===m.mes&&observed.sid===swipe(m)&&observed.comb===comb){
@@ -5857,7 +5857,7 @@ const Desk=(()=>{
    const data=Manual.findings(c.chat,id,p,cfg);
    const stateEvidence=typeof ContextDiagnostic!=='undefined'?ContextDiagnostic.evidenceFor(c,id,data.shape,data.calls):null;
    if(stateEvidence?.withhold){
-     // Retain the original read-only issue/row, never a derived value. Do not touch the native reply or the manual manager.
+      
      data.issues=data.issues.map(i=>({...i,target:undefined,close:false,withheld:true,source:i.path?'当前状态证据不足；原指令/本地差异仅供核对':'当前状态证据不足；本轮不提供插件派生修正'}));
      data.issues.forEach(i=>{i.code=JSON.stringify([i.path,i.source,i.target]);});
    }
@@ -6328,8 +6328,8 @@ const Desk=(()=>{
    const d=current(true)||Reader.read();if(!d)return;
    const c=ctx(),m=c.chat[d.id],sid=swipe(m),rev=epoch,card=currentCard(c),raw=m.mes;
    const storageKey=Scope.key();go('tags');viewKey=d.comb;
-   // The inputs display automatic observations or recommendations, but only
-   // actual user edits populate these drafts. Opening/saving auto is harmless.
+    
+    
    const draft={include:[...d.cfg.include],exclude:[...d.cfg.exclude]};
    const hint=d.cfg.hint.filter(t=>!Scope.omit.includes(t));
    const candidate=Scope.candidates(raw,d.cfg);
@@ -6362,8 +6362,8 @@ const Desk=(()=>{
      const cfg=config(),r=valid(cfg)?Scope.read(raw,cfg):{source:'包含和排除标签冲突或标签无效',plain:'',skip:true,tags:[]};
      const actual=r.skip?[]:(r.tags||[]),recommended=hint.filter(t=>!cfg.exclude.includes(t));
      const auto=!draft.include.length,autoExclude=!draft.exclude.length;
-     // A failed parse has no actual tags. Independent unknown regions were
-     // safely isolated, not asserted to be auxiliary by their name.
+      
+      
      const wrappers=r.wrapperContainers||[];
      const ignore=[...cfg.include,...actual,...wrappers];
      const excluded=r.skip?[]:uniqueNonHard(Object.keys(r.excluded||{}),ignore);
@@ -6412,7 +6412,7 @@ const Desk=(()=>{
  return {setup,leave,reset,paint,hash,badge,describeStory,latestRow,profileChanged,canPlan,canWrite,canAnalyze,openReview,dispose:()=>{clearManager();badge(false);},get busy(){return taskBusy;}};
 })();
 // reader.js
-// Shared reader. Only its own settings and bounded ignore fingerprints persist.
+ 
 const Reader=(()=>{
  const modes={smart:'智能',read:'只读',manual:'手动',off:'暂停'};
  const labels={smart:'自动检查新回复，修改前询问。新建 MVU 聊天自动核验增强资格，已有聊天手动开启。',read:'只在本地核对，不注入、不写入、不调用模型。',manual:'打开面板时才检查，支持手动操作，不注入。',off:'暂停守护，原角色卡照常运行。'};
@@ -6424,8 +6424,8 @@ const Reader=(()=>{
  }catch{}
  const cardId=c=>'c:'+String(c.characters?.[c.characterId]?.avatar??c.characterId);
  const options=c=>db.cards[cardId(c)]||{};
- // Old mode values remain permission boundaries. The new master switch never
- // rewrites them; pausing and resuming preserves each card's former policy.
+  
+  
  const configuredMode=c=>{const k=options(c).mode;if(k==null||k==='')return db.mode;return Object.hasOwn(modes,k)?k:'read';};
  const mode=c=>db.devicePaused===true?'off':configuredMode(c);
  const activePolicy=k=>k==='smart'||k==='read'||k==='manual';
@@ -6441,8 +6441,8 @@ const Reader=(()=>{
        else if(saved.effective==='read'||saved.effective==='manual'||db.mode==='off')entry.mode=saved.effective;
        else delete entry.mode;
      }else {
-       // A legacy paused card has no trustworthy prior permission. Explicit
-       // re-enabling starts read-only; restoring ordinary checks is separate.
+        
+        
        entry.mode='read';
      }
      delete entry.guardResumePolicy;
@@ -6478,7 +6478,7 @@ const Reader=(()=>{
      if(raw!==m.mes){
        raw=m.mes;
        if(++attempt<4){waitTimer=setTimeout(stable,260);return;}
-       waitTimer=null;return; // Remain paused until an edit event or manual refresh.
+       waitTimer=null;return;  
      }
      waiting=false;
      if(awake(live)&&!pending&&!flight&&!generation){
@@ -6496,10 +6496,10 @@ const Reader=(()=>{
    if(Array.isArray(m.swipes)&&m.swipes.length&&m.swipes[sid]!==raw)return;
    const fault=typeof Fault!=='undefined'?Fault.detect(raw):null;
    if(fault){
-     // No scope parse, previous-reply scan, diagnostics or persistence for errors.
+      
      cache=null;
      const result={id,key,sid,fault,scope:{plain:'',skip:true,source:'API请求错误',tags:[],fault:true},cfg:{include:[]},active:[],ignored:0};
-     // Internal selected reference for the constant-time diagnostic marker; never serialized.
+      
      return Object.defineProperty(result,'m',{value:m,enumerable:false});
    }
    const cfg=d?.cfg||Scope.config(),comb=Scope.revision(cfg);
@@ -6509,7 +6509,7 @@ const Reader=(()=>{
    let scope=(!audit&&d?.scope)||Scope.read(raw,cfg);
    const shown=Quality.presentation(scope);
    if(audit&&scope.plain&&!shown.ok)scope={...scope,plain:'',skip:true,source:'正文与辅助区域无法安全分离'};
-   // Scope is a safety boundary for MVU evidence, not a narrative quality report.
+    
    return cache={m,id,raw,sid,key,comb,scope,shown,cfg,active:[],ignored:0,audit,opening,p:{key},apiFragment};
  }
  function controls(c){
@@ -6543,7 +6543,7 @@ const Reader=(()=>{
    const live=!off&&awake(c),on=automatic(c)&&(watching()?watchCard:enabled);
    const data=!busy&&live&&!waiting?read(d):null;
    const {scope,shown,fault,apiFragment}=data||{};
-   // Diagnostic only; never hide or mutate normal narrative when a fragment is found.
+    
    const apiLine=el('apiDiagnostic');if(apiLine){const fragment=apiFragment?.kind==='api_fragment'?apiFragment:null;apiLine.hidden=!fragment;apiLine.textContent=fragment?'疑似 API 错误片段 · '+fragment.title+'\n'+faultExplanation(fragment)+'\n保留原有正文；不能据此确认本轮原生变量结算已完成。':'';}
    const hard=!activeTurn&&!fault&&!!d?.active.some(i=>i.close);
    host.dataset.hard=String(on&&hard);
@@ -6556,7 +6556,7 @@ const Reader=(()=>{
    el('copyBody').onclick=()=>copy(data);
    el('rescueBody').hidden=!!fault||!data||profileKind!=='plain'||busy||off;
    el('rescueBody').onclick=()=>rescue(data);
-   // Existing paint/host invalidation only; never poll/observe the host DOM.
+    
    if(rescueTarget&&(page!=='reader'||!el('rescueStatus')))rescueTarget=null;
    else if(rescueTarget&&(rescueTarget!==data||profileKind!=='plain'))expireRescue();
    el('readTools').hidden=!!fault||!shown?.ok;el('tags').hidden=!!fault||!data;
@@ -6586,8 +6586,8 @@ const Reader=(()=>{
      host.dataset.tone='warn';host.dataset.hard='false';Desk.badge(!!on,false);return;
    }
    if(data?.opening&&live&&!busy){
-     // Setup/greeting is not a model turn. The ordinary safe reader remains
-     // available, but no first-floor lack of baseline becomes a repair.
+      
+      
      const start=data.opening,generated=start.kind==='generated';
      el('fix').hidden=el('restoreIgnored').hidden=el('undo').hidden=el('self').hidden=true;
      el('differences').hidden=true;el('story').textContent='';
@@ -6597,7 +6597,7 @@ const Reader=(()=>{
      el('explanation').hidden=true;host.dataset.tone='idle';host.dataset.hard='false';Desk.badge(false);return;
    }
    if(audit){
-     // Preserve the strict audit status from summary(). Only reading tools remain.
+      
      el('differences').hidden=true;
      el('story').textContent='';
      host.dataset.hard='false';Desk.badge(false);
@@ -6710,8 +6710,8 @@ const Reader=(()=>{
  return {read,setup,paint,controls,retry:()=>{if(waiting&&!waitTimer)reset();},reset,schedule,mode,automatic,awake,mayPlan,mayWrite,single,get waiting(){return waiting;}};
 })();
 // diagnostic-privacy.js
-// Diagnostic report privacy boundary. Only called on explicit capture,
-// review, save, display or export, never per generation/paint.
+ 
+ 
 const DiagnosticPrivacy=(()=>{
  'use strict';
  const PROTECTED='〔已脱敏〕', own=Object.hasOwn;
@@ -6744,13 +6744,13 @@ const DiagnosticPrivacy=(()=>{
   if(typeof text!=='string'||text.length>48000||!integer(max,0,8000)||!Array.isArray(labels))return null;
   let s=text.normalize('NFKC').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]/gu,'').replace(/\r\n?/g,'\n');
   if(s.length>65536||/[{}]/.test(s)||/(?:^|\n)\s*(?:worldbook|character[-_ ]?card|system[-_ ]?prompt|preset[-_ ]?prompt|messages|stat_data|variables|世界书|设定条目|角色设定|角色卡原文|提示词|系统指令|变量全量|请求载荷|完整响应)\s*(?:[:=：]|$)/imu.test(s)||structure.test(s)||/(?:&(?:amp;)*(?:gt|#0*62|#x0*3e);|\bBEGIN\s+(?:RSA\s+)?PRIVATE KEY\b)/iu.test(s))return null;
-  // Private labels are provided only by the local, explicitly opened preview.
-  // They are never placed in the report or used as persistent cleartext keys.
+   
+   
   for(const label of [...new Set(labels.filter(x=>typeof x==='string'&&x.length>=2&&x.length<=300).map(x=>x.normalize('NFKC')))].slice(0,16)){
    if(label!==PROTECTED)s=s.replace(new RegExp(escapeRx(label),'giu'),PROTECTED)
   }
-  // Drop whole potentially structured secret lines; then remove unlabelled
-  // credential, URL, endpoint, email, phone, path and long opaque tokens.
+   
+   
   s=s.split('\n').map(x=>privateLine.test(x)?PROTECTED:x).join('\n')
     .replace(/\b(?:Bearer|Basic)\s+[A-Za-z0-9._~+/=\-]+/giu,PROTECTED)
     .replace(/\b(?:sk|pk|rk|ghp|gho|github_pat|AIza)[_\-]?[A-Za-z0-9_\-]{8,}\b/gu,PROTECTED)
@@ -6775,12 +6775,12 @@ const DiagnosticPrivacy=(()=>{
    detail:'从酒馆返回的错误文本检测到此类别；请根据实际请求和供应商后台核对，不代表已经确定故障根因。',
    sourceHint:'错误文本（故障方未确认）',excerpt:''}
  }
- // Provider replies are arbitrary untrusted text even inside a recognized API
- // envelope. Do not persist a regex-redacted raw excerpt: identifiers can be
- // short, quoted, spaced, nested, unfamiliar or completely unlabelled.
- // A closed, locally authored summary preserves the useful diagnostic while
- // never copying provider text. The same allowlist applies to edited, stored
- // and exported fault fields through cleanReport.
+  
+  
+  
+  
+  
+  
  const faultSummaries=Object.freeze({
   bad_request:'检查请求格式与参数；错误原始内容未保存。',
   context_length:'检查模型上下文限制及本轮输入长度；错误原始内容未保存。',
@@ -6810,30 +6810,30 @@ const DiagnosticPrivacy=(()=>{
  const fixedExcerpt=f=>isApiKind(f.kind)&&own(faultSummaries,f.code)?faultSummaries[f.code]:'';
  function cleanErrorExcerpt(text,f){
   if(typeof text!=='string'||text.length>48000)return null;
-  // An empty field is always a valid privacy choice. Non-allowlisted edits
-  // become empty and the existing UI requires a fresh explicit review.
+   
+   
   const expected=fixedExcerpt(f);return expected&&text===expected?expected:''
  }
- // Free-form diagnostic notes remain user-editable. A provider/route field
- // or recognizable routing error drops the entire note (continuation lines
- // and unknown nested values cannot be safely attributed);
- // never apply these diagnostic-only rules to optional story context.
- // NFKC and generic credential cleaning still apply to notes as before.
+  
+  
+  
+  
+  
  const providerField=/(?:^|[^\p{L}\p{N}_])["']?(?:model|group|team|account|org(?:anization|anisation)?|project|route|routing(?:[-_ ]?group)?|channel|deployment|provider|endpoint|tenant|request[-_ ]?id|trace[-_ ]?id|correlation[-_ ]?id)(?:[-_ ]?(?:id|name|slug|key|alias|token|url|uri|identifier))?["']?\s*[:=：]|(?:模型|分组|团队|账号|账户|组织|项目|路由|渠道|部署|供应商|接口地址|请求(?:标识|ID)|跟踪(?:标识|ID)|租户)(?:名称|编号|标识|ID)?\s*[:=：]/iu;
  const providerRoute=s=>/\b(?:no available channel for (?:the )?(?:requested )?model|failed to route(?: a)? request)\b/iu.test(s)||/\b(?:for model|under group)\b/iu.test(s)&&/\b(?:under group|request id|distributor|route|channel)\b/iu.test(s);
  function cleanNote(text,max,opts){
-  // Run the existing bounded normalization/structure gate before the new
-  // field filtering (also rejects unsafe JSON/markup rather than projecting it).
+   
+   
   const clean=cleanText(text,max,opts);if(clean===null)return null;
   const normalized=text.normalize('NFKC').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]/gu,'').replace(/\r\n?/g,'\n');
-  // Work from full bounded normalized input so no label is lost due to a
-  // generic-redaction truncation. Return only the already cleaned text.
+   
+   
   if(normalized.length>65536)return null;
   return providerField.test(normalized)||providerRoute(normalized)?PROTECTED:clean
  }
  function fromFault(fault,raw='',opts={}){
-  // Re-read only this explicit user-chosen bounded candidate using the
-  // existing Fault parser. Do not trust arbitrary caller-supplied title/raw fields.
+   
+   
   if(typeof raw!=='string'||raw.length>8192)return null;
   let actual;try{actual=Fault.detect(raw)||Fault.inspect(raw)}catch{return null}
   if(!actual||!fault||actual.kind!==fault.kind||actual.code!==fault.code||actual.mode!==fault.mode||actual.httpStatus!==fault.httpStatus||
@@ -6875,17 +6875,17 @@ const DiagnosticPrivacy=(()=>{
    total+=Array.from(text).length;if(total>5000)return null;
    context.push({floor:entry.floor,role:entry.role,text});last=entry.floor
   }
-  // Fixed key order gives the store an exact canonical equality check. No
-  // arbitrary extension/plugin state, raw config, credentials or identifiers.
+   
+   
   return {pluginVersion:r.pluginVersion,host:r.host,hostVersion:r.hostVersion,helperVersion:r.helperVersion,floor:r.floor,swipe:r.swipe,mode:r.mode,cardType:r.cardType,
    fault:{kind:f.kind,code:f.code,httpStatus:f.httpStatus,innerStatus:f.innerStatus,title,detail,sourceHint,excerpt},context,note}
  }
  return Object.freeze({cleanText,fromFault,plugin,quality,manual,cleanReport})
 })()
 // fault-log.js
-// Explicit local fault journal model: pure transformations only.
-// Never accesses storage, host history, network, timers, or generates IDs/hashes.
-// The UI owns user consent, privacy review, anonymized identifiers and commit/readback.
+ 
+ 
+ 
 const FaultLog=(()=>{
   'use strict';
   const LIMITS=Object.freeze({records:20,recordBytes:16384,totalBytes:131072});
@@ -6908,13 +6908,13 @@ const FaultLog=(()=>{
     return ks.length===x.length+1&&Array.from({length:x.length},(_,i)=>Object.getOwnPropertyDescriptor(x,String(i))).every(d=>d&&own(d,'value')&&d.enumerable);
   };
   const strhex=(x,re)=>typeof x==='string'&&re.exec(x)?.[0]===x;
-  // The privacy provider has a deliberately narrow schema. Require exact
-  // canonical equality, not "cleaned enough": a corrupted record is never
-  // repaired/silently republished by the storage layer.
+   
+   
+   
   function report(input){
     try{
-      // Reject non-JSON values, aliases, accessors, unknown magical keys and
-      // overlong/deep structures before passing to the trusted scrubber.
+       
+       
       const seen=new Set();let budget=0,spent=0;
       function clone(v,depth){
         if(++budget>4096||depth>10)throw new Error('shape');
@@ -6967,8 +6967,8 @@ const FaultLog=(()=>{
         if(!e||ids.has(e.id)||keys.has(e.key))return fail(raw,'invalid-record');
         ids.add(e.id);keys.add(e.key);records.push(e);
       }
-      // Canonical encoding rejects ambiguous duplicate JSON keys, unknown
-      // fields, and alternative whitespace. Do not import arbitrary journals.
+       
+       
       if(encode({schemaVersion:1,salt:state.salt,records})!==raw)return fail(raw,'not-canonical');
       return freeze({ok:true,status:'ready',reason:null,text:raw,salt:state.salt,records});
     }catch{return fail(raw,'invalid-record')}
@@ -7012,8 +7012,8 @@ const FaultLog=(()=>{
     return save(base,base.salt,base.records.filter(r=>!selected.has(r.id)),'removed');
   }
   function clear(raw){
-    // Explicit UI confirmation is mandatory even for a corrupted notebook.
-    // Null means remove the one notebook key; never enumerate other storage.
+     
+     
     const base=open(raw);
     return freeze({ok:true,status:base.ok?'cleared':'cleared-corrupt',reason:null,text:null,salt:null,records:[]});
   }
@@ -7022,8 +7022,8 @@ const FaultLog=(()=>{
     const blocked=reason=>Object.freeze({ok:false,status:'blocked',reason,text:null,records:null});
     if(!base.ok)return blocked(base.reason);
     const records=pick(base,ids);if(!records||!['json','text'].includes(format))return blocked('invalid-selection');
-    // Neither persistent salt, dedup key nor storage/record ID leaves the device.
-    // The source token is the caller-provided salted anonymous source, never raw ID.
+     
+     
     const out=records.map(({source,firstAt,lastAt,count,report})=>({source,firstAt,lastAt,count,report}));
     const text=format==='json'?JSON.stringify({schemaVersion:1,records:out},null,2):
       out.map((r,i)=>['['+(i+1)+'] Source: '+r.source,'First: '+new Date(r.firstAt).toISOString(),'Last: '+new Date(r.lastAt).toISOString(),'Count: '+r.count,JSON.stringify(r.report,null,2)].join('\n')).join('\n\n---\n\n');
@@ -7032,12 +7032,12 @@ const FaultLog=(()=>{
   return freeze({LIMITS,open,add,remove,clear,exportSelected});
 })();
 // diagnostic-capture.js
-// Bounded click-only context projection. Normal host refresh never calls it.
-// This is a non-writing view of the selected assistant, not MVU evidence.
+ 
+ 
 const DiagnosticCapture=(()=>{
  const LIMIT={steps:18,rawPer:24000,rawTotal:48000,visibleTotal:5000};
- // Only accept positive assistant evidence. A role cannot override a conflicting
- // ST flag, and an unknown explicit role never falls back to legacy flags.
+  
+  
  function assistant(m){
   try{
    if(!m||m.is_user||m.is_system||m.extra?.isSmallSys===true||toolMessage(m))return false;
@@ -7045,10 +7045,10 @@ const DiagnosticCapture=(()=>{
    if(m.is_user!==false)return false;
    if(m.is_system===false)return true;
    if(m.is_system!==undefined)return false;
-   // Real ST 1.19 / TT 2.5.1 generated assistant rows omit is_system.
-   // Accept only when the selected native candidate also provides positive
-   // completed-generation timestamps and API/model provenance. Never borrow
-   // metadata from another swipe, a role-conflicting row or a tool response.
+    
+    
+    
+    
    const sid=swipe(m),info=m.swipe_info?.[sid];
    const meta=info??(sid===0&&m.swipe_info==null?m:null),extra=meta?.extra;
    if(!meta||!extra||meta.role!==undefined&&meta.role!=='assistant'||
@@ -7058,8 +7058,8 @@ const DiagnosticCapture=(()=>{
    const time=v=>{
     if(typeof v==='number')return Number.isFinite(v)?new Date(v).getTime():NaN;
     if(typeof v==='string')return v.trim()&&v.length<=100?new Date(v).getTime():NaN;
-    // The actual live host keeps Date objects; authenticate their internal
-    // Date slot rather than accepting arrays, booleans or coercion hooks.
+     
+     
     try{return Date.prototype.getTime.call(v)}catch{return NaN}
    };
    const start=time(meta.gen_started),end=time(meta.gen_finished);
@@ -7083,8 +7083,8 @@ const DiagnosticCapture=(()=>{
   let f;try{f=Fault.detect(raw)||Fault.inspect(raw)}catch{return null}
   if(f?.mode==='whole'||f?.mode==='structured-text')return null;
   if(f?.mode==='mixed-suffix'){
-   // Scope may retain a plain API suffix. Exclude the tail only if there is
-   // exactly one authentic, independently parsed full error envelope.
+    
+    
    if(marker.length!==1||marker[0].index<=0)return null;
    const at=marker[0].index,tail=Fault.detect(raw.slice(at));
    if(!tail||tail.code!==f.code||tail.httpStatus!==f.httpStatus||tail.innerHttpStatus!==f.innerHttpStatus)return null;
@@ -7105,7 +7105,7 @@ const DiagnosticCapture=(()=>{
    for(let i=initial.id;i>=0&&steps<LIMIT.steps&&seen<count;i--){
     steps++;const m=c.chat[i];
     if(!assistant(m))continue;
-    if(!valid(m)){omitted++;break} // Never cross an unconfirmed candidate.
+    if(!valid(m)){omitted++;break}  
     const w=witness(m,i);seen++;rows.push(w);
     if(w.raw.length>LIMIT.rawPer||rawChars+w.raw.length>LIMIT.rawTotal){omitted++;continue}
     rawChars+=w.raw.length;const text=clean(w.raw,cfg,labels);
@@ -7120,9 +7120,8 @@ const DiagnosticCapture=(()=>{
  return Object.freeze({selected,matches,collect,LIMIT})
 })()
 // diagnostic-journal.js
-/* Local, user-reviewed diagnostic journal. Normal observation is O(1):
-   no history scan, serialisation, storage access, timers, model/network or
-   extra global listeners. All costly operations live behind explicit UI. */
+
+
 const DiagnosticJournal=(()=>{
  const STORAGE='mvu.guard.diagnostic.journal.v1';
  let marker=null,lastKind=null,ui=null,draft=null,mutationPending=false;
@@ -7134,13 +7133,13 @@ const DiagnosticJournal=(()=>{
  const apiMarker=f=>!!f&&(f.kind==='api'&&f.wholeMessage===true&&f.mode==='whole'||f.kind==='api_fragment'&&f.wholeMessage===false&&f.mode==='mixed-suffix');
  const present=on=>{try{const e=el('diagnosticAlert');if(e&&e.hidden===on)e.hidden=!on}catch{}};
  function observe(data,c,cardType,busy,reportCode){
-  // Use the already-computed existing Reader fault. Never call Fault or read
-  // storage/history here; marker retains a selected object reference only.
+   
+   
   try{
    if(!validCard(c)){reset();return}
    if(!data||busy||rootDoc.hidden||dead){present(!busy&&!rootDoc.hidden&&!dead&&marker?.type==='plugin'&&markerScope(c,marker));return}
-   // Reader has already checked the current message and alignment.
-   // Reuse that exact object; even another chat index read is unnecessary.
+    
+    
    const tail=data.m;if(!tail||data.id<0){present(false);return}
    const kind=allowedKind(cardType);
    if(!lastKind||lastKind.key!==data.key||lastKind.rev!==epoch||lastKind.m!==tail||lastKind.sid!==data.sid||lastKind.kind!==kind)lastKind={key:data.key,rev:epoch,m:tail,sid:data.sid,kind};
@@ -7152,9 +7151,9 @@ const DiagnosticJournal=(()=>{
     }
     present(true);return
    }
-   // Current Reader result already holds the raw string and config
-   // revision. Keep only its existing string reference, reason code and candidate
-   // identity while the warning is visible; never retain a second excerpt.
+    
+    
+    
    if(reportCode==='mvu-review'&&DiagnosticPrivacy.quality(reportCode)&&typeof data.raw==='string'&&typeof data.comb==='string'){
     if(!marker||marker.type!=='quality'||marker.code!==reportCode||marker.key!==data.key||marker.rev!==epoch||marker.m!==tail||marker.sid!==data.sid||marker.raw!==data.raw||marker.comb!==data.comb){
      marker={type:'quality',code:reportCode,key:data.key,rev:epoch,card:currentCard(c),m:tail,id:data.id,sid:data.sid,at:Date.now(),raw:data.raw,comb:data.comb};
@@ -7167,8 +7166,8 @@ const DiagnosticJournal=(()=>{
   }catch{present(false)}
  }
  function plugin(code,rev=epoch){
-  // Only called from already-existing plugin-owned catch boundaries, never
-  // window/global handlers, and never read exceptions' stack/message/headers.
+   
+   
   try{
    if(rev!==epoch||dead||testing||!hostAllowed())return;
    const c=ctx();if(!validCard(c))return;
@@ -7186,8 +7185,8 @@ const DiagnosticJournal=(()=>{
   try{const raw=storage().getItem(STORAGE);return {ok:true,raw,base:FaultLog.open(raw)}}catch{return {ok:false}}
  }
  function commit(before,result){
-  // LocalStorage has no cross-tab CAS. Check exact baseline before and after;
-  // if anything differs fail without blind retry/rollback.
+   
+   
   if(!result?.ok)return {ok:false,reason:result?.reason||'invalid'};
   try{
    const s=storage();if(s.getItem(STORAGE)!==before)return {ok:false,reason:'changed'};
@@ -7198,7 +7197,7 @@ const DiagnosticJournal=(()=>{
  }
  const errorText=x=>({capacity:'本机记录已满。先导出并删除旧记录；不会自动清除。',changed:'记录已在另一处变化，未覆盖；请重新打开记录。',storage:'本机保存失败或被禁止。请复制已审阅报告；不会自动重试。',unconfirmed:'保存后回读未确认，请重新打开核对；不要重复提交。'}[x]||'记录格式或本机状态未确认，操作未执行。');
  function nameLabels(c){
-  // Local exact labels redacted only on user request; no raw IDs in storage.
+   
   const card=c.characters?.[c.characterId],v=[card?.name,card?.data?.name,card?.avatar,c.name1,c.name2,c.getCurrentChatId()];
   try{if(typeof c.getChatCompletionModel==='function')v.push(c.getChatCompletionModel())}catch{}
   return v.filter(x=>typeof x==='string'&&x.length>=2&&x.length<=300)
@@ -7211,8 +7210,8 @@ const DiagnosticJournal=(()=>{
    const localVersion=fn=>{const v=fn();if(v?.then){Promise.resolve(v).catch(()=>{});return null}return safeVersion(v)};
    host=isTauriHost()?'tt':'st';
    if(host==='tt'){
-    // Only reuse the existing host compatibility probe's in-memory evidence.
-    // Never request /version or nativeHost() from this feature.
+     
+     
     if(ttVersionCache?.verified===true&&ttVersionCache.h===ttIdentity()&&ttVersionCache.host===window.parent.__TAURITAVERN__)hostVersion='2.5.1'
    }else if(typeof th?.getTavernVersion==='function')hostVersion=localVersion(()=>th.getTavernVersion());
    if(typeof th?.getTavernHelperVersion==='function')helperVersion=localVersion(()=>th.getTavernHelperVersion())
@@ -7220,7 +7219,7 @@ const DiagnosticJournal=(()=>{
   return {host,hostVersion,helperVersion}
  }
  function stage(count,include){
-  // This is reached only after explicit click; no history inspection by paint.
+   
   const c=ctx();if(blocked(c)||!validCard(c))return {ok:false,reason:'等待当前回复稳定后再记录。'};
   const a=DiagnosticCapture.selected(c),key=chatKey(c),labels=nameLabels(c);
   if(typeof key!=='string'||key.length>4096)return {ok:false,reason:'本机来源标识异常，未读取上下文。'};
@@ -7234,8 +7233,8 @@ const DiagnosticJournal=(()=>{
    fault=DiagnosticPrivacy.quality(current.code);
   }else if(current?.type==='plugin')fault=DiagnosticPrivacy.plugin(current.code);
   else if(a&&a.raw.length<=8192){
-   // A manual open may discover a strong current fault that Reader did
-   // not present while paused. Still only user-initiated and bounded.
+    
+    
    const f=Fault.detect(a.raw)||Fault.inspect(a.raw);
    if(apiMarker(f))fault=DiagnosticPrivacy.fromFault(f,a.raw,{labels})
   }
@@ -7272,8 +7271,8 @@ const DiagnosticJournal=(()=>{
   if(!ui)return;
   ui.exportBox.hidden=false;ui.exportBox.value=text;ui.exportBox.focus?.();ui.exportBox.select?.();
   const current=ui;
-  // Explicit user button only; clipboard is optional. The textarea always
-  // remains available for long-press/select-all in TT mobile.
+   
+   
   try{const p=navigator.clipboard?.writeText(text);if(p?.then)p.then(()=>{if(ui===current)status('已复制所选脱敏报告。')}).catch(()=>{if(ui===current)status('自动复制不可用，请长按或全选下方报告。')});
   else status('请长按或全选下方报告复制。')}catch{status('请长按或全选下方报告复制。')}
  }
@@ -7283,7 +7282,7 @@ const DiagnosticJournal=(()=>{
   const container=n('div',null,'diagnostic-notebook');
   const statusNode=n('p',msg,'guide');statusNode.dataset.journalStatus='';ui.status=statusNode;
   container.append(n('p','仅本机故障记录。不会自动保存正文、上传、调用模型或修复。每次导出前仍应人工检查，自动脱敏不能保证识别所有私密内容。','guide'),statusNode);
-  // Anonymous counters live in the notebook without leaving a pending report draft.
+   
   if(typeof report==='function'&&typeof auditing==='function'&&!auditing(ctx())){
    const group=n('details');group.append(n('summary','匿名统计（可选）'));const area=n('textarea');area.readOnly=true;area.rows=5;area.hidden=true;area.setAttribute('aria-label','匿名 MVU 统计');
    const copy=button('复制统计','copy-statistics',async()=>{if(!ui||page!=='diagnosticJournal'||!area.value)return;try{await navigator.clipboard.writeText(area.value);status('已复制匿名统计，尚未发送。');}catch{area.focus();area.select();status('请长按或全选上方统计复制。');}});copy.disabled=true;
@@ -7344,8 +7343,8 @@ const DiagnosticJournal=(()=>{
      const random=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');
      const digest=async value=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value))),x=>x.toString(16).padStart(2,'0')).join('');
      const salt=base.base.salt||random(),source=(await digest(salt+'\0'+d.key)).slice(0,16);
-     // Dedup the same explicit reviewed report for the same observed occurrence;
-     // counts are manual record counts, not automatic failure counts.
+      
+      
      const key=await digest(salt+'\0'+source+'\0'+d.at+'\0'+JSON.stringify(report));
      if(ui!==current||draft!==d||!bound(d)||!ack.b.checked){status('候选已变化，未保存。');return}
      const latest=finalize();if(!latest||JSON.stringify(latest)!==JSON.stringify(report)){status('预览在保存核对中变化，请重新确认。');return}
@@ -7412,8 +7411,8 @@ const DiagnosticJournal=(()=>{
  return Object.freeze({observe,plugin,setup,cancel,reset})
 })()
 // rule-archive.js
-// 0.3.1: an explicitly opened, document-local rule-source inventory.
-// No parsed inference is a business rule, write permit, or model payload.
+ 
+ 
 const RuleArchive=(()=>{
  const record=o=>!!o&&typeof o==='object'&&!Array.isArray(o)&&Object.prototype.toString.call(o)==='[object Object]';
  const safeKey=k=>typeof k==='string'&&k.length>0&&k.length<=80&&/^[\p{L}\p{N}_-]+$/u.test(k)&&!Core.privateField(k)&&!['__proto__','constructor','prototype'].includes(k);
@@ -7431,10 +7430,10 @@ const RuleArchive=(()=>{
    if(Number.isFinite(s.maximum))t.max=s.maximum;
    if(Array.isArray(s.enum)&&s.enum.length<=50&&s.enum.every(v=>['string','number','boolean'].includes(typeof v)))t.enumCount=s.enum.length;
    if(typeof s.pattern==='string')t.hasPattern=true;
-   return t; // structural declaration only; no application or stored values.
+   return t;  
  };
- // Only selected snapshot and schema; never descendants of variable arrays or
- // extensible records. Shape digest ignores leaf values, not their types.
+  
+  
  function shape(snapshot){
    guard(record(snapshot?.stat_data)&&record(snapshot.schema),'missing-snapshot');
    const fields=[],signature=[];let visits=0,privateCount=0;
@@ -7449,8 +7448,8 @@ const RuleArchive=(()=>{
        return;
      }
      if(record(v)&&p.length===0){
-       // An unfamiliar root can still support an explicitly read-only
-       // observation of observed keys; never recursively guess its descendants.
+        
+        
        for(const k of Object.keys(v).sort())descend(v[k],s?.properties?.[k],[k],false);
        return;
      }
@@ -7473,14 +7472,14 @@ const RuleArchive=(()=>{
    dependency:/依赖|同时|联动|跟随|取决于|根据.{0,30}计算|由.{0,30}决定|\b(?:depends on|derived from|computed from)\b/i,
    condition:/如果|当(?:前|.*时)|仅当|触发|完成|成功|每次|首次|达到|消耗|到账|进入|离开|更新|改变|\b(?:when|if|after|on completion|once|update|change)\b/i
  };
- // Match known complete paths without letting a greedy Han token absorb
- // adjacent action words. Longest actual path always wins; no fallback from
- // unknown extensions, embedded longer identifiers, quoted prose or examples.
+  
+  
+  
  function pathIndex(fields){
    const root=new Map(),leafCounts=new Map();
    const insert=(word,f,short)=>{
      let at=root;for(const ch of word.split('')){if(!at.has(ch))at.set(ch,{next:new Map(),value:null});const n=at.get(ch);at=n.next}
-     // Rewalk the word to locate its terminal (small and bounded).
+      
      let node;at=root;for(const ch of word.split('')){node=at.get(ch);at=node.next}
      node.value={word,f,short};
    };
@@ -7509,9 +7508,9 @@ const RuleArchive=(()=>{
      }
      if(!terminal)continue;end=terminal.end;
      const {word,f,short}=terminal,after=line.slice(end),next=line[end],q=quotes.find(x=>start>=x.start&&start<x.end);
-     // Do not accept partial pointer/property segments even if a separator
-     // resembles normal punctuation. A terminal prefix followed by "." or
-     // "/" and an identifier character is an unknown longer path.
+      
+      
+      
      if(next==='/'||next==='['||next==='.'&&/[\p{L}\p{N}_-]/u.test(line[end+1]||''))continue;
      const gluedAction=actionSuffix.test(after)||/(?:置|设|赋值)$/.test(prefix)&&/^为(?:\s|[-+]?\d|true\b|false\b)/i.test(after);
      if(!gluedAction&&!boundaryChar(next))continue;
@@ -7588,7 +7587,7 @@ const RuleArchive=(()=>{
    const statuses={located:0,ambiguous:0,readonly:0,unsupported:0};
    for(const f of sh.fields){
      f.classification=f.status==='dynamic-readonly'?'readonly':f.status!=='static-scalar'?'unsupported':f.references.length&&f.uncertainReferences===0?'located':'ambiguous';
-     // Even a located rule reference grants no semantic authority.
+      
      statuses[f.classification]++;
    }
    return seal({ok:true,protocol,counts,shape:{fields:sh.fields.length,privateCount:sh.privateCount,visits:sh.visits},statuses,fields:sh.fields,unresolved:[...new Set(unresolved)],permission:'none',targets:[]});
@@ -7622,8 +7621,8 @@ const RuleArchive=(()=>{
  return Object.freeze({create,shape,summarize});
 })();
 // deep-rule-archive.js
-// Optional one-shot, source-cited archive extraction. This is read-only candidate
-// data: never a variable update, script execution, or proof of business truth.
+ 
+ 
 const DeepRuleArchive=(()=>{
  const marker=/变量(?:更新|变化|结算)(?:规则|条件|要求|说明|格式|指令)|variable\s*(?:update|change)\s*(?:rule|format|instructions?)|<\s*\/?\s*(?:UpdateVariable|JSONPatch)\b|(?:自动|脚本)(?:结算|更新)|取值范围|更新(?:时机|条件)|不变条件/i;
  const excluded=/<\s*\/?\s*status_current_variables?\b|(?:\[initvar\]|初始化变量|initial(?:ize|isation|ization)\s*(?:variable|state))|\{\{|<%|\$\{|<\s*(?:script|iframe)\b/i;
@@ -7665,8 +7664,8 @@ const DeepRuleArchive=(()=>{
   const path=f.path;const pointer='/'+path.join('/'),dotted=path.join('.');
   const exactToken=word=>{for(let i=q.indexOf(word);i>=0;i=q.indexOf(word,i+word.length)){const pre=q[i-1]??'',post=q[i+word.length]??'';if(!/[\p{L}\p{N}_/.-]/u.test(pre)&&!/[\p{L}\p{N}_/.-]/u.test(post))return true;}return false;};if(exactToken(pointer)||path.length>1&&exactToken(dotted))return true;
   const leaf=path.at(-1);if(fields.filter(x=>x.path.at(-1)===leaf).length!==1)return false;
-  // Literal unique short names must have lexical boundaries. General semantic
-  // inference or a similar field name is not source grounding.
+   
+   
   for(let i=q.indexOf(leaf);i>=0;i=q.indexOf(leaf,i+leaf.length)){
    const pre=q[i-1]??'',post=q[i+leaf.length]??'';
    if(!/[\p{L}\p{N}_/.-]/u.test(pre)&&!/[\p{L}\p{N}_/.-]/u.test(post))return true;
@@ -7687,16 +7686,16 @@ const DeepRuleArchive=(()=>{
    return {items:accepted,accepted:accepted.length,rejected,knownFields:counts.size,unresolvedFields:p.fields.length-counts.size,revision:p.revision,permission:'none'};
   }catch{return null}
  }
- // Store only locally verified candidates, never the request, actual values,
- // model credentials, card text or an authority flag. Revalidate on every read.
+  
+  
  const persisted=r=>JSON.stringify({items:r.items.map(({field,source,evidence,condition,action,owner,operation})=>({field,source,evidence,condition,action,owner,operation}))});
  const same=(a,b)=>!!a&&!!b&&a.revision===b.revision&&a.cardDigest===b.cardDigest&&JSON.stringify(a.prompt)===JSON.stringify(b.prompt);
  return Object.freeze({prepare,validate,persisted,same});
 })();
 // resource-archive.js
-// R3 resource-budget prototype. NOT mounted or deployed.
-// Composes frozen R2 without extending semantic/write authority.
-// Whole source entries only, no truncated source text is sent to R2.
+ 
+ 
+ 
 const ResourceArchive=(()=>{
  const limits=Object.freeze({chars:600000,lines:12000,scanEntries:400,scanScripts:200,selectedEntries:200,selectedScripts:200,title:2048,longLine:900});
  const rec=o=>!!o&&typeof o==='object'&&!Array.isArray(o)&&Object.prototype.toString.call(o)==='[object Object]';
@@ -7718,8 +7717,8 @@ const ResourceArchive=(()=>{
    if(!rec(x)||!Array.isArray(x.entries)||!Array.isArray(x.scripts))throw Error('source-list-unavailable');
    const entriesTotal=x.entries.length,scriptsTotal=x.scripts.length;
    const units=[],reasons={};const tick=(r,n=1)=>{reasons[r]=(reasons[r]||0)+n};
-   // No content access for metadata ranking; titles alone and bounded counts.
-   // Do not claim omitted metadata is disabled or irrelevant.
+    
+    
    for(let i=0;i<Math.min(entriesTotal,limits.scanEntries);i++){
      const e=x.entries[i];
      if(!rec(e)||typeof e.enabled!=='boolean'){tick('entry-state-unknown');continue}
@@ -7744,14 +7743,14 @@ const ResourceArchive=(()=>{
      const titleChars=u.kind==='entry'&&typeof item.name==='string'?item.name.length:0;
      const cost=item.content.length+titleChars;
      if(cost>limits.chars){tick(u.kind+'-whole-source-over-budget');examined++;continue}
-     // Do not scan, copy or line-split beyond the cumulative per-call cap.
+      
      if(cost>limits.chars-examinedChars){tick('source-text-page-limit');break}
      examinedChars+=cost;examined++;
      if(u.kind==='entry'){
        const stats=lineStats(item.content,limits.lines-lineBudget);
-       // On a non-fitting entry the scanned prefix was charged above. Never
-       // hand this truncated entry to R2. If this page is already full it
-       // can be assessed independently on a later page (not merged).
+        
+        
+        
        if(!stats.fit){
          if(lineBudget>0){tick('source-line-page-limit');break}
          tick('entry-whole-line-budget');continue;
@@ -7776,8 +7775,8 @@ const ResourceArchive=(()=>{
    try{
      const p=plan(x,opts);if(opts.forcePartial===true){p.coverage.complete=false;p.coverage.reasons['host-source-subset']=1;}
      if(!rec(shape)||!Array.isArray(shape.fields)||shape.fields.length>3500)throw Error('shape-budget');
-     // R2 mutates sh.fields then freezes the result. Clone just bounded
-     // technical structure metadata, not the raw source or actual values.
+      
+      
      const r=RuleArchive.summarize({entries:p.entries,scripts:p.scripts,unresolved:Array.isArray(x.unresolved)?x.unresolved:['source-list-unknown']},JSON.parse(JSON.stringify(shape)));
      const out=JSON.parse(JSON.stringify(r)), observedProtocol=out.protocol,observedLocated=out.statuses.located;
      for(const f of out.fields){
@@ -7801,7 +7800,7 @@ const ResourceArchive=(()=>{
  return Object.freeze({limits,inspect,project:plan});
 })();
 // rule-archive-host.js
-// Mounted adapter for explicitly requested local diagnostic inventory.
+ 
 const RuleArchiveHost=(()=>{
  const token=new WeakMap();let next=0;
  const id=o=>{if(!o||typeof o!=='object')return null;if(!token.has(o))token.set(o,++next);return token.get(o)};
@@ -7887,9 +7886,9 @@ const RuleArchiveHost=(()=>{
  }
  const digest=async t=>[...new Uint8Array(await window.parent.crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(v=>v.toString(16).padStart(2,'0')).join('');
  const inventory=RuleArchive.create(source,digest);
- // Partial route is a local fallback for proven source budgets only. It never
- // calls script-tree or prompt-content APIs, never executes source, never caches
- // a projection, and never treats the omitted source as unchanged or complete.
+  
+  
+  
  let partialReads=0,partialParses=0;
  async function readPartial(){
    partialReads++;
@@ -7910,8 +7909,8 @@ const RuleArchiveHost=(()=>{
    if(!Array.isArray(attached.additional)||attached.additional.length)unresolved.push('additional-worldbooks');
    const input={entries,scripts:[],unresolved};
    const projected=ResourceArchive.project(input);
-   // Include only read whole entries, with all activation fields R2 consumes.
-   // Disabled content is not read; omitted source content never hashed/cached.
+    
+    
    const selectedEntries=projected.entryMap.map(i=>{
      const item=entries[i],clean={originalIndex:i,name:item.name,enabled:item.enabled};
      if(item.enabled){
@@ -7920,16 +7919,16 @@ const RuleArchiveHost=(()=>{
      }
      return clean;
    });
-   // Limit all selected activation metadata, source text and shape fingerprint.
-   // Omitted metadata can change invisibly and is therefore never called stable.
+    
+    
    const data=copyBounded(selectedEntries,950000);
    const signature=JSON.stringify([sel,attached,presetName,projected.coverage,data,snapshot.schema,shape.signature]);
    if(signature.length>1800000||!still())throw Error('partial-budget');
    partialParses++;
    const report=ResourceArchive.inspect(input,shape,{forcePartial:true});
    if(!report.ok||report.permission!=='none'||report.targets.length||report.coverage.complete)throw Error('partial-report');
-   // Re-check local selection after crypto; the caller also compares both
-   // independent read fingerprints and actual selected raw reply identities.
+    
+    
    const stamp=await digest(signature);
    if(!still())throw Error('partial-selection');
    report.coverage.scriptsTotal=null;report.coverage.scriptsNotIncluded=null;
@@ -7951,8 +7950,8 @@ const RuleArchiveHost=(()=>{
  function counters(){const b=el('ruleArchive'),s=inventory.stats();if(b){b.dataset.ruleArchiveParses=String(s.parses+partialParses);b.dataset.ruleArchiveReads=String(s.reads+partialReads);b.dataset.ruleArchivePartialReads=String(partialReads);b.dataset.ruleArchivePartialParses=String(partialParses)}}
  function invalidate(){inventory.invalidate();counters()}
  const labels={'additional-worldbooks':'主书之外还有世界书','other-books-unconfirmed':'其他世界书接口未确认','persona-worldbook':'人物设定世界书未核对','worldbook-scripts-unconfirmed':'世界书脚本未确认','primary-attachment-unconfirmed':'主书附件身份未确认','card-regex-unconfirmed':'原卡正则未核对','custom-or-unverified-script':'自定义/未审脚本','dynamic-source':'动态模板或脚本','conditionally-active-entry':'条件启用条目','protocol-unconfirmed':'更新格式不明或混用','source-list-unknown':'其他来源未确认','host-source-budget':'来源超过本机预算','scripts-not-read':'活动脚本未核对','other-books-not-read':'其他世界书未核对','preset-content-not-read':'预设内容未核对','card-meta-not-read':'原卡附加规则未核对','source-coverage-incomplete':'本次仅核对部分来源'};
- // Independent optional AI archive. User sees exact payload, then must explicitly
- // confirm once. It is not a repair request and cannot write variables.
+  
+  
  const archiveMemory=new Map(),attempted=new Set(),storageKey='tavern-guardian.deep-rule-archive.v1';
  async function deepSource(){
    const c=ctx(),ch=current(c),m=c.chat?.at(-1),th=window.TavernHelper;
@@ -8008,7 +8007,7 @@ const RuleArchiveHost=(()=>{
      if(!e.isTrusted||!alive(n)||attempted.has(p.revision))return;confirm.disabled=true;button.disabled=true;
      const again=await deepSource();if(!alive(n)||!sameDeep(current,again)||!ok(ctx())||!hostAllowed()){if(alive(n)){button.disabled=false;status.textContent='卡片、来源、模型或当前回复已变化，没有发送。';}return;}
      const c=ctx();if(c.mainApi!=='openai'||typeof c.generateRawData!=='function'||typeof c.extractMessageFromData!=='function'||isTauriHost()&&(!ttIdentity()||!await ttVersion())){button.disabled=false;status.textContent='当前宿主的模型接口未确认；没有发送。';return;}
-     // After a possible asynchronous TT version check, bind again immediately.
+      
      const final=await deepSource();if(!alive(n)||!sameDeep(again,final)||!ok(ctx())||modelKey(ctx())!==current.model){if(alive(n)){button.disabled=false;status.textContent='发送前目标变化，没有发送。';}return;}
      attempted.add(p.revision);if(attempted.size>64)attempted.delete(attempted.values().next().value);inRequest=true;status.textContent='正在请求一次 AI 建档…';
      let timer,answer=null;
@@ -8058,7 +8057,7 @@ const RuleArchiveHost=(()=>{
  return Object.freeze({setup,invalidate});
 })();
 // final-context-check.js
-// One-shot selected-card final prompt diagnostic. No injection, request, persistence or writes.
+ 
 const FinalContextCheck=(()=>{
 
 const hash=async s=>[...new Uint8Array(await window.parent.crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(v=>v.toString(16).padStart(2,'0')).join('');
@@ -8085,8 +8084,8 @@ function compare(a,b){let nodes=0,localLeaves=0,wireLeaves=0;
  return {match:eq(a,b,0),localLeaves,wireLeaves};
 }
 const OPEN=/<status_current_variables?>/gi,CLOSE=/<\/status_current_variables?>/gi,WHOLE=/<(status_current_variables?)>([\s\S]*?)<\/\1>/gi;
-// Check original contiguous bytes in each non-state segment. Removing a state
-// block would concatenate unrelated text and could manufacture a false match.
+ 
+ 
 function containsRuleAnchorOutsideState(text,anchor){
  let start=0;
  for(const block of text.matchAll(WHOLE)){
@@ -8107,15 +8106,15 @@ function ambiguousRegion(text,block){
  if(fence)return true;
  const last=before.trimEnd().split('\n').at(-1)||'';
  if(/^\s*(?:example|sample|示例|样例|例子|格式示范)/i.test(last)||/^\s*>/.test(lineBefore))return true;
- // Equivalent to the former unbounded example/sample suffix regex. Only the last <,
- // its first following > and the preceding > can contain a qualifying opener.
+  
+  
  const lt=before.lastIndexOf('<'),gt=lt<0?-1:before.indexOf('>',lt+1);
  if(gt>=0&&/<(?:example|sample)\b/i.test(before.slice(before.lastIndexOf('>',gt-1)+1,gt)))return true;
  return false;
 }
 const BoundaryGate=(()=>{
-// Pure bounded lexical state/rule scanner prototype. No host, no YAML parser,
-// no active-source authority. Input MUST be trusted snapshots (not arbitrary Proxy).
+ 
+ 
 const LIMIT=Object.freeze({messages:1200,prompt:500000,block:120000,tokens:8,regions:4096,anchors:100,anchorText:250000,anchorScan:8000000,occurrences:4096,lineDelim:64});
 const record=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
 const own=(o,k)=>{const d=Object.getOwnPropertyDescriptor(o,k);return d&&Object.hasOwn(d,'value')?d.value:undefined};
@@ -8126,9 +8125,9 @@ const alnum=x=>/[\p{L}\p{N}]/u.test(x||'');
 const escaped=(s,i)=>{let n=0;while(i>0&&s[--i]==='\\')n++;return n%2===1};
 const next=(s,i)=>{let n=s.indexOf('\n',i);return n<0?s.length:n+1};
 const add=(a,start,end,kind)=>{if(end<=start)return;if(a.length>=LIMIT.regions)throw Error('region-budget');a.push({start,end,kind})};
-// Fences/comments/inline code/ordinary quote regions are lexical exclusion
-// hints only. Skip the already recognized candidate state payload as opaque;
-// a quoted/malformed inner YAML scalar cannot alter unrelated outer scanning.
+ 
+ 
+ 
 function regions(text,state){
  const r=[];let i=0;
  while(i<text.length){
@@ -8159,7 +8158,7 @@ function regions(text,state){
    add(r,i,end,'inline-code');i=end;continue;
   }
   if(Object.hasOwn(pairs,ch)&&!escaped(text,i)){
-   // In-word contractions and plural possessives are not quote opens.
+    
    if((ch==="'"||ch==='‘')&&alnum(text[i-1])&&(alnum(text[i+1])||/\s|[.,;!?]/u.test(text[i+1]||''))){i++;continue}
    const closer=pairs[ch];let j=i+1,end=text.length;
    for(;j<text.length;j++)if(text[j]===closer&&!escaped(text,j)){
@@ -8174,13 +8173,13 @@ function regions(text,state){
 }
 const overlaps=(a,b)=>a.start<b.end&&b.start<a.end;
 function maskedAt(regions,start,end){
- // Do not disqualify a complete anchor merely because it contains its own
- // quoted term or an embedded code example; it remains contiguous lexical
- // source text, NOT an assertion of applicability. An anchor whose beginning,
- // ending or entirety is within an outside lexical mask is kept unverified.
- // Regions are sorted and non-overlapping. Only the first and last
- // intersections can touch occurrence boundaries, avoiding a scan over all
- // lexical masks for each adversarial anchor occurrence.
+  
+  
+  
+  
+  
+  
+  
  let lo=0,hi=regions.length;
  while(lo<hi){const mid=(lo+hi)>>>1;if(regions[mid].end<=start)lo=mid+1;else hi=mid}
  const first=regions[lo];if(!first||first.start>=end)return false;
@@ -8202,8 +8201,8 @@ function scanSystemBoundaries(messages,anchors=[]){
    if(!['system','user','assistant'].includes(role)||typeof text!=='string'||(size+=text.length)>LIMIT.prompt)return fail('message-shape-or-budget',anchors.length);
    if(role!=='system')continue;
    const item={index:i,text,regions:[]};system.push(item);
-   // A cut mid-name at the message tail is not evidence of a missing state.
-   // Require a distinctive known-name prefix, never short '<' or other HTML.
+    
+    
    if(/<[ \t]*\/?[ \t]*status_current_var(?:i(?:a(?:b(?:l(?:e(?:s)?)?)?)?)?)?[ \t\r\n]*$/i.test(text.slice(-64)))partialStateTail=true;
    for(const t of text.matchAll(TOK)){
     if(tokens.length>=LIMIT.tokens){tokenOverflow=true;break}
@@ -8223,8 +8222,8 @@ function scanSystemBoundaries(messages,anchors=[]){
    else {status='unique-lexical-known-wrapper';range={messageIndex:a.index,start:a.start,end:b.end,contentStart:a.end,contentEnd:b.start,name:a.name}}
   }
   const bad=()=>status.startsWith('ambiguous')||status.startsWith('unknown');
-  // When a known state delimiter is malformed/ambiguous, no rule anchor is
-  // promoted. Avoid scanning possibly state-origin text or untrusted payload.
+   
+   
   if(bad())return {ok:true,state:{status,range:null},rules:ruleResult('ambiguous-state-rule-scope',0,0,anchors.length),permission:'none',activeAuthority:false,rawRetained:false};
   let maskCount=0;
   for(const m of system){
@@ -8239,8 +8238,8 @@ function scanSystemBoundaries(messages,anchors=[]){
   let present=0,missing=0,unverified=0,masked=0,budget=0,cost=0,total=0,occurrences=0;const seen=new Set();
   for(let i=0;i<anchors.length;i++){
    const a=own(anchors,String(i));
-   // Caller must independently verify anchor source/hash. This layer only
-   // accepts a plain text value and counts its lexical occurrences, not origin.
+    
+    
    if(typeof a!=='string'||a.length<8||a.length>20000||seen.has(a)||(total+=a.length)>LIMIT.anchorText){unverified++;continue}
    seen.add(a);let found=false,maskedHit=false,exhausted=false;
    for(const m of system){
@@ -8275,9 +8274,9 @@ function recipeOf(book,attached){
  }
  return seen===1?found:null;
 }
-// Narrow trial-only state projection receipt. Never used for strict source or writer authority.
-// A constant, unique primary state recipe with a finite scan depth/recursion flags
-// is allowed only after the original active WIA entry is independently matched.
+ 
+ 
+ 
 function trialActiveRecipe(book,attached){
  try{
   if(!Array.isArray(book)||book.length>512||typeof attached?.primary!=='string'||!attached.primary||!Array.isArray(attached.additional)||attached.additional.length)return null;
@@ -8285,9 +8284,9 @@ function trialActiveRecipe(book,attached){
   if(found.length!==1)return null;const e=found[0],r=e.recursion,d=e.strategy?.scan_depth,scan=d==null||d==='same_as_global'?null:d;
   if(typeof r?.prevent_incoming!=='boolean'||typeof r.prevent_outgoing!=='boolean'||r.delay_until!=null||
      (scan!==null&&(!Number.isSafeInteger(scan)||scan<0||scan>1024))||e.content.length>500)return null;
-  // Some real cards put a separator and a literal variable-list heading before
-  // the macro. Accept only this small inert label grammar; retain the entire
-  // raw source for WIA identity, and the exact wrapper for the byte proof.
+   
+   
+   
   const lit=e.content.trim(),i=lit.search(/<status_current_variables?>/),unit=i<0?'':lit.slice(i),prefix=i<=0?'':lit.slice(0,i);
   if(!RECIPE.test(unit))return null;
   if(prefix&&!/^(?:---[ ]*\n)?(?:变量列表|当前变量(?:列表)?|当前状态|current (?:variables|state))[:：]?[ ]*\n$/i.test(prefix))return null;
@@ -8313,10 +8312,10 @@ function omitDollar(x,counts){
  return x;
 }
 function leaves(x){return x&&typeof x==='object'?Object.values(x).reduce((n,y)=>n+leaves(y),0):1}
-// TH4.13.2 audited bundle exports PP as a non-extensible null-prototype
-// module namespace. Its stringify descriptor is an immutable getter ()=>NP.
-// Do not execute arbitrary accessors; verify this exact trivial export getter
-// before reading it once, then verify returned function and canaries.
+ 
+ 
+ 
+ 
 function nativeYamlIdentity(){
  const wd=Object.getOwnPropertyDescriptor(window,'YAML'),object=wd?.value;
  if(!object||Object.getPrototypeOf(object)!==null||Object.isExtensible(object))return null;
@@ -8355,8 +8354,8 @@ async function diagnose({requested,expected,selected,capture,statData,ruleSource
   if(!Array.isArray(capture.messages)||capture.messages.length>1200||!record(statData))return fail('message-or-current-state-unproved');
   let size=0;const system=[];for(const m of capture.messages){if(!m||!['system','user','assistant'].includes(m.role)||typeof m.content!=='string')return fail('message-shape-unproved');size+=m.content.length;if(size>500000)return fail('prompt-budget');if(m.role==='system')system.push(m.content)}
   if(!system.length)return fail('no-final-system-source');
-  // Validate source anchors first; one bounded lexical scan then yields the
-  // exact state range and verified-anchor lexical presence without retaining text.
+   
+   
   let verified=[],sourceUnverified=0,sourceTotal=0,ruleScope=false;
   if(Array.isArray(ruleSources)&&ruleSources.length>0&&ruleSources.length<=100){
    ruleScope=true;const seen=new Set();
@@ -8371,8 +8370,8 @@ async function diagnose({requested,expected,selected,capture,statData,ruleSource
   else if(boundary.state.status.startsWith('ambiguous'))state='ambiguous-state-wrapper';
   else if(range){
    const text=capture.messages[range.messageIndex].content,raw=text.slice(range.start,range.end),actual=text.slice(range.contentStart,range.contentEnd).trim();
-   // Additional obvious adjacent example labels are an uncertainty clue,
-   // not a semantic classifier of the source region.
+    
+    
    extraAmbiguous=ambiguousRegion(text,{0:raw,index:range.start});
    if(extraAmbiguous)state='ambiguous-state-wrapper';
    else {
@@ -8405,10 +8404,10 @@ function stageScan(messages,anchor,expectedBlock){
 return Object.freeze({diagnose,createOneShot,hash,recipeOf,trialActiveRecipe,trialActiveSeen,prepareNativeProjection,stageScan});})();
 // source-stage-observer.js
 'use strict';
-// Standalone one-shot public-event observer; no production registration.
-// Factory accepts only host adapter dependencies. No listeners until explicit arm().
-// Strict proof remains unverified without a public host-generated correlation token at every stage
-// and independent state-floor provenance; ST/TT compatibility event payloads currently omit these.
+ 
+ 
+ 
+ 
 function createSourceStageObserver({bus,types,snapshot,readReceipt,sourceMatches,scanPrompt,projectionMatches,finalizeSet,publicToken,clock=()=>Date.now(),schedule=setTimeout,unschedule=clearTimeout,onResult=()=>{}}={}){
  const cap=Object.freeze({events:12,wiaEntries:100,lifeMs:120000});
  let active=null,result=null,off=[],serial=0,timer=null,terminal=null;
@@ -8424,13 +8423,13 @@ function createSourceStageObserver({bus,types,snapshot,readReceipt,sourceMatches
   if(active)return false;
   terminal=null;const s=snapshot();if(!s||!s.ref||!s.vars||s.n!==s.floor+1||s.hostBusy)return false;
   const a={number:++serial,start:clock(),base:s,phase:'preparing',receipt:null,events:0,stageOrder:[],tokenCount:0,wia:null,early:null,tail:null};active=a;result=null;
-  // No callback may mutate host state; source pre-read before enabling listeners.
+   
   let receipt;try{receipt=await readReceipt(s)}catch{if(active===a)fail('source-read-unverified');return false}
   if(active!==a)return false;
   if(!receipt||!same(s,snapshot(),'arm')){fail('source-or-bound-preview-unverified');return false}
   a.receipt=receipt;a.phase='armed';timer=schedule(()=>{if(active===a)fail('armed-expired')},cap.lifeMs);
   const ok=(stage,phase)=>{if(active!==a)return false;const z=snapshot(phase);if(clock()-a.start>cap.lifeMs||++a.events>cap.events||!same(a.base,z,phase)){fail('stale-or-over-bound',{stage,phase,identity:!!z&&['chat','card','model','ref','swipe','floor','vars'].map(k=>[k,a.base[k]===z[k]]),expectedLength:a.base.floor+1+(phase==='tail'?1:0),observedLength:z?.n??null,tailUser:z?.tail?.is_user===true,tailRef:!a.base.tail||a.base.tail===z?.tail});return false}a.stageOrder.push(stage);return true};
-  // The public token helper deliberately returns null on current ST/TT; untrusted payload properties not accepted.
+   
   const token=(stage,args)=>{try{const t=publicToken?.(stage,args);if(t===null||t===undefined)return null;return t}catch{return null}};
   const captureToken=(stage,args)=>{const t=token(stage,args);if(t!==null){if(a.token===undefined)a.token=t;else if(a.token!==t){fail('host-generation-token-changed');return false}a.tokenCount++}return true};
   const guarded=fn=>(...args)=>{try{const p=fn(...args);return p?.catch?.(()=>{if(active===a)fail('callback-unverified')})}catch{if(active===a)fail('callback-unverified')}};
@@ -8439,7 +8438,7 @@ function createSourceStageObserver({bus,types,snapshot,readReceipt,sourceMatches
    hook(types.WORLD_INFO_ACTIVATED,guarded(async entries=>{if(active!==a)return;if(a.phase!=='started'||a.wia!==null){fail('activation-event-not-unique');return}if(!ok('wia','tail'))return;a.base.tail=snapshot('tail').tail;if(!captureToken('wia',[entries]))return;if(!Array.isArray(entries)||entries.length>cap.wiaEntries){fail('activation-budget-or-shape');return}let r=await sourceMatches(a.receipt,entries);if(active!==a||!same(a.base,snapshot('tail'),'tail')){if(active===a)fail('changed-while-source-check');return}if(!r||r.ambiguous||(!finalizeSet&&r.count>1)||finalizeSet&&r.count>8){fail('activation-source-mismatch');return}a.wia=r;a.phase='activated'}));
    hook(types.CHAT_COMPLETION_PROMPT_READY,guarded(async data=>{if(active!==a)return;if(data?.dryRun===true){if(a.phase==='armed')return;fail('interleaved-dry-prompt');return}if(!['started','activated'].includes(a.phase)||a.early!==null||data?.dryRun!==false){fail('early-event-not-unique');return}if(!ok('early','tail'))return;a.base.tail??=snapshot('tail').tail;if(!captureToken('early',[data]))return;if(!Array.isArray(data.chat)){fail('early-message-shape');return}const r=scanPrompt(a.receipt,data.chat);if(!r||r.status==='unknown'){fail('early-lexical-unverified');return}a.early=r;a.phase='early'}));
    hook(types.CHAT_COMPLETION_SETTINGS_READY,guarded(async data=>{if(active!==a)return;if(a.phase!=='early'||data?.type!=='normal'||!Array.isArray(data?.messages)||Array.isArray(data.tools)&&data.tools.length){fail('final-event-not-bound');return}if(!ok('final','tail')||!captureToken('final',[data]))return;a.phase='final';
-    // Recheck source exact tuple/anchor revision and preset using adapter-owned official public getters.
+     
     const array=data.messages,firstDigest=await scanPrompt(a.receipt,array,true);
     const now=await readReceipt(a.base);
     if(active!==a)return;if(!now||now.revision!==a.receipt.revision||now.preset!==a.receipt.preset||!same(a.base,snapshot('tail'),'tail')||array!==data.messages){fail('final-source-or-state-changed');return}
@@ -8448,8 +8447,8 @@ function createSourceStageObserver({bus,types,snapshot,readReceipt,sourceMatches
     if(active!==a)return;if(!final||!firstDigest||final.digest!==firstDigest.digest||final.status==='unknown'||!p||!same(a.base,snapshot('tail'),'tail')){fail('final-lexical-or-state-unverified');return}
     if(finalizeSet){const summary=finalizeSet(a.receipt,a.wia,array);if(!summary){fail('active-source-set-unverified');return}const status=summary.legacyStatus||'observed-active-source-set';a.pendingResult=Object.freeze({status,reason:'public-event-observation-only',summary,permission:'none',targets:[],writes:0,addedRequests:0,autoRestore:false,providerReceiptProved:false,independentGenerationTokenProved:false,sourceFloorIndependentlyProved:false});a.phase='awaiting-terminal';return}
     const observed=Object.freeze({stageOrder:a.stageOrder.slice(),activationCount:a.wia?.count??null,earlySystem:a.early.count,finalSystem:final.count,finalOther:final.other,visibleProjectionExact:p.exact===true,projectionSourceFloorProved:p.sourceFloorProved===true,sharedPublicTokenCount:a.tokenCount,finalDigest:final.digest});
-    // The observer has no semantic authority. Even matching lifecycle serials are not a host token.
-    // Strict proof is delegated only after future attested host adapter exists, not here.
+     
+     
     a.pendingResult=(!p.exact||a.wia?.count!==1)?fallback(!p.exact?'visible-projection-unverified':'activation-not-proven',observed):Object.freeze({status:final.count===0?'observed-activated-not-final-system-anchor':'observed-source-in-final-system-anchor',reason:'public-event-observation-only',observed,permission:'none',targets:[],writes:0,addedRequests:0,autoRestore:false,providerReceiptProved:false,independentGenerationTokenProved:false,sourceFloorIndependentlyProved:false});a.phase='awaiting-terminal';
    }));
    hook(types.GENERATION_ENDED,guarded(async(n)=>{if(active!==a)return;const z=snapshot("terminal");if(a.phase!=="awaiting-terminal"||!a.pendingResult||!terminalBound(a,z)||Number.isInteger(n)&&n!==z.n){fail("normal-terminal-binding-unproved");return}const body=z.reply.mes;if(finalizeSet){a.phase='terminal-verifying';const now=await readReceipt(a.base),q=snapshot('terminal');if(active!==a)return;if(!now||now.revision!==a.receipt.revision||now.preset!==a.receipt.preset||!terminalBound(a,q)||q.reply!==z.reply||q.replySwipe!==z.replySwipe||q.reply.mes!==body){fail('terminal-source-or-state-changed');return}}
@@ -8460,7 +8459,7 @@ function createSourceStageObserver({bus,types,snapshot,readReceipt,sourceMatches
  return Object.freeze({arm,cancel:()=>fail('cancelled'),status:()=>{if(terminal&&!terminalBound(terminal,snapshot("terminal"))){terminal=null;result=fallback("terminal-candidate-changed")}return result},listenerCount:()=>off.length,phase:()=>active?.phase??null});
 }
 // active-source-diagnostic.js
-// Explicit read-only source-set observation. This module never qualifies auto mode or writer authority.
+ 
 const C6ActiveSourceDiagnostic=(()=>{
  const marker=/<\s*\/?\s*status_current_variables?\b/gi;
  const recipeRe=/<(status_current_variables?)>([ ]*\n)([ ]*)\{\{(format_message_variable(?:_quoted)?|get_message_variable)::stat_data\}\}([ ]*\n)<\/\1>/g;
@@ -8473,7 +8472,7 @@ const C6ActiveSourceDiagnostic=(()=>{
  const mark=e=>tech.test(String(e?.name??e?.comment??'')+'\n'+String(e?.content??''));
  function exactMetadata(e){return int(e.uid)&&e.position?.role==='system'&&Object.hasOwn(pos,e.position.type)&&int(e.position.order)&&(e.position.type!=='at_depth'||int(e.position.depth))}
  function stateSplit(t){const b=matches(t,recipeRe);if(b.length!==1||matches(t,marker).length!==2)return null;const m=b[0],pre=t.slice(0,m.index),post=t.slice(m.index+m[0].length);if(pre&&!pre.endsWith('\n')||post&&!post.startsWith('\n')||dynamic.test(pre)||dynamic.test(post)||hidden.test(pre)||hidden.test(post))return null;return {literal:m[0],pre,post}}
- // Own-descriptor-only bounded technical metadata receipt. Never stringify original objects.
+  
  function capture(value){
   const seen=new Set();let nodes=0,chars=0;
   const charge=(s,max=250000)=>{if(typeof s!=='string'||s.length>max||(chars+=s.length)>350000)throw Error('metadata-budget');return s};
@@ -8510,7 +8509,7 @@ const C6ActiveSourceDiagnostic=(()=>{
    if(!valid())return null;
    const candidates=activeBook.filter(mark);if(!candidates.length||candidates.length>8)return null;
    const rows=candidates.map(e=>{const st=state?.uid===e.uid,anchors=st?state.parts:[e.content.trim()],staticProof=exactMetadata(e)&&bounded(e.content,20000)&&anchors.length>0&&anchors.every(a=>a.length>=8&&!dynamic.test(a)&&!hidden.test(a));return {uid:e.uid,raw:e.content,position:pos[e.position?.type],depth:e.position?.depth,order:e.position?.order,metadata:exactMetadata(e),anchors,staticProof,unit:st?state.full:e.content.trim()};});
-   // Overlapping source strings do not confer independent receipts; keep them unverified rather than deduplicating.
+    
    for(let i=0;i<rows.length;i++)for(let j=i+1;j<rows.length;j++)if(rows[i].anchors.some(a=>rows[j].anchors.some(b=>a.includes(b)||b.includes(a))))rows[i].staticProof=rows[j].staticProof=false;
    const legacyCandidates=activeBook.filter(e=>mark(e)&&exactMetadata(e)&&e.strategy?.type==='constant'&&(e.probability==null||e.probability===100)&&[e,e.effect,e.recursion,e.extensions].every(x=>!x||!['sticky','cooldown','delay','delay_until','delayUntilRecursion','delay_until_recursion'].some(k=>x[k]!=null&&x[k]!==0&&x[k]!==false))&&(!e.extra||Object.keys(e.extra).length===0)&&Array.isArray(e.strategy.keys)&&!e.strategy.keys.length&&Array.isArray(e.strategy.keys_secondary?.keys)&&!e.strategy.keys_secondary.keys.length&&e.probability===100&&!e.group&&!e.outletName&&!e.automationId&&!e.triggers?.length&&!e.characterFilter?.names?.length&&!e.characterFilter?.tags?.length&&!e.characterFilter?.isExclude&&e.content.trim().length>=8&&e.content.length<=20000&&!dynamic.test(e.content));
    const legacy=legacyCandidates.length===1&&state&&state.raw.trim()===stateSplit(state.raw)?.literal&&attached.additional.length===0?{uid:legacyCandidates[0].uid,anchor:legacyCandidates[0].content.trim()}:null;
@@ -8559,8 +8558,8 @@ const C6ActiveSourceDiagnostic=(()=>{
 })();
 // expanded-wia-observation.js
 'use strict';
-// Read-only research adapter over the exact existing 3C05 source-stage observer.
-// A byte receipt is not proof of macro semantics, writer, source-floor or provider delivery.
+ 
+ 
 function expandedWiaContract(D){
  const allowed=/\{\{(?:char|user|time|date|weekday|isotime|isodate|getvar::[\p{L}\p{N}_.-]{1,80}|getglobalvar::[\p{L}\p{N}_.-]{1,80})\}\}/giu;
  const unsafe=/\{\{|\}\}|<%|%>|\$\{|<\s*\/?\s*status_current_variables?\b|<!--|-->|(?:^|\n)[ \t]*(?:\x60{3,}|~{3,}|[>"'\u201c\u2018\u300c\u300e])|<\s*\/?\s*(?:think(?:ing)?|reasoning|summary|options?|script|pre|code)\b/i;
@@ -8570,7 +8569,7 @@ function expandedWiaContract(D){
   if(typeof raw!=='string'||typeof expanded!=='string'||raw.length>20000||expanded.length>20000||unsafe.test(expanded)||raw===expanded)return false;
   const hits=[...raw.matchAll(allowed)];if(!hits.length||hits.length>4)return false;
   const parts=[];let start=0;for(const h of hits){parts.push(raw.slice(start,h.index));start=h.index+h[0].length}parts.push(raw.slice(start));
-  // No residual dynamic source expression, state wrapper, comment/example, or ambiguous adjacent slots.
+   
   if(parts.some(p=>p.trim().length<8||unsafe.test(p)||count(expanded,p)!==1))return false;
   if(!expanded.startsWith(parts[0])||!expanded.endsWith(parts.at(-1)))return false;
   let i=parts[0].length;for(let j=1;j<parts.length;j++){
@@ -8599,7 +8598,7 @@ function expandedWiaContract(D){
  }
  function scan(r,w,rows,baseline){
   const base=baseline??D.scan(r,w,rows);if(!base)return null;let expandedExact=0;if(w.expandedCandidates?.length){
-   // One shared scan for all separately attributed units; literal-only is never promoted.
+    
    const proof=D.scan(r,{...w,active:w.expandedCandidates},rows);expandedExact=proof?.observedExact??0;
   }
   return Object.freeze({...base,expandedExact,expandedObservedUnverified:(w.expandedCandidates?.length??0)-expandedExact,remainingPrimaryUnverified:Math.max(0,base.unverifiedPrimary-expandedExact),expandedScope:'native-WIA-byte-observation-only',permission:'none',providerReceiptProved:false,writerAuthority:false,semanticAuthority:false});
@@ -8609,7 +8608,7 @@ function expandedWiaContract(D){
 const C6ExpandedWiaObservation=expandedWiaContract(C6ActiveSourceDiagnostic);
 // active-recursion-state-observation.js
 'use strict';
-// Separate read-only actual-activation experiment. Never passed to auto recipe/trial/writer gates.
+ 
 function activeRecursionStateObservation(D,F){
  const marker=/<\s*\/?\s*status_current_variables?\b/i;
  function own(o,k){const d=Object.getOwnPropertyDescriptor(o,k);if(!d||!Object.hasOwn(d,'value'))throw Error('unproved data');return d.value}
@@ -8621,15 +8620,15 @@ function activeRecursionStateObservation(D,F){
   try{const {book,attached,preset,snapshot,version,valid,scope}=input,base=await D.prepare({book,attached,preset,snapshot,version,valid});if(!base||!valid())return null;
    const fallback=()=>({base,projected:null,flags:null,revision:base.revision,preset:base.preset,reason:'canonical-active-state-unproved'});
    if(base.state||!knownScope(scope,attached))return fallback();const candidate=flaggedEntry(book);if(!candidate)return fallback();
-   // Strict original F.recipeOf and F.prepareNativeProjection are called intact by D.prepare.
-   // Only shadow metadata has two explicit booleans normalized; original data and original plan remain untouched.
+    
+    
    let projected=null,good=false,revision=null;const flags={incoming:candidate.a,outgoing:candidate.b};
    try{const e=copy(candidate.e),r=copy(candidate.r);r.prevent_incoming=false;r.prevent_outgoing=false;e.recursion=r;const shadowBook=book.map((x,i)=>i===candidate.i?e:x);
     projected=await D.prepare({book:shadowBook,attached,preset,snapshot,version,valid});good=!!(projected?.state&&projected.state.uid===own(candidate.e,'uid')&&projected.state.raw===own(candidate.e,'content')&&valid());
     if(good)revision=await F.hash(base.revision+'\n'+projected.revision+'\n'+JSON.stringify(flags));
    }catch{good=false;projected=null;revision=null}
-   // Optional shadow rejection must preserve an independently still-valid original plan.
-   // Re-read actual original receipt after projection/hash or optional failure; changed original data still vetoes everything.
+    
+    
    const again=await D.prepare({book,attached,preset,snapshot,version,valid});if(!again||again.revision!==base.revision||!valid())return null;if(!good||!revision||!knownScope(scope,attached))return fallback();
    return {base,projected,flags,revision,preset:base.preset,reason:'canonical-recursion-metadata-observation-only'};
   }catch{return null}
@@ -8639,7 +8638,7 @@ function activeRecursionStateObservation(D,F){
  const absent=x=>x===undefined||x===null||x===false||x===0||x==='';
  function observed(p,entries,baseline){const safe=wiaData(entries);if(!safe)return null;const base=baseline??D.observed(p.base,safe);if(!base)return null;let active=null;
   if(p.projected&&safe.every(e=>e.world===p.base.book)){const st=p.projected.state,all=safe.filter(e=>typeof e.content==='string'&&marker.test(e.content)),found=all.filter(e=>e.world===p.base.book&&e.uid===st.uid);
-   // Original recipe conditions already checked on exact original data apart from two flags. Also require matching actual flag bytes, no WIA delay, and actual constant/role/selection metadata.
+    
    if(all.length===1&&found.length===1){const e=found[0];if(e.excludeRecursion===p.flags.incoming&&e.preventRecursion===p.flags.outgoing&&[null,false,0].includes(e.delayUntilRecursion)&&e.constant===true&&e.disable===false&&typeof e.useProbability==='boolean'&&(e.useProbability===false||e.probability===100)&&emptyList(e.key)&&emptyList(e.keysecondary)&&!e.selective&&!e.vectorized&&['group','groupOverride','ignoreBudget','automationId','outletName','sticky','cooldown','delay'].every(k=>absent(e[k]))){const w=D.observed(p.projected,safe);if(w?.stateSeen)active=w;}}
   }
   return {...base,activeCanonical:active};
@@ -8651,7 +8650,7 @@ function activeRecursionStateObservation(D,F){
 }
 const C6ActiveRecursionStateObservation=activeRecursionStateObservation(C6ActiveSourceDiagnostic,FinalContextCheck);
 // combined-readonly-observation.js
-// One explicit stage observer; base evidence unchanged and optional observations cannot broaden it.
+ 
 const C6CombinedReadOnlyObservation=(()=>{
  const D=C6ActiveSourceDiagnostic,E=C6ExpandedWiaObservation,R=C6ActiveRecursionStateObservation;
  async function prepare(input){return R.prepare(input)}
@@ -8662,15 +8661,15 @@ const C6CombinedReadOnlyObservation=(()=>{
  }
  function scan(p,w,rows){const baseline=D.scan(p.base,w,rows);if(!baseline)return null;let expandedExact=0,expandedObservedUnverified=w?.expandedCandidates?.length??0,remainingPrimaryUnverified=baseline.unverifiedPrimary,activeCanonicalState='unknown';
   try{const s=R.scan(p,w,rows,baseline);if(s)activeCanonicalState=s.activeCanonicalState}catch{}
-  // A separately proven active canonical unit may complete the exact frame segmentation
-  // for a native-expanded candidate in the same system frame. Base static counts remain unchanged.
+   
+   
   try{const q=activeCanonicalState==='visible-match'&&w.activeCanonical?{...w,units:w.activeCanonical.units}:w;const e=E.scan(p.base,q,rows,baseline);if(e){expandedExact=e.expandedExact;expandedObservedUnverified=e.expandedObservedUnverified;remainingPrimaryUnverified=e.remainingPrimaryUnverified}}catch{}
   return Object.freeze({...baseline,expandedExact,expandedObservedUnverified,remainingPrimaryUnverified,expandedScope:'native-WIA-byte-observation-only',activeCanonicalState,recursionCandidate:!!p.flags,recursionActivationObserved:!!w?.activeCanonical,activeStateScope:'original-active-visible-unit-only; source floor unproved',permission:'none',providerReceiptProved:false,writerAuthority:false,semanticAuthority:false});
  }
  return Object.freeze({prepare,observed,scan,mayObserveRecursion:R.mayObserve});
 })();
 // c6-consent-source.js
-// Browser copy of sourcePlan static subset only; no native activity assertion.
+ 
 const C6ConsentSource=(()=>{const GATE="Emit an update only when the authoritative current snapshot proves its exact existing target and old value (or, for a native add/insert, the existing parent dictionary and the new key’s absence), the original rule assigns that update to the AI, and a completed latest event supports it; keep all missing, unknown, ambiguous, or script-owned targets unchanged, never use archived or guessed values as current evidence, and continue all independently supported updates using the original native protocol.\n";
 const obj=x=>!!x&&typeof x==='object'&&!Array.isArray(x),str=x=>typeof x==='string'&&x.length>0&&x.length<=300,integer=x=>Number.isSafeInteger(x)&&x>=0;
 const normalized=s=>s.normalize('NFKC').toLowerCase().replace(/[\s\p{P}]+/gu,'');
@@ -8678,31 +8677,31 @@ const constant=e=>obj(e)&&e.enabled===true&&integer(e.uid)&&e.probability===100&
 const sourceRe=/变量(?:更新|变化|结算)(?:规则|条件|要求)|variable\s*update\s*rule|<UpdateVariable>/i;
 const dynamic=/\{\{|<%|\$\{|<status_current_variables?>/i;
 const count=(t,s)=>{let n=0,i=0;while((i=t.indexOf(s,i))!==-1){++n;if(n>1)return n;i+=s.length}return n};
-// Refuse only whole-entry masked examples, not an ordinary rule with an inline
-// example or a fenced native-format illustration after actual rule prose.
+ 
+ 
 function wholeMaskedRule(literal){const t=literal.trim();if(t.startsWith('<!--')){const end=t.indexOf('-->',4);return end<0||end===t.length-3;}
  const fence=/^(\x60{3,}|~{3,})[^\r\n]*\r?\n/.exec(t);if(fence){const ch=fence[1][0],n=fence[1].length,lines=t.slice(fence[0].length).split(/\r?\n/);for(let i=0;i<lines.length;i++){const x=lines[i].trim();if(x.length>=n&&[...x].every(v=>v===ch))return i===lines.length-1;}return true;}
  const q={"\x22":"\x22","\x27":"\x27","\u201c":"\u201d","\u2018":"\u2019","\u300c":"\u300d","\u300e":"\u300f"};return t.length>1&&q[t[0]]===t.at(-1);}
 function protocol(literal){
  if(wholeMaskedRule(literal))return null;
- // Only unambiguous balanced, complete native JSONPatch example or legacy set block.
- // Do not infer arbitrary format from one token or accept mixed formats.
+  
+  
  const blocks=[...literal.matchAll(/<UpdateVariable>([\s\S]{1,12000}?)<\/UpdateVariable>/gi)];
  if(blocks.length!==1||[...literal.matchAll(/<\/?UpdateVariable\b/gi)].length!==2)return null;
  const body=blocks[0][1],jp=[...body.matchAll(/<JSONPatch>([\s\S]*?)<\/JSONPatch>/gi)],old=/\b_\s*\.\s*set\s*\(/i.test(body);
  if(jp.length===1&&!old&&[...body.matchAll(/<\/?JSONPatch\b/gi)].length===2){try{const a=JSON.parse(jp[0][1]);if(Array.isArray(a)&&a.length<=128&&a.every(x=>obj(x)&&['replace','add','remove','insert','delta'].includes(x.op)&&typeof x.path==='string'))return 'jsonpatch'}catch{}return null}
  if(old&&!/<\/?JSONPatch\b/i.test(body)&&!/\b_\s*\.\s*(?!set\b)\w+\s*\(/i.test(body)&&/\b_\s*\.\s*set\s*\([^\r\n]*\)\s*;?/i.test(body))return 'legacy-set';return null;
 }
-// Specific visible-only incompatibility/equivalence guard. The user explicitly
-// accepts unknown semantic compatibility; the code does not assert absence of all conflicts.
+ 
+ 
 const conflict=/\b(?:must|always|required to|shall)\b.{0,140}\b(?:initializ|creat|new key|unknown old|missing old|without (?:an? )?old)/i;
 const cnConflict=/(?:必须|务必|始终|一律|应当).{0,120}(?:初始化|新建|新增).{0,120}(?:旧值未知|无旧值|缺失旧值|旧值缺失)|(?:必须|务必|始终|一律|应当).{0,120}(?:旧值未知|无旧值|缺失旧值|旧值缺失).{0,120}(?:初始化|新建|新增)/u;
 const equivalent=/\b(?:old value|current snapshot)\b.{0,160}\b(?:missing|unknown|ambiguous|script.owned)\b|\b(?:missing|unknown|ambiguous|script.owned)\b.{0,160}\b(?:old value|current snapshot)\b|(?:缺失|未知|不明确).{0,80}(?:旧值|当前快照)|(?:旧值|当前快照).{0,80}(?:缺失|未知|不明确)/i;
 function hasKnownConstraint(texts){const g=normalized(GATE);return texts.some(x=>{const y=normalized(x);return y.includes(g)||y.includes(g.slice(0,55))||y.includes(g.slice(-55))||equivalent.test(x)||conflict.test(x)||cnConflict.test(x)})}
-// Before native prompt budgeting only local source/selected state can be confirmed.
-// The exact actual system-role/state visibility is explicitly deferred.
-// Candidate receipt for consent page only: no claim of native activity, visible
-// state or budget. Recompute and compare against actual same-turn WIA at prebudget.
+ 
+ 
+ 
+ 
 async function sourcePlan(book,attached){
  if(!Array.isArray(book)||book.length>512||!str(attached?.primary)||!Array.isArray(attached.additional)||attached.additional.length)return null;
  let bytes=0;const anchors=[];for(const e of book){if(!e||typeof e.content!=='string'||(bytes+=e.content.length)>250000)return null;if(e.enabled===true&&sourceRe.test(String(e.name??'')+'\n'+e.content))anchors.push(e)}
@@ -8713,8 +8712,8 @@ async function sourcePlan(book,attached){
 
 return Object.freeze({sourcePlan,constant,wholeMaskedRule,protocol,hasKnownConstraint,gate:()=>GATE.trim()});})();
 // c6-multi-source.js
-// Request-local qualification of multiple original author rules and one state recipe.
-// No model calls, message rewrites, variable writes, persistent permissions or inference of semantics.
+ 
+ 
 const C6MultiSource=(()=>{
  const sourceRe=/变量(?:更新|变化|结算)(?:规则|条件|要求|说明|格式|指令)|variable\s*(?:update|change)\s*(?:rule|format|instructions?)|<\s*\/?\s*(?:UpdateVariable|JSONPatch)\b/i;
  const stateRe=/<\s*\/?\s*status_current_variables?\b/i;
@@ -8726,8 +8725,8 @@ const C6MultiSource=(()=>{
  const recognized=e=>sourceRe.test(String(e.name??'')+'\n'+e.content);
  function flags(e){const r=e?.recursion;if(!r||typeof r.prevent_incoming!=='boolean'||typeof r.prevent_outgoing!=='boolean'||r.delay_until!==null)return null;return {incoming:r.prevent_incoming,outgoing:r.prevent_outgoing};}
  function shadow(e){const f=flags(e);if(!f)return null;const depth=e.strategy?.scan_depth;if(!(depth==null||depth==='same_as_global'||Number.isSafeInteger(depth)&&depth>=0&&depth<=1000))return null;const q={...e,strategy:{...e.strategy,scan_depth:'same_as_global'},recursion:{...e.recursion,prevent_incoming:false,prevent_outgoing:false}};return C6ConsentSource.constant(q)&&!['matchPersonaDescription','matchCharacterDescription','matchCharacterPersonality','matchCharacterDepthPrompt','matchScenario','matchCreatorNotes'].some(k=>e[k]===true)&&(e.position.type!=='at_depth'||Number.isSafeInteger(e.position.depth)&&e.position.depth>=0)?q:null}
- // Only one complete native block. A literal opening-tag mention in prose is
- // not a second example; an isolated opening marker or repeated close is ambiguous.
+  
+  
  function proseReferences(text){
   if(/<\/\s*(?:UpdateVariable|JSONPatch|Analysis)\b|\b_\s*\.\s*(?:set|add|insert|remove)\s*\(/i.test(text))return false;
   for(const m of text.matchAll(/<\s*(?:UpdateVariable|JSONPatch|Analysis)\b[^>\r\n]*>/gi)){
@@ -8767,7 +8766,7 @@ const C6MultiSource=(()=>{
     entries.push({uid:e.uid,world:attached.primary,raw:e.content,anchor,hash:await FinalContextCheck.hash(e.content),position:pos[e.position.type],depth:e.position.depth,order:e.position.order,flags:flags(e),scanDepth:Number.isSafeInteger(e.strategy.scan_depth)?e.strategy.scan_depth:null,isState});
    }
    if(p!=='jsonpatch'||entries.some(e=>!sha(e.hash)))return null;
-   // Repeated/subsumed literal rule entries cannot be independently identified.
+    
    if(rules.some((e,i)=>rules.some((f,j)=>i!==j&&f.content.includes(e.content.trim()))))return null;
    const revision=await FinalContextCheck.hash(JSON.stringify([attached.primary,book.map(e=>[e.uid,e.enabled,e.name,e.content]),entries.map(e=>[e.uid,e.position,e.depth,e.order,e.flags,e.scanDepth,e.hash]),p,recipe]));
    if(!sha(revision))return null;
@@ -8826,9 +8825,8 @@ const C6MultiSource=(()=>{
 })();
 // c6-mixed-source.js
 const {C6MixedSource,C6QualifiedSource}=(()=>{
-/* Read-only experimental adapter. No host wiring, prompt writes, native macro execution,
- * writer authority or runtime/semantic truth. Dependencies must be exact prior verified
- * trusted local implementations; callbacks are not caller-asserted source proof. */
+
+
 const marker=/<\s*\/?\s*status_current_variables?\b/gi;
 const canonical=/<(status_current_variables?)>([ ]*\n)([ ]*)\{\{format_message_variable::stat_data\}\}([ ]*\n)<\/\1>/g;
 const dynamic=/\{\{|\}\}|<%|%>|\$\{|<\s*\/?\s*status_current_variables?\b/i;
@@ -8843,8 +8841,8 @@ const rowBindings=['request','card','chat','preset','floor','swipe','revision','
 const bindingOK=b=>obj(b)&&rowBindings.every(k=>['floor','swipe'].includes(k)?Number.isSafeInteger(b[k])&&b[k]>=0:['revision','selectedProjectionDigest'].includes(k)?shaValue(b[k]):typeof b[k]==='string'&&b[k].length>0&&b[k].length<=500);
 const same=(a,b)=>bindingOK(a)&&bindingOK(b)&&rowBindings.every(k=>a[k]===b[k]);
 const trim=s=>s.trim();
-// Require line-anchored known wrapper; this intentionally refuses inline/quoted
-// and across-frame representations, even if a benign one exists.
+ 
+ 
 function splitMixed(text){
  if(!bounded(text,20000))return null;
  const blocks=matched(text,canonical),marks=matched(text,marker);
@@ -8853,7 +8851,7 @@ function splitMixed(text){
  if(!trim(prefix)&&!trim(suffix))return null;
  if((prefix&&!prefix.endsWith('\n'))||(suffix&&!suffix.startsWith('\n')))return null;
  if(dynamic.test(prefix)||dynamic.test(suffix))return null;
- // Never derive native protocol by joining the two sides of the state block.
+  
  const up=matched(prefix,update),us=matched(suffix,update);
  if(!(up.length===2&&us.length===0||us.length===2&&up.length===0))return null;
  const protocolSide=up.length===2?prefix:suffix,otherSide=up.length===2?suffix:prefix;
@@ -8872,15 +8870,15 @@ function createMixedSourceContract(deps){
    if(candidates.length!==1)return fail('source-marker-count');
    const entry=candidates[0],split=splitMixed(entry.content);if(!split)return fail('mixed-recipe');
    const {prefix,suffix,recipeLiteral,protocolSide}=split;
-   // Reuse exact source/recipe validators on ephemeral validation views.
-   // Original hash/identity is NEVER derived from either synthetic view.
+    
+    
    const sourceView=book.map(e=>e===entry?{...e,content:prefix+'\n\n'+suffix}:e);
    const recipeView=book.map(e=>e===entry?{...e,content:recipeLiteral}:e);
    const oneSideView=[{...entry,content:protocolSide}];
    const src=await sourcePlan(sourceView,attached),one=await sourcePlan(oneSideView,attached),recipe=recipeOf(recipeView,attached);
    if(!src||!one||!recipe||src.e.uid!==entry.uid||one.e.uid!==entry.uid||recipe.uid!==entry.uid||src.protocol!==one.protocol||recipe.literal!==recipeLiteral)return fail('prior-validators');
-   // Static rule sides are the source facts. Do not treat expanded snapshot
-   // values as constraints/protocol. Prior equivalent/conflict on whole book remains.
+    
+    
    if(hasKnownConstraint([prefix,suffix]))return fail('known-conflict');
    const anchor=trim(protocolSide);
    const raw=entry.content,staticRows=[{role:'system',content:raw}];
@@ -8893,17 +8891,17 @@ function createMixedSourceContract(deps){
    return Object.freeze({ok:true,kind:'mixed-canonical-format',world:attached.primary,uid:entry.uid,position:pos,depth:entry.position.depth,order:entry.position.order,protocol:src.protocol,recipe:Object.freeze({...recipe}),revision,rawHash,anchor,prefix,suffix,recipeLiteral,raw,authority:false,permission:'none'});
   }catch{return fail('source-invalid')}
  }
- // WIA may expose original source bytes or an already expanded form. A match
- // to prefix/suffix alone is not sufficient. Do not execute macros; this receipt
- // remains request-local and must be cleared on every binding/lifecycle change.
+  
+  
+  
  async function observeWia(p,b,entries){
   try{
    if(!p?.ok||!bindingOK(b)||b.revision!==p.revision||!Array.isArray(entries)||entries.length>200)return fail('wia-binding');
    const selected=entries.filter(e=>e?.world===p.world&&e?.uid===p.uid);if(selected.length!==1)return fail('wia-source-count');
    let activationChars=0;for(const q of entries){if(!q||typeof q.content!=='string'||(activationChars+=q.content.length)>500000)return fail('wia-scope-budget');if(q!==selected[0]&&(matched(q.content,marker).length||/变量(?:更新|变化|结算)(?:规则|条件|要求)|variable\s*update\s*rule|<\s*\/?\s*UpdateVariable\b/i.test(q.content)))return fail('wia-competing-source');}
    const e=selected[0],t=e.content;if(!bounded(t,140000)||e.position!==p.position||e.role!==0||e.order!==p.order||(p.position===4&&e.depth!==p.depth))return fail('wia-source-metadata');
-   // For an expanded receipt, defer exact native projection comparison until
-   // the independently verified selected snapshot+formatter are available.
+    
+    
    let kind;if(t===p.raw&&await hash(t)===p.rawHash)kind='raw-source';
    else {
     if(t.length<p.prefix.length+p.suffix.length||!t.startsWith(p.prefix)||!t.endsWith(p.suffix))return fail('wia-sides');
@@ -8916,9 +8914,9 @@ function createMixedSourceContract(deps){
    return Object.freeze({ok:true,kind,binding:Object.freeze({...b}),contentDigest,authority:false,permission:'none'});
   }catch{return fail('wia-invalid')}
  }
- // projection expectedBlock is generated through exact prior audited native
- // formatter and a bounded ordered safe snapshot, not by this module. Binding
- // contains independently validated snapshot digest and per-turn identity.
+  
+  
+  
  async function confirmWia(p,b,w,projection){
   try{
    if(!p?.ok||!w?.ok||!same(w.binding,b)||b.revision!==p.revision||!obj(projection)||projection.method!=='format_message_variable'||projection.snapshotDigest!==b.selectedProjectionDigest||!bounded(projection.expectedBlock,120000))return fail('projection-binding');
@@ -8941,13 +8939,13 @@ function createMixedSourceContract(deps){
    const block=projection.expectedBlock,full=p.prefix+block+p.suffix;
    if(full.length>140000||await hash(full)!==receipt.expectedContentDigest||await hash(block)!==receipt.expectedBlockDigest)return fail('final-projection-changed');
    let total=0,systems=0,chars=0;for(const row of rows){if(!row||!['system','assistant','user'].includes(row.role)||typeof row.content!=='string'||(chars+=row.content.length)>500000)return fail('final-budget');let i=0;while((i=row.content.indexOf(full,i))>=0){total++;if(row.role==='system')systems++;if(total>1)return fail('final-duplicate');i+=full.length}}
-   // Whole expanded source must be contiguous inside one final system frame.
-   // Existing lexical gate separately proves unique unmasked state and static
-   // rule anchor outside state; merely having both in different frames is not enough.
+    
+    
+    
    if(total!==1||systems!==1)return fail('final-source-absence-or-move');
    const check=stageScan(rows,p.anchor,block);
    if(!check||check.count!==1||check.other!==0||check.projectionExact!==true)return fail('final-boundary');
-   // Separate copies of this static rule anchor in non-system frames are also ambiguous.
+    
    const copies=rows.reduce((n,row)=>n+Number(row.content.includes(p.anchor)),0);if(copies!==1)return fail('final-rule-duplicate');
    return Object.freeze({ok:true,kind:'source-and-visible-projection-exact-final-bytes',authority:false,permission:'none',floorIdentityProved:false,writerAuthorityProved:false,providerDeliveryProved:false});
   }catch{return fail('final-invalid')}
@@ -8961,9 +8959,9 @@ const C6QualifiedSource=Object.freeze({async plan(book,attached){const old=await
 
 return {C6MixedSource,C6QualifiedSource};})();
 // c6-consent-trial.js
-// User-informed one-turn trial. No source/WIA/final state authority asserted.
+ 
 const C6ConsentTrial=(()=>{function visibleFormat(text){if(typeof text!=='string'||text.length>250000)return null;
- // A whole quoted/fenced/comment-only source example is not a protocol declaration.
+  
  const t=text.trim();if(/^(```|~~~|<!--|\x22|\x27)/.test(t)||/<!--[\s\S]*?<\/?UpdateVariable\b/i.test(t))return null;
  const blocks=[...t.matchAll(/<UpdateVariable>([\s\S]*?)<\/UpdateVariable>/gi)];let jp=false,legacy=false;
  if(blocks.length===0)return null;const prose=t.replace(/<UpdateVariable>[\s\S]*?<\/UpdateVariable>/gi,'');if(!/variable\s*update\s*rule|\b(?:protocol|format|output)\b|变量(?:更新|结算|变化)(?:规则|条件|要求|格式)|(?:输出|指令|格式)要求/i.test(prose))return null;for(const m of blocks){const q=m[1];if(/<JSONPatch>[\s\S]*?<\/JSONPatch>/i.test(q))jp=true;if(/_\s*\.\s*set\s*\(/i.test(q))legacy=true;}
@@ -8974,7 +8972,7 @@ function nativeProtocol(texts,priorRaw,deps){let jp=false,legacy=false,rawJp=fal
  const source=jp?'jsonpatch':legacy?'legacy-set':null;if(prior&&source&&prior!==source||prior==='jsonpatch'&&rawLegacy||prior==='legacy-set'&&rawJp)return null;const p=prior??source;if(!p)return null;return {protocol:p,evidence:prior?'selected-prior-native-syntax':'known-source-format-clue'};
 }
 function explicitConstraint(texts,deps){const combined=texts.join('\n');if(deps.hasConstraint([...texts,combined]))return true;
- // Narrow multiline expressions only; unknown semantic compatibility is disclosed.
+  
  const cn=/(?:必须|务必|始终|一律|应当)[\s\S]{0,100}(?:旧值未知|无旧值|缺失旧值|旧值缺失)[\s\S]{0,100}(?:初始化|新建|新增)|(?:必须|务必|始终|一律|应当)[\s\S]{0,100}(?:初始化|新建|新增)[\s\S]{0,100}(?:旧值未知|无旧值|缺失旧值|旧值缺失)/u;
  const en=/\b(?:must|always|required to|shall)\b[\s\S]{0,110}\b(?:initializ|creat|new key|unknown old|missing old|without (?:an? )?old)/i;
  return texts.some(t=>cn.test(t)||en.test(t));}
@@ -8985,9 +8983,9 @@ function localKnown(i){if(!Array.isArray(i.primary)||i.primary.length>512||!Arra
  function qualify(c,primary,other,knownSystemText,coverage,priorRaw){
   try{if(!C6FollowAIAllowed(c,primary)||!['enumerated','partially-known','unknown-other-sources'].includes(coverage))return null;const known=localKnown({primary,knownOtherRules:other,knownSystemText});if(!known||constraint(known.all))return null;const p=nativeProtocol(known.source,priorRaw,deps());return p?{protocol:p.protocol,protocolEvidence:p.evidence,sourceCoverage:coverage}:null}catch{return null}
  }
- // Reads only actual current known books via public TH API, bounds content, and
- // labels inaccessible additional sources rather than asserting they are safe.
- // Primary is mandatory because it owns the native mode override.
+  
+  
+  
  async function prepare({c,th,primary,attached,knownSystemText,priorRaw,bound,continuation=false}){
   try{if(!bound()||!Array.isArray(primary)||!attached?.primary||!C6FollowAIAllowed(c,primary))return null;
    let coverage='enumerated',names=[];const add=x=>{if(typeof x==='string'&&x&&x!==attached.primary&&!names.includes(x))names.push(x)};
@@ -9065,14 +9063,14 @@ const C6TrialContinuationStudy=(()=>{
  return Object.freeze({create,parse,settled,nativeBody,terminalFlags,nextFlags});
 })();
 // c6-consent-ui-controller.js
-// Explicit one-turn or durable per-chat intent; every active receipt stays in memory.
-// A session is never an authorization to write state or reuse the previous plan.
+ 
+ 
 function createC6ConsentUI({prepare,bound,port,paint,settled=()=>true,preference=()=>null,remember=()=>{},onPause=()=>{},newChatAllowed=()=>false,onCancel=()=>{},observe=()=>null,now=()=>Date.now(),setTimer=(f,n)=>setTimeout(f,n),clearTimer=t=>clearTimeout(t)}){
  let revision=0,state={phase:'idle',session:false},job=null,active=null,lastReceipt=null,session=null,rearmTimer=null,rearmResolve=null,lastObservation=null;
  const phases=['idle','checking','unavailable','ready','confirming','armed','previewing','applying','applied','not-applied','cancelled','unknown','paused'];
- // Display only an independently observed completed normal round, bound to
- // the exact current chat, floor, selected message/swipe and original bytes.
- // This evidence is separate from an authorization to rearm or modify state.
+  
+  
+  
  function observedDetail(){
   if(!lastObservation)return null;
   try{const o=observe(),p=lastObservation.identity;if(o&&o.chat===p.chat&&o.card===p.card&&o.floor===p.floor&&o.m===p.m&&o.swipe===p.swipe&&o.raw===p.raw)return lastObservation.detail}catch{}
@@ -9098,7 +9096,7 @@ function createC6ConsentUI({prepare,bound,port,paint,settled=()=>true,preference
   if(!a?.ok||!b?.ok||b.tier!==pref.tier||b.protocol!==pref.protocol||!sameReceipt(a,b))return pause('not-applied',b?.reason||a?.reason||'binding-unconfirmed',state.detail);
   session={...makeSession(b),origin:pref.origin??null};return attach(b,id,pref.tier==='trial'&&pref.origin!=='new-chat-default')
  }
- // A positive host creation receipt, not a checkbox acknowledgement.
+  
  async function startNew(proof){
   if(!newChatAllowed(proof)||preference()||active||job||session||!settled()||state.phase==='ready')return state;
   const id=++revision,pending={id};job=pending;lastReceipt=null;publish('checking');
@@ -9181,8 +9179,8 @@ function createC6ConsentUI({prepare,bound,port,paint,settled=()=>true,preference
  return Object.freeze({open,arm,resume,startNew,cancel,invalidate,dispose,status:()=>state});
 }
 // c6-budget-host.js
-// Explicit one-turn native OpenAI relative prompt experiment. No default hooks,
-// no payload rewrite, variable mutation, persistent setting or extra model request.
+ 
+ 
 function C6FollowAIAllowed(c,book){try{return Array.isArray(book)&&settings(c,book)?.mode==="随AI输出"}catch{return false}}
 function C6ExactAnchorObservation(rows,scan,anchor){
  if(!scan||typeof anchor!=='string'||!anchor)return 'unknown';let total=0,system=0;
@@ -9199,8 +9197,8 @@ function C6DryPreviewStep(state,event,{ready,dry,type}={}){
  const expected={after:['start','after'],combined:['after','combined'],early:['combined','early'],afterData:['early',null]}[event];
  return expected&&state===expected[0]&&dry===true&&(event!=='after'||type==='normal')?{action:'ignore',next:expected[1]}:reject;
 }
-// Known TT overlap only. A trusted normal send may be deferred while a
-// separately explicit dry preview finishes. Never accept ambiguous WIA.
+ 
+ 
 function C6InterleavedDryStep(state,event,{ready,dry,type,intent,safe}={}){
  const normal={action:'normal',next:null},reject={action:'reject',next:null};
  if(!state){if(dry!==true)return normal;return event==='start'&&ready===true&&type==='normal'?{action:'ignore',next:{dry:'start',normal:'none'}}:reject}
@@ -9224,9 +9222,9 @@ function C6InterleavedDryStep(state,event,{ready,dry,type,intent,safe}={}){
 async function C6RefreshSnapshotDigest(read,hash,valid){
  try{if(!valid())return null;const canonical=read();const digest=await hash(canonical);return typeof digest==='string'&&digest.length===64&&valid()&&read()===canonical?digest:null}catch{return null}
 }
-// ST can start a native dry render before the user's arm click. While no
-// send has been authorized, track explicit dry lifecycle stages and postpone
-// readiness. This is not a generation receipt; all post-arm rules stay strict.
+ 
+ 
+ 
 const C6PreArmClock=()=>typeof performance==='object'&&typeof performance.now==='function'?performance.now():Date.now();
 function C6PreArmDryStep(state,event,{dry,type,now}={}){
  const normal={action:'normal',next:state},reject={action:'reject',next:null};
@@ -9238,8 +9236,8 @@ function C6PreArmDryStep(state,event,{dry,type,now}={}){
   const from={after:'start',combined:'after',early:'combined',afterData:'early'}[event],i=cohorts.indexOf(from);
   if(i>=0){if(event==='afterData')cohorts.splice(i,1);else cohorts[i]=event;}
   else{
-   // At most one pre-existing dry lifecycle whose start was not observed.
-   // Another unpaired stage is ambiguous, not another terminal receipt.
+    
+    
    if(orphanUsed)return reject;orphanUsed=true;
    if(event!=='afterData')cohorts.push(event);
   }
@@ -9259,16 +9257,16 @@ async function C6AwaitPreArmQuiet({read,valid,probe,pause,raceProbe,now=C6PreArm
   if(C6PreArmQuiet(s,now())){
    const p=await raceProbe(probe,Math.min(8000,Math.max(1,Math.ceil(stop-now()))));if(!valid())return {ok:false,reason:'binding'};
    if(!p?.ok)return p||{ok:false,reason:'binding'};
-   // A preview starting during asynchronous source or local checks revokes
-   // this quiet window. Recheck everything before showing armed.
+    
+    
    if(now()<stop&&read()===s&&C6PreArmQuiet(s,now()))return p;
   }
   if(!await pause(100))break;
  }
  return {ok:false,reason:'binding'};
 }
-// A real focused Enter event is another native send entry, not authorization
-// for arbitrary key scripts, slash commands, repeat, IME or Ctrl/Alt variants.
+ 
+ 
 function C6TrustedEnter(e,input,c){try{return !!input&&e?.isTrusted===true&&e.currentTarget===input&&e.target===input&&input.ownerDocument?.activeElement===input&&e.key==='Enter'&&!e.repeat&&!e.isComposing&&!e.shiftKey&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!e.defaultPrevented&&typeof c?.shouldSendOnEnter==='function'&&c.shouldSendOnEnter()===true}catch{return false}}
 function C6PromptGate(protocol,multi){return protocol==='jsonpatch'||multi?C6MultiSource.gate():C6ConsentSource.gate()}
 const C6BudgetHost=(()=>{
@@ -9284,7 +9282,7 @@ const C6BudgetHost=(()=>{
  function uiPort(deps){
   if(!deps||typeof deps.scope!=='function'||typeof deps.canonical!=='function'||typeof deps.baseOK!=='function')return null;
   function arm(receipt,consent,report){
-   // Default new-chat reminder is a separately bound policy, never synthetic manual consent.
+    
    const policy=consent?.origin==='new-chat-default'&&consent.explicit!==true&&consent.riskAccepted!==true&&typeof deps.automaticPolicy==='function'&&deps.automaticPolicy(receipt)===true;
    const manual=consent?.explicit===true&&consent.riskAccepted===true&&consent.origin!=='new-chat-default';
    if(current||!receipt?.ok||(!manual&&!policy)||consent.scope!=='one-next-normal-turn-current-card'||receipt.sourceRevision!==consent.sourceRevision||typeof report!=='function'||!available())return null;
@@ -9328,16 +9326,16 @@ const C6BudgetHost=(()=>{
     if(!h||!binding(stage))return false;a.receipt={...a.receipt,localDigest:h,binding:a.b};return true;
    }
    function rejectPreview(){
-    // A new dry preview may arrive immediately after a completed normal send.
-    // If the final gate was already observed and the terminal reply bound, stop
-    // any continuation but do not erase the preceding normal round's receipt.
+     
+     
+     
     const e=a.terminalEvidence;
     if(a.ended&&e&&e===a.result&&e.gate==='present'&&binding('terminal')){finish('applied',null,e);return}
     finish('not-applied','binding');
    }
    const previewEvent=(event,dry,type,options)=>{
-    // A dry preview after terminal evidence has no authority over the closed
-    // request. Keep the pending snapshot check; genuine starts still revoke.
+     
+     
     if(trialContinuation&&a.ended&&a.terminalEvidence?.gate==='present'&&binding('terminal')){
      if(dry===true&&event==='start'&&type==='normal'){a.postDry=true;return true}
      if(a.postDry&&(dry===true||event==='wia'||event==='end')){if(event==='afterData')a.postDry=false;return true}
@@ -9353,8 +9351,8 @@ const C6BudgetHost=(()=>{
     const p=C6InterleavedDryStep(a.preview,event,{ready:a.phase==='armed'&&!a.intent&&!a.slot,dry,type,intent:!!a.intent,safe});
     if(p.action==='normal')return false;if(p.action==='reject'){rejectPreview();return true}const prev=a.preview;a.preview=p.next;if(prev===null&&p.next!==null)tell('previewing');if(prev!==null&&p.next===null&&p.action!=='promote'&&a.phase==='armed')tell('armed');
     if(p.action==='promote'){if(a.phase!=='intent'||!a.intent||a.slot||!binding('start')||Date.now()-a.intent.at>20000){finish('not-applied','binding');return true}
-     // Only now, with dry complete and one explicit normal start/after, permit future normal WIA.
-     // Native state/mode/source evidence is rechecked on the ordinary combined/filter path.
+      
+      
      a.phase='start';a.after=true;detachSend();tell('applying');
     }
     return true;
@@ -9417,8 +9415,8 @@ const C6BudgetHost=(()=>{
      try{if(!safe||!cleaned||!await modeFalse()||!await local('tail')||await th.getLoadedPresetName()!==a.b.preset||!binding('tail')){finish('not-applied','binding');return false}const latest=await knownSources('tail',false);if(!alive()||!latest||!sameSrc(a.source,latest.src)||!binding('tail')||!a.trial&&(a.source.mixed||a.source.multi)&&!a.mixedReceipt?.ok){finish('not-applied','source');return false}a.phase='consumed';deadline(300000);return true}catch{finish('not-applied','binding');return false}
     };
     const selectedGate=C6PromptGate(a.receipt.protocol,a.source.multi);a.phase='slot';try{ctx().setExtensionPrompt(KEY,selectedGate,a.core.extension_prompt_types.IN_PROMPT,0,false,a.core.extension_prompt_roles.SYSTEM,filter)}finally{
-     // A host may register our slot then throw. Capture only this exact value
-     // and fresh filter identity; release must never clear a foreign replacement.
+      
+      
      const installed=a.core?.extension_prompts?.[KEY];if(installed?.value===selectedGate&&installed.filter===filter)a.slot=installed;
     }
     if(!a.slot){finish('not-applied','binding');return}deadline(2500);
@@ -9454,9 +9452,9 @@ const C6BudgetHost=(()=>{
         const r=a.nativeReceipt,normalized=C6TrialContinuationStudy.nativeBody(raw),p=C6TrialContinuationStudy.parse(raw,a.receipt.protocol);
         const native=!!(r?.hash&&r.endDigest===digest&&!r.ambiguous&&r.m===m&&r.swipe===sid&&normalized&&r.hash===await FinalContextCheck.hash(normalized));
         const settled=!!(native&&p&&((p.kind==='jsonpatch'?p.ops.length:p.ops.size)===r.count)&&C6TrialContinuationStudy.settled(p,JSON.parse(old),JSON.parse(post)));
-        // Prompt-only authorization is independent of semantic settlement.
-        // On unchanged state, a missing/ambiguous block is simply reported.
-        // Changed state still needs the matching original native end receipt.
+         
+         
+         
         const basis=settled?'native-verified':native||post===old?'snapshot-only':null;
         if(stable&&basis&&await local('terminal')&&await modeFalse()&&binding('terminal')){
          const q=await knownSources('terminal',false);
@@ -9472,12 +9470,12 @@ const C6BudgetHost=(()=>{
     };void poll()
    }
    const end=()=>{if(!alive()||previewEvent('end'))return;if(a.ended){finish('unknown','binding');return}a.ended=true;clearTimer();a.timer=setTimeout(()=>{if(!alive())return;if(a.phase!=='final'||!a.result||!binding('terminal')){finish('unknown','binding');return}const result=a.result;if(result.multiOutput||a.receipt.protocol==='jsonpatch'){const m=ctx().chat.at(-1);result.output=C6MultiSource.outputStatus(m?.mes,typeof Manual!=='undefined'?Manual.inspect:Core.inspect);if(trialContinuation&&result.output==='unknown'&&typeof m?.mes==='string'&&m.mes.length<=200000&&!/(?:update[\s_-]*variable|json[\s_-]*patch|_\s*\.\s*\w+\s*\()/i.test(m.mes))result.output='missing-block';delete result.multiOutput;}a.terminalEvidence=result;
-    // Missing blocks cannot establish a continuation receipt. Explicit empty
-    // JSONPatch may continue only through the same native callback and full
-    // unchanged-snapshot proof as a nonempty update; no write authority.
+     
+     
+     
     if(trialContinuation&&result.gate==='present'&&result.state!=='visible-different'&&result.source==='unknown'){void trialEnd(result);return}finish(result.gate==='present'?'applied':result.gate==='not-found'?'not-applied':'unknown',null,result)},50)};
    async function setup(){
-    // Strictly after user consent; imports only fixed, same-origin official host modules.
+     
     if(!available()||!binding('base')||!a.budget){finish('not-applied','budget');return}
     if(isTauriHost()){if(!await ttVersion()||!alive()||!binding('base')){finish('not-applied','binding');return}a.mode=await import('/scripts/tauritavern/agent/agent-system-settings.js');if(typeof a.mode.loadAgentSystemSettings!=='function'||typeof a.mode.subscribeAgentSystemSettings!=='function'||!await modeFalse()||!binding('base')){finish('not-applied','binding');return}a.modeOff=a.mode.subscribeAgentSystemSettings(invalidate)}
     else {const v=await fetch('/version',{cache:'no-store',credentials:'same-origin',redirect:'error'});if(!v.ok||(await v.json())?.pkgVersion!=='1.19.0'||!binding('base')){finish('not-applied','binding');return}}
@@ -9489,8 +9487,8 @@ const C6BudgetHost=(()=>{
     const button=rootDoc.getElementById('send_but');if(!button){finish('not-applied','binding');return}
     a.button=button;a.click=e=>capture(e,false);button.addEventListener('click',a.click,true);a.input=rootDoc.getElementById('send_textarea');if(typeof a.input?.addEventListener==='function'){a.key=e=>capture(e,true);a.input.addEventListener('keydown',a.key,true)}a.preparing=null;clearTimer();a.phase='armed';if(consent.session!==true&&!trialContinuation)deadline(120000);tell('armed');
    }
-   // Install cancellation and start hooks before async checks: any premature
-   // generation is fail-closed, not a late grant. No persistent listener.
+    
+    
    on(ev.GENERATE_AFTER_DATA,(_d,dry)=>{if(alive())previewEvent('afterData',dry)});on(ev.GENERATION_STARTED,start);on(ev.GENERATION_AFTER_COMMANDS,after);on(ev.WORLD_INFO_ACTIVATED,wia);on(ev.GENERATE_AFTER_COMBINE_PROMPTS,combined);on(ev.CHAT_COMPLETION_PROMPT_READY,early);on(ev.CHAT_COMPLETION_SETTINGS_READY,final);on(ev.GENERATION_ENDED,end);if(trialContinuation){on('mag_command_parsed',nativeReceipt);on('mag_variable_update_ended',nativeBaseEnded);on('mag_variable_update_ended_for_zod',nativeEnded);}on(ev.GENERATION_STOPPED,invalidate);
    for(const k of ['CHAT_CHANGED','MESSAGE_SWIPED','MESSAGE_EDITED','MESSAGE_DELETED','OAI_PRESET_CHANGED','ONLINE_STATUS_CHANGED','WORLDINFO_UPDATED','WORLD_INFO_SETTINGS_UPDATED'])on(ev[k],invalidate);
    const visible=()=>{if(rootDoc.hidden)invalidate()};if(typeof rootDoc.addEventListener==='function'&&typeof rootDoc.removeEventListener==='function'){rootDoc.addEventListener('visibilitychange',visible);a.offs.push(()=>rootDoc.removeEventListener('visibilitychange',visible))}deadline(30000,'prepare-timeout');void setup().catch(()=>finish('unknown','binding'));return {cancel};
@@ -9500,11 +9498,11 @@ const C6BudgetHost=(()=>{
  return Object.freeze({uiPort,hasOwnDraftGate:rows=>current?.hasOwnDraftGate?.(rows)===true});
 })();
 // context-diagnostic-host.js
-// Explicit once, per current card. Never modifies provider data, settings or chat.
+ 
 const ContextDiagnostic=(()=>{
 
- // Optional stage observation, independent of the existing visible-state/negative receipt.
- // Deliberately one exact source only, no source proof or permission inferred from a local serial.
+  
+  
  let stageObserver=null,stageResult=null,stageSet=null;
  function stageClear(){const o=stageObserver;stageObserver=null;stageResult=null;stageSet=null;if(o)try{o.cancel()}catch{}}
  function stagePaint(){
@@ -9526,7 +9524,7 @@ const ContextDiagnostic=(()=>{
    const th=window.TavernHelper;if(!sameSource()||!th||!['getLoadedPresetName','getCharWorldbookNames','getWorldbook','getTavernHelperVersion'].every(k=>typeof th[k]==='function'))return null;
    const preset=await th.getLoadedPresetName(),attached=await th.getCharWorldbookNames('current');if(!sameSource()||typeof preset!=='string'||typeof attached?.primary!=='string'||!Array.isArray(attached.additional)||attached.additional.length)return null;
    const book=await th.getWorldbook(attached.primary);if(!sameSource()||!Array.isArray(book)||book.length>512)return null;
-   // A single eligible source is intentionally narrow; never choose an arbitrary one among multiple.
+    
    const candidates=book.filter(e=>e?.enabled===true&&typeof e.content==='string'&&tech.test(String(e.name??'')+'\n'+e.content)&&shape(e)&&e.content.trim().length>=8&&!/\{\{|<%|\$\{|<status_current_variables?>/i.test(e.content));
    if(candidates.length!==1||book.filter(e=>e?.uid===candidates[0].uid).length!==1)return null;
    const e=candidates[0],recipe=FinalContextCheck.recipeOf(book,attached);if(!recipe)return null;
@@ -9557,7 +9555,7 @@ const ContextDiagnostic=(()=>{
    const book=await th.getWorldbook(attached.primary);if(!sameSource()||!Array.isArray(book)||book.length>512)return null;
    const canonical=snapshotCanonical(vars(a.m).stat_data,true),version=typeof th.getTavernHelperVersion==='function'?await th.getTavernHelperVersion():null;if(!sameSource())return null;
    const valid=()=>sameSource()&&snapshotCanonical(vars(a.m).stat_data,true)===canonical;let scope=null;
-   // Only an explicitly armed read-only flagged state candidate needs these additional scope reads.
+    
    if(combined?.mayObserveRecursion(book)&&typeof th.getGlobalWorldbookNames==='function'&&typeof th.getChatWorldbookName==='function'){try{const global=await th.getGlobalWorldbookNames(),chatBook=await th.getChatWorldbookName('current'),pd=Object.getOwnPropertyDescriptor(ctx().powerUserSettings??{},'persona_description_lorebook'),persona=pd&&Object.hasOwn(pd,'value')?pd.value:undefined;if(valid()&&Array.isArray(global)&&(chatBook===null||typeof chatBook==='string')&&(persona===null||typeof persona==='string'))scope={enumerated:true,global,chat:chatBook||null,persona:persona||null}}catch{}}
    if(!valid())return null;const input={book,attached,preset,snapshot:JSON.parse(canonical),version,valid,scope};return combined?combined.prepare(input):C6ActiveSourceDiagnostic.prepare(input);
   }
@@ -9588,13 +9586,13 @@ const ContextDiagnostic=(()=>{
  }
  function reset(clear=true,keepAuto=false){if(!keepAuto){clearNewChat();newChatChange=null;autoScope++;autoUI?.invalidate();autoView=null;autoPreferTrial=false}if(!armed&&!turn&&!result&&!off&&!evidence&&!stageObserver&&!stageResult)return;stageClear();unplug();armed=null;turn=null;evidence=null;if(clear){result=null;for(const k of keys)if(Object.hasOwn(host.dataset,k))delete host.dataset[k];if(page==='contextDiagnostic')paint()}}
  function panelClosed(){
-  // Closing the UI must not discard a requested passive diagnostic or its result.
-  // Scope changes/stop/dispose still go through reset and invalidate both paths.
+   
+   
   if(!newChatCandidate&&!["armed","previewing","applying","confirming","applied","not-applied","unknown"].includes(autoUI?.status()?.phase)&&!autoUI?.status()?.session){autoScope++;autoUI?.invalidate();autoView=null;autoPreferTrial=false}
  }
  function unchecked(){stageClear();unplug();armed=null;turn=null;evidence=null;display('unchecked')}
  function setup(){el('contextDiagnostic').onclick=open;window.parent.addEventListener('storage',continuousStorageChanged)}
- // Manual copy only: no preset/worldbook mutation, no listener, no model request.
+  
  const manualC6="Emit an update only when the authoritative current snapshot proves its exact existing target and old value (or, for a native add/insert, the existing parent dictionary and the new key’s absence), the original rule assigns that update to the AI, and a completed latest event supports it; keep all missing, unknown, ambiguous, or script-owned targets unchanged, never use archived or guessed values as current evidence, and continue all independently supported updates using the original native protocol.\n";
  function offerManualC6(box){
   const c=ctx(),m=c.chat.at(-1),cardRef=card(c),key=chatKey(c),sid=swipe(m),snapshot=vars(m);
@@ -9608,21 +9606,21 @@ const ContextDiagnostic=(()=>{
   copy.onclick=async()=>{if(page!=='contextDiagnostic'||el('contextDiagnosticManualEvidence')!==details||!confirmed(ctx())){status.textContent='卡片或本轮已变化，请重新打开。';return}try{await window.parent.navigator.clipboard.writeText(manualC6);status.textContent='已复制原句；未修改酒馆。'}catch{status.textContent='自动复制不可用，可长按或全选原句手工复制。'}};
   if(details.append){details.append(label,intro,text,copy,status);box.append(details)}
  }
- // Active experimentation is enabled only by an internal, independently audited
- // native budget adapter. This research UI has no such adapter installed.
+  
+  
  let autoUI=null,autoView=null,autoScope=0,autoPreferTrial=false,autoWakeTimer=null,wakeStamp=null,warmKey=null,warmUntil=0,warmAttempts=0;
  const continuousMemory=new Map(),continuousOverrides=new Map();
- // Newness comes only from the host's positive CHAT_CREATED after CHAT_CHANGED.
- // Both supported hosts emit it for an actually synthesized initial greeting,
- // not merely when returning to an existing greeting-only conversation.
+  
+  
+  
  let newChatChange=null,newChatCandidate=null,newChatTimer=null;
  const newChatConsumed=new Set(),newChatSeenStorage='mvu.guard.new-chat-seen.v1';
  function newChatSeen(){
   try{const raw=window.parent.localStorage.getItem(newChatSeenStorage);if(!raw||raw.length>262144)return [];const value=JSON.parse(raw);return Array.isArray(value)?value.filter(x=>typeof x==='string'&&x.length<=2048).slice(-128):[]}catch{return []}
  }
  function rememberNewChatSeen(key){
-  // Only qualified MVU automatic sessions get a durable marker. Ordinary or
-  // unknown cards do not write anything, and the list is bounded.
+   
+   
   try{if(typeof key!=='string'||key.length>2048)return;const value=newChatSeen().filter(x=>x!==key);value.push(key);window.parent.localStorage.setItem(newChatSeenStorage,JSON.stringify(value.slice(-128)))}catch{}
  }
  function clearNewChat(){newChatCandidate=null;if(newChatTimer!==null)clearTimeout(newChatTimer);newChatTimer=null}
@@ -9637,32 +9635,32 @@ const ContextDiagnostic=(()=>{
   const claim=newChatChange;newChatChange=null;
   if(!claim||Date.now()-claim.at>15000||newChatCandidate)return;
   const c=ctx(),key=autoPrefKey();if(!key||claim.key!==key||claim.card!==card(c)||String(card(c)?.avatar??'')!==claim.avatar||claim.scope!==autoScope||c.chat?.length!==1||c.chat[0]!==claim.m||swipe(claim.m)!==claim.sid||newChatConsumed.has(key)||autoPreference())return;
-  // The in-page marker prevents a duplicate event from reviving Stop; the
-  // durable bounded list is written only once qualification actually succeeds.
+   
+   
   if(newChatSeen().includes(key))return;
   newChatConsumed.add(key);if(newChatConsumed.size>256)newChatConsumed.delete(newChatConsumed.values().next().value);
   const t={...claim,until:Date.now()+35000};newChatCandidate=t;
   if(!newChatAllowed(t)){clearNewChat();return}newChatWake();
  }
- // ST 1.19.0 and TT 2.5.1 finish native doNewChat with a character
- // save/reload after CHAT_CREATED. CHARACTER_EDITED replaces the card
- // object and normally invalidates our authorization. Keep only a
- // not-yet-qualified creation token through that exact, same-chat edit.
+  
+  
+  
+  
  function sameNewChatRefresh(t,ev,afterReset=false){
   try{const c=ctx(),current=card(c),detail=ev?.detail;return !!t&&t.refreshed!==true&&!dead&&!rootDoc.hidden&&!testing&&!writing&&!undoBusy&&!inRequest&&!editing()&&hostAllowed()&&Reader.single(c)&&Reader.mode(c)==='smart'&&enabled&&watchCard&&!hostGenerating(c)&&!autoPreference()&&autoScope===t.scope+(afterReset?1:0)&&autoPrefKey()===t.key&&!!t.avatar&&String(current?.avatar??'')===t.avatar&&detail?.character===current&&detail.id!=null&&String(detail.id)===String(c.characterId)&&c.chat?.length===1&&c.chat[0]===t.m&&swipe(t.m)===t.sid&&Date.now()-t.at<=15000&&Date.now()<t.until}catch{return false}
  }
  function captureNewChatRefresh(ev){const t=newChatCandidate;return sameNewChatRefresh(t,ev)?t:null}
  function restoreNewChatRefresh(t,ev){
   if(newChatCandidate||!sameNewChatRefresh(t,ev,true))return;
-  // New object identity prevents an obsolete startNew promise's finally()
-  // from clearing this token. All old receipts/sessions were invalidated.
+   
+   
   const next={...t,card:card(ctx()),scope:autoScope,refreshed:true};newChatCandidate=next;
   if(!newChatAllowed(next)){clearNewChat();return}newChatWake();
  }
  function newChatWake(){
   const t=newChatCandidate;if(!newChatAllowed(t)){clearNewChat();return}
-  // Keep the native creation witness, but don't poll an ordinary/unknown
-  // card. A later MVU initialization event/profile refresh may prove it.
+   
+   
   if(!mvuScopeCurrent(ctx())&&!mvuCardSignal(ctx()))return;
   if(newChatTimer!==null)clearTimeout(newChatTimer);
   newChatTimer=setTimeout(()=>{
@@ -9672,9 +9670,9 @@ const ContextDiagnostic=(()=>{
    if(status==='checking'||Reader.waiting||mvu()?.isDuringExtraAnalysis?.()||typeof mvu()?.parseMessage!=='function'||!baseOK(t.m)||el('contextDiagnostic')?.hidden!==false){newChatWake();return}
    const u=ensureAutoUI();const completed=state=>{
     if(newChatCandidate!==t)return;
-    // Initial greeting snapshots and native source bindings may settle between
-    // the two qualification reads. Retry only temporary uncertainties, on the
-    // same positive native creation witness, within its original 35s limit.
+     
+     
+     
     if(newChatAllowed(t)&&state?.phase==='unavailable'&&['new-chat-unconfirmed','binding-unconfirmed','binding-changed','state-unconfirmed','prepare-timeout','host-adapter-not-connected'].includes(state.reason)&&(t.attempts??0)<3){
      t.attempts=(t.attempts??0)+1;newChatWake();return;
     }
@@ -9688,7 +9686,7 @@ const ContextDiagnostic=(()=>{
  function autoPrefKey(){try{const c=ctx();return !dead&&Reader.single(c)&&card(c)?.avatar&&typeof c.getCurrentChatId()==='string'&&c.getCurrentChatId().trim()? 'mvu.guard.continuous.v1:'+encodeURIComponent(chatKey(c)):null}catch{return null}}
  function autoPreference(){const key=autoPrefKey();if(!key)return null;let value=continuousMemory.get(key);if(continuousOverrides.has(key))value=continuousOverrides.get(key);else try{value=JSON.parse(window.parent.localStorage.getItem(key)||'null');continuousMemory.set(key,value)}catch{}return value&&['strict','trial'].includes(value.tier)&&['jsonpatch','legacy-set'].includes(value.protocol)&&!(value.tier==='trial'&&value.protocol!=='jsonpatch')?{key,tier:value.tier,protocol:value.protocol,...(value.origin==='new-chat-default'?{origin:value.origin}:{})}:null}
  function rememberContinuous(value){const key=autoPrefKey();if(!key)return false;if(value?.origin==='new-chat-default')rememberNewChatSeen(key);continuousMemory.set(key,value);try{if(value)window.parent.localStorage.setItem(key,JSON.stringify(value));else window.parent.localStorage.removeItem(key);continuousOverrides.delete(key);return true}catch{continuousOverrides.set(key,value);return false}}
- // A display receipt is valid only for the currently selected assistant reply.
+  
  function autoObservation(){try{const c=ctx(),floor=c.chat.length-1,m=c.chat[floor];return mvuScopeCurrent(c)&&Reader.single(c)&&floor>0&&m&&!m.is_user&&!m.is_system&&!toolMessage(m)&&candidateAligned(m)&&typeof m.mes==='string'?{chat:chatKey(c),card:String(card(c)?.avatar??''),floor,m,swipe:swipe(m),raw:m.mes}:null}catch{return null}}
  function ensureAutoUI(){if(!autoUI)autoUI=createC6ConsentUI({prepare:autoPrepare,bound:autoLive,port:autoPort,paint:autoPaint,settled:()=>!hostGenerating(ctx())&&!mvu()?.isDuringExtraAnalysis?.()&&!Reader.waiting,preference:autoPreference,remember:rememberContinuous,onPause:()=>autoWake(),newChatAllowed,onCancel:cancelNewChat,observe:autoObservation});return autoUI}
  function autoWake(force=false){
@@ -9702,8 +9700,8 @@ const ContextDiagnostic=(()=>{
    autoWakeTimer=null;if(dead||rootDoc.hidden||!autoPreference())return;
    const u=ensureAutoUI(),status=u.status();if(['armed','checking','confirming','previewing','applying'].includes(status.phase))return;
    const c=ctx(),m=c.chat.at(-1),api=mvu();if(Reader.mode(c)==='off'){if(status.phase!=='paused'||status.reason!=='guard-disabled')void u.resume();return}
-   // TT can load saved chat before its MVU realm exists. Wait only during a
-   // bounded startup/recovery window; never continuously poll an idle chat.
+    
+    
    if(hostGenerating(c)||Reader.waiting||api?.isDuringExtraAnalysis?.()||typeof api?.parseMessage!=='function'||!baseOK(m)||el('contextDiagnostic')?.hidden!==false){
     if(!status.session)void u.resume();
     if(Date.now()<warmUntil)autoWake();
@@ -9732,7 +9730,7 @@ const ContextDiagnostic=(()=>{
    if(!chosen){if(typeof th.getPreset!=='function')return fail('source-unconfirmed');const p=await th.getPreset('in_use');if(!autoLive({binding:b})||!Array.isArray(p?.prompts)||p.prompts.length>200)return fail('source-unconfirmed');const known=[];for(const q of p.prompts){if(!q||typeof q.enabled!=='boolean'||q.content!==undefined&&typeof q.content!=='string')return fail('source-unconfirmed');if(q.enabled&&typeof q.content==='string')known.push(q.content)}const cd=b.cardRef?.data;for(const x of [cd?.system_prompt,cd?.post_history_instructions,cd?.description,cd?.personality,cd?.scenario])if(typeof x==='string')known.push(x);
     const q=await C6ConsentTrial.prepare({c:ctx(),th,primary:book,attached,knownSystemText:known,priorRaw:m.mes,bound:()=>autoLive({binding:b}),continuation:trialContinuous===true});if(!q)return fail('source-unconfirmed');chosen={tier:'trial',sourceRevision:q.revision,protocol:q.protocol,sourceCoverage:q.sourceCoverage,recipe:FinalContextCheck.recipeOf(book,attached)??null,trialProjection:FinalContextCheck.trialActiveRecipe(book,attached)??null};}
    if(await th.getLoadedPresetName()!==preset||!autoLive({binding:b})||snapshotCanonical(b.vars.stat_data,true)!==data)return fail('binding-changed');
-   // Only references and aggregate digest retained while the consent is pending.
+    
    const priorDigest=trialContinuous===true&&chosen.tier==='trial'?await FinalContextCheck.hash(m.mes):null;if(trialContinuous===true&&(!priorDigest||!autoLive({binding:b})))return fail('binding-changed');return {ok:true,binding:Object.freeze(b),...chosen,localDigest,...(trialContinuous===true&&chosen.tier==='trial'?{trialContinuation:true,priorDigest}:{})};
   }catch{return fail('state-unconfirmed')}
  }
@@ -9758,7 +9756,7 @@ const ContextDiagnostic=(()=>{
   const area=rootDoc.createElement('div'),heading=rootDoc.createElement('p'),warning=rootDoc.createElement('p'),label=rootDoc.createElement('label'),risk=rootDoc.createElement('input'),extra=rootDoc.createElement('label'),extraRisk=rootDoc.createElement('input'),extraText=rootDoc.createElement('span'),button=rootDoc.createElement('button'),session=rootDoc.createElement('button'),cancel=rootDoc.createElement('button'),retry=rootDoc.createElement('button'),status=rootDoc.createElement('p');area.id='contextDiagnosticAutoGate';heading.textContent='增强状态';const goPlay=rootDoc.createElement('button'),detail=rootDoc.createElement('details'),detailTitle=rootDoc.createElement('summary'),detailText=rootDoc.createElement('p');goPlay.type='button';goPlay.id='contextDiagnosticGoPlay';goPlay.textContent='收起面板，开始聊天';goPlay.hidden=true;goPlay.onclick=()=>show(false);detailTitle.textContent='查看详细原因';detail.append(detailTitle,detailText);detail.hidden=true;
   warning.textContent='开启后在你正常发送时加入提醒，帮助 AI 按原卡规则更新变量。不额外调用 AI，也不直接改存档。';risk.type='checkbox';risk.id='contextDiagnosticAutoRisk';risk.checked=false;label.append(risk,rootDoc.createTextNode('我已了解风险。下一轮模式须在 2 分钟内发送；持续模式记住本聊天的选择，直到你主动停止。核验异常时仅暂停本轮。'));extra.hidden=true;extraRisk.id='contextDiagnosticAutoTrialRisk';extraRisk.type='checkbox';extraRisk.checked=false;extra.append(extraRisk,extraText);button.type='button';button.id='contextDiagnosticAutoArm';button.textContent='仅增强下一轮';button.disabled=true;session.type='button';session.id='contextDiagnosticAutoSession';session.textContent='本聊天持续保守核对（实验）';session.disabled=true;cancel.type='button';cancel.id='contextDiagnosticAutoCancel';cancel.textContent='停止增强';cancel.hidden=true;retry.type='button';retry.id='contextDiagnosticAutoRetry';retry.textContent='重新核验资格';retry.hidden=true;status.id='contextDiagnosticAutoStatus';status.setAttribute('role','status');area.append(status,warning,label,extra,button,session,goPlay,cancel,retry,detail);box.append(area);autoView={box:area,risk,label,warning,extra,extraRisk,extraText,button,session,cancel,retry,status,goPlay,detail,detailText};
   ensureAutoUI();risk.onchange=()=>autoPaint(autoUI.status());extraRisk.onchange=()=>autoPaint(autoUI.status());button.onclick=()=>{if(page==='contextDiagnostic'&&el('contextDiagnosticAutoGate')===area)void autoUI.arm(risk.checked,extraRisk.checked)};session.onclick=()=>{if(page==='contextDiagnostic'&&el('contextDiagnosticAutoGate')===area){const q=autoUI.status();if(q.detail?.tier==='trial')void autoUI.arm(risk.checked,extraRisk.checked,false,true);else void autoUI.arm(risk.checked,false,true)}};cancel.onclick=()=>autoUI.cancel();retry.onclick=()=>{if(autoPreference()){wakeStamp=null;void autoUI.resume();return}const last=autoUI.status();if(last.phase==='not-applied'&&last.reason==='source'&&last.detail?.tier==='strict')autoPreferTrial=true;autoUI.cancel();void autoUI.open()};
-  // The DOM is attached only after existing open() builds the desk.
+   
   queueMicrotask(()=>{if(el('contextDiagnosticAutoGate')===area&&page==='contextDiagnostic')void autoUI.open()});
  }
  function open(){
@@ -9800,7 +9798,7 @@ const ContextDiagnostic=(()=>{
  }
  function start(type,options,dry){
   if(dry===true)return;
-  // A terminal receipt belongs to the previous actual round, not the next one.
+   
   const last=autoUI?.status();if(last&&!last.session&&['applied','not-applied','unknown'].includes(last.phase)){autoScope++;autoUI.invalidate()}
   if(!armed&&!turn&&!result)return;
   if(!armed){reset(true,true);return}
@@ -9842,8 +9840,8 @@ const ContextDiagnostic=(()=>{
    const cb=d=>final(a,d);bus.makeLast(ev,cb);off=()=>bus.removeListener(ev,cb);
   }catch{if(turn===a)unchecked()}
  }
- // Bounded exact canonical state projection, used transiently for one check.
-// Never display, persist, log, retain in turn, or return state data.
+  
+ 
  function snapshotCanonical(v,ordered=false){
   let nodes=0,bytes=0;const fail=()=>{throw Error('state-budget-or-shape')};
   function enc(x,d){
@@ -9892,30 +9890,30 @@ const ContextDiagnostic=(()=>{
    const checked=await checker.run({selected:binding,capture:{binding,actualFinalAuthorityVerified:true,normalGeneration:true,messages:projection},statData:snapshot,ruleSources:a.sources.map(s=>({...s,binding})),expectedProjection});
    if(!valid(a,true)||d.messages!==arr||arr.length!==projection.length||arr.some((m,i)=>m.role!==projection[i].role||m.content!==projection[i].content)||!checked.ok||snapshotCanonical(vars(a.m).stat_data)!==canonical||(ordered!==null&&snapshotCanonical(vars(a.m).stat_data,true)!==ordered)){if(turn===a)unchecked();return}
    const sourceUnverified=a.sourceUnverified;
-   // One explicit check only. Keep no final raw text, target values or source proof claims.
+    
    evidence={rev:a.rev,key:a.key,card:a.card,model:a.model,i:a.i,prior:a.m,priorSid:a.sid,priorVars:a.vars,user:a.sent,userSid:a.sentSid,state:checked.state,selected:null};
    turn=null;armed=null;
    display('checked',{state:checked.state,counts:checked.counts,rules:checked.rules,sourceUnverified});
   }catch{if(turn===a)unchecked()}
  }
- // The public hooks only attest an observed visible comparison, not the macro's
- // source floor, rule activation, writer ownership or a causal native receipt.
- // Match is therefore independent evidence; only a bound explicit negative
- // observation can withhold legacy derived suggestions for this turn.
+  
+  
+  
+  
  function discardEvidence(){stageClear();for(const k of ['contextDiagnosticStage','contextDiagnosticActiveSet'])if(Object.hasOwn(host.dataset,k))delete host.dataset[k];evidence=null;if(result?.stateEvidence)delete result.stateEvidence;for(const k of ['contextDiagnosticStateEvidence','contextDiagnosticOriginalKinds'])if(Object.hasOwn(host.dataset,k))delete host.dataset[k];if(page==='contextDiagnostic')paint();return null;} 
  function evidenceFor(c,id,shape,calls){
   const e=evidence;if(!e)return null;
   const m=c.chat[id];
   if(e.rev!==epoch||e.key!==chatKey(c)||e.card!==card(c)||e.model!==modelKey(c)||c.chat[e.i]!==e.prior||swipe(e.prior)!==e.priorSid||vars(e.prior)!==e.priorVars||c.chat[e.i+1]!==e.user||!user(e.user)||swipe(e.user)!==e.userSid||id!==e.i+2||id!==c.chat.length-1||!m||m.is_user||m.is_system||toolMessage(m)||!candidateAligned(m))return discardEvidence();
-  // The normal chat lifecycle clears the receipt on swipe/edit/settings/stop.
-  // Selected identity is pinned on first observation; do not reuse it elsewhere.
+   
+   
   if(e.selected&&(e.selected.m!==m||e.selected.sid!==swipe(m)||e.selected.vars!==vars(m)))return discardEvidence();
   if(!e.selected)e.selected={m,sid:swipe(m),vars:vars(m)};
   const matched=['exact-current-state-matches','exact-visible-native-projection-match'].includes(e.state);
   const v={withhold:!matched,visibleMatch:matched,state:e.state,originalKnown:false,replace:0,add:0,remove:0,other:0,sourceAuthority:false,permission:'none'};
   if(['complete','empty','close'].includes(shape?.kind)&&Array.isArray(shape.ops)&&shape.ops.length<=128){v.originalKnown=true;for(const o of shape.ops){if(o.op==='replace')v.replace++;else if(o.op==='add'||o.op==='insert')v.add++;else if(o.op==='remove')v.remove++;else v.other++;}}
   else if(Array.isArray(calls)&&calls.length<=128){v.originalKnown=true;v.replace=calls.length;}
-  // No values/paths or raw prompt captured; observed original syntax is not an execution receipt.
+   
   const frozen=Object.freeze(v);if(result?.status==='checked'){
    const prior=result.stateEvidence;
    if(!prior||JSON.stringify(prior)!==JSON.stringify(frozen)){
@@ -9930,8 +9928,8 @@ const ContextDiagnostic=(()=>{
  return {setup,open,request,start,arm,ended,reset,panelClosed,noteChatChanged,noteChatCreated,cancelNewChat,captureNewChatRefresh,restoreNewChatRefresh,hasTerminalReceipt,preference:autoPreference,wake:autoWake,disposeAuto,active:()=>!!turn,pending:()=>!!(armed||turn),evidenceFor};
 })();
 // selftest.js
-// Exercise the production verifier, MVU, storage and undo on one dedicated
-// empty fixture chat. Test replies are fixed strings, never an API request.
+ 
+ 
 async function selftest(){
   if(testing||generation||flight||pending||inRequest) return;
   if(!isTest(ctx()) || ctx().chat.length!==1){
@@ -9968,8 +9966,8 @@ async function selftest(){
         await wait(120);requireTest(id+1);observe(a);
         if(hasData(vars(m)) && a.observed)break;
       }
-      // TH creates the fixture immediately, then ST persists it on a debounce.
-      // Wait only in this synthetic exercise. Never force a save past a mismatch.
+       
+       
       for(let i=0;i<6;i++){
         await wait(i?550:900);
         const live=requireTest(id+1);
@@ -10011,9 +10009,9 @@ async function selftest(){
 }
 // boot.js
 const allowed = type=>[undefined,'','normal','regenerate','swipe'].includes(type);
-// The host can finish a continuation in the original floor with appendFinal
-// (non-streaming) or continue/append (streaming). These are passive receipts
-// only: do not arm the prompt reminder or automatic MVU settlement pipeline.
+ 
+ 
+ 
 const continuation=type=>['continue','append','appendFinal'].includes(type);
 const receivedType=type=>allowed(type)||continuation(type);
 const ttReadOnlyHost=()=>typeof isTauriHost==='function'&&isTauriHost();
@@ -10022,9 +10020,9 @@ function newTurn(c,type,base=identity(c)){
   return {key:chatKey(c),type,before:base,started:Date.now(),phase:'waiting',receipt:null,ended:false,hostSeen:hostGenerating(c),settleAttempts:0,rev:epoch,timer:null};
 }
 function observeHostTurn(c=ctx()){
-  // If a compatible host omitted START, an existing refresh/open operation
-  // that sees a real busy signal establishes a passive barrier. No listener
-  // or polling is required, and no previous prompt authorization is revived.
+   
+   
+   
   if(testing||inRequest||!mvuScopeCurrent(c)||!Reader.single(c)||Reader.mode(c)==='off')return;
   if(!turnGate(c)&&hostGenerating(c)){
     turnState=newTurn(c,'passive',stableSelection?.key===chatKey(c)?stableSelection:identity(c));
@@ -10051,8 +10049,8 @@ function invalidate(nextTurn,keepContext=false){
   if(old?.timer)clearTimeout(old.timer);
   epoch++;if(typeof DiagnosticJournal!=='undefined')DiagnosticJournal.reset();Desk.reset();Reader.reset();
   pending=null; generation=null;
-  // On settings changes/reopen during generation keep a passive barrier. Do
-  // not carry prompt/write authorization into a new epoch or conversation.
+   
+   
   turnState=nextTurn===undefined?(mvuScopeCurrent(c)&&hostGenerating(c)?newTurn(c,'passive',old?.key===chatKey(c)?old.before:identity(c)):null):nextTurn;
   if(turnState)turnState.rev=epoch;
   else stableSelection=identity(c);
@@ -10072,8 +10070,8 @@ function receiptMatches(t,c=ctx()){
 }
 function staleReceipt(m,t){
   if(t.type==='passive')return false;
-  // gen_started may be absent on compatible hosts. When present, reject
-  // clearly older messages; gen_finished can also be a streaming progress stamp.
+   
+   
   const start=new Date(m?.gen_started??m?.swipe_info?.[swipe(m)]?.gen_started??NaN).getTime();
   return Number.isFinite(start)&&start<t.started-1000;
 }
@@ -10100,15 +10098,15 @@ function passiveFinish(t,n=t.settleAttempts||0){
   const expectsMvu=!fault&&(ttOnly||!!mvu())&&!!adjacent(c,r.id);
   const observed=t.seen?.m===r.m&&t.seen.sid===r.sid&&t.seen.body===canonical(r.m.mes);
   const waitingForSnapshot=expectsMvu&&!hasData(vars(r.m));
-  // TT only compares the snapshots actually present, not completion of a
-  // custom settlement hook. If the official MVU event is unavailable, wait
-  // for a real completed receipt and the same bounded existing quiet window.
-  // Missing/misaligned snapshots are never promoted, and ST remains unchanged.
+   
+   
+   
+   
   const ttReadable=ttOnly&&t.ended&&n>=5&&hasData(vars(r.m))&&!!adjacent(c,r.id);
   const waitingForSettlement=expectsMvu&&!observed&&!ttReadable;
   if(!candidateAligned(r.m)||waitingForSnapshot||waitingForSettlement){
-    // Reuse the bounded existing MVU settlement retry budget; never diagnose
-    // old/partial snapshots or issue extra requests while they are unavailable.
+     
+     
     t.phase='settling';
     if(n<5){t.settleAttempts=n+1;clearTimeout(t.timer);t.timer=setTimeout(()=>passiveFinish(t),n?800:450);}
     else {t.phase='unconfirmed';generation=null;refreshUI();}
@@ -10129,14 +10127,14 @@ function adoptFault(t=turnState){
 }
 function deferEnd(t){
   clearTimeout(t.timer);
-  // The END event is emitted just before the host clears its body flag. Wait a
-  // task, allowing streaming's MESSAGE_RECEIVED (which may follow END).
+   
+   
   t.timer=setTimeout(()=>{
     if(!liveTurn(t)||pending||flight||rootDoc.hidden)return;
     if(t.receipt){passiveFinish(t);return;}
     if(hostGenerating()||adoptFault(t))return;
-    // No new receipt: leave a neutral barrier, never re-evaluate the old reply.
-    // A genuine late receipt for the same turn can still replace this state.
+     
+     
     if(t.phase!=='auxiliary')t.phase='noReply';generation=null;refreshUI();
   },450);
 }
@@ -10145,8 +10143,8 @@ function canonical(text){
 }
 function noteCommands(data,commands,body){
   if(typeof PrecommitGuard!=='undefined')PrecommitGuard.onCommands(data,commands,body);
-  // A native/monitor MVU may finish after MESSAGE_RECEIVED. Record only the
-  // current receipt identity so its existing bounded settlement can release.
+   
+   
   const live=ctx();if(!mvuScopeCurrent(live))return;const tail=live.chat.at(-1),t=turnGate(live)?turnState:null;
   if(t&&tail&&!tail.is_user&&!tail.is_system&&!toolMessage(tail)&&Array.isArray(commands)&&body&&canonical(tail.mes)===canonical(body))
     t.seen={m:tail,sid:swipe(tail),body:canonical(body)};
@@ -10163,8 +10161,8 @@ function observe(a){
   a.parsed=observed && a.seen.count>0;
 }
 async function settle(a) {
-  // Let the original MESSAGE_RECEIVED listeners finish. Older MVU builds throttle
-  // their listener and may create this swipe's snapshot several seconds later.
+   
+   
   for(let i=0;i<33;i++){
     await wait(140);
     const c=ensureSession(a,true);
@@ -10216,7 +10214,7 @@ function receive(id,type,t) {
   generation=null; pending=a;
   Object.assign(a,{id,sid:swipe(m),message:m,body:canonical(m.mes),fixture:isTest(c)});
   say('第 '+id+' 楼 · 正在核对变量…','busy');
-  // Do not return a promise to the event bus: MVU may be registered after us.
+   
   let outcome;
   settle(a).then(([kind,label,tone])=>{
     outcome=[kind,label,tone];
@@ -10227,8 +10225,8 @@ function receive(id,type,t) {
     if(pending===a) pending=null;
     if(flight===a) flight=null;
     if(dead||a.epoch!==epoch||!liveTurn(t))return;
-    // If the host is still active or the receipt changed, keep the neutral
-    // barrier. The host END/foreground or later settlement event can release it.
+     
+     
     if(a.observed&&outcome&&outcome[0]!=='ignored'&&receiptMatches(t)&&!hostGenerating()){
       clearTimeout(t.timer);turnState=null;stableSelection=identity(ctx());
       say('第 '+id+' 楼 · '+outcome[1],outcome[2]||(outcome[0]==='review'?'warn':'ok'));showStory();
@@ -10240,15 +10238,15 @@ function start(type,options,dry){
   if(dry||type==='quiet'||testing||inRequest)return;
 
   if(page!=='home')go('home');
-  // When the player has disabled the device or card, do not establish a
-  // receipt barrier for an intentionally unobserved generation.
+   
+   
   if(!mvuScopeCurrent(ctx())||!Reader.single(ctx())||Reader.mode(ctx())==='off'){invalidate(null);return;}
   invalidate(newTurn(ctx(),type),true);
   ContextDiagnostic.start(type,options,dry);
   const t=turnState;
   if(typeof PrecommitGuard!=='undefined')PrecommitGuard.begin(t,type,options);
-  // A slash command / unconnected backend may return before displaying the
-  // stop control and never emit END. One deadline labels the unknown result.
+   
+   
   t.timer=setTimeout(()=>{
     if(liveTurn(t)&&!t.receipt&&!hostGenerating()){
       t.phase='noReply';refreshUI();
@@ -10272,7 +10270,7 @@ async function prepare(data,dry) {
   host.hidden=false;
   if(p.auditOnly||p.monitor){generation=null;refreshUI();return;}
   if(!p.ok) {generation=null;say('本轮仅核对原卡更新','warn');return;}
-  // Only ContextDiagnostic owns generation enhancement; no legacy prompt injection.
+   
   Object.assign(a,{armed:true,p});
 }
 const detach=[];
@@ -10311,8 +10309,8 @@ function boot() {
   for(const change of [e.PRESET_CHANGED,e.OAI_PRESET_CHANGED_AFTER,e.WORLDINFO_UPDATED,e.CHARACTER_EDITED,e.MAIN_API_CHANGED,e.CHATCOMPLETION_MODEL_CHANGED]){
     listen(change,detail=>{if(typeof RuleArchiveHost!=='undefined')RuleArchiveHost.invalidate();
       if(testing||writing)return;
-      // Both native hosts save/reload the new character after CHAT_CREATED.
-      // Preserve only the still-pending creation witness, never authorization.
+       
+       
       const fresh=change===e.CHARACTER_EDITED?ContextDiagnostic.captureNewChatRefresh(detail):null;
       if(change===e.CHARACTER_EDITED||change===e.WORLDINFO_UPDATED)hideMvuUI();
       if(page!=='home')go('home');
@@ -10344,14 +10342,14 @@ function boot() {
     let t=turnGate(c)?turnState:null;
     if(!t){
       if(stableSelection&&sameIdentity(stableSelection,c))return;
-      // A genuinely changed current message may come from a plugin/late
-      // initialization without GENERATION_STARTED; use a passive receipt only.
+       
+       
       if(stableSelection&&stableSelection.key!==chatKey(c))return;
       t=newTurn(c,'passive',stableSelection||null);turnState=t;
     }
     if(t.phase==='stopped'||!freshReply(t,c)||staleReceipt(m,t))return;
-    // A late continuation receipt must not release a different active main
-    // generation. Compatible hosts sometimes omit either event's type.
+     
+     
     if(t.type!=='passive'&&t.type&&type&&continuation(t.type)!==continuation(type))return;
     if(toolMessage(m)){t.phase='auxiliary';t.receipt=null;generation=null;refreshUI();return;}
     if(t.receipt&&t.receipt.m===m&&t.receipt.sid===swipe(m))return;
@@ -10378,7 +10376,7 @@ function boot() {
     if(testing||inRequest)return;
     if(!Reader.single(ctx())||Reader.mode(ctx())==='off'){if(turnState)invalidate(null);deferredMode();return;}
     let t=turnGate()?turnState:null;
-    if(!t||t.phase==='stopped')return; // A late END must not create a new turn.
+    if(!t||t.phase==='stopped')return;  
     t.ended=true;t.hostSeen=t.hostSeen||hostGenerating();
     deferEnd(t);
   });
@@ -10388,9 +10386,9 @@ function boot() {
     const c=ctx(),t=turnGate(c)?turnState:newTurn(c,'passive',stableSelection||identity(c));
     if(page!=='home')go('home');
     t.phase='stopped';invalidate(t);
-    // ST can emit STOPPED while its final handler still clears the visible
-    // stop control/body flag. Repaint once after that event turn; never
-    // release the stopped identity's read/write barrier or poll the host.
+     
+     
+     
     t.timer=setTimeout(()=>{
       if(liveTurn(t)&&t.phase==='stopped'&&!dead&&!hostGenerating()){refreshUI();ContextDiagnostic.wake(true)}
     },450);
@@ -10402,7 +10400,7 @@ function boot() {
     deferredMode();
   });
   listen(e.MESSAGE_SENT,()=>{
-    // Do not activate a missed new-chat default after an actual player send.
+     
     ContextDiagnostic.cancelNewChat();
     if(page!=='home')go('home');
     if(pending||flight)invalidate();
@@ -10414,7 +10412,7 @@ function boot() {
     if(rootDoc.hidden){
       if(page!=='home')go('home');
       if(t||pending||flight||generation||hostGenerating(c)){
-        // Keep only identity evidence, never the previous write/AI authority.
+         
         const passive=newTurn(c,'passive',t?.before||identity(c));
         if(t){passive.started=t.started;passive.receipt=t.receipt;passive.ended=t.ended;passive.phase=t.phase;passive.hostSeen=t.hostSeen;passive.seen=t.seen;}
         invalidate(passive);

@@ -1,4 +1,4 @@
-import {mountGuard,GUARD_VERSION} from './guard.mjs';
+import {mountGuard} from './guard.mjs';
 const KEY='mvu_guard_native_prototype_v1';
 const LEGACY_ID='537f8eb7-42d7-4bfb-82ea-2472e7230d73';
 const ROOT_ID='mvu-guard-host';
@@ -43,7 +43,7 @@ function conflictReason(){
   if(owner?.shadowRoot?.getElementById('version')?.textContent.includes('重复启用'))return '检测到旧脚本重复启用。请停用旧脚本并刷新；本扩展暂停。';
   const old=configuredLegacy();
   if(old.conflict)return '检测到同ID旧酒馆守护脚本仍设为启用。请先在酒馆助手中停用它并刷新。';
-  if(old.unknown)return '当前无法证明酒馆助手旧脚本未启用；为避免重复，本原型暂停。';
+  if(old.unknown)return '无法确认旧脚本是否已停用，守护已暂停。';
   return '';
 }
 const text=(n,v)=>{if(n)n.textContent=String(v??'');};
@@ -58,8 +58,8 @@ function settingsUI(){
  const old=document.getElementById(SETTING_ID);if(old&&old!==settingsNode)return;
  if(!settingsNode){
   const d=make('details');d.id=SETTING_ID;
-  const title=make('summary',null,'酒馆守护 · 原生 '+GUARD_VERSION);
-  const desc=make('p','mg-native-desc','独立前端扩展，与旧版脚本二选一。不会自动修复、保存或请求模型。');
+  const title=make('summary',null,'酒馆守护 · 初始测试版');
+  const desc=make('p','mg-native-desc','请勿与旧版脚本同时启用。');
   const actions=make('div','mg-native-actions');
   const open=make('button','menu_button','打开守护');open.id='mvu-guard-native-open';open.type='button';open.hidden=true;open.addEventListener('click',openPanel);
   const label=make('label','checkbox_label');const check=document.createElement('input');check.type='checkbox';check.checked=getSettings().paused;check.addEventListener('change',()=>{
@@ -68,7 +68,7 @@ function settingsUI(){
   });
   label.append(check,document.createTextNode(' 暂停本扩展'));
   actions.append(open,label);
-  const cap=make('p','mg-native-desc mg-native-cap','桌面已验证组合可手动修正，需预览后确认。其他宿主仅提供只读能力。');
+  const cap=make('p','mg-native-desc mg-native-cap','');
   const status=make('p','mg-native-status','等待打开。');status.setAttribute('aria-live','polite');
   d.append(title,desc,actions,cap,status);
   settingsNode=d;parent.append(d);
@@ -77,7 +77,7 @@ function settingsUI(){
 function addMenu(){
  const menu=document.getElementById('extensionsMenu');if(!menu||menuNode)return;
  if(document.getElementById(ENTRY_ID))return;
- const btn=make('button','list-group-item flex-container interactable','酒馆守护（原生）');btn.type='button';btn.id=ENTRY_ID;btn.hidden=true;btn.setAttribute('aria-label','打开酒馆守护原生扩展');
+ const btn=make('button','list-group-item flex-container interactable','酒馆守护');btn.type='button';btn.id=ENTRY_ID;btn.hidden=true;btn.setAttribute('aria-label','打开酒馆守护原生扩展');
  btn.addEventListener('click',openPanel);menu.append(btn);menuNode=btn;
 }
 function stop(){

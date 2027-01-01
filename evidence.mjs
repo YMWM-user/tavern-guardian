@@ -1,5 +1,5 @@
-// This layer can withdraw a suggested value, never invent or replace one.
-// Only inspect text already accepted by Scope. Do not scan raw chat or reasoning.
+ 
+ 
 const provisional = /(?:练习|演练|模拟|演示|展示用|示范|预览|暂时显示|临时测量|测试用|试算|草稿|预估值|(?:尚未|还没|并未|没有|并非|未曾|不计入).{0,10}(?:入账|结算|更新|更改|实际|正式|记录|生效))/u;
 const leave = /离开|离场|退场|走出|离去|离席|走远/u;
 const back = /回来|返回|折返|回到|会合|归队|跟上|追上|重新加入|仍.{0,5}(?:看见|看到|在场)|再度出现/u;
